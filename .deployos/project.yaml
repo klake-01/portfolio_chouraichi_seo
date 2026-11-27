@@ -1,0 +1,21 @@
+version: 1
+name: chouraichi-portfolio
+description: Bilingual SEO portfolio — prerendered React site on nginx, Fastify API, PostgreSQL, Redis, optional OpenReplay tracker.
+strategy: compose
+profiles: []
+groups:
+  public-site: [frontend]
+  api: [backend, migrate]
+infrastructure:
+  - name: postgres
+    type: postgres
+    version: "16"
+    database: portfolio_db
+    username: postgres
+    replaces: postgres
+    backup: true
+  - name: redis
+    type: redis
+    version: "7"
+    auth: none
+    replaces: redis

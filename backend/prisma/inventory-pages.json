@@ -1,0 +1,622 @@
+[
+  {
+    "url": "https://chouraichi-seo.com/",
+    "page_type": "home",
+    "silo": "Core Brand",
+    "indexable": true,
+    "primary_keyword": "consultant SEO Maroc",
+    "title": "Consultant SEO au Maroc & Stratège Web | Y.CHOURAICHI",
+    "h1": "J’aide les entreprises à gagner en visibilité sur Google et à attirer des clients qualifiés.",
+    "canonical": "https://chouraichi-seo.com/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/",
+    "page_type": "home",
+    "silo": "Core Brand",
+    "indexable": true,
+    "primary_keyword": "SEO consultant",
+    "title": "SEO Consultant & Search Growth Strategist | Y.CHOURAICHI",
+    "h1": "I help businesses grow their search visibility and attract qualified customers.",
+    "canonical": "https://chouraichi-seo.com/en/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/",
+    "page_type": "mother",
+    "silo": "SEO Strategy",
+    "indexable": true,
+    "primary_keyword": "expert SEO Maroc",
+    "title": "Consultant SEO au Maroc : Expert Référencement Naturel",
+    "h1": "Développez votre acquisition organique avec un accompagnement SEO stratégique sur mesure.",
+    "canonical": "https://chouraichi-seo.com/seo/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/",
+    "page_type": "mother",
+    "silo": "SEO Strategy",
+    "indexable": true,
+    "primary_keyword": "international SEO consulting",
+    "title": "International SEO Consulting & Strategy | Y.CHOURAICHI",
+    "h1": "Scale your global search visibility with bespoke international SEO consulting.",
+    "canonical": "https://chouraichi-seo.com/en/seo/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/referencement-local/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "SEO local Maroc",
+    "title": "SEO Local au Maroc | Google Business Profile · Y.CHOURAICHI",
+    "h1": "Captez les clients de votre région grâce à un référencement local performant sur Google.",
+    "canonical": "https://chouraichi-seo.com/seo/referencement-local"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/local-seo/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "local SEO services",
+    "title": "Local SEO Services | Google Map Pack & Maps · Y.CHOURAICHI",
+    "h1": "Capture high-intent local customers with strategic Local SEO and Google Maps optimization.",
+    "canonical": "https://chouraichi-seo.com/en/seo/local-seo"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/referencement-technique/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "SEO technique",
+    "title": "SEO Technique & Performance Web | Audit · Y.CHOURAICHI",
+    "h1": "Optimisez l’architecture technique et la vitesse de votre site pour une indexation parfaite.",
+    "canonical": "https://chouraichi-seo.com/seo/referencement-technique"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/technical-seo/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "technical SEO consultant",
+    "title": "Technical SEO Consultant | Crawl & Speed · Y.CHOURAICHI",
+    "h1": "Eliminate technical debt and accelerate indexing with advanced technical SEO.",
+    "canonical": "https://chouraichi-seo.com/en/seo/technical-seo"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/audit-seo/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "audit SEO Maroc",
+    "title": "Audit SEO au Maroc | Diagnostic & Plan · Y.CHOURAICHI",
+    "h1": "Identifiez les opportunités inexploitées et levez les freins techniques de votre site web.",
+    "canonical": "https://chouraichi-seo.com/seo/audit-seo"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/seo-audit/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "comprehensive SEO audit",
+    "title": "Comprehensive SEO Audit | In-Depth Diagnostic · Y.CHOURAICHI",
+    "h1": "Uncover hidden growth opportunities and resolve architectural SEO roadblocks.",
+    "canonical": "https://chouraichi-seo.com/en/seo/seo-audit"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/seo-ecommerce/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "SEO e-commerce Maroc",
+    "title": "SEO E-commerce au Maroc | Visibilité Boutique · Y.CHOURAICHI",
+    "h1": "Multipliez les ventes de votre boutique en ligne avec une stratégie SEO e-commerce éprouvée.",
+    "canonical": "https://chouraichi-seo.com/seo/seo-ecommerce"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/ecommerce-seo/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "ecommerce SEO services",
+    "title": "Ecommerce SEO Services | Scale Online Revenue · Y.CHOURAICHI",
+    "h1": "Drive sustainable, high-intent buyer traffic to your ecommerce storefront.",
+    "canonical": "https://chouraichi-seo.com/en/seo/ecommerce-seo"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/seo-international/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "SEO international",
+    "title": "SEO International & Multilingue | Hreflang · Y.CHOURAICHI",
+    "h1": "Conquérez de nouveaux marchés à l’international avec une architecture SEO multilingue sans faille.",
+    "canonical": "https://chouraichi-seo.com/seo/seo-international"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/international-seo/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "multilingual SEO strategy",
+    "title": "Multilingual SEO Strategy | Global Growth · Y.CHOURAICHI",
+    "h1": "Capture organic market share across borders with robust international SEO architecture.",
+    "canonical": "https://chouraichi-seo.com/en/seo/international-seo"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/recherche-mots-cles-contenu/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "recherche de mots-clés SEO",
+    "title": "Recherche de Mots-Clés & Contenu SEO · Y.CHOURAICHI",
+    "h1": "Structurez vos contenus autour des intentions réelles de vos futurs clients.",
+    "canonical": "https://chouraichi-seo.com/seo/recherche-mots-cles-contenu"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/keyword-research-content/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "search intent keyword research",
+    "title": "Search Intent Keyword Research | Topic Maps · Y.CHOURAICHI",
+    "h1": "Build semantic authority with high-intent keyword research and topical clusters.",
+    "canonical": "https://chouraichi-seo.com/en/seo/keyword-research-content"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/geo-recherche-ia/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "GEO AEO référencement IA",
+    "title": "GEO & AEO | Référencement Moteurs IA & Search · Y.CHOURAICHI",
+    "h1": "Faites recommander votre entreprise par les moteurs de recherche à intelligence artificielle.",
+    "canonical": "https://chouraichi-seo.com/seo/geo-recherche-ia"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/geo-ai-search/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "generative engine optimization",
+    "title": "Generative Engine Optimization | AI Search · Y.CHOURAICHI",
+    "h1": "Position your brand as the authoritative citation in generative AI search engines.",
+    "canonical": "https://chouraichi-seo.com/en/seo/geo-ai-search"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/seo-maroc/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "référencement naturel Maroc",
+    "title": "Référencement Naturel au Maroc | PME & B2B · Y.CHOURAICHI",
+    "h1": "Développez la visibilité de votre entreprise sur le marché marocain avec un référencement d'élite.",
+    "canonical": "https://chouraichi-seo.com/seo/seo-maroc"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/seo-morocco/",
+    "page_type": "service",
+    "silo": "SEO Services",
+    "indexable": true,
+    "primary_keyword": "SEO services Morocco",
+    "title": "SEO Services in Morocco | Organic Growth · Y.CHOURAICHI",
+    "h1": "Accelerate your market penetration in Morocco with specialized regional SEO consulting.",
+    "canonical": "https://chouraichi-seo.com/en/seo/seo-morocco"
+  },
+  {
+    "url": "https://chouraichi-seo.com/seo/tarifs-consultant-seo/",
+    "page_type": "service",
+    "silo": "Pricing",
+    "indexable": true,
+    "primary_keyword": "tarifs SEO Maroc",
+    "title": "Tarifs SEO Maroc | Forfaits & Prix Audit · Y.CHOURAICHI",
+    "h1": "Des tarifs transparents et dimensionnés pour votre retour sur investissement SEO.",
+    "canonical": "https://chouraichi-seo.com/seo/tarifs-consultant-seo"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/seo/consulting-pricing/",
+    "page_type": "service",
+    "silo": "Pricing",
+    "indexable": true,
+    "primary_keyword": "SEO consulting pricing",
+    "title": "SEO Consulting Pricing & Monthly Retainers · Y.CHOURAICHI",
+    "h1": "Transparent SEO consulting fees engineered around tangible revenue growth.",
+    "canonical": "https://chouraichi-seo.com/en/seo/consulting-pricing"
+  },
+  {
+    "url": "https://chouraichi-seo.com/pricing/",
+    "page_type": "service",
+    "silo": "Pricing",
+    "indexable": true,
+    "primary_keyword": "devis création site et SEO",
+    "title": "Tarifs SEO & Développement Web dès 1 500 DH · Forfaits",
+    "h1": "Des tarifs transparents pour propulser votre visibilité et vos revenus.",
+    "canonical": "https://chouraichi-seo.com/pricing"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/pricing/",
+    "page_type": "service",
+    "silo": "Pricing",
+    "indexable": true,
+    "primary_keyword": "SEO and web development pricing",
+    "title": "SEO & Web Development Pricing : Packages & Retainers",
+    "h1": "Transparent pricing designed to accelerate your search visibility and revenue.",
+    "canonical": "https://chouraichi-seo.com/en/pricing"
+  },
+  {
+    "url": "https://chouraichi-seo.com/book-a-call/",
+    "page_type": "utility",
+    "silo": "Conversion",
+    "indexable": false,
+    "primary_keyword": null,
+    "title": "Réserver une Consultation Stratégique SEO Gratuite 30min",
+    "h1": "Planifiez votre session stratégique personnalisée",
+    "canonical": "https://chouraichi-seo.com/book-a-call"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/book-a-call/",
+    "page_type": "utility",
+    "silo": "Conversion",
+    "indexable": false,
+    "primary_keyword": null,
+    "title": "Book a Free 30-Min Strategy Call | Yassine Chouraichi",
+    "h1": "Schedule your complimentary 30-minute strategy session",
+    "canonical": "https://chouraichi-seo.com/en/book-a-call"
+  },
+  {
+    "url": "https://chouraichi-seo.com/blog/",
+    "page_type": "mother",
+    "silo": "Blog Hub",
+    "indexable": true,
+    "primary_keyword": "actualités et guides SEO",
+    "title": "Blog SEO & Analyses Techniques Stratégiques · Guides",
+    "h1": "Analyses stratégiques et ressources SEO de pointe",
+    "canonical": "https://chouraichi-seo.com/blog"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/blog/",
+    "page_type": "mother",
+    "silo": "Blog Hub",
+    "indexable": true,
+    "primary_keyword": "SEO engineering guides and insights",
+    "title": "SEO Blog & Search Growth Insights | Yassine Chouraichi",
+    "h1": "Advanced SEO engineering insights and strategic resources",
+    "canonical": "https://chouraichi-seo.com/en/blog"
+  },
+  {
+    "url": "https://chouraichi-seo.com/privacy-policy/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Politique de Confidentialité : Protection Données CNDP",
+    "h1": "Politique de Protection des Données Personnelles",
+    "canonical": "https://chouraichi-seo.com/privacy-policy"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/privacy-policy/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Privacy Policy | Data Protection & GDPR | Yassine Chouraichi",
+    "h1": "Personal Data Protection and Privacy Policy",
+    "canonical": "https://chouraichi-seo.com/en/privacy-policy"
+  },
+  {
+    "url": "https://chouraichi-seo.com/cookie-policy/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Politique des Cookies : Gestion des Traceurs & RGPD",
+    "h1": "Politique d’Utilisation des Cookies et Traceurs",
+    "canonical": "https://chouraichi-seo.com/cookie-policy"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/cookie-policy/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Cookie Policy : Tracker Inventory & Data Privacy Guide",
+    "h1": "Cookie and Tracking Technologies Policy",
+    "canonical": "https://chouraichi-seo.com/en/cookie-policy"
+  },
+  {
+    "url": "https://chouraichi-seo.com/terms-and-conditions/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Conditions Générales de Services & CGU | Yassine Chouraichi",
+    "h1": "Conditions Générales de Prestations et d’Utilisation",
+    "canonical": "https://chouraichi-seo.com/terms-and-conditions"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/terms-and-conditions/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Terms and Conditions | Legal Agreements · Y.CHOURAICHI",
+    "h1": "General Terms of Service and Website Terms of Use",
+    "canonical": "https://chouraichi-seo.com/en/terms-and-conditions"
+  },
+  {
+    "url": "https://chouraichi-seo.com/legal-notice/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Mentions Légales : Éditeur & Hébergement · Y.CHOURAICHI",
+    "h1": "Mentions Légales et Informations Réglementaires",
+    "canonical": "https://chouraichi-seo.com/legal-notice"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/legal-notice/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Legal Notice & Imprint : Statutory Disclosure Guide",
+    "h1": "Legal Notice and Publisher Disclosure",
+    "canonical": "https://chouraichi-seo.com/en/legal-notice"
+  },
+  {
+    "url": "https://chouraichi-seo.com/accessibility/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Déclaration d’Accessibilité : Normes Web WCAG 2.2 AA",
+    "h1": "Déclaration d’Accessibilité Numérique",
+    "canonical": "https://chouraichi-seo.com/accessibility"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/accessibility/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Accessibility Statement : WCAG 2.2 AA · Y.CHOURAICHI",
+    "h1": "Digital Accessibility Statement and Standards",
+    "canonical": "https://chouraichi-seo.com/en/accessibility"
+  },
+  {
+    "url": "https://chouraichi-seo.com/privacy-requests/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": false,
+    "primary_keyword": null,
+    "title": "Exercice des Droits Personnels : Portail CNDP & RGPD",
+    "h1": "Portail d’Exercice des Droits Personnels",
+    "canonical": "https://chouraichi-seo.com/privacy-requests"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/privacy-requests/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": false,
+    "primary_keyword": null,
+    "title": "Privacy Requests | Exercise Your Rights | Yassine Chouraichi",
+    "h1": "Data Subject Access and Privacy Rights Portal",
+    "canonical": "https://chouraichi-seo.com/en/privacy-requests"
+  },
+  {
+    "url": "https://chouraichi-seo.com/disclaimer/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Avertissement Légal & Réalité SEO : Algorithmes Google",
+    "h1": "Avertissement Légal et Clause de Réalité SEO",
+    "canonical": "https://chouraichi-seo.com/disclaimer"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/disclaimer/",
+    "page_type": "legal",
+    "silo": "Legal",
+    "indexable": true,
+    "primary_keyword": null,
+    "title": "Disclaimer & SEO Reality : Algorithmic Risk Guidance",
+    "h1": "Legal Disclaimer and SEO Reality Statement",
+    "canonical": "https://chouraichi-seo.com/en/disclaimer"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/",
+    "page_type": "mother",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "création de site web Maroc",
+    "title": "Création Site Web Maroc : Agence Digital & Tarifs 2026",
+    "h1": "Expertise en création de site web Maroc : architecture et code sur-mesure",
+    "canonical": "https://chouraichi-seo.com/web-development/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/",
+    "page_type": "mother",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "custom web development services",
+    "title": "Custom Web Development Services | Fast & Scalable Sites",
+    "h1": "Accelerate your business with custom web development services and robust architecture",
+    "canonical": "https://chouraichi-seo.com/en/web-development/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/custom-development/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "développement web sur mesure",
+    "title": "Développement Web Sur Mesure Maroc | Code Propriétaire",
+    "h1": "Ingénierie & développement web sur mesure pour entreprises ambitieuses au Maroc",
+    "canonical": "https://chouraichi-seo.com/web-development/custom-development/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/custom-development/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "bespoke web software development",
+    "title": "Bespoke Web Software Development | Tailored Engineering",
+    "h1": "Bespoke web software development for mission-critical enterprise platforms",
+    "canonical": "https://chouraichi-seo.com/en/web-development/custom-development/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/ecommerce/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "création site e-commerce Maroc",
+    "title": "Création Site E-Commerce Maroc | Paiement CMI & Ventes",
+    "h1": "Accélérez vos ventes avec une création site e-commerce Maroc sur-mesure",
+    "canonical": "https://chouraichi-seo.com/web-development/ecommerce/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/ecommerce/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "ecommerce website development",
+    "title": "Ecommerce Website Development | Fast & High Conversion",
+    "h1": "Drive scalable online revenue with bespoke ecommerce website development",
+    "canonical": "https://chouraichi-seo.com/en/web-development/ecommerce/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/web-applications/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "développement application web React",
+    "title": "Application Web React & SaaS Maroc | Ingénierie Full-Stack",
+    "h1": "Développement application web React & plateformes SaaS sur-mesure au Maroc",
+    "canonical": "https://chouraichi-seo.com/web-development/web-applications/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/web-applications/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "React web application development",
+    "title": "React Web Application Development | Modern SaaS Portals",
+    "h1": "Engineering high-performance React web application development for modern SaaS",
+    "canonical": "https://chouraichi-seo.com/en/web-development/web-applications/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/mobile-apps/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "développement application mobile",
+    "title": "Développement Application Mobile Maroc | iOS & Android",
+    "h1": "Conception & développement application mobile iOS et Android sur-mesure au Maroc",
+    "canonical": "https://chouraichi-seo.com/web-development/mobile-apps/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/mobile-apps/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "mobile app development services",
+    "title": "Mobile App Development Services | iOS & Android Apps",
+    "h1": "Scalable cross-platform mobile app development services for iOS and Android",
+    "canonical": "https://chouraichi-seo.com/en/web-development/mobile-apps/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/wordpress/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "développement WordPress sur mesure",
+    "title": "Développement WordPress Sur Mesure | Thèmes & ACF Maroc",
+    "h1": "Expertise & développement WordPress sur mesure sans extensions superflues au Maroc",
+    "canonical": "https://chouraichi-seo.com/web-development/wordpress/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/wordpress/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "custom WordPress development",
+    "title": "Custom WordPress Development | Headless & Lightweight",
+    "h1": "Custom WordPress development engineered for speed, security and enterprise scale",
+    "canonical": "https://chouraichi-seo.com/en/web-development/wordpress/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/ux-ui-design/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "conception UX UI design",
+    "title": "Conception UX UI Design Maroc | Figma & Conversion Web",
+    "h1": "Conception UX UI design stratégique & interfaces à forte conversion au Maroc",
+    "canonical": "https://chouraichi-seo.com/web-development/ux-ui-design/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/ux-ui-design/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "UX UI design services",
+    "title": "UX UI Design Services | High-Conversion Product Design",
+    "h1": "Transform complex user journeys with strategic UX UI design services",
+    "canonical": "https://chouraichi-seo.com/en/web-development/ux-ui-design/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/maintenance-performance/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "maintenance site web et performance",
+    "title": "Maintenance Site Web & Performance | Support 24/7 Maroc",
+    "h1": "Contrats de maintenance site web et performance Core Web Vitals continue au Maroc",
+    "canonical": "https://chouraichi-seo.com/web-development/maintenance-performance/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/maintenance-performance/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "website maintenance and optimization",
+    "title": "Website Maintenance & Optimization | 24/7 SLA Support",
+    "h1": "Mission-critical website maintenance and optimization with guaranteed SLA",
+    "canonical": "https://chouraichi-seo.com/en/web-development/maintenance-performance/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/website-redesign/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "refonte de site web SEO",
+    "title": "Refonte Site Web SEO Maroc | Modernisation & Trafic Garanti",
+    "h1": "Refonte de site web SEO au Maroc : modernisation graphique et préservation du trafic",
+    "canonical": "https://chouraichi-seo.com/web-development/website-redesign/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/website-redesign/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "SEO website redesign services",
+    "title": "SEO Website Redesign Services | Zero Ranking Loss Plan",
+    "h1": "Modernize your digital presence with risk-free SEO website redesign services",
+    "canonical": "https://chouraichi-seo.com/en/web-development/website-redesign/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/web-development/pricing/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "tarif création site web Maroc",
+    "title": "Tarif Création Site Web Maroc 2026 | Prix Réels & Devis",
+    "h1": "Tarif création site web Maroc : grille tarifaire transparente et devis détaillé",
+    "canonical": "https://chouraichi-seo.com/web-development/pricing/"
+  },
+  {
+    "url": "https://chouraichi-seo.com/en/web-development/pricing/",
+    "page_type": "child",
+    "silo": "Web Development",
+    "indexable": true,
+    "primary_keyword": "web development cost estimate",
+    "title": "Web Development Cost Estimate | Transparent Rates 2026",
+    "h1": "Web development cost estimate: transparent engineering pricing and scope guide",
+    "canonical": "https://chouraichi-seo.com/en/web-development/pricing/"
+  }
+]

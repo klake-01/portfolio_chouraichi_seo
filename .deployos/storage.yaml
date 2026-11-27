@@ -1,0 +1,7 @@
+volumes:
+  - name: uploads_data
+    purpose: CMS media uploaded from the admin (served under /uploads/ through the frontend)
+    mounts:
+      - service: backend
+        path: /app/uploads
+    backup: true

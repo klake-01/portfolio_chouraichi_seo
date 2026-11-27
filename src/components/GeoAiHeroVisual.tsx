@@ -1,0 +1,227 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useRef, useState, useCallback, useEffect } from 'react';
+import { Sparkles, Bot, ShieldCheck, Zap } from 'lucide-react';
+import { Language } from '../data/portfolioData';
+
+interface GeoAiHeroVisualProps {
+  lang: Language;
+}
+
+/**
+ * Premium GEO & AI Search Hero Visual with Dual-Layer Depth & GPU-Composited Mouse Interaction
+ * 
+ * 1. Layer 1 (Background): Abstract Green Glassy Blobs
+ *    (/pages_componente/page of geo ai search/geo-ai-abstract-blobs.webp)
+ * 2. Layer 2 (Foreground): 3D Generative Engine Optimization & Citation Dashboard
+ *    (/pages_componente/page of geo ai search/geo-ai-dashboard.webp)
+ * 3. Floating telemetry badges (+310% AI Engine Citations, Verified Entity).
+ * 4. 3:2 aspect ratio preserved for zero Cumulative Layout Shift (CLS).
+ * 5. Touch and reduced motion aware for 60 FPS smooth rendering on mobile devices.
+ */
+export const GeoAiHeroVisual: React.FC<GeoAiHeroVisualProps> = ({ lang = 'fr' }) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const isEn = lang === 'en';
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', handler);
+
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches);
+    };
+    checkMobile();
+
+    window.addEventListener('resize', checkMobile, { passive: true });
+
+    return () => {
+      mediaQuery.removeEventListener('change', handler);
+      window.removeEventListener('resize', checkMobile);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (isMobile || prefersReducedMotion || !containerRef.current) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const x = (clientX - rect.left) / rect.width - 0.5;
+      const y = (clientY - rect.top) / rect.height - 0.5;
+
+      containerRef.current.style.setProperty('--dash-rx', `${y * -12}deg`);
+      containerRef.current.style.setProperty('--dash-ry', `${x * 16}deg`);
+      containerRef.current.style.setProperty('--dash-tx', `${x * 14}px`);
+      containerRef.current.style.setProperty('--dash-ty', `${y * 10}px`);
+      containerRef.current.style.setProperty('--blobs-tx', `${x * -18}px`);
+      containerRef.current.style.setProperty('--blobs-ty', `${y * -14}px`);
+      containerRef.current.style.setProperty('--blobs-rx', `${y * 5}deg`);
+      containerRef.current.style.setProperty('--blobs-ry', `${x * -7}deg`);
+    });
+  }, [isMobile, prefersReducedMotion]);
+
+  const handleMouseEnter = useCallback(() => {
+    if (!isMobile) setIsHovered(true);
+  }, [isMobile]);
+
+  const handleMouseLeave = useCallback(() => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    setIsHovered(false);
+    if (!containerRef.current) return;
+    containerRef.current.style.setProperty('--dash-rx', '0deg');
+    containerRef.current.style.setProperty('--dash-ry', '0deg');
+    containerRef.current.style.setProperty('--dash-tx', '0px');
+    containerRef.current.style.setProperty('--dash-ty', '0px');
+    containerRef.current.style.setProperty('--blobs-tx', '0px');
+    containerRef.current.style.setProperty('--blobs-ty', '0px');
+    containerRef.current.style.setProperty('--blobs-rx', '0deg');
+    containerRef.current.style.setProperty('--blobs-ry', '0deg');
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full max-w-[560px] sm:max-w-[620px] lg:max-w-[660px] xl:max-w-[700px] aspect-[3/2] flex items-center justify-center select-none mx-auto lg:ml-auto lg:mr-0"
+      style={{ perspective: 1200 }}
+      role="img"
+      aria-label={
+        isEn
+          ? 'Generative Engine Optimization visualizer showing live AI overview citations across ChatGPT, Perplexity, and Google AI Overviews'
+          : 'Visualiseur d’optimisation pour moteurs IA montrant les citations en direct dans ChatGPT, Perplexity et Google AI Overviews'
+      }
+    >
+      {/* Ambient Green Aura Glow behind blobs */}
+      <div
+        className="absolute inset-2 sm:inset-4 rounded-full bg-[#92CC64]/30 blur-3xl -z-10 pointer-events-none transition-all duration-700"
+        style={{
+          transform: isHovered ? 'scale(1.18)' : 'scale(1.0)',
+          opacity: isHovered ? 0.5 : 0.3,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Layer 1: Abstract Green Glassy Blobs (Background) */}
+      <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 scale-105">
+        <source
+          media="(max-width: 640px)"
+          srcSet="/pages_componente/geo-ai-search/geo-ai-abstract-blobs-m.webp"
+          type="image/webp"
+        />
+        <img
+          src="/pages_componente/geo-ai-search/geo-ai-abstract-blobs.webp"
+          alt=""
+          width={1024}
+          height={682}
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-full object-contain pointer-events-none will-change-transform"
+          style={{
+            transform: `
+              translate3d(var(--blobs-tx, 0px), var(--blobs-ty, 0px), 0px)
+              rotateX(var(--blobs-rx, 0deg))
+              rotateY(var(--blobs-ry, 0deg))
+              scale(${isHovered ? 1.04 : 1.0})
+            `,
+            transition: isHovered
+              ? 'transform 0.12s cubic-bezier(0.2, 0, 0, 1)'
+              : 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+          aria-hidden="true"
+        />
+      </picture>
+
+      {/* Layer 2: 3D GEO & AI Search Dashboard UI (Foreground) */}
+      <picture className="relative z-10 w-full h-full flex items-center justify-center">
+        <source
+          media="(max-width: 640px)"
+          srcSet="/pages_componente/geo-ai-search/geo-ai-dashboard-m.webp"
+          type="image/webp"
+        />
+        <img
+          src="/pages_componente/geo-ai-search/geo-ai-dashboard.webp"
+          alt={
+            isEn
+              ? 'Generative Engine Optimization and AI citation analytics dashboard'
+              : 'Tableau de bord d’optimisation GEO et de citations dans les moteurs d’IA'
+          }
+          width={1024}
+          height={682}
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-full object-contain drop-shadow-[0_20px_44px_rgba(23,25,22,0.15)] will-change-transform"
+          style={{
+            transform: `
+              translate3d(var(--dash-tx, 0px), var(--dash-ty, 0px), 0px)
+              rotateX(var(--dash-rx, 0deg))
+              rotateY(var(--dash-ry, 0deg))
+              scale(${isHovered ? 1.04 : 1.0})
+            `,
+            transition: isHovered
+              ? 'transform 0.12s cubic-bezier(0.2, 0, 0, 1)'
+              : 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+        />
+      </picture>
+
+      {/* Floating Pill Badge 1: Top Right (AI Engine Citations +310%) */}
+      <div
+        className="absolute -top-1 sm:-top-2 right-1 sm:right-2 z-20 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-[#E8EAE5] shadow-[0_8px_24px_rgba(23,25,22,0.10)] flex items-center gap-2 sm:gap-2.5 transition-all duration-300 pointer-events-none"
+        style={{
+          transform: isHovered ? 'translateY(-4px) scale(1.05)' : 'translateY(0px)',
+        }}
+      >
+        <span className="relative flex h-2 sm:h-2.5 w-2 sm:w-2.5">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#92CC64] opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 sm:h-2.5 w-2 sm:w-2.5 bg-[#7DB950]" />
+        </span>
+        <div className="flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#276A3C]" />
+          <span className="text-xs sm:text-sm font-extrabold text-[#171916] font-mono">
+            +310%
+          </span>
+          <span className="text-[10px] sm:text-[11px] text-[#525650] font-medium hidden xs:inline">
+            {isEn ? 'AI Citations' : 'Citations IA'}
+          </span>
+        </div>
+      </div>
+
+      {/* Floating Pill Badge 2: Bottom Left (Entity Disambiguation & Direct Answers) */}
+      <div
+        className="absolute -bottom-1 sm:-bottom-2 left-1 sm:left-2 z-20 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-[#E8EAE5] shadow-[0_8px_24px_rgba(23,25,22,0.10)] flex items-center gap-2 sm:gap-2.5 transition-all duration-300 pointer-events-none"
+        style={{
+          transform: isHovered ? 'translateY(4px) scale(1.05)' : 'translateY(0px)',
+        }}
+      >
+        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#7DB950]">
+          <Bot className="w-3.5 h-3.5" />
+        </div>
+        <div className="text-left">
+          <div className="text-xs font-bold text-[#171916] leading-tight">
+            {isEn ? 'Direct Answers Cited' : 'Entité Validée'}
+          </div>
+          <div className="text-[10px] text-[#525650]">
+            {isEn ? 'ChatGPT & Perplexity · #1 Node' : 'ChatGPT, Perplexity & AI Overviews'}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+

@@ -1,0 +1,11 @@
+name: frontend
+role: frontend
+port: 80
+public: true
+domains:
+  - chouraichi-seo.com
+healthcheck:
+  type: http
+  path: /healthz
+  intervalSeconds: 5
+  timeoutSeconds: 120

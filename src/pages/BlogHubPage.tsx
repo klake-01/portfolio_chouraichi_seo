@@ -1,0 +1,362 @@
+import React, { useState, useEffect } from 'react';
+import { Search, ArrowRight, ArrowUpRight, ChevronRight, X } from 'lucide-react';
+import type { Language } from '../router/routeParser';
+
+export interface PublicArticleItem {
+  id: string;
+  title: string;
+  slug: string;
+  urlPath: string;
+  canonicalUrl: string;
+  excerpt: string | null;
+  featuredImage: string | null;
+  featuredImageAlt: string | null;
+  featuredImageWidth?: number | null;
+  featuredImageHeight?: number | null;
+  language: string;
+  readingTimeMinutes: number;
+  publishedAt: string | null;
+  updatedAt: string;
+  category: {
+    id: string;
+    name: string;
+    slug: string;
+  } | null;
+  author: {
+    name: string;
+    avatarUrl?: string;
+  };
+  tags: Array<{ id: string; name: string; slug: string }>;
+}
+
+interface BlogHubPageProps {
+  lang: Language;
+  onNavigate: (path: string) => void;
+}
+
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8]';
+
+/** Same-tab client navigation that still behaves like a real link (new tab, copy URL, crawlers). */
+const linkHandler = (href: string, onNavigate: (p: string) => void) => (e: React.MouseEvent) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  onNavigate(href);
+};
+
+/** Cover shown when an article has no banner: typographic, not a logo on a gradient. */
+const TypographicCover: React.FC<{ category?: string | null; size: 'lg' | 'sm' }> = ({ category, size }) => (
+  <div aria-hidden="true" className="absolute inset-0 flex items-end bg-[#EEF2EA] p-5 sm:p-7 overflow-hidden">
+    <span
+      className={`font-display font-extrabold leading-[0.95] tracking-[-0.045em] text-[#276A3C]/[0.85] text-balance ${
+        size === 'lg' ? 'text-5xl sm:text-6xl' : 'text-4xl'
+      }`}
+    >
+      {category || 'Y.CHOURAICHI'}
+    </span>
+  </div>
+);
+
+export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) => {
+  const isEn = lang === 'en';
+  const [articles, setArticles] = useState<PublicArticleItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+
+  useEffect(() => {
+    let isMounted = true;
+    setIsLoading(true);
+    setLoadError(false);
+
+    fetch(`/api/v1/public/articles?lang=${lang}&limit=50`)
+      .then((res) => res.json())
+      .then((json) => {
+        if (!isMounted) return;
+        if (json.success && json.data) {
+          setArticles(Array.isArray(json.data) ? json.data : json.data.articles || []);
+        } else {
+          setLoadError(true);
+        }
+      })
+      .catch(() => isMounted && setLoadError(true))
+      .finally(() => isMounted && setIsLoading(false));
+
+    return () => {
+      isMounted = false;
+    };
+  }, [lang]);
+
+  const categories = React.useMemo(() => {
+    const map = new Map<string, { name: string; count: number }>();
+    articles.forEach((a) => {
+      if (!a.category) return;
+      const cur = map.get(a.category.slug);
+      map.set(a.category.slug, { name: a.category.name, count: (cur?.count || 0) + 1 });
+    });
+    return Array.from(map.entries()).map(([slug, v]) => ({ slug, ...v }));
+  }, [articles]);
+
+  const filteredArticles = React.useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return articles.filter((a) => {
+      const matchesCategory = selectedCategory === 'ALL' || a.category?.slug === selectedCategory;
+      const matchesSearch =
+        !q ||
+        a.title.toLowerCase().includes(q) ||
+        (a.excerpt || '').toLowerCase().includes(q) ||
+        (a.category?.name || '').toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }, [articles, selectedCategory, searchQuery]);
+
+  const isFiltering = selectedCategory !== 'ALL' || !!searchQuery.trim();
+  const [lead, ...rest] = filteredArticles;
+  // The lead story only reads as "featured" on the unfiltered index.
+  const showLead = !isFiltering && !!lead;
+  const gridItems = showLead ? rest : filteredArticles;
+
+  const hrefFor = (a: PublicArticleItem) => (isEn ? `/en/blog/${a.slug}/` : `/blog/${a.slug}/`);
+  const dateFor = (a: PublicArticleItem, month: 'short' | 'long' = 'short') =>
+    a.publishedAt
+      ? new Date(a.publishedAt).toLocaleDateString(isEn ? 'en-US' : 'fr-FR', { year: 'numeric', month, day: 'numeric' })
+      : null;
+  const readLabel = (m: number) => `${m} min ${isEn ? 'read' : 'de lecture'}`;
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('ALL');
+  };
+
+  const chip = (active: boolean) =>
+    `inline-flex shrink-0 items-center gap-1.5 h-9 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer ${FOCUS} ${
+      active ? 'bg-[#171916] text-white' : 'text-[#525650] hover:bg-[#EEF0EB] hover:text-[#171916]'
+    }`;
+
+  return (
+    <div className="min-h-screen bg-[#FAFAF8] text-[#171916]">
+      {/* Masthead */}
+      <header className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+        <nav aria-label={isEn ? 'Breadcrumb' : "Fil d'Ariane"} className="flex items-center gap-1.5 text-[13px] text-[#72776E]">
+          <a href={isEn ? '/en/' : '/'} onClick={linkHandler(isEn ? '/en/' : '/', onNavigate)} className={`rounded hover:text-[#276A3C] transition-colors ${FOCUS}`}>
+            {isEn ? 'Home' : 'Accueil'}
+          </a>
+          <ChevronRight className="w-3.5 h-3.5 text-[#A4A9A0]" aria-hidden="true" />
+          <span className="text-[#171916]" aria-current="page">
+            Blog
+          </span>
+        </nav>
+
+        <div className="mt-6 sm:mt-8 grid gap-4 lg:grid-cols-12 lg:items-end">
+          <h1 className="lg:col-span-8 font-display text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.035em] text-balance">
+            {isEn ? 'Actionable Organic Growth & Engineering Blueprints' : 'Analyses Techniques & Stratégies d’Acquisition Google'}
+          </h1>
+          <p className="lg:col-span-4 text-base sm:text-[17px] leading-relaxed text-[#525650] lg:pb-2">
+            {isEn
+              ? 'Empirical SEO experiments, Core Web Vitals optimization, and enterprise architecture blueprints designed for scale.'
+              : 'Articles approfondis, décryptages d’algorithmes Google et retours d’expérience concrets pour bâtir une autorité organique pérenne.'}
+          </p>
+        </div>
+
+        {/* Toolbar */}
+        <div className="mt-8 sm:mt-10 py-3 border-y border-[#E8EAE5] flex flex-col-reverse md:flex-row md:items-center justify-between gap-3">
+          <div role="group" aria-label={isEn ? 'Filter by category' : 'Filtrer par catégorie'} className="-mx-1 px-1 flex items-center gap-1 overflow-x-auto scrollbar-none">
+            <button type="button" aria-pressed={selectedCategory === 'ALL'} onClick={() => setSelectedCategory('ALL')} className={chip(selectedCategory === 'ALL')}>
+              {isEn ? 'All' : 'Tous'}
+              <span className={`tabular-nums text-xs ${selectedCategory === 'ALL' ? 'text-white/60' : 'text-[#9CA39B]'}`}>{articles.length}</span>
+            </button>
+            {categories.map((c) => (
+              <button
+                key={c.slug}
+                type="button"
+                aria-pressed={selectedCategory === c.slug}
+                onClick={() => setSelectedCategory(c.slug)}
+                className={chip(selectedCategory === c.slug)}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          <label className="relative block w-full md:w-72">
+            <span className="sr-only">{isEn ? 'Search articles' : 'Rechercher un article'}</span>
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA39B] pointer-events-none" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={isEn ? 'Search articles...' : 'Rechercher un guide...'}
+              className="w-full h-10 pl-10 pr-9 bg-white border border-[#E8EAE5] rounded-full text-sm text-[#171916] placeholder:text-[#9CA39B] hover:border-[#D5D8D0] focus:outline-none focus:border-[#276A3C] focus:ring-2 focus:ring-[#92CC64]/30 [&::-webkit-search-cancel-button]:hidden"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={isEn ? 'Clear search' : 'Effacer la recherche'}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 grid place-items-center w-7 h-7 rounded-full text-[#72776E] hover:bg-[#F1F2EE] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </label>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-20">
+        {isLoading ? (
+          <div aria-busy="true" aria-label={isEn ? 'Loading articles' : 'Chargement des articles'}>
+            <div className="grid gap-8 lg:grid-cols-12 animate-pulse">
+              <div className="lg:col-span-7 aspect-[40/21] rounded-2xl bg-[#EEF0EB]" />
+              <div className="lg:col-span-5 space-y-4 lg:pt-6">
+                <div className="h-3 w-32 rounded bg-[#EEF0EB]" />
+                <div className="h-8 w-full rounded bg-[#EEF0EB]" />
+                <div className="h-8 w-4/5 rounded bg-[#EEF0EB]" />
+                <div className="h-4 w-full rounded bg-[#EEF0EB]" />
+              </div>
+            </div>
+          </div>
+        ) : loadError && articles.length === 0 ? (
+          <div className="max-w-md mx-auto py-16 text-center">
+            <h2 className="font-display text-xl font-bold">{isEn ? 'Articles could not load' : 'Les articles n’ont pas pu être chargés'}</h2>
+            <p className="mt-2 text-sm text-[#525650]">{isEn ? 'Check your connection, then reload the page.' : 'Vérifiez votre connexion puis rechargez la page.'}</p>
+          </div>
+        ) : filteredArticles.length === 0 ? (
+          <div className="max-w-md mx-auto py-16 text-center">
+            <h2 className="font-display text-xl font-bold">{isEn ? 'No articles found' : 'Aucun article trouvé'}</h2>
+            <p className="mt-2 text-sm text-[#525650]">
+              {isEn
+                ? 'Try broadening your search keywords or resetting category filters.'
+                : 'Aucun guide ne correspond à vos filtres actuels. Réinitialisez la recherche pour afficher tous les articles.'}
+            </p>
+            {isFiltering && (
+              <button type="button" onClick={resetFilters} className={`mt-6 inline-flex items-center h-10 px-5 rounded-full bg-[#171916] text-white text-sm font-semibold hover:bg-[#2A2E28] transition-colors cursor-pointer ${FOCUS}`}>
+                {isEn ? 'Reset filters' : 'Réinitialiser les filtres'}
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            {/* Lead story */}
+            {showLead && (
+              <a
+                href={hrefFor(lead)}
+                onClick={linkHandler(hrefFor(lead), onNavigate)}
+                data-testid={`blog-card-${lead.slug}`}
+                className={`group grid gap-6 lg:gap-10 lg:grid-cols-12 lg:items-center rounded-2xl ${FOCUS}`}
+              >
+                <div className="relative lg:col-span-7 aspect-[40/21] overflow-hidden rounded-2xl bg-[#EEF0EB]">
+                  {lead.featuredImage ? (
+                    <img
+                      src={lead.featuredImage}
+                      alt={lead.featuredImageAlt || lead.title}
+                      width={lead.featuredImageWidth || 1600}
+                      height={lead.featuredImageHeight || 840}
+                      fetchPriority="high"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <TypographicCover category={lead.category?.name} size="lg" />
+                  )}
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#72776E]">
+                    {lead.category && <span className="font-semibold text-[#276A3C]">{lead.category.name}</span>}
+                    {lead.category && <span aria-hidden="true">·</span>}
+                    {dateFor(lead, 'long') && <time dateTime={lead.publishedAt || undefined}>{dateFor(lead, 'long')}</time>}
+                    <span aria-hidden="true">·</span>
+                    <span>{readLabel(lead.readingTimeMinutes)}</span>
+                  </p>
+                  <h2 className="mt-3 font-display text-[1.75rem] sm:text-[2.125rem] leading-[1.15] font-bold tracking-[-0.03em] text-balance group-hover:text-[#276A3C] transition-colors">
+                    {lead.title}
+                  </h2>
+                  {lead.excerpt && <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#525650] line-clamp-3">{lead.excerpt}</p>}
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#171916]">
+                    {isEn ? 'Read the article' : 'Lire l’article'}
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </a>
+            )}
+
+            {gridItems.length > 0 && (
+              <section aria-label={isEn ? 'All articles' : 'Tous les articles'} className={showLead ? 'mt-14 sm:mt-20' : ''}>
+                {showLead && (
+                  <h2 className="mb-6 font-display text-lg font-bold tracking-[-0.02em]">{isEn ? 'Latest articles' : 'Derniers articles'}</h2>
+                )}
+                <div data-testid="public-blog-articles-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+                  {gridItems.map((article) => (
+                    <a
+                      key={article.id}
+                      href={hrefFor(article)}
+                      onClick={linkHandler(hrefFor(article), onNavigate)}
+                      data-testid={`blog-card-${article.slug}`}
+                      className={`group flex flex-col rounded-2xl ${FOCUS}`}
+                    >
+                      <div className="relative aspect-[40/21] overflow-hidden rounded-2xl bg-[#EEF0EB]">
+                        {article.featuredImage ? (
+                          <img
+                            src={article.featuredImage}
+                            alt={article.featuredImageAlt || article.title}
+                            width={article.featuredImageWidth || 1600}
+                            height={article.featuredImageHeight || 840}
+                            loading="lazy"
+                            decoding="async"
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <TypographicCover category={article.category?.name} size="sm" />
+                        )}
+                      </div>
+                      <p className="mt-4 flex flex-wrap items-center gap-x-2 text-xs text-[#72776E]">
+                        {article.category && <span className="font-semibold text-[#276A3C]">{article.category.name}</span>}
+                        {article.category && <span aria-hidden="true">·</span>}
+                        {dateFor(article) && <time dateTime={article.publishedAt || undefined}>{dateFor(article)}</time>}
+                        <span aria-hidden="true">·</span>
+                        <span>{readLabel(article.readingTimeMinutes)}</span>
+                      </p>
+                      <h3 className="mt-2 font-display text-lg sm:text-xl leading-snug font-bold tracking-[-0.02em] text-balance group-hover:text-[#276A3C] transition-colors">
+                        {article.title}
+                      </h3>
+                      {article.excerpt && <p className="mt-2 text-sm leading-relaxed text-[#525650] line-clamp-2">{article.excerpt}</p>}
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        )}
+
+        {/* Conversion */}
+        <section className="mt-20 sm:mt-28 rounded-3xl bg-[#171B19] text-white px-6 py-10 sm:px-12 sm:py-14 grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[1.75rem] sm:text-4xl leading-[1.15] font-bold tracking-[-0.03em] text-balance">
+              {isEn ? 'Ready to Scale Your Search Engine Acquisition?' : 'Besoin d’un Accompagnement SEO Sur-Mesure ?'}
+            </h2>
+            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#C9CCC4] max-w-xl">
+              {isEn
+                ? 'Book an exploratory strategic call with Yassine Chouraichi to diagnose bottlenecks and unlock revenue-driving organic visibility.'
+                : 'Réservez un échange stratégique direct pour auditer votre site, résoudre vos blocages techniques et structurer votre feuille de route de croissance.'}
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <a
+              href={isEn ? '/en/book-a-call/' : '/book-a-call/'}
+              onClick={linkHandler(isEn ? '/en/book-a-call/' : '/book-a-call/', onNavigate)}
+              className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl whitespace-nowrap bg-[#92CC64] text-[#171916] text-[15px] font-semibold hover:bg-[#A3D879] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171B19]"
+            >
+              {isEn ? 'Book a Strategic Call' : 'Réserver un Échange Stratégique'}
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href={isEn ? '/en/pricing/' : '/pricing/'}
+              onClick={linkHandler(isEn ? '/en/pricing/' : '/pricing/', onNavigate)}
+              className="inline-flex items-center justify-center gap-1.5 h-12 px-6 rounded-xl whitespace-nowrap border border-white/15 text-[15px] font-medium text-white hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
+            >
+              {isEn ? 'View Pricing & Packages' : 'Consulter les Tarifs'}
+              <ArrowUpRight className="w-4 h-4 text-white/60" />
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+};

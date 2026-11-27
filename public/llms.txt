@@ -1,0 +1,77 @@
+# Yassine CHOURAICHI: SEO Specialist & Web Developer
+
+> Official public profile and knowledge reference for Yassine CHOURAICHI.
+
+## Professional Summary
+Yassine CHOURAICHI is an independent SEO specialist and web developer helping businesses improve search engine visibility, attract qualified organic traffic, and convert online visitors into measurable business opportunities.
+
+- Official Domain: https://chouraichi-seo.com
+- Identity Model: Independent Consultant & Developer (not an agency)
+- Core Focus: Search Engine Optimization (SEO) & Web Architecture
+- Primary Markets: Morocco (French) and Europe / International (English)
+- Official Contact: Via portfolio inquiry form at https://chouraichi-seo.com/
+
+## Key Services & Hubs
+1. SEO Strategy Hub (French): https://chouraichi-seo.com/seo/
+   - Scope: Accompagnement SEO stratégique, audits techniques, optimisation sémantique et Core Web Vitals.
+2. SEO Strategy Hub (English): https://chouraichi-seo.com/en/seo/
+   - Scope: Senior international SEO consulting, technical auditing, commercial intent keyword clustering, and Core Web Vitals.
+3. Local SEO & Google Map Pack (French): https://chouraichi-seo.com/seo/referencement-local/
+   - Scope: Optimisation Google Business Profile, pack local Google Maps au Maroc, visibilité régionale de proximité (Casablanca, Rabat, Marrakech).
+4. Local SEO Services (English): https://chouraichi-seo.com/en/seo/local-seo/
+   - Scope: Google Business Profile optimization, local map pack rankings, citation building, and multi-location search dominance (UK, UAE, USA).
+5. Technical SEO & Core Web Vitals (French): https://chouraichi-seo.com/seo/referencement-technique/
+   - Scope: Audit d'architecture web, optimisation du budget de crawl, accélération Core Web Vitals (LCP, INP, CLS), rendu JavaScript et balisage Schema.org JSON-LD.
+6. Technical SEO Consultant & Speed Optimization (English): https://chouraichi-seo.com/en/seo/technical-seo/
+   - Scope: Deep crawl budget engineering, Core Web Vitals optimization, client-side rendering JS SEO, automated schema deployment, and zero-loss migration engineering.
+7. Comprehensive SEO Audit Services (French): https://chouraichi-seo.com/seo/audit-seo/
+   - Scope: Diagnostic approfondi 360° en 52+ points de contrôle: santé technique, crawl budget, architecture sémantique, profils de liens, et plan de remédiation priorisé sous 48h.
+8. Comprehensive SEO Audit Services (English): https://chouraichi-seo.com/en/seo/seo-audit/
+   - Scope: 360° technical, semantic, and backlink SEO audit across 52+ diagnostic points, resolving crawl bottlenecks, rendering issues, and producing prioritized 48-hour engineering action plans.
+9. E-commerce SEO Services (French): https://chouraichi-seo.com/seo/seo-ecommerce/
+   - Scope: Gestion du crawl des filtres et facettes, structuration des catégories en silos étanches, balisage Schema.org Merchant et accélération du chiffre d’affaires organique.
+10. Ecommerce SEO Services (English): https://chouraichi-seo.com/en/seo/ecommerce-seo/
+   - Scope: Scalable e-commerce search strategy, faceted crawl governance, high-intent category clustering, Schema.org Merchant rich snippets, and organic revenue scaling.
+11. International SEO Services (French): https://chouraichi-seo.com/seo/seo-international/
+   - Scope: Déploiement rigoureux des balises hreflang réciproques, architecture en sous-dossiers, ciblage sémantique localisé et suppression de la cannibalisation multi-pays.
+12. Multilingual SEO Strategy (English): https://chouraichi-seo.com/en/seo/international-seo/
+   - Scope: Scalable cross-border search architecture, 100% reciprocal hreflang validation, localized search intent alignment, and international digital authority.
+13. Keyword Research & Content SEO (French): https://chouraichi-seo.com/seo/recherche-mots-cles-contenu/
+   - Scope: Cartographie d'intention d'achat réelle, architecture en cocons sémantiques hermétiques, cahiers des charges éditoriaux précis et autorité thématique E-E-A-T.
+14. Search Intent Keyword Research & Topic Maps (English): https://chouraichi-seo.com/en/seo/keyword-research-content/
+   - Scope: Granular buyer intent search mining, topical authority cluster design, structured editorial briefs, and keyword cannibalization elimination.
+15. Generative Engine Optimization & AI Search (French): https://chouraichi-seo.com/seo/geo-recherche-ia/
+   - Scope: Structuration d'entités haute précision pour LLM, réponses directes extractibles et citations vérifiées dans ChatGPT, Perplexity et Google AI Overviews.
+16. Generative Engine Optimization & AI Search (English): https://chouraichi-seo.com/en/seo/geo-ai-search/
+   - Scope: Large language model entity disambiguation, direct answer quotability engineering, and dominant brand citations in ChatGPT, Perplexity, and Gemini.
+17. High-Performance Web Development:
+   - Modern React and TypeScript web engineering optimized for sub-second speeds and Lighthouse 90+ performance.
+
+## Core Language Availability
+- French (Primary Morocco): https://chouraichi-seo.com/fr/
+- English (International): https://chouraichi-seo.com/en/
+- French SEO Hub: https://chouraichi-seo.com/seo/
+- English SEO Hub: https://chouraichi-seo.com/en/seo/
+- French Local SEO: https://chouraichi-seo.com/seo/referencement-local/
+- English Local SEO: https://chouraichi-seo.com/en/seo/local-seo/
+- French Technical SEO: https://chouraichi-seo.com/seo/referencement-technique/
+- English Technical SEO: https://chouraichi-seo.com/en/seo/technical-seo/
+- French SEO Audit: https://chouraichi-seo.com/seo/audit-seo/
+- English SEO Audit: https://chouraichi-seo.com/en/seo/seo-audit/
+- French E-commerce SEO: https://chouraichi-seo.com/seo/seo-ecommerce/
+- English Ecommerce SEO: https://chouraichi-seo.com/en/seo/ecommerce-seo/
+- French International SEO: https://chouraichi-seo.com/seo/seo-international/
+- English International SEO: https://chouraichi-seo.com/en/seo/international-seo/
+- French Keyword Research: https://chouraichi-seo.com/seo/recherche-mots-cles-contenu/
+- English Keyword Research: https://chouraichi-seo.com/en/seo/keyword-research-content/
+- French GEO & AI Search: https://chouraichi-seo.com/seo/geo-recherche-ia/
+- English GEO & AI Search: https://chouraichi-seo.com/en/seo/geo-ai-search/
+
+18. SEO Consulting Pricing (French): https://chouraichi-seo.com/seo/tarifs-consultant-seo/
+    - Scope: Tarifs transparents sans engagement, forfaits mensuels, audits techniques et simulateur d'investissement direct.
+19. SEO Consulting Pricing (English): https://chouraichi-seo.com/en/seo/consulting-pricing/
+    - Scope: Transparent value-based SEO consulting rates, monthly retainer tiers, and instant multi-currency project calculator.
+20. SEO Services in Morocco (French): https://chouraichi-seo.com/seo/seo-maroc/
+    - Scope: Accompagnement expert sur Google Maroc, visibilité nationale et acquisition de décideurs qualifiés.
+21. SEO Services in Morocco (English): https://chouraichi-seo.com/en/seo/seo-morocco/
+    - Scope: Premier Morocco SEO consulting, national top-ranking strategies, and corporate client acquisition in Morocco.

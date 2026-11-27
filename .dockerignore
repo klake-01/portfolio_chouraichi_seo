@@ -1,0 +1,25 @@
+# Frontend build context (repository root). The backend has its own context and .dockerignore.
+.git
+.github
+.env
+.env.*
+!.env.example
+node_modules
+dist
+build
+coverage
+*.log
+.DS_Store
+Thumbs.db
+.gemini
+.deployos
+backend
+backups
+scratch
+reports
+test-results
+playwright-report
+docs
+tests
+__pycache__
+*.pyc

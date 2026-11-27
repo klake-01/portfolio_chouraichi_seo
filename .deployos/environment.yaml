@@ -1,0 +1,67 @@
+variables:
+  - name: POSTGRES_PASSWORD
+    description: Password of the PostgreSQL user; DeployOS generates it for the managed database.
+    services: [migrate, backend]
+    required: true
+    secret: true
+  - name: DATABASE_URL
+    description: PostgreSQL connection URL (postgresql://…?schema=public) used by Prisma.
+    services: [migrate, backend]
+    required: true
+    secret: true
+    generated: true
+  - name: REDIS_URL
+    description: Redis URL for rate limiting (redis://redis:6379); the API falls back to memory if Redis is down.
+    services: [backend]
+    required: false
+    secret: true
+    generated: true
+  - name: JWT_SECRET
+    description: Signs admin session tokens; also derives the AI-key vault key when ENCRYPTION_KEY is empty. Do not rotate without re-entering AI keys.
+    services: [backend]
+    required: true
+    secret: true
+  - name: COOKIE_SECRET
+    description: Signs cookies and salts anonymised analytics visitor hashes.
+    services: [backend]
+    required: true
+    secret: true
+  - name: ENCRYPTION_KEY
+    description: Optional dedicated AES-256-GCM key for stored AI-provider API keys.
+    services: [backend]
+    required: false
+    secret: true
+  - name: ADMIN_EMAIL
+    description: Admin login e-mail created or updated by the migrate job.
+    services: [migrate]
+    required: false
+    secret: false
+  - name: ADMIN_PASSWORD
+    description: Admin password; the migrate job re-applies it on every run.
+    services: [migrate]
+    required: true
+    secret: true
+  - name: OPENREPLAY_PROJECT_KEY
+    description: Public OpenReplay project key. Build argument of the frontend (VITE_OPENREPLAY_PROJECT_KEY) and flag for the admin; empty disables session replay.
+    services: [frontend, backend]
+    required: false
+    secret: false
+    public: true
+    buildTime: true
+  - name: OPENREPLAY_INGEST_POINT
+    description: Public HTTPS ingest URL of the self-hosted OpenReplay (https://replay.chouraichi-seo.com/ingest). Frontend build argument.
+    services: [frontend]
+    required: false
+    secret: false
+    public: true
+    buildTime: true
+  - name: OPENREPLAY_DASHBOARD_URL
+    description: OpenReplay dashboard URL used for "Replay" links in the admin.
+    services: [backend]
+    required: false
+    secret: false
+  - name: OPENREPLAY_API_KEY
+    description: OpenReplay organization API key. Backend only, never sent to the browser.
+    services: [backend]
+    required: false
+    secret: true

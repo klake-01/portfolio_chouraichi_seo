@@ -1,0 +1,768 @@
+{
+  "root": "C:\\Users\\HP\\Documents\\GitHub\\portfolio_version_2",
+  "file_count": 270,
+  "approx_lines": 36555,
+  "extensions": [
+    [
+      ".webp",
+      134
+    ],
+    [
+      ".tsx",
+      54
+    ],
+    [
+      ".py",
+      36
+    ],
+    [
+      ".json",
+      10
+    ],
+    [
+      ".ico",
+      10
+    ],
+    [
+      ".ts",
+      6
+    ],
+    [
+      ".md",
+      5
+    ],
+    [
+      ".png",
+      4
+    ],
+    [
+      ".txt",
+      2
+    ],
+    [
+      ".example",
+      1
+    ],
+    [
+      ".gitignore",
+      1
+    ],
+    [
+      ".lock",
+      1
+    ],
+    [
+      ".html",
+      1
+    ],
+    [
+      "_redirects",
+      1
+    ],
+    [
+      ".svg",
+      1
+    ],
+    [
+      ".xml",
+      1
+    ],
+    [
+      ".js",
+      1
+    ],
+    [
+      ".css",
+      1
+    ]
+  ],
+  "manifests": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "detected_technologies": [
+    "Express",
+    "Motion",
+    "Playwright",
+    "React",
+    "Tailwind CSS",
+    "TypeScript",
+    "TypeScript config",
+    "Vite",
+    "Vite config",
+    "robots.txt",
+    "static sitemap"
+  ],
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test:e2e": "playwright test --config=docs/codebase-quality-system/playwright/playwright.config.ts"
+  },
+  "dependencies": {
+    "@google/genai": {
+      "version": "^2.4.0",
+      "dev": false
+    },
+    "@tailwindcss/vite": {
+      "version": "^4.3.3",
+      "dev": false
+    },
+    "@vitejs/plugin-react": {
+      "version": "^6.1.1",
+      "dev": false
+    },
+    "dotenv": {
+      "version": "^17.2.3",
+      "dev": false
+    },
+    "express": {
+      "version": "^4.21.2",
+      "dev": false
+    },
+    "lucide-react": {
+      "version": "^0.546.0",
+      "dev": false
+    },
+    "motion": {
+      "version": "^12.23.24",
+      "dev": false
+    },
+    "react": {
+      "version": "^19.0.1",
+      "dev": false
+    },
+    "react-dom": {
+      "version": "^19.0.1",
+      "dev": false
+    },
+    "vite": {
+      "version": "^8.3.0",
+      "dev": false
+    },
+    "xlsx": {
+      "version": "^0.18.5",
+      "dev": false
+    },
+    "@playwright/test": {
+      "version": "^1.65.0",
+      "dev": true
+    },
+    "@types/express": {
+      "version": "^4.17.21",
+      "dev": true
+    },
+    "@types/node": {
+      "version": "^22.14.0",
+      "dev": true
+    },
+    "@types/react": {
+      "version": "^19.3.0",
+      "dev": true
+    },
+    "@types/react-dom": {
+      "version": "^19.3.0",
+      "dev": true
+    },
+    "autoprefixer": {
+      "version": "^10.4.21",
+      "dev": true
+    },
+    "esbuild": {
+      "version": "^0.25.0",
+      "dev": true
+    },
+    "tailwindcss": {
+      "version": "^4.3.3",
+      "dev": true
+    },
+    "tsx": {
+      "version": "^4.21.0",
+      "dev": true
+    },
+    "typescript": {
+      "version": "^7.0.2",
+      "dev": true
+    }
+  },
+  "config_files": [
+    {
+      "file": "tsconfig.json",
+      "meaning": "TypeScript config"
+    },
+    {
+      "file": "vite.config.ts",
+      "meaning": "Vite config"
+    },
+    {
+      "file": "public/robots.txt",
+      "meaning": "robots.txt"
+    },
+    {
+      "file": "public/sitemap.xml",
+      "meaning": "static sitemap"
+    }
+  ],
+  "test_files": [],
+  "markdown_docs": [
+    "COMPLIANCE_IMPLEMENTATION_REPORT.md",
+    "COOKIE_AUDIT_REPORT.md",
+    "LEGAL_INFORMATION_REQUIRED.md",
+    "README.md",
+    "docs/README.md"
+  ],
+  "env_files": [
+    {
+      "file": ".env.example",
+      "keys": [
+        "GEMINI_API_KEY",
+        "APP_URL"
+      ]
+    }
+  ],
+  "large_files": [
+    [
+      "reports/performance/baseline/desktop_performance_baseline.json",
+      1684595
+    ],
+    [
+      "reports/performance/baseline/mobile_performance_baseline.json",
+      1415749
+    ],
+    [
+      "reports/performance/latest/desktop_performance_latest.json",
+      1162676
+    ],
+    [
+      "reports/performance/latest/mobile_performance_latest.json",
+      1040264
+    ],
+    [
+      "scripts/production_desktop_lh.json",
+      1320587
+    ],
+    [
+      "scripts/production_mobile_lh.json",
+      1148595
+    ]
+  ],
+  "todo_markers": [],
+  "identical_content": [],
+  "same_basename": {
+    "apple-touch-icon": [
+      "public/apple-touch-icon.png",
+      "public/favicons/apple-touch-icon.png"
+    ],
+    "favicon": [
+      "public/favicon.ico",
+      "public/favicon.svg"
+    ],
+    "favicon-32x32": [
+      "public/favicons/favicon-32x32.png",
+      "public/favicons/favicon-32x32.webp"
+    ],
+    "favicon-ecommerce-seo": [
+      "public/favicons/pages/favicon-ecommerce-seo.ico",
+      "public/favicons/pages/favicon-ecommerce-seo.webp"
+    ],
+    "favicon-geo-ai": [
+      "public/favicons/pages/favicon-geo-ai.ico",
+      "public/favicons/pages/favicon-geo-ai.webp"
+    ],
+    "favicon-international-seo": [
+      "public/favicons/pages/favicon-international-seo.ico",
+      "public/favicons/pages/favicon-international-seo.webp"
+    ],
+    "favicon-keyword-research": [
+      "public/favicons/pages/favicon-keyword-research.ico",
+      "public/favicons/pages/favicon-keyword-research.webp"
+    ],
+    "favicon-local-seo": [
+      "public/favicons/pages/favicon-local-seo.ico",
+      "public/favicons/pages/favicon-local-seo.webp"
+    ],
+    "favicon-pricing": [
+      "public/favicons/pages/favicon-pricing.ico",
+      "public/favicons/pages/favicon-pricing.webp"
+    ],
+    "favicon-seo-audit": [
+      "public/favicons/pages/favicon-seo-audit.ico",
+      "public/favicons/pages/favicon-seo-audit.webp"
+    ],
+    "favicon-seo": [
+      "public/favicons/pages/favicon-seo.ico",
+      "public/favicons/pages/favicon-seo.webp"
+    ],
+    "favicon-technical-seo": [
+      "public/favicons/pages/favicon-technical-seo.ico",
+      "public/favicons/pages/favicon-technical-seo.webp"
+    ],
+    "icon-ai-growth-48": [
+      "public/pages_componente/icon-ai-growth-48.webp",
+      "public/pages_componente/icons/icon-ai-growth-48.webp"
+    ],
+    "icon-ai-growth": [
+      "public/pages_componente/icon-ai-growth.webp",
+      "public/pages_componente/icons/icon-ai-growth.webp"
+    ],
+    "icon-document-edit-48": [
+      "public/pages_componente/icon-document-edit-48.webp",
+      "public/pages_componente/icons/icon-document-edit-48.webp"
+    ],
+    "icon-document-edit": [
+      "public/pages_componente/icon-document-edit.webp",
+      "public/pages_componente/icons/icon-document-edit.webp"
+    ],
+    "icon-magnifying-glass-48": [
+      "public/pages_componente/icon-magnifying-glass-48.webp",
+      "public/pages_componente/icons/icon-magnifying-glass-48.webp"
+    ],
+    "icon-magnifying-glass": [
+      "public/pages_componente/icon-magnifying-glass.webp",
+      "public/pages_componente/icons/icon-magnifying-glass.webp"
+    ],
+    "icon-map-pin-48": [
+      "public/pages_componente/icon-map-pin-48.webp",
+      "public/pages_componente/icons/icon-map-pin-48.webp"
+    ],
+    "icon-map-pin": [
+      "public/pages_componente/icon-map-pin.webp",
+      "public/pages_componente/icons/icon-map-pin.webp"
+    ],
+    "icon-price-tag-48": [
+      "public/pages_componente/icon-price-tag-48.webp",
+      "public/pages_componente/icons/icon-price-tag-48.webp"
+    ],
+    "icon-price-tag": [
+      "public/pages_componente/icon-price-tag.webp",
+      "public/pages_componente/icons/icon-price-tag.webp"
+    ],
+    "icon-shield-check-48": [
+      "public/pages_componente/icon-shield-check-48.webp",
+      "public/pages_componente/icons/icon-shield-check-48.webp"
+    ],
+    "icon-shield-check": [
+      "public/pages_componente/icon-shield-check.webp",
+      "public/pages_componente/icons/icon-shield-check.webp"
+    ],
+    "icon-shopping-cart-48": [
+      "public/pages_componente/icon-shopping-cart-48.webp",
+      "public/pages_componente/icons/icon-shopping-cart-48.webp"
+    ],
+    "icon-shopping-cart": [
+      "public/pages_componente/icon-shopping-cart.webp",
+      "public/pages_componente/icons/icon-shopping-cart.webp"
+    ],
+    "icon-speedometer-gauge-48": [
+      "public/pages_componente/icon-speedometer-gauge-48.webp",
+      "public/pages_componente/icons/icon-speedometer-gauge-48.webp"
+    ],
+    "icon-speedometer-gauge": [
+      "public/pages_componente/icon-speedometer-gauge.webp",
+      "public/pages_componente/icons/icon-speedometer-gauge.webp"
+    ],
+    "ecommerce-seo-abstract-blobs-m": [
+      "public/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs-m.webp",
+      "public/pages_componente/page of ecommerce seo/ecommerce-seo-abstract-blobs-m.webp"
+    ],
+    "ecommerce-seo-abstract-blobs": [
+      "public/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs.webp",
+      "public/pages_componente/page of ecommerce seo/ecommerce-seo-abstract-blobs.webp"
+    ],
+    "ecommerce-seo-dashboard-m": [
+      "public/pages_componente/ecommerce-seo/ecommerce-seo-dashboard-m.webp",
+      "public/pages_componente/page of ecommerce seo/ecommerce-seo-dashboard-m.webp"
+    ],
+    "ecommerce-seo-dashboard": [
+      "public/pages_componente/ecommerce-seo/ecommerce-seo-dashboard.webp",
+      "public/pages_componente/page of ecommerce seo/ecommerce-seo-dashboard.webp"
+    ],
+    "geo-ai-abstract-blobs-m": [
+      "public/pages_componente/geo-ai-search/geo-ai-abstract-blobs-m.webp",
+      "public/pages_componente/page of geo ai search/geo-ai-abstract-blobs-m.webp"
+    ],
+    "geo-ai-abstract-blobs": [
+      "public/pages_componente/geo-ai-search/geo-ai-abstract-blobs.webp",
+      "public/pages_componente/page of geo ai search/geo-ai-abstract-blobs.webp"
+    ],
+    "geo-ai-dashboard-m": [
+      "public/pages_componente/geo-ai-search/geo-ai-dashboard-m.webp",
+      "public/pages_componente/page of geo ai search/geo-ai-dashboard-m.webp"
+    ],
+    "geo-ai-dashboard": [
+      "public/pages_componente/geo-ai-search/geo-ai-dashboard.webp",
+      "public/pages_componente/page of geo ai search/geo-ai-dashboard.webp"
+    ],
+    "international-seo-abstract-blobs-m": [
+      "public/pages_componente/international-seo/international-seo-abstract-blobs-m.webp",
+      "public/pages_componente/page of international seo/international-seo-abstract-blobs-m.webp"
+    ],
+    "international-seo-abstract-blobs": [
+      "public/pages_componente/international-seo/international-seo-abstract-blobs.webp",
+      "public/pages_componente/page of international seo/international-seo-abstract-blobs.webp"
+    ],
+    "international-seo-dashboard-m": [
+      "public/pages_componente/international-seo/international-seo-dashboard-m.webp",
+      "public/pages_componente/page of international seo/international-seo-dashboard-m.webp"
+    ],
+    "international-seo-dashboard": [
+      "public/pages_componente/international-seo/international-seo-dashboard.webp",
+      "public/pages_componente/page of international seo/international-seo-dashboard.webp"
+    ],
+    "keyword-research-abstract-blobs-m": [
+      "public/pages_componente/keyword-research/keyword-research-abstract-blobs-m.webp",
+      "public/pages_componente/page of keyword research content/keyword-research-abstract-blobs-m.webp"
+    ],
+    "keyword-research-abstract-blobs": [
+      "public/pages_componente/keyword-research/keyword-research-abstract-blobs.webp",
+      "public/pages_componente/page of keyword research content/keyword-research-abstract-blobs.webp"
+    ],
+    "keyword-research-dashboard-m": [
+      "public/pages_componente/keyword-research/keyword-research-dashboard-m.webp",
+      "public/pages_componente/page of keyword research content/keyword-research-dashboard-m.webp"
+    ],
+    "keyword-research-dashboard": [
+      "public/pages_componente/keyword-research/keyword-research-dashboard.webp",
+      "public/pages_componente/page of keyword research content/keyword-research-dashboard.webp"
+    ],
+    "local-seo-abstract-blobs-m": [
+      "public/pages_componente/local-seo/local-seo-abstract-blobs-m.webp",
+      "public/pages_componente/page of local seo/local-seo-abstract-blobs-m.webp"
+    ],
+    "local-seo-abstract-blobs": [
+      "public/pages_componente/local-seo/local-seo-abstract-blobs.webp",
+      "public/pages_componente/page of local seo/local-seo-abstract-blobs.webp"
+    ],
+    "local-seo-maps-dashboard-m": [
+      "public/pages_componente/local-seo/local-seo-maps-dashboard-m.webp",
+      "public/pages_componente/page of local seo/local-seo-maps-dashboard-m.webp"
+    ],
+    "local-seo-maps-dashboard": [
+      "public/pages_componente/local-seo/local-seo-maps-dashboard.webp",
+      "public/pages_componente/page of local seo/local-seo-maps-dashboard.webp"
+    ],
+    "seo-mint-organic-blobs-m": [
+      "public/pages_componente/page of seo/seo-mint-organic-blobs-m.webp",
+      "public/pages_componente/seo-strategy/seo-mint-organic-blobs-m.webp"
+    ],
+    "seo-mint-organic-blobs": [
+      "public/pages_componente/page of seo/seo-mint-organic-blobs.webp",
+      "public/pages_componente/seo-strategy/seo-mint-organic-blobs.webp"
+    ],
+    "seo-performance-dashboard-m": [
+      "public/pages_componente/page of seo/seo-performance-dashboard-m.webp",
+      "public/pages_componente/seo-strategy/seo-performance-dashboard-m.webp"
+    ],
+    "seo-performance-dashboard": [
+      "public/pages_componente/page of seo/seo-performance-dashboard.webp",
+      "public/pages_componente/seo-strategy/seo-performance-dashboard.webp"
+    ],
+    "seo-audit-abstract-blobs-m": [
+      "public/pages_componente/page of seo audit/seo-audit-abstract-blobs-m.webp",
+      "public/pages_componente/page of seo maroc/seo-audit-abstract-blobs-m.webp",
+      "public/pages_componente/seo-audit/seo-audit-abstract-blobs-m.webp"
+    ],
+    "seo-audit-abstract-blobs": [
+      "public/pages_componente/page of seo audit/seo-audit-abstract-blobs.webp",
+      "public/pages_componente/seo-audit/seo-audit-abstract-blobs.webp"
+    ],
+    "seo-audit-diagnostic-dashboard-m": [
+      "public/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard-m.webp",
+      "public/pages_componente/seo-audit/seo-audit-diagnostic-dashboard-m.webp"
+    ],
+    "seo-audit-diagnostic-dashboard": [
+      "public/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard.webp",
+      "public/pages_componente/seo-audit/seo-audit-diagnostic-dashboard.webp"
+    ],
+    "technical-seo-abstract-blobs-m": [
+      "public/pages_componente/page of technical seo/technical-seo-abstract-blobs-m.webp",
+      "public/pages_componente/technical-seo/technical-seo-abstract-blobs-m.webp"
+    ],
+    "technical-seo-abstract-blobs": [
+      "public/pages_componente/page of technical seo/technical-seo-abstract-blobs.webp",
+      "public/pages_componente/technical-seo/technical-seo-abstract-blobs.webp"
+    ],
+    "technical-seo-performance-audit-m": [
+      "public/pages_componente/page of technical seo/technical-seo-performance-audit-m.webp",
+      "public/pages_componente/technical-seo/technical-seo-performance-audit-m.webp"
+    ],
+    "technical-seo-performance-audit": [
+      "public/pages_componente/page of technical seo/technical-seo-performance-audit.webp",
+      "public/pages_componente/technical-seo/technical-seo-performance-audit.webp"
+    ]
+  },
+  "files": [
+    ".env.example",
+    ".gitignore",
+    "COMPLIANCE_IMPLEMENTATION_REPORT.md",
+    "COOKIE_AUDIT_REPORT.md",
+    "LEGAL_INFORMATION_REQUIRED.md",
+    "README.md",
+    "bun.lock",
+    "index.html",
+    "metadata.json",
+    "package-lock.json",
+    "package.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "docs/README.md",
+    "public/Yassine_chouraichi_website.webp",
+    "public/_redirects",
+    "public/apple-touch-icon.png",
+    "public/favicon.ico",
+    "public/favicon.svg",
+    "public/layered-mint-green-organic-blobs-m.webp",
+    "public/layered-mint-green-organic-blobs.webp",
+    "public/llms.txt",
+    "public/logo-256.webp",
+    "public/logo-32.webp",
+    "public/logo-48.webp",
+    "public/logo-96.webp",
+    "public/own_image_profial-m.webp",
+    "public/own_image_profial.webp",
+    "public/robots.txt",
+    "public/silver-laptop-showing-search-console-dashboard-m.webp",
+    "public/silver-laptop-showing-search-console-dashboard.webp",
+    "public/sitemap.xml",
+    "public/favicons/apple-touch-icon.png",
+    "public/favicons/favicon-16x16.png",
+    "public/favicons/favicon-32x32.png",
+    "public/favicons/favicon-32x32.webp",
+    "public/favicons/favicon-48x48.webp",
+    "public/favicons/pages/favicon-ecommerce-seo.ico",
+    "public/favicons/pages/favicon-ecommerce-seo.webp",
+    "public/favicons/pages/favicon-geo-ai.ico",
+    "public/favicons/pages/favicon-geo-ai.webp",
+    "public/favicons/pages/favicon-international-seo.ico",
+    "public/favicons/pages/favicon-international-seo.webp",
+    "public/favicons/pages/favicon-keyword-research.ico",
+    "public/favicons/pages/favicon-keyword-research.webp",
+    "public/favicons/pages/favicon-local-seo.ico",
+    "public/favicons/pages/favicon-local-seo.webp",
+    "public/favicons/pages/favicon-pricing.ico",
+    "public/favicons/pages/favicon-pricing.webp",
+    "public/favicons/pages/favicon-seo-audit.ico",
+    "public/favicons/pages/favicon-seo-audit.webp",
+    "public/favicons/pages/favicon-seo.ico",
+    "public/favicons/pages/favicon-seo.webp",
+    "public/favicons/pages/favicon-technical-seo.ico",
+    "public/favicons/pages/favicon-technical-seo.webp",
+    "public/pages_componente/icon-ai-growth-48.webp",
+    "public/pages_componente/icon-ai-growth.webp",
+    "public/pages_componente/icon-document-edit-48.webp",
+    "public/pages_componente/icon-document-edit.webp",
+    "public/pages_componente/icon-magnifying-glass-48.webp",
+    "public/pages_componente/icon-magnifying-glass.webp",
+    "public/pages_componente/icon-map-pin-48.webp",
+    "public/pages_componente/icon-map-pin.webp",
+    "public/pages_componente/icon-price-tag-48.webp",
+    "public/pages_componente/icon-price-tag.webp",
+    "public/pages_componente/icon-shield-check-48.webp",
+    "public/pages_componente/icon-shield-check.webp",
+    "public/pages_componente/icon-shopping-cart-48.webp",
+    "public/pages_componente/icon-shopping-cart.webp",
+    "public/pages_componente/icon-speedometer-gauge-48.webp",
+    "public/pages_componente/icon-speedometer-gauge.webp",
+    "public/pages_componente/consulting-pricing/consulting-pricing-abstract-blobs-m.webp",
+    "public/pages_componente/consulting-pricing/consulting-pricing-abstract-blobs.webp",
+    "public/pages_componente/consulting-pricing/consulting-pricing-dashboard-m.webp",
+    "public/pages_componente/consulting-pricing/consulting-pricing-dashboard.webp",
+    "public/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs-m.webp",
+    "public/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs.webp",
+    "public/pages_componente/ecommerce-seo/ecommerce-seo-dashboard-m.webp",
+    "public/pages_componente/ecommerce-seo/ecommerce-seo-dashboard.webp",
+    "public/pages_componente/geo-ai-search/geo-ai-abstract-blobs-m.webp",
+    "public/pages_componente/geo-ai-search/geo-ai-abstract-blobs.webp",
+    "public/pages_componente/geo-ai-search/geo-ai-dashboard-m.webp",
+    "public/pages_componente/geo-ai-search/geo-ai-dashboard.webp",
+    "public/pages_componente/icons/icon-ai-growth-48.webp",
+    "public/pages_componente/icons/icon-ai-growth.webp",
+    "public/pages_componente/icons/icon-document-edit-48.webp",
+    "public/pages_componente/icons/icon-document-edit.webp",
+    "public/pages_componente/icons/icon-magnifying-glass-48.webp",
+    "public/pages_componente/icons/icon-magnifying-glass.webp",
+    "public/pages_componente/icons/icon-map-pin-48.webp",
+    "public/pages_componente/icons/icon-map-pin.webp",
+    "public/pages_componente/icons/icon-price-tag-48.webp",
+    "public/pages_componente/icons/icon-price-tag.webp",
+    "public/pages_componente/icons/icon-shield-check-48.webp",
+    "public/pages_componente/icons/icon-shield-check.webp",
+    "public/pages_componente/icons/icon-shopping-cart-48.webp",
+    "public/pages_componente/icons/icon-shopping-cart.webp",
+    "public/pages_componente/icons/icon-speedometer-gauge-48.webp",
+    "public/pages_componente/icons/icon-speedometer-gauge.webp",
+    "public/pages_componente/international-seo/international-seo-abstract-blobs-m.webp",
+    "public/pages_componente/international-seo/international-seo-abstract-blobs.webp",
+    "public/pages_componente/international-seo/international-seo-dashboard-m.webp",
+    "public/pages_componente/international-seo/international-seo-dashboard.webp",
+    "public/pages_componente/keyword-research/keyword-research-abstract-blobs-m.webp",
+    "public/pages_componente/keyword-research/keyword-research-abstract-blobs.webp",
+    "public/pages_componente/keyword-research/keyword-research-dashboard-m.webp",
+    "public/pages_componente/keyword-research/keyword-research-dashboard.webp",
+    "public/pages_componente/local-seo/local-seo-abstract-blobs-m.webp",
+    "public/pages_componente/local-seo/local-seo-abstract-blobs.webp",
+    "public/pages_componente/local-seo/local-seo-maps-dashboard-m.webp",
+    "public/pages_componente/local-seo/local-seo-maps-dashboard.webp",
+    "public/pages_componente/page of ecommerce seo/ecommerce-seo-abstract-blobs-m.webp",
+    "public/pages_componente/page of ecommerce seo/ecommerce-seo-abstract-blobs.webp",
+    "public/pages_componente/page of ecommerce seo/ecommerce-seo-dashboard-m.webp",
+    "public/pages_componente/page of ecommerce seo/ecommerce-seo-dashboard.webp",
+    "public/pages_componente/page of geo ai search/geo-ai-abstract-blobs-m.webp",
+    "public/pages_componente/page of geo ai search/geo-ai-abstract-blobs.webp",
+    "public/pages_componente/page of geo ai search/geo-ai-dashboard-m.webp",
+    "public/pages_componente/page of geo ai search/geo-ai-dashboard.webp",
+    "public/pages_componente/page of international seo/international-seo-abstract-blobs-m.webp",
+    "public/pages_componente/page of international seo/international-seo-abstract-blobs.webp",
+    "public/pages_componente/page of international seo/international-seo-dashboard-m.webp",
+    "public/pages_componente/page of international seo/international-seo-dashboard.webp",
+    "public/pages_componente/page of keyword research content/keyword-research-abstract-blobs-m.webp",
+    "public/pages_componente/page of keyword research content/keyword-research-abstract-blobs.webp",
+    "public/pages_componente/page of keyword research content/keyword-research-dashboard-m.webp",
+    "public/pages_componente/page of keyword research content/keyword-research-dashboard.webp",
+    "public/pages_componente/page of local seo/local-seo-abstract-blobs-m.webp",
+    "public/pages_componente/page of local seo/local-seo-abstract-blobs.webp",
+    "public/pages_componente/page of local seo/local-seo-maps-dashboard-m.webp",
+    "public/pages_componente/page of local seo/local-seo-maps-dashboard.webp",
+    "public/pages_componente/page of seo/seo-mint-organic-blobs-m.webp",
+    "public/pages_componente/page of seo/seo-mint-organic-blobs.webp",
+    "public/pages_componente/page of seo/seo-performance-dashboard-m.webp",
+    "public/pages_componente/page of seo/seo-performance-dashboard.webp",
+    "public/pages_componente/page of seo audit/seo-audit-abstract-blobs-m.webp",
+    "public/pages_componente/page of seo audit/seo-audit-abstract-blobs.webp",
+    "public/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard-m.webp",
+    "public/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard.webp",
+    "public/pages_componente/page of seo maroc/seo-audit-abstract-blobs-m.webp",
+    "public/pages_componente/page of seo maroc/seo-storefront-performance-m.webp",
+    "public/pages_componente/page of seo maroc/seo-storefront-performance.webp",
+    "public/pages_componente/page of technical seo/technical-seo-abstract-blobs-m.webp",
+    "public/pages_componente/page of technical seo/technical-seo-abstract-blobs.webp",
+    "public/pages_componente/page of technical seo/technical-seo-performance-audit-m.webp",
+    "public/pages_componente/page of technical seo/technical-seo-performance-audit.webp",
+    "public/pages_componente/seo-audit/seo-audit-abstract-blobs-m.webp",
+    "public/pages_componente/seo-audit/seo-audit-abstract-blobs.webp",
+    "public/pages_componente/seo-audit/seo-audit-diagnostic-dashboard-m.webp",
+    "public/pages_componente/seo-audit/seo-audit-diagnostic-dashboard.webp",
+    "public/pages_componente/seo-maroc/seo-morocco-abstract-blobs-m.webp",
+    "public/pages_componente/seo-maroc/seo-morocco-abstract-blobs.webp",
+    "public/pages_componente/seo-maroc/seo-morocco-growth-dashboard-m.webp",
+    "public/pages_componente/seo-maroc/seo-morocco-growth-dashboard.webp",
+    "public/pages_componente/seo-maroc/seo-morocco-storefront-performance-m.webp",
+    "public/pages_componente/seo-maroc/seo-morocco-storefront-performance.webp",
+    "public/pages_componente/seo-strategy/seo-mint-organic-blobs-m.webp",
+    "public/pages_componente/seo-strategy/seo-mint-organic-blobs.webp",
+    "public/pages_componente/seo-strategy/seo-performance-dashboard-m.webp",
+    "public/pages_componente/seo-strategy/seo-performance-dashboard.webp",
+    "public/pages_componente/technical-seo/technical-seo-abstract-blobs-m.webp",
+    "public/pages_componente/technical-seo/technical-seo-abstract-blobs.webp",
+    "public/pages_componente/technical-seo/technical-seo-performance-audit-m.webp",
+    "public/pages_componente/technical-seo/technical-seo-performance-audit.webp",
+    "reports/performance/baseline/desktop_performance_baseline.json",
+    "reports/performance/baseline/mobile_performance_baseline.json",
+    "reports/performance/latest/desktop_performance_latest.json",
+    "reports/performance/latest/mobile_performance_latest.json",
+    "scripts/analyze_desktop.py",
+    "scripts/analyze_lighthouse.py",
+    "scripts/apply_image_optimization.py",
+    "scripts/build_bilingual_inventory.py",
+    "scripts/build_website_inventory.py",
+    "scripts/check_lucide.py",
+    "scripts/find_all_imgs.py",
+    "scripts/generate_all_42_pages.py",
+    "scripts/generate_bilingual_content.py",
+    "scripts/generate_excel.js",
+    "scripts/generate_qa_and_logs.py",
+    "scripts/generate_rules_and_personas.py",
+    "scripts/inspect_all_mob_longtasks.py",
+    "scripts/inspect_desk_longtasks.py",
+    "scripts/inspect_desktop_bottlenecks.py",
+    "scripts/inspect_image_sizes.py",
+    "scripts/inspect_json_details.py",
+    "scripts/inspect_mainthread.py",
+    "scripts/inspect_mob_longtasks.py",
+    "scripts/inspect_mob_remaining.py",
+    "scripts/inspect_mob_waterfall.py",
+    "scripts/inspect_mobile_lcp.py",
+    "scripts/inspect_mobile_tbt.py",
+    "scripts/inspect_reflows.py",
+    "scripts/inspect_shifts.py",
+    "scripts/inspect_unsized.py",
+    "scripts/parse_latest_reports.py",
+    "scripts/print_desktop_scores.py",
+    "scripts/production_desktop_lh.json",
+    "scripts/production_mobile_lh.json",
+    "scripts/read_prod_results.py",
+    "scripts/seoPlugin.ts",
+    "scripts/test_image_optimization.py",
+    "scripts/test_live_dev.py",
+    "scripts/verify_seo.py",
+    "scripts/performance/analyze_bundle.py",
+    "scripts/performance/compare_reports.py",
+    "scripts/performance/run_desktop.py",
+    "scripts/performance/run_mobile.py",
+    "scripts/performance/validate_viewports.py",
+    "src/App.tsx",
+    "src/index.css",
+    "src/main.tsx",
+    "src/assets/images/project_architectural_portfolio_1794156536130.webp",
+    "src/assets/images/project_ecommerce_organic_1794156535213.webp",
+    "src/assets/images/project_saas_analytics_1794156535272.webp",
+    "src/components/BrandLogo.tsx",
+    "src/components/ConsultingPricingHeroVisual.tsx",
+    "src/components/ContactSection.tsx",
+    "src/components/CtaSection.tsx",
+    "src/components/EcommerceSeoHeroVisual.tsx",
+    "src/components/FaqSection.tsx",
+    "src/components/Footer.tsx",
+    "src/components/GeoAiHeroVisual.tsx",
+    "src/components/Hero.tsx",
+    "src/components/InternationalSeoHeroVisual.tsx",
+    "src/components/KeywordResearchHeroVisual.tsx",
+    "src/components/LaptopVisual.tsx",
+    "src/components/LocalSeoHeroVisual.tsx",
+    "src/components/Navbar.tsx",
+    "src/components/PageLoader.tsx",
+    "src/components/ProblemSection.tsx",
+    "src/components/ProcessSection.tsx",
+    "src/components/ProfileVisual.tsx",
+    "src/components/QuickAuditModal.tsx",
+    "src/components/ResultsSection.tsx",
+    "src/components/SeoAuditHeroVisual.tsx",
+    "src/components/SeoHeroVisual.tsx",
+    "src/components/SeoMoroccoHeroVisual.tsx",
+    "src/components/ServicesSection.tsx",
+    "src/components/TechnicalSeoHeroVisual.tsx",
+    "src/components/TestimonialsSection.tsx",
+    "src/components/TrustStrip.tsx",
+    "src/components/WhyWorkWithMe.tsx",
+    "src/components/compliance/CookieConsentBanner.tsx",
+    "src/components/compliance/CookiePreferencesModal.tsx",
+    "src/components/compliance/LegalLayout.tsx",
+    "src/components/ui/Button.tsx",
+    "src/data/bookingConfig.ts",
+    "src/data/portfolioData.ts",
+    "src/data/pricingConfig.ts",
+    "src/pages/BookCallPage.tsx",
+    "src/pages/ConsultingPricingPage.tsx",
+    "src/pages/EcommerceSeoPage.tsx",
+    "src/pages/GeoAiSearchPage.tsx",
+    "src/pages/InternationalSeoPage.tsx",
+    "src/pages/KeywordResearchPage.tsx",
+    "src/pages/LocalSeoPage.tsx",
+    "src/pages/NotFoundPage.tsx",
+    "src/pages/PricingPage.tsx",
+    "src/pages/SeoAuditPage.tsx",
+    "src/pages/SeoMoroccoPage.tsx",
+    "src/pages/SeoStrategyPage.tsx",
+    "src/pages/TechnicalSeoPage.tsx",
+    "src/pages/legal/AccessibilityPage.tsx",
+    "src/pages/legal/CookiePolicyPage.tsx",
+    "src/pages/legal/DisclaimerPage.tsx",
+    "src/pages/legal/LegalNoticePage.tsx",
+    "src/pages/legal/PrivacyPolicyPage.tsx",
+    "src/pages/legal/PrivacyRequestsPage.tsx",
+    "src/pages/legal/TermsPage.tsx",
+    "src/services/consentManager.ts"
+  ]
+}

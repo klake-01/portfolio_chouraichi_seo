@@ -1,0 +1,43 @@
+# Real environment secrets (templates stay committed)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Test output
+test-results/
+playwright-report/
+
+# Logs
+*.log
+logs/
+
+# Local temporary files, scratch work and data dumps (uploads/DB backups must never be pushed)
+.tmp/
+.cache/
+scratch/
+backups/
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# SEO Reference Data & Crawl Exports (Never commit raw competitor exports to source control)
+docs/**/reference/
+docs/seo_implementation/reference/

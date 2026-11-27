@@ -1,0 +1,125 @@
+# Chouraichi portfolio: nginx frontend (prerendered site) + Fastify API + PostgreSQL + Redis.
+# Works locally with `docker compose up` and is read by DeployOS (see .deployos/ and DEPLOYMENT.md).
+# Secrets are never written here: they come from a .env file next to this file locally
+# (copy .env.example) and from encrypted DeployOS variables in production.
+
+services:
+  # One-shot job: syncs the Prisma schema and runs the idempotent seeds, then exits.
+  # The API starts only after it exits 0. `prisma db push` refuses data-losing changes.
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: ["./docker-entrypoint.sh", "migrate"]
+    restart: "no"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-portfolio_db}?schema=public
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@chouraichi-seo.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Fastify API. Internal only: the public reaches it through the frontend's nginx (/api, /uploads,
+  # /blog, sitemaps). The host port below is for local tests and is never bound by DeployOS.
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: portfolio_backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      HOST: 0.0.0.0
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-portfolio_db}?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      COOKIE_SECRET: ${COOKIE_SECRET:?set COOKIE_SECRET}
+      # Optional: dedicated key for the AI-provider vault (falls back to JWT_SECRET when empty).
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      # Analytics & Behavior → OpenReplay links (optional, see deploy/openreplay/README.md)
+      OPENREPLAY_DASHBOARD_URL: ${OPENREPLAY_DASHBOARD_URL:-}
+      OPENREPLAY_PROJECT_KEY: ${OPENREPLAY_PROJECT_KEY:-}
+      OPENREPLAY_API_KEY: ${OPENREPLAY_API_KEY:-}
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # Public website: nginx serving the prerendered build and proxying the API.
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # OpenReplay tracker (optional, public values baked into the bundle). Empty = tracker disabled.
+      args:
+        VITE_OPENREPLAY_PROJECT_KEY: ${OPENREPLAY_PROJECT_KEY:-}
+        VITE_OPENREPLAY_INGEST_POINT: ${OPENREPLAY_INGEST_POINT:-}
+    container_name: portfolio_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:80/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  # Replaced by a managed PostgreSQL 16 on DeployOS (alias `postgres`).
+  postgres:
+    image: postgres:16-alpine
+    container_name: portfolio_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-portfolio_db}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Replaced by a managed Redis 7 without password on DeployOS (alias `redis`, private network only).
+  redis:
+    image: redis:7-alpine
+    container_name: portfolio_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:
+  uploads_data:

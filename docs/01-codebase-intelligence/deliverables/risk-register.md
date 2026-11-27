@@ -1,0 +1,11 @@
+# Risk Register
+
+**Last verified:** 2026-11-14
+
+| ID | Risk Description | Likelihood | Impact | Evidence | Recommended Mitigation | Owner Layer |
+|---|---|---|---|---|---|---|
+| **RSK-001** | **Missing Regression Test Suite:** Zero executable test specs exist in the repository despite Playwright dependency. Refactoring routing or components risks regressions undetected prior to deployment. | High | High | `docs/01-codebase-intelligence/evidence/repo-scan.md:38-39` | Implement a standard Playwright E2E suite covering critical 200 HTTP statuses, bilingual switches, and JSON-LD validity. | Layer 06 |
+| **RSK-002** | **Deep Link SPA Routing 404s on Hosting:** Because `public/_redirects` is empty, hosting providers relying on Netlify/Cloudflare redirect standards will return 404 on browser page refreshes for non-root paths unless static prerender files catch them. | Medium | High | `public/_redirects` (empty) | Add standard SPA rewrite fallback `/* /index.html 200` to `_redirects`. | Layer 02 / 06 |
+| **RSK-003** | **Unreplaced Legal Placeholders:** Legal documents contain bracketed placeholder text (e.g. `[LEGAL_ENTITY_NAME]`, `[BUSINESS_REGISTRATION_NUMBER]`). Deploying these to production exposes non-compliance with commercial transparency requirements. | High | Medium | `LEGAL_INFORMATION_REQUIRED.md:18-34` | Obtain official company registration details from user and replace placeholders. | Layer 03 / 04 |
+| **RSK-004** | **Routing and Metadata Sync Drift:** Route definitions, page titles, and JSON-LD schemas are duplicated between `src/App.tsx` (client-side) and `scripts/seoPlugin.ts` (build-time prerender). Changes to one file without updating the other will cause metadata drift. | High | Medium | `src/App.tsx:114-250`, `scripts/seoPlugin.ts:24-2250` | Centralize route metadata into a single shared configuration source consumed by both runtime and build scripts. | Layer 02 / 04 |
+| **RSK-005** | **Mixed Lockfile Hazards:** Having both `package-lock.json` and `bun.lock` can lead to inconsistent sub-dependency resolution between local developer runs and production CI builds. | Medium | Low | Root folder files | Remove one lockfile and document the designated package manager in `README.md`. | Layer 01 |

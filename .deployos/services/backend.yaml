@@ -1,0 +1,10 @@
+# Internal API: reached only through the frontend's nginx (/api, /uploads, /blog, sitemaps).
+name: backend
+role: internal
+port: 4000
+public: false
+healthcheck:
+  type: http
+  path: /api/v1/health
+  intervalSeconds: 5
+  timeoutSeconds: 180

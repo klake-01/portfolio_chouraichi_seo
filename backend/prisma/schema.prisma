@@ -1,0 +1,818 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum LeadStatus {
+  NEW
+  QUALIFIED
+  CONTACTED
+  CLOSED_WON
+  CLOSED_LOST
+}
+
+enum AuditStatus {
+  PENDING
+  ANALYZED
+  DELIVERED
+}
+
+enum ArticleStatus {
+  IDEA
+  DRAFT
+  AI_REVIEW
+  EDITORIAL_REVIEW
+  APPROVED
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum SearchIntent {
+  INFORMATIONAL
+  COMMERCIAL
+  TRANSACTIONAL
+  NAVIGATIONAL
+}
+
+enum KeywordTargetType {
+  PRIMARY
+  SECONDARY
+  SEMANTIC
+  SUPPORTING_QUESTION
+}
+
+enum AiProviderType {
+  OPENROUTER
+  GEMINI
+}
+
+enum AiTaskStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  RATE_LIMITED
+}
+
+enum SuggestionStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum RuleSeverity {
+  CRITICAL
+  WARNING
+  NOTICE
+}
+
+model AdminUser {
+  id                  String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email               String           @unique @db.VarChar(255)
+  passwordHash        String           @map("password_hash") @db.VarChar(255)
+  fullName            String           @map("full_name") @db.VarChar(120)
+  role                Role             @default(ADMIN)
+  tokenVersion        Int              @default(1) @map("token_version")
+  createdAt           DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  articles            Article[]
+  articleVersions     ArticleVersion[]
+  aiTasks             AiTask[]
+  reviewedSuggestions AiSuggestion[]
+  uploadedMedia       MediaAsset[]
+  publishingLogs      PublishingLog[]
+
+  @@map("admin_users")
+}
+
+model ClientLead {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fullName         String         @map("full_name") @db.VarChar(120)
+  email            String         @db.VarChar(255)
+  phone            String?        @db.VarChar(50)
+  websiteUrl       String?        @map("website_url") @db.VarChar(255)
+  company          String?        @db.VarChar(150)
+  serviceInterest  String         @map("service_interest") @db.VarChar(100)
+  goals            String?        @db.VarChar(150)
+  message          String         @db.Text
+  sourcePage       String?        @map("source_page") @db.VarChar(255)
+  referrer         String?        @db.VarChar(255)
+  landingPage      String?        @map("landing_page") @db.VarChar(255)
+  utmSource        String?        @map("utm_source") @db.VarChar(100)
+  utmMedium        String?        @map("utm_medium") @db.VarChar(100)
+  utmCampaign      String?        @map("utm_campaign") @db.VarChar(100)
+  userJourney      Json?          @map("user_journey")
+  /// Analytics session that produced the lead (only when the visitor consented to analytics).
+  analyticsSessionId String?      @map("analytics_session_id") @db.VarChar(64)
+  status           LeadStatus     @default(NEW)
+  consentGranted   Boolean        @default(true) @map("consent_granted")
+  consentTimestamp DateTime       @default(now()) @map("consent_timestamp") @db.Timestamptz(6)
+  deletedAt        DateTime?      @map("deleted_at") @db.Timestamptz(6)
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  auditInquiries   AuditInquiry[]
+
+  @@index([deletedAt])
+  @@map("client_leads")
+}
+
+model AuditInquiry {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId      String?     @map("client_id") @db.Uuid
+  targetUrl     String      @map("target_url") @db.VarChar(255)
+  prospectEmail String?     @map("prospect_email") @db.VarChar(255)
+  notes         String?     @db.Text
+  sourcePage    String?     @map("source_page") @db.VarChar(255)
+  referrer      String?     @db.VarChar(255)
+  analyticsSessionId String? @map("analytics_session_id") @db.VarChar(64)
+  auditScores   Json?       @map("audit_scores")
+  status        AuditStatus @default(PENDING)
+  deletedAt     DateTime?   @map("deleted_at") @db.Timestamptz(6)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  client        ClientLead? @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([deletedAt])
+  @@map("audit_inquiries")
+}
+
+/// First-party event store (consent-gated). Older rows without a session are legacy page views.
+model PageAnalyticsEvent {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  path         String   @db.VarChar(255)
+  referrer     String?  @db.VarChar(255)
+  userAgent    String?  @map("user_agent") @db.VarChar(255)
+  ipHash       String   @map("ip_hash") @db.VarChar(64)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  eventName    String   @default("page_view") @map("event_name") @db.VarChar(60)
+  category     String?  @db.VarChar(30)
+  sessionId    String?  @map("session_id") @db.VarChar(64)
+  visitorId    String?  @map("visitor_id") @db.VarChar(64)
+  pageType     String?  @map("page_type") @db.VarChar(30)
+  language     String?  @db.VarChar(5)
+  title        String?  @db.VarChar(255)
+  canonical    String?  @db.VarChar(255)
+  source       String?  @db.VarChar(20)
+  sourceDetail String?  @map("source_detail") @db.VarChar(120)
+  landingPage  String?  @map("landing_page") @db.VarChar(255)
+  utmSource    String?  @map("utm_source") @db.VarChar(100)
+  utmMedium    String?  @map("utm_medium") @db.VarChar(100)
+  utmCampaign  String?  @map("utm_campaign") @db.VarChar(150)
+  device       String?  @db.VarChar(10)
+  browser      String?  @db.VarChar(30)
+  properties   Json?
+  isConversion Boolean  @default(false) @map("is_conversion")
+  replayUrl    String?  @map("replay_url") @db.VarChar(500)
+
+  @@index([createdAt])
+  @@index([sessionId])
+  @@index([eventName, createdAt])
+  @@index([path])
+  @@map("page_analytics_events")
+}
+
+/// Conversion funnels defined in the admin. Steps: [{ type: 'page' | 'event', value, match: 'exact' | 'prefix' }]
+model AnalyticsFunnel {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String   @db.VarChar(120)
+  steps     Json
+  filters   Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("analytics_funnels")
+}
+
+/// Singleton settings for Analytics & Behavior.
+model AnalyticsSetting {
+  id                 Int      @id @default(1)
+  retentionDays      Int      @default(395) @map("retention_days")
+  engagedSeconds     Int      @default(10) @map("engaged_seconds")
+  openreplayUrl      String?  @map("openreplay_url") @db.VarChar(255)
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("analytics_settings")
+}
+
+model ConsentLog {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ipHash             String   @map("ip_hash") @db.VarChar(64)
+  consentPreferences Json     @map("consent_preferences")
+  consentVersion     String   @default("1.0.0") @map("consent_version") @db.VarChar(20)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("consent_logs")
+}
+
+// ============================================================================
+// SEO CONTENT MANAGEMENT SYSTEM (CMS) — RECONCILED RELATIONAL MODELS
+// ============================================================================
+
+model TranslationGroup {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupKey  String?   @map("group_key") @db.VarChar(150)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  articles  Article[]
+
+  @@map("translation_groups")
+}
+
+model Category {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String    @db.VarChar(100)
+  slug        String    @db.VarChar(120)
+  language    String    @default("fr") @db.VarChar(5)
+  description String?   @db.Text
+  siloPath    String?   @map("silo_path") @db.VarChar(255)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  articles    Article[]
+
+  @@unique([slug, language])
+  @@map("categories")
+}
+
+model Tag {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String       @db.VarChar(80)
+  slug        String       @db.VarChar(100)
+  language    String       @default("fr") @db.VarChar(5)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  articleTags ArticleTag[]
+
+  @@unique([slug, language])
+  @@map("tags")
+}
+
+model Article {
+  id                    String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  translationGroupId    String           @map("translation_group_id") @db.Uuid
+  language              String           @default("fr") @db.VarChar(5)
+  title                 String           @db.VarChar(255)
+  slug                  String           @db.VarChar(255)
+  excerpt               String?          @db.Text
+  contentJson           Json             @map("content_json")
+  contentHtml           String           @map("content_html") @db.Text
+  wordCount             Int              @default(0) @map("word_count")
+  readingTimeMinutes    Int              @default(1) @map("reading_time_minutes")
+  featuredImageId       String?          @map("featured_image_id") @db.Uuid
+  socialImageId         String?          @map("social_image_id") @db.Uuid
+  categoryId            String?          @map("category_id") @db.Uuid
+  authorId              String           @map("author_id") @db.Uuid
+  searchIntent          SearchIntent     @default(INFORMATIONAL) @map("search_intent")
+  seoTitle              String?          @map("seo_title") @db.VarChar(150)
+  metaDescription       String?          @map("meta_description") @db.VarChar(350)
+  canonicalUrl          String?          @map("canonical_url") @db.VarChar(255)
+  ogTitle               String?          @map("og_title") @db.VarChar(150)
+  ogDescription         String?          @map("og_description") @db.VarChar(350)
+  robotsDirective       String           @default("index,follow") @map("robots_directive") @db.VarChar(60)
+  technicalSeoScore     Int              @default(0) @map("technical_seo_score")
+  editorialQualityScore Int              @default(0) @map("editorial_quality_score")
+  status                ArticleStatus    @default(DRAFT)
+  versionNumber         Int              @default(1) @map("version_number")
+  scheduledAt           DateTime?        @map("scheduled_at") @db.Timestamptz(6)
+  publishedAt           DateTime?        @map("published_at") @db.Timestamptz(6)
+  deletedAt             DateTime?        @map("deleted_at") @db.Timestamptz(6)
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  translationGroup TranslationGroup @relation(fields: [translationGroupId], references: [id], onDelete: Restrict)
+  category         Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  author           AdminUser        @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  featuredImage    MediaAsset?      @relation("ArticleFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  socialImage      MediaAsset?      @relation("ArticleSocialImage", fields: [socialImageId], references: [id], onDelete: SetNull)
+
+  tags            ArticleTag[]
+  versions        ArticleVersion[]
+  keywords        ArticleKeyword[]
+  media           ArticleMedia[]
+  seoAudits       SeoAudit[]
+  aiTasks         AiTask[]
+  aiSuggestions   AiSuggestion[]
+  sitePage        SitePage?
+  outgoingLinks   InternalLink[]   @relation("ArticleOutgoingLinks")
+  linkSuggestions LinkSuggestion[]
+  urlRedirects    UrlRedirect[]
+  ctas            ArticleCta[]
+  schema          ArticleSchema?
+  publishingLogs  PublishingLog[]
+
+  @@unique([slug, language])
+  @@unique([translationGroupId, language])
+  @@index([status, language, deletedAt])
+  @@index([categoryId])
+  @@index([publishedAt])
+  @@map("articles")
+}
+
+model ArticleTag {
+  articleId String  @map("article_id") @db.Uuid
+  tagId     String  @map("tag_id") @db.Uuid
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, tagId])
+  @@map("article_tags")
+}
+
+model ArticleVersion {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId       String    @map("article_id") @db.Uuid
+  versionNumber   Int       @map("version_number")
+  title           String    @db.VarChar(255)
+  slug            String    @db.VarChar(255)
+  excerpt         String?   @db.Text
+  contentJson     Json      @map("content_json")
+  contentHtml     String    @map("content_html") @db.Text
+  seoTitle        String?   @map("seo_title") @db.VarChar(150)
+  metaDescription String?   @map("meta_description") @db.VarChar(350)
+  changeSummary   String?   @map("change_summary") @db.VarChar(255)
+  createdById     String    @map("created_by_id") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  article   Article   @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  createdBy AdminUser @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([articleId, versionNumber])
+  @@index([articleId, createdAt])
+  @@map("article_versions")
+}
+
+model Keyword {
+  id                String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  keywordText       String           @map("keyword_text") @db.VarChar(200)
+  normalizedKeyword String           @map("normalized_keyword") @db.VarChar(200)
+  language          String           @default("fr") @db.VarChar(5)
+  country           String           @default("GLOBAL") @db.VarChar(10)
+  searchIntent      SearchIntent     @default(INFORMATIONAL) @map("search_intent")
+  searchVolume      Int              @default(0) @map("search_volume")
+  keywordDifficulty Int              @default(0) @map("keyword_difficulty")
+  cpcUsd            Decimal?         @map("cpc_usd") @db.Decimal(8, 2)
+  source            String           @default("Manual") @db.VarChar(80)
+  notes             String?          @db.Text
+  researchedAt      DateTime         @default(now()) @map("researched_at") @db.Timestamptz(6)
+  createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  articles ArticleKeyword[]
+  metrics  KeywordMetric[]
+
+  @@unique([normalizedKeyword, language, country])
+  @@map("keywords")
+}
+
+model ArticleKeyword {
+  id          String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId   String            @map("article_id") @db.Uuid
+  keywordId   String            @map("keyword_id") @db.Uuid
+  targetType  KeywordTargetType @default(SECONDARY) @map("target_type")
+  priority    Int               @default(1)
+  usageStatus String            @default("ASSIGNED") @map("usage_status") @db.VarChar(40)
+  notes       String?           @db.VarChar(255)
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  keyword Keyword @relation(fields: [keywordId], references: [id], onDelete: Restrict)
+
+  @@unique([articleId, keywordId])
+  @@index([keywordId, targetType])
+  @@map("article_keywords")
+}
+
+model KeywordMetric {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  keywordId         String   @map("keyword_id") @db.Uuid
+  searchVolume      Int      @map("search_volume")
+  keywordDifficulty Int      @map("keyword_difficulty")
+  cpcUsd            Decimal? @map("cpc_usd") @db.Decimal(8, 2)
+  source            String   @db.VarChar(80)
+  recordedAt        DateTime @default(now()) @map("recorded_at") @db.Timestamptz(6)
+
+  keyword Keyword @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+
+  @@index([keywordId, recordedAt])
+  @@map("keyword_metrics")
+}
+
+model SitePage {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  urlPath            String    @unique @map("url_path") @db.VarChar(255)
+  canonicalUrl       String    @unique @map("canonical_url") @db.VarChar(255)
+  language           String    @default("fr") @db.VarChar(5)
+  pageType           String    @map("page_type") @db.VarChar(40)
+  title              String    @db.VarChar(255)
+  h1                 String?   @db.VarChar(255)
+  headingsJson       Json?     @map("headings_json")
+  contentSummary     String?   @map("content_summary") @db.Text
+  topicCluster       String?   @map("topic_cluster") @db.VarChar(100)
+  siloPath           String?   @map("silo_path") @db.VarChar(120)
+  primaryKeyword     String?   @map("primary_keyword") @db.VarChar(200)
+  articleId          String?   @unique @map("article_id") @db.Uuid
+  incomingLinksCount Int       @default(0) @map("incoming_links_count")
+  outgoingLinksCount Int       @default(0) @map("outgoing_links_count")
+  httpStatus         Int       @default(200) @map("http_status")
+  isIndexable        Boolean   @default(true) @map("is_indexable")
+  /// SEED = imported inventory (curated sitemap-pages.xml), CMS = added from the admin (sitemap-cms.xml).
+  origin             String    @default("SEED") @db.VarChar(10)
+  lastCrawledAt      DateTime? @map("last_crawled_at") @db.Timestamptz(6)
+  /// Set by the sitemap crawler: 200 + indexable + self-canonical. Only these go to sitemap-pages.xml.
+  inSitemap          Boolean   @default(false) @map("in_sitemap")
+  /// Why a page is left out of the sitemap (redirect, noindex, canonical elsewhere, 404…).
+  sitemapNote        String?   @map("sitemap_note") @db.VarChar(255)
+  /// hreflang alternates read from the live page: [{ lang, href }]
+  alternates         Json?
+  /// Hash of title + H1 + main text: lastmod only moves when the page content really changes.
+  contentHash        String?   @map("content_hash") @db.VarChar(64)
+  contentModifiedAt  DateTime? @map("content_modified_at") @db.Timestamptz(6)
+  updatedAt          DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  article         Article?         @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  outgoingLinks   InternalLink[]   @relation("SourcePageLinks")
+  incomingLinks   InternalLink[]   @relation("TargetPageLinks")
+  linkSuggestions LinkSuggestion[]
+  gscPerformance  GscPerformance[]
+
+  @@index([pageType, language])
+  @@index([siloPath])
+  @@index([primaryKeyword])
+  @@map("site_pages")
+}
+
+model InternalLink {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sourcePageId    String   @map("source_page_id") @db.Uuid
+  targetPageId    String   @map("target_page_id") @db.Uuid
+  sourceArticleId String?  @map("source_article_id") @db.Uuid
+  anchorText      String   @map("anchor_text") @db.VarChar(255)
+  anchorType      String   @default("NATURAL") @map("anchor_type") @db.VarChar(40)
+  contextSnippet  String?  @map("context_snippet") @db.Text
+  isContextual    Boolean  @default(true) @map("is_contextual")
+  httpStatus      Int      @default(200) @map("http_status")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  sourcePage    SitePage @relation("SourcePageLinks", fields: [sourcePageId], references: [id], onDelete: Cascade)
+  targetPage    SitePage @relation("TargetPageLinks", fields: [targetPageId], references: [id], onDelete: Cascade)
+  sourceArticle Article? @relation("ArticleOutgoingLinks", fields: [sourceArticleId], references: [id], onDelete: Cascade)
+
+  @@index([sourcePageId])
+  @@index([targetPageId])
+  @@index([sourceArticleId])
+  @@map("internal_links")
+}
+
+model LinkSuggestion {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sourceArticleId  String           @map("source_article_id") @db.Uuid
+  targetPageId     String           @map("target_page_id") @db.Uuid
+  suggestedAnchor  String           @map("suggested_anchor") @db.VarChar(200)
+  placementContext String?          @map("placement_context") @db.Text
+  relevanceScore   Int              @map("relevance_score")
+  status           SuggestionStatus @default(PENDING)
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  sourceArticle Article  @relation(fields: [sourceArticleId], references: [id], onDelete: Cascade)
+  targetPage    SitePage @relation(fields: [targetPageId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceArticleId, targetPageId])
+  @@map("link_suggestions")
+}
+
+model UrlRedirect {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sourcePath String    @unique @map("source_path") @db.VarChar(255)
+  targetPath String    @map("target_path") @db.VarChar(255)
+  statusCode Int       @default(301) @map("status_code")
+  articleId  String?   @map("article_id") @db.Uuid
+  isActive   Boolean   @default(true) @map("is_active")
+  hitCount   Int       @default(0) @map("hit_count")
+  lastHitAt  DateTime? @map("last_hit_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  article Article? @relation(fields: [articleId], references: [id], onDelete: SetNull)
+
+  @@index([sourcePath, isActive])
+  @@map("url_redirects")
+}
+
+model MediaAsset {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  filename      String   @db.VarChar(255)
+  seoFilename   String   @map("seo_filename") @db.VarChar(255)
+  storageKey    String   @unique @map("storage_key") @db.VarChar(500)
+  publicUrl     String   @map("public_url") @db.VarChar(500)
+  webpUrl       String?  @map("webp_url") @db.VarChar(500)
+  avifUrl       String?  @map("avif_url") @db.VarChar(500)
+  mimeType      String   @map("mime_type") @db.VarChar(60)
+  fileSizeBytes Int      @map("file_size_bytes")
+  width         Int?
+  height        Int?
+  altText       String   @map("alt_text") @db.VarChar(255)
+  caption       String?  @db.VarChar(300)
+  title         String?  @db.VarChar(150)
+  description   String?  @db.Text
+  // SEO image metadata, embedded as XMP (incl. IPTC fields) + EXIF in every public file.
+  keywords          String[]  @default([])
+  creator           String?   @db.VarChar(120)
+  creditLine        String?   @map("credit_line") @db.VarChar(160)
+  copyrightNotice   String?   @map("copyright_notice") @db.VarChar(200)
+  licenseUrl        String?   @map("license_url") @db.VarChar(500)
+  // Responsive renditions: [{ width, height, webpUrl, avifUrl }]
+  variants          Json?
+  blurDataUrl       String?   @map("blur_data_url") @db.Text
+  // Private lossless master (stripped of camera/GPS metadata) every public file is rendered from.
+  masterKey         String?   @map("master_key") @db.VarChar(255)
+  metadataWrittenAt DateTime? @map("metadata_written_at") @db.Timestamptz(6)
+  uploadedById  String?  @map("uploaded_by_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  uploadedBy         AdminUser?     @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  articleMedia       ArticleMedia[]
+  featuredInArticles Article[]      @relation("ArticleFeaturedImage")
+  socialInArticles   Article[]      @relation("ArticleSocialImage")
+
+  @@map("media_assets")
+}
+
+model ArticleMedia {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId       String   @map("article_id") @db.Uuid
+  mediaId         String   @map("media_id") @db.Uuid
+  usageRole       String   @default("INLINE") @map("usage_role") @db.VarChar(40)
+  altTextOverride String?  @map("alt_text_override") @db.VarChar(255)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  article Article    @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  media   MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@unique([articleId, mediaId, usageRole])
+  @@map("article_media")
+}
+
+model SeoRule {
+  id                     String           @id @db.VarChar(60)
+  name                   String           @db.VarChar(150)
+  category               String           @db.VarChar(60)
+  description            String           @db.Text
+  severity               RuleSeverity     @default(WARNING)
+  weight                 Int
+  isAdvisory             Boolean          @default(false) @map("is_advisory")
+  recommendationTemplate String           @map("recommendation_template") @db.Text
+  applicableTypes        String           @default("ALL") @map("applicable_types") @db.VarChar(100)
+  enabled                Boolean          @default(true)
+  updatedAt              DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  results                SeoAuditResult[]
+
+  @@map("seo_rules")
+}
+
+model SeoAudit {
+  id                 String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId          String           @map("article_id") @db.Uuid
+  technicalScore     Int              @map("technical_score")
+  editorialScore     Int?             @map("editorial_score")
+  passedRulesCount   Int              @map("passed_rules_count")
+  failedRulesCount   Int              @map("failed_rules_count")
+  advisoryCount      Int              @default(0) @map("advisory_count")
+  categoryScoresJson Json             @map("category_scores_json")
+  createdAt          DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  article Article          @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  results SeoAuditResult[]
+
+  @@index([articleId, createdAt])
+  @@map("seo_audits")
+}
+
+model SeoAuditResult {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  auditId        String   @map("audit_id") @db.Uuid
+  ruleId         String   @map("rule_id") @db.VarChar(60)
+  passed         Boolean
+  isAdvisory     Boolean  @default(false) @map("is_advisory")
+  scoreEarned    Int      @map("score_earned")
+  maxScore       Int      @map("max_score")
+  findingDetails String   @map("finding_details") @db.Text
+  recommendation String   @db.Text
+
+  audit SeoAudit @relation(fields: [auditId], references: [id], onDelete: Cascade)
+  rule  SeoRule  @relation(fields: [ruleId], references: [id], onDelete: Restrict)
+
+  @@index([auditId])
+  @@map("seo_audit_results")
+}
+
+model AiProvider {
+  id                   String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider             AiProviderType @unique
+  encryptedApiKey      String?        @map("encrypted_api_key") @db.Text
+  keyMask              String?        @map("key_mask") @db.VarChar(40)
+  isConnected          Boolean        @default(false) @map("is_connected")
+  defaultModelId       String?        @map("default_model_id") @db.VarChar(150)
+  fallbackFreeModelId  String?        @map("fallback_free_model_id") @db.VarChar(150)
+  cachedFreeModelsJson Json?          @map("cached_free_models_json")
+  catalogFetchedAt     DateTime?      @map("catalog_fetched_at") @db.Timestamptz(6)
+  isDefaultProvider    Boolean        @default(false) @map("is_default_provider")
+  lastTestedAt         DateTime?      @map("last_tested_at") @db.Timestamptz(6)
+  updatedAt            DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  tasks                AiTask[]
+
+  @@map("ai_providers")
+}
+
+model AiTask {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId        String?        @map("article_id") @db.Uuid
+  providerId       String         @map("provider_id") @db.Uuid
+  providerType     AiProviderType @map("provider_type")
+  modelId          String         @map("model_id") @db.VarChar(150)
+  verifiedZeroCost Boolean        @default(true) @map("verified_zero_cost")
+  operationType    String         @map("operation_type") @db.VarChar(60)
+  inputContextJson Json           @map("input_context_json")
+  outputText       String?        @map("output_text") @db.Text
+  outputJson       Json?          @map("output_json")
+  promptTokens     Int?           @map("prompt_tokens")
+  completionTokens Int?           @map("completion_tokens")
+  latencyMs        Int?           @map("latency_ms")
+  status           AiTaskStatus   @default(PENDING)
+  errorMessage     String?        @map("error_message") @db.Text
+  createdById      String?        @map("created_by_id") @db.Uuid
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  article     Article?       @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  provider    AiProvider     @relation(fields: [providerId], references: [id], onDelete: Restrict)
+  createdBy   AdminUser?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  suggestions AiSuggestion[]
+
+  @@index([articleId, createdAt])
+  @@map("ai_tasks")
+}
+
+model AiSuggestion {
+  id            String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  taskId        String           @map("task_id") @db.Uuid
+  articleId     String           @map("article_id") @db.Uuid
+  targetField   String           @map("target_field") @db.VarChar(60)
+  proposedValue String           @map("proposed_value") @db.Text
+  rationale     String?          @db.Text
+  status        SuggestionStatus @default(PENDING)
+  reviewedById  String?          @map("reviewed_by_id") @db.Uuid
+  reviewedAt    DateTime?        @map("reviewed_at") @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  task       AiTask     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  article    Article    @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  reviewedBy AdminUser? @relation(fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([articleId, status])
+  @@map("ai_suggestions")
+}
+
+model CtaTemplate {
+  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String       @db.VarChar(120)
+  ctaType        String       @map("cta_type") @db.VarChar(50)
+  title          String       @db.VarChar(200)
+  description    String       @db.Text
+  buttonText     String       @map("button_text") @db.VarChar(80)
+  destinationUrl String       @map("destination_url") @db.VarChar(255)
+  language       String       @default("fr") @db.VarChar(5)
+  visualStyle    String       @default("MINT_HIGHLIGHT") @map("visual_style") @db.VarChar(40)
+  trackingId     String       @unique @map("tracking_id") @db.VarChar(80)
+  isActive       Boolean      @default(true) @map("is_active")
+  clickCount     Int          @default(0) @map("click_count")
+  lastClickAt    DateTime?    @map("last_click_at") @db.Timestamptz(6)
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  articleCtas    ArticleCta[]
+
+  @@map("cta_templates")
+}
+
+model ArticleCta {
+  id                  String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId           String      @map("article_id") @db.Uuid
+  ctaTemplateId       String      @map("cta_template_id") @db.Uuid
+  position            String      @default("PRE_CONCLUSION") @db.VarChar(40)
+  customTitleOverride String?     @map("custom_title_override") @db.VarChar(200)
+  customUrlOverride   String?     @map("custom_url_override") @db.VarChar(255)
+  sortOrder           Int         @default(0) @map("sort_order")
+
+  article     Article     @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  ctaTemplate CtaTemplate @relation(fields: [ctaTemplateId], references: [id], onDelete: Restrict)
+
+  @@map("article_ctas")
+}
+
+model ArticleSchema {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId            String   @unique @map("article_id") @db.Uuid
+  schemaTypes          Json     @map("schema_types")
+  generatedJsonLd      Json     @map("generated_json_ld")
+  customOverrideJsonLd Json?    @map("custom_override_json_ld")
+  isValid              Boolean  @default(true) @map("is_valid")
+  validationErrorsJson Json?    @map("validation_errors_json")
+  updatedAt            DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@map("article_schemas")
+}
+
+model PublishingLog {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId     String   @map("article_id") @db.Uuid
+  action        String   @db.VarChar(50)
+  previousSlug  String?  @map("previous_slug") @db.VarChar(255)
+  newSlug       String?  @map("new_slug") @db.VarChar(255)
+  versionNumber Int?     @map("version_number")
+  performedById String   @map("performed_by_id") @db.Uuid
+  notes         String?  @db.Text
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  article     Article   @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  performedBy AdminUser @relation(fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([articleId, createdAt])
+  @@map("publishing_logs")
+}
+
+// ============================================================================
+// FUTURE GOOGLE SEARCH CONSOLE INTEGRATION (ISOLATED & DORMANT IN PHASES 1-6)
+// ============================================================================
+
+model GscConnection {
+  id                    String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  googleAccountEmail    String        @map("google_account_email") @db.VarChar(255)
+  encryptedRefreshToken String?       @map("encrypted_refresh_token") @db.Text
+  scopes                String        @db.Text
+  status                String        @default("DISCONNECTED") @db.VarChar(40)
+  connectedAt           DateTime?     @map("connected_at") @db.Timestamptz(6)
+  updatedAt             DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  properties            GscProperty[]
+
+  @@map("gsc_connections")
+}
+
+model GscProperty {
+  id           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  connectionId String           @map("connection_id") @db.Uuid
+  propertyUri  String           @unique @map("property_uri") @db.VarChar(255)
+  isVerified   Boolean          @default(false) @map("is_verified")
+  isDefault    Boolean          @default(false) @map("is_default")
+  lastSyncedAt DateTime?        @map("last_synced_at") @db.Timestamptz(6)
+
+  connection  GscConnection    @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  performance GscPerformance[]
+  syncLogs    GscSyncLog[]
+
+  @@map("gsc_properties")
+}
+
+model GscPerformance {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  propertyId      String   @map("property_id") @db.Uuid
+  sitePageId      String?  @map("site_page_id") @db.Uuid
+  canonicalUrl    String   @map("canonical_url") @db.VarChar(255)
+  queryText       String?  @map("query_text") @db.VarChar(255)
+  country         String?  @db.VarChar(10)
+  device          String?  @db.VarChar(20)
+  impressions     Int      @default(0)
+  clicks          Int      @default(0)
+  ctr             Decimal  @default(0) @db.Decimal(6, 4)
+  averagePosition Decimal  @default(0) @map("average_position") @db.Decimal(6, 2)
+  dateStart       DateTime @map("date_start") @db.Date
+  dateEnd         DateTime @map("date_end") @db.Date
+  recordedAt      DateTime @default(now()) @map("recorded_at") @db.Timestamptz(6)
+
+  property GscProperty @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  sitePage SitePage?   @relation(fields: [sitePageId], references: [id], onDelete: SetNull)
+
+  @@index([canonicalUrl, dateStart])
+  @@index([sitePageId])
+  @@map("gsc_performance")
+}
+
+model GscSyncLog {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  propertyId   String    @map("property_id") @db.Uuid
+  rowsImported Int       @default(0) @map("rows_imported")
+  status       String    @db.VarChar(40)
+  errorMessage String?   @map("error_message") @db.Text
+  startedAt    DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  completedAt  DateTime? @map("completed_at") @db.Timestamptz(6)
+
+  property GscProperty @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@map("gsc_sync_logs")
+}
