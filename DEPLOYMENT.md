@@ -36,9 +36,12 @@ Required: `POSTGRES_PASSWORD` (or let DeployOS generate the database credentials
 ## Local run
 
 ```bash
-cp .env.example .env        # fill in values
+cp .env.example .env        # fill in values; uncomment COMPOSE_FILE to publish backend/db ports locally
 docker compose up -d --build
 ```
+
+Host ports for the backend (4000), PostgreSQL and Redis live in `docker-compose.local.yml`, which DeployOS never
+reads, so in production only the frontend is published.
 
 Where Compose builds are not allowed, build the images yourself (the job shares the backend image):
 

@@ -65,3 +65,13 @@ variables:
     services: [backend]
     required: false
     secret: true
+  - name: MOCK_AI_RESPONSES
+    description: "true = AI Studio returns canned responses (tests only). Keep false in production."
+    services: [backend]
+    required: false
+    secret: false
+  - name: SITEMAP_CRAWL
+    description: "off disables the sitemap crawler (startup + every 6 h). Keep on in production."
+    services: [backend]
+    required: false
+    secret: false

@@ -10,7 +10,7 @@ describe('AES-256-GCM CryptoVault & Key Masking', () => {
   });
 
   it('should encrypt and decrypt secrets losslessly via AES-256-GCM', () => {
-    const originalKey = 'sk-or-v1-test-secret-key-12345-very-secure';
+    const originalKey = 'sk-or-v1-mock-roundtrip';
     const encrypted = encryptSecret(originalKey);
 
     expect(encrypted).not.toBe(originalKey);

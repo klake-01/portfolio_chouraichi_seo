@@ -24,7 +24,7 @@
 ## 2. Verified Functional Scenarios in Playwright E2E (`04-ai-studio-zero-cost-approval.spec.ts`)
 
 1. Navigated to **Studio IA** (`data-testid="nav-cms-ai-studio"`), verified **`0.00 USD Zéro-Coût Garanti`** badge and provider cards for OpenRouter and Gemini.
-2. Configured OpenRouter test key (`sk-or-v1-mock-test-key-phase4-1234`), verified AES-256-GCM encryption in DB and response masking `sk-or-v1-...1234` in UI.
+2. Configured OpenRouter test key (`sk-or-v1-mock-key-1234`), verified AES-256-GCM encryption in DB and response masking `sk-or-v1-...1234` in UI.
 3. Verified the models selector strictly exposes verified free models (`:free` suffix on OpenRouter, Gemini free-tier allowlist).
 4. Executed `METADATA_GEN` operation, verified AI completion generated with regional Moroccan context (Casablanca B2B, CNDP Loi 09-08 compliance) and anti-slop rules without overwriting article content.
 5. Inspected pending suggestion card in **Human Review Desk**, captured full-page screenshot (`phase4_ai_content_studio.png`), clicked `[Approuver & Appliquer]`, and confirmed status transitioned to **Approuvé**.

@@ -1,5 +1,5 @@
 volumes:
-  - name: uploads_data
+  - name: uploads-data
     purpose: CMS media uploaded from the admin (served under /uploads/ through the frontend)
     mounts:
       - service: backend

@@ -21,16 +21,16 @@ services:
       postgres:
         condition: service_healthy
 
-  # Fastify API. Internal only: the public reaches it through the frontend's nginx (/api, /uploads,
-  # /blog, sitemaps). The host port below is for local tests and is never bound by DeployOS.
+  # Fastify API. Internal only (no published port, no domain): the public reaches it through the
+  # frontend's nginx (/api, /uploads, /blog, sitemaps). Local host ports: docker-compose.local.yml.
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: portfolio_backend
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:4000:4000"
+    expose:
+      - "4000"
     environment:
       NODE_ENV: production
       PORT: "4000"
@@ -41,8 +41,11 @@ services:
       COOKIE_SECRET: ${COOKIE_SECRET:?set COOKIE_SECRET}
       # Optional: dedicated key for the AI-provider vault (falls back to JWT_SECRET when empty).
       ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      # Feature switches with explicit safe defaults.
+      MOCK_AI_RESPONSES: ${MOCK_AI_RESPONSES:-false}
+      SITEMAP_CRAWL: ${SITEMAP_CRAWL:-on}
       # Analytics & Behavior → OpenReplay links (optional, see deploy/openreplay/README.md)
-      OPENREPLAY_DASHBOARD_URL: ${OPENREPLAY_DASHBOARD_URL:-}
+      OPENREPLAY_DASHBOARD_URL: ${OPENREPLAY_DASHBOARD_URL:-https://replay.chouraichi-seo.com}
       OPENREPLAY_PROJECT_KEY: ${OPENREPLAY_PROJECT_KEY:-}
       OPENREPLAY_API_KEY: ${OPENREPLAY_API_KEY:-}
     volumes:
@@ -69,7 +72,7 @@ services:
       # OpenReplay tracker (optional, public values baked into the bundle). Empty = tracker disabled.
       args:
         VITE_OPENREPLAY_PROJECT_KEY: ${OPENREPLAY_PROJECT_KEY:-}
-        VITE_OPENREPLAY_INGEST_POINT: ${OPENREPLAY_INGEST_POINT:-}
+        VITE_OPENREPLAY_INGEST_POINT: ${OPENREPLAY_INGEST_POINT:-https://replay.chouraichi-seo.com/ingest}
     container_name: portfolio_frontend
     restart: unless-stopped
     ports:
@@ -93,8 +96,6 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-portfolio_db}
-    ports:
-      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -109,8 +110,6 @@ services:
     container_name: portfolio_redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
-    ports:
-      - "127.0.0.1:6379:6379"
     volumes:
       - redis_data:/data
     healthcheck:

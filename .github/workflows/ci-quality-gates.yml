@@ -17,7 +17,8 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: portfolio_user
-          POSTGRES_PASSWORD: portfolio_password
+          # Throwaway CI database: no password (trust auth on the job-local service container).
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: portfolio_db
         ports:
           - 5432:5432
@@ -63,12 +64,15 @@ jobs:
         working-directory: backend
         run: npm run build
 
+      - name: Generate throwaway CI secrets
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "COOKIE_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
       - name: Run Vitest Unit, Component & API Integration Tests with Coverage
         env:
-          DATABASE_URL: postgresql://portfolio_user:portfolio_password@localhost:5432/portfolio_db
+          DATABASE_URL: postgresql://portfolio_user@localhost:5432/portfolio_db
           REDIS_URL: redis://localhost:6379
-          JWT_SECRET: ci_test_jwt_secret_yc_2026_super_secure
-          COOKIE_SECRET: ci_test_cookie_secret_yc_2026_super_secure
         run: |
           npx vitest run --coverage --coverage.reportsDirectory=docs/06-performance-quality/history/coverage/ci
 

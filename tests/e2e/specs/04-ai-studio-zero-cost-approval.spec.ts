@@ -45,7 +45,7 @@ test.describe('AI providers in Settings + zero-cost generation in the editor', (
     await expect(page.locator('[data-testid="ai-test-result-openrouter"]')).toContainText('entre 10 et 500');
 
     // Save a test key: it is masked, then checked automatically.
-    await page.fill('[data-testid="ai-key-input-openrouter"]', 'sk-or-v1-mock-test-key-phase4-1234');
+    await page.fill('[data-testid="ai-key-input-openrouter"]', 'sk-or-v1-mock-key-1234');
     await page.click('[data-testid="ai-save-btn-openrouter"]');
     await expect(page.locator('[data-testid="ai-test-result-openrouter"]')).toContainText('Clé de test');
     await expect(page.locator('[data-testid="ai-status-openrouter"]')).toContainText('Connecté');

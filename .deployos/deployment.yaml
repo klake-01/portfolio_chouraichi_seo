@@ -1,4 +1,3 @@
-version: 1
 migrations:
   # prisma db push (no --accept-data-loss) + idempotent upsert seeds.
   - service: migrate

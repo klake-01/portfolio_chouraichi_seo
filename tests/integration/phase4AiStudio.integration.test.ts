@@ -85,7 +85,7 @@ describe('AI Content Studio & 4-Layer Zero-Cost Model Enforcement Integration Ga
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
       body: JSON.stringify({
-        apiKey: 'sk-or-v1-mock-test-key-phase4-1234',
+        apiKey: 'sk-or-v1-mock-key-1234',
         defaultModelId: 'meta-llama/llama-3.3-70b-instruct:free',
       }),
     });
