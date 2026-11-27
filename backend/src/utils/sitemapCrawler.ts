@@ -110,6 +110,9 @@ export const lastCrawlSummary = () => lastSummary;
 export function crawlSitePages(prisma: PrismaClient): Promise<CrawlSummary> {
   if (running) return running;
   running = (async () => {
+    // Frontend not up yet (it starts after the backend) or briefly down: keep the current sitemap
+    // instead of excluding every page because nobody answered.
+    if ((await fetchVerdict('/')).status === 0) throw new Error(`frontend not reachable at ${FRONTEND}`);
     const pages = await prisma.sitePage.findMany({ where: { articleId: null }, select: { id: true, urlPath: true, contentHash: true, origin: true } });
     const known = new Set(pages.map((p) => p.urlPath));
     const discoveredLinks = new Set<string>();
@@ -121,6 +124,7 @@ export function crawlSitePages(prisma: PrismaClient): Promise<CrawlSummary> {
       while (queue.length) {
         const page = queue.shift()!;
         const v = await fetchVerdict(page.urlPath);
+        if (v.status === 0) continue; // timeout / network error: keep the page's previous verdict
         const d = sitemapDecision(page.urlPath, v);
         if (d.inSitemap) inSitemap++;
         v.links.forEach((l) => discoveredLinks.add(l.endsWith('/') ? l : `${l}/`));
@@ -182,11 +186,15 @@ export function crawlSitePages(prisma: PrismaClient): Promise<CrawlSummary> {
 
 /** Background schedule: shortly after start (nginx must be up), then every 6 hours. */
 export function scheduleSitemapCrawl(prisma: PrismaClient, log: (msg: string) => void) {
-  const run = () =>
+  const run = (retriesLeft = 0): Promise<void> =>
     crawlSitePages(prisma)
       .then((s) => log(`sitemap crawl: ${s.inSitemap} pages in sitemap, ${s.excluded} excluded, ${s.discovered.length} discovered, ${s.changed} changed`))
-      .catch((e) => log(`sitemap crawl failed: ${e?.message || e}`));
-  setTimeout(run, 20_000).unref();
+      .catch((e) => {
+        log(`sitemap crawl failed: ${e?.message || e}${retriesLeft ? ' (retrying in 1 min)' : ''}`);
+        if (retriesLeft) setTimeout(() => run(retriesLeft - 1), 60_000).unref();
+      });
+  // First crawl after start: the frontend container starts after the backend, so retry for ~15 min.
+  setTimeout(() => run(15), 20_000).unref();
   setInterval(run, 6 * 60 * 60 * 1000).unref();
 }
 
