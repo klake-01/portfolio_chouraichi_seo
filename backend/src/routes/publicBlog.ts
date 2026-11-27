@@ -397,7 +397,7 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
         const latest = indexable.find((a) => a.language === lang);
         if (!latest) return null;
         return `  <url>
-    <loc>https://chouraichi-seo.com${lang === 'en' ? '/en' : ''}/blog/</loc>
+    <loc>https://www.yassinechouraichi.com${lang === 'en' ? '/en' : ''}/blog/</loc>
     <lastmod>${(latest.updatedAt || new Date()).toISOString()}</lastmod>
   </url>`;
       })
@@ -473,7 +473,7 @@ ${urlEntries.join('\n')}
       const hubDesc = isEn
         ? 'Actionable SEO engineering guides, algorithm breakdown and technical strategies for high-growth businesses.'
         : 'Analyses approfondies, guides d’ingénierie SEO, benchmarks et méthodologies d’acquisition Google à Casablanca et à l’international.';
-      const canonical = isEn ? 'https://chouraichi-seo.com/en/blog/' : 'https://chouraichi-seo.com/blog/';
+      const canonical = isEn ? 'https://www.yassinechouraichi.com/en/blog/' : 'https://www.yassinechouraichi.com/blog/';
 
       const hubHtml = `<!DOCTYPE html>
 <html lang="${lang}">
@@ -483,9 +483,9 @@ ${urlEntries.join('\n')}
   <title>${hubTitle}</title>
   <meta name="description" content="${hubDesc}">
   <link rel="canonical" href="${canonical}">
-  <link rel="alternate" hreflang="fr" href="https://chouraichi-seo.com/blog/">
-  <link rel="alternate" hreflang="en" href="https://chouraichi-seo.com/en/blog/">
-  <link rel="alternate" hreflang="x-default" href="https://chouraichi-seo.com/blog/">
+  <link rel="alternate" hreflang="fr" href="https://www.yassinechouraichi.com/blog/">
+  <link rel="alternate" hreflang="en" href="https://www.yassinechouraichi.com/en/blog/">
+  <link rel="alternate" hreflang="x-default" href="https://www.yassinechouraichi.com/blog/">
   <link rel="stylesheet" href="/assets/index.css">
   <script type="module" src="/src/main.tsx"></script>
 </head>
@@ -592,7 +592,7 @@ ${urlEntries.join('\n')}
       const related = await findRelatedArticles(article);
       const img = article.featuredImage;
       const imgSrc = img ? img.webpUrl || img.publicUrl : null;
-      const absImg = imgSrc ? (imgSrc.startsWith('http') ? imgSrc : `https://chouraichi-seo.com${imgSrc}`) : 'https://chouraichi-seo.com/Yassine_chouraichi_website.webp';
+      const absImg = imgSrc ? (imgSrc.startsWith('http') ? imgSrc : `https://www.yassinechouraichi.com${imgSrc}`) : 'https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp';
       const robots = /noindex|none/i.test(article.robotsDirective || '') ? escapeHtml(article.robotsDirective) : 'index, follow, max-image-preview:large';
       const jsonLd = JSON.stringify(generatedSchema.jsonLd).replace(/</g, String.fromCharCode(92) + 'u003c');
       const headTags = [

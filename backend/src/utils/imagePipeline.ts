@@ -56,9 +56,9 @@ export interface RenderResult {
 
 export const MEDIA_DEFAULTS = {
   creator: process.env.MEDIA_DEFAULT_CREATOR || 'Yassine Chouraichi',
-  creditLine: process.env.MEDIA_DEFAULT_CREDIT || 'Yassine Chouraichi, chouraichi-seo.com',
+  creditLine: process.env.MEDIA_DEFAULT_CREDIT || 'Yassine Chouraichi, www.yassinechouraichi.com',
   copyrightNotice: process.env.MEDIA_DEFAULT_COPYRIGHT || `© ${new Date().getFullYear()} Yassine Chouraichi`,
-  licenseUrl: process.env.MEDIA_DEFAULT_LICENSE_URL || 'https://chouraichi-seo.com/legal-notice/'
+  licenseUrl: process.env.MEDIA_DEFAULT_LICENSE_URL || 'https://www.yassinechouraichi.com/legal-notice/'
 };
 
 // ------------------------------------------------------------------ metadata builders
@@ -131,7 +131,7 @@ export function buildExif(meta: ImageMetadataInput): Record<string, Record<strin
   if (description) ifd0.ImageDescription = description.slice(0, 250);
   if (meta.creator) ifd0.Artist = asciiFold(meta.creator).slice(0, 120);
   if (meta.copyrightNotice) ifd0.Copyright = asciiFold(meta.copyrightNotice).slice(0, 200);
-  ifd0.Software = 'chouraichi-seo.com media pipeline';
+  ifd0.Software = 'www.yassinechouraichi.com media pipeline';
   return { IFD0: ifd0 };
 }
 
@@ -424,4 +424,4 @@ export function figureMediaIds(html: string): string[] {
   return [...new Set([...(html || '').matchAll(/<figure data-media-id="([0-9a-f-]{36})"/g)].map((m) => m[1]))];
 }
 
-export const absoluteUrl = (u: string) => (/^https?:\/\//.test(u) ? u : `https://chouraichi-seo.com${u.startsWith('/') ? '' : '/'}${u}`);
+export const absoluteUrl = (u: string) => (/^https?:\/\//.test(u) ? u : `https://www.yassinechouraichi.com${u.startsWith('/') ? '' : '/'}${u}`);

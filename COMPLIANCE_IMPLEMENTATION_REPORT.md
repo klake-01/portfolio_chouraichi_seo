@@ -1,7 +1,7 @@
 # Compliance Implementation Report
 
 **Project:** Y.CHOURAICHI Portfolio  
-**Domain:** https://chouraichi-seo.com/  
+**Domain:** https://www.yassinechouraichi.com/  
 **Release Date:** November 10, 2026  
 **Auditor / Architect:** Senior Compliance, Technical SEO & Privacy Architect  
 **Jurisdictions Covered:**

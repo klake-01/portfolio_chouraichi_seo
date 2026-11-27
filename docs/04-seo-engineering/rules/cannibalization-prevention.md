@@ -3,7 +3,7 @@
 **Last verified:** 2026-11-14
 
 ## 1. What Constitutes Keyword Cannibalization
-Keyword cannibalization occurs when multiple URLs on `chouraichi-seo.com` compete for the same user intent on Google. Symptoms include:
+Keyword cannibalization occurs when multiple URLs on `www.yassinechouraichi.com` compete for the same user intent on Google. Symptoms include:
 - SERP rank fluctuation between two or more URLs.
 - Google frequently swapping the landing page displayed for a primary query.
 - Dilution of inbound backlinks and internal PageRank across duplicate pages.

@@ -110,7 +110,7 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-600">
-                  <strong className="text-slate-700">Provider:</strong> chouraichi-seo.com · <strong className="text-slate-700">Duration:</strong> 12 months
+                  <strong className="text-slate-700">Provider:</strong> www.yassinechouraichi.com · <strong className="text-slate-700">Duration:</strong> 12 months
                 </div>
                 <p className="text-xs text-slate-500 leading-relaxed">
                   Stores your cookie consent preferences and GPC status in LocalStorage.
@@ -125,7 +125,7 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-600">
-                  <strong className="text-slate-700">Provider:</strong> chouraichi-seo.com · <strong className="text-slate-700">Duration:</strong> 12 months
+                  <strong className="text-slate-700">Provider:</strong> www.yassinechouraichi.com · <strong className="text-slate-700">Duration:</strong> 12 months
                 </div>
                 <p className="text-xs text-slate-500 leading-relaxed">
                   Remembers chosen navigation language (French or English).
@@ -178,14 +178,14 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                 <tbody className="divide-y divide-slate-200 text-slate-700">
                   <tr>
                     <td className="p-3.5 font-mono font-semibold">yc_cookie_consent_v1</td>
-                    <td className="p-3.5 font-semibold">chouraichi-seo.com</td>
+                    <td className="p-3.5 font-semibold">www.yassinechouraichi.com</td>
                     <td className="p-3.5">Strictly Necessary</td>
                     <td className="p-3.5">12 months</td>
                     <td className="p-3.5">Stores your cookie consent preferences and GPC status in LocalStorage.</td>
                   </tr>
                   <tr>
                     <td className="p-3.5 font-mono font-semibold">yc_lang_choice</td>
-                    <td className="p-3.5 font-semibold">chouraichi-seo.com</td>
+                    <td className="p-3.5 font-semibold">www.yassinechouraichi.com</td>
                     <td className="p-3.5">Functional</td>
                     <td className="p-3.5">12 months</td>
                     <td className="p-3.5">Remembers chosen navigation language (French or English).</td>
@@ -316,7 +316,7 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-600">
-                  <strong className="text-slate-700">Émetteur :</strong> chouraichi-seo.com · <strong className="text-slate-700">Durée :</strong> 12 mois
+                  <strong className="text-slate-700">Émetteur :</strong> www.yassinechouraichi.com · <strong className="text-slate-700">Durée :</strong> 12 mois
                 </div>
                 <p className="text-xs text-slate-500 leading-relaxed">
                   Mémorise l’état de vos choix de consentement et du signal GPC dans le LocalStorage.
@@ -331,7 +331,7 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                   </span>
                 </div>
                 <div className="text-xs text-slate-600">
-                  <strong className="text-slate-700">Émetteur :</strong> chouraichi-seo.com · <strong className="text-slate-700">Durée :</strong> 12 mois
+                  <strong className="text-slate-700">Émetteur :</strong> www.yassinechouraichi.com · <strong className="text-slate-700">Durée :</strong> 12 mois
                 </div>
                 <p className="text-xs text-slate-500 leading-relaxed">
                   Conserve la langue de navigation sélectionnée (Français ou Anglais).
@@ -384,14 +384,14 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                 <tbody className="divide-y divide-slate-200 text-slate-700">
                   <tr>
                     <td className="p-3.5 font-mono font-semibold">yc_cookie_consent_v1</td>
-                    <td className="p-3.5 font-semibold">chouraichi-seo.com</td>
+                    <td className="p-3.5 font-semibold">www.yassinechouraichi.com</td>
                     <td className="p-3.5">Strictement nécessaire</td>
                     <td className="p-3.5">12 mois</td>
                     <td className="p-3.5">Mémorise l’état de vos choix de consentement et du signal GPC dans le LocalStorage.</td>
                   </tr>
                   <tr>
                     <td className="p-3.5 font-mono font-semibold">yc_lang_choice</td>
-                    <td className="p-3.5 font-semibold">chouraichi-seo.com</td>
+                    <td className="p-3.5 font-semibold">www.yassinechouraichi.com</td>
                     <td className="p-3.5">Fonctionnel</td>
                     <td className="p-3.5">12 mois</td>
                     <td className="p-3.5">Conserve la langue de navigation sélectionnée (Français ou Anglais).</td>

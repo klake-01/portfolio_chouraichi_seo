@@ -1,6 +1,6 @@
 # Cookie and Local Storage Audit Report
 
-**Website:** https://chouraichi-seo.com/  
+**Website:** https://www.yassinechouraichi.com/  
 **Consultant & Publisher:** Yassine CHOURAICHI  
 **Audit Date:** November 10, 2026  
 **Auditor:** Senior Compliance & Web Performance Architecture  
@@ -30,10 +30,10 @@ The table below reflects the exact inventory of cookies and browser storage keys
 
 | Key / Cookie Name | Storage Mechanism | Provider | Category | Purpose | Retention | Consent Required |
 |:---|:---|:---|:---|:---|:---|:---|
-| `yc_cookie_consent_v1` | `localStorage` | chouraichi-seo.com (First-party) | Strictly Necessary | Records user cookie preferences (categories accepted/rejected, timestamp, schema version, GPC status). | 12 months | No (Exempt) |
-| `yc_lang_choice` | `localStorage` | chouraichi-seo.com (First-party) | Functional | Remembers the selected interface language (`fr` or `en`) for returning visitors. | 12 months | Yes (Default Opt-In) |
-| `_ga` | HTTP Cookie | Google LLC (`.chouraichi-seo.com`) | Analytics | Distinguishes unique users anonymously for GA4 audience measurement under Google Consent Mode v2. | 24 months | Yes (Explicit Consent Only) |
-| `_ga_*` | HTTP Cookie | Google LLC (`.chouraichi-seo.com`) | Analytics | Maintains anonymous session state and interaction count in Google Analytics 4. | 24 months | Yes (Explicit Consent Only) |
+| `yc_cookie_consent_v1` | `localStorage` | www.yassinechouraichi.com (First-party) | Strictly Necessary | Records user cookie preferences (categories accepted/rejected, timestamp, schema version, GPC status). | 12 months | No (Exempt) |
+| `yc_lang_choice` | `localStorage` | www.yassinechouraichi.com (First-party) | Functional | Remembers the selected interface language (`fr` or `en`) for returning visitors. | 12 months | Yes (Default Opt-In) |
+| `_ga` | HTTP Cookie | Google LLC (`.yassinechouraichi.com`) | Analytics | Distinguishes unique users anonymously for GA4 audience measurement under Google Consent Mode v2. | 24 months | Yes (Explicit Consent Only) |
+| `_ga_*` | HTTP Cookie | Google LLC (`.yassinechouraichi.com`) | Analytics | Maintains anonymous session state and interaction count in Google Analytics 4. | 24 months | Yes (Explicit Consent Only) |
 
 ---
 

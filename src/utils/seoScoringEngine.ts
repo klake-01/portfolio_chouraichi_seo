@@ -200,7 +200,7 @@ const QUESTION_STARTS = [
   'how', 'why', 'what', 'which', 'when', 'where', 'can ', 'should', 'is ', 'are ', 'do ', 'does'
 ];
 
-const SITE_HOST = /^https?:\/\/(www\.)?chouraichi-seo\.com/i;
+const SITE_HOST = /^https?:\/\/(www\.)?yassinechouraichi\.com/i;
 
 /** Lowercase, strip accents and punctuation: "Référencement SEO, Maroc" -> "referencement seo maroc". */
 export function normalizeForMatch(input: string): string {

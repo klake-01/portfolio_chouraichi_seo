@@ -3,7 +3,7 @@
 **Last verified:** 2026-11-14
 
 ## 1. Inventory Purpose & Governance
-The **Website Inventory** is the single authoritative registry governing all published and planned URLs on `chouraichi-seo.com`. It ensures that every page exists for a documented search intent, owns an exclusive keyword cluster, and maintains full technical SEO integrity.
+The **Website Inventory** is the single authoritative registry governing all published and planned URLs on `www.yassinechouraichi.com`. It ensures that every page exists for a documented search intent, owns an exclusive keyword cluster, and maintains full technical SEO integrity.
 
 - **Primary Machine Source:** `docs/04-seo-engineering/inventory/inventory.json`
 - **Primary Human/Spreadsheet Source:** `docs/04-seo-engineering/inventory/website-inventory.xlsx`

@@ -28,9 +28,9 @@ const META = {
   caption: 'Étapes réalistes pour un site neuf',
   keywords: ['référencement naturel', 'SEO Maroc', 'seo maroc', ' Core Web Vitals '],
   creator: 'Yassine Chouraichi',
-  creditLine: 'Yassine Chouraichi, chouraichi-seo.com',
+  creditLine: 'Yassine Chouraichi, www.yassinechouraichi.com',
   copyrightNotice: '© 2026 Yassine Chouraichi',
-  licenseUrl: 'https://chouraichi-seo.com/legal-notice/',
+  licenseUrl: 'https://www.yassinechouraichi.com/legal-notice/',
   language: 'fr'
 };
 
@@ -60,8 +60,8 @@ test('XMP carries Dublin Core, IPTC and PLUS fields, escaped', () => {
   assert.match(xmp, /<dc:title>.*A &amp; B &lt;test&gt;/);
   assert.match(xmp, /<dc:subject><rdf:Bag><rdf:li>référencement naturel<\/rdf:li>/);
   assert.match(xmp, /<Iptc4xmpCore:AltTextAccessibility>/);
-  assert.match(xmp, /<photoshop:Credit>Yassine Chouraichi, chouraichi-seo.com<\/photoshop:Credit>/);
-  assert.match(xmp, /<xmpRights:WebStatement>https:\/\/chouraichi-seo.com\/legal-notice\/<\/xmpRights:WebStatement>/);
+  assert.match(xmp, /<photoshop:Credit>Yassine Chouraichi, www.yassinechouraichi.com<\/photoshop:Credit>/);
+  assert.match(xmp, /<xmpRights:WebStatement>https:\/\/www.yassinechouraichi.com\/legal-notice\/<\/xmpRights:WebStatement>/);
   assert.match(xmp, /<plus:LicensorURL>/);
 });
 
@@ -174,24 +174,24 @@ test('empty image blocks are dropped instead of publishing <img src="">', () => 
 
 test('BlogPosting.image becomes ImageObjects with credit and licence', () => {
   const img = buildImageObject({
-    url: 'https://chouraichi-seo.com/uploads/a.webp',
+    url: 'https://www.yassinechouraichi.com/uploads/a.webp',
     width: 1672,
     height: 941,
     creator: 'Yassine Chouraichi',
-    creditText: 'Yassine Chouraichi, chouraichi-seo.com',
+    creditText: 'Yassine Chouraichi, www.yassinechouraichi.com',
     copyrightNotice: '© 2026 Yassine Chouraichi',
-    license: 'https://chouraichi-seo.com/legal-notice/',
+    license: 'https://www.yassinechouraichi.com/legal-notice/',
     representativeOfPage: true
   });
   assert.equal(img['@type'], 'ImageObject');
   assert.deepEqual(img.creator, { '@type': 'Person', name: 'Yassine Chouraichi' });
-  assert.equal(img.acquireLicensePage, 'https://chouraichi-seo.com/legal-notice/');
+  assert.equal(img.acquireLicensePage, 'https://www.yassinechouraichi.com/legal-notice/');
   assert.equal(img.representativeOfPage, true);
 
   const bundle = generateArticleJsonLd({
     title: 'T',
     slug: 't',
-    images: [{ url: 'https://chouraichi-seo.com/uploads/a.webp', creator: 'Y' }]
+    images: [{ url: 'https://www.yassinechouraichi.com/uploads/a.webp', creator: 'Y' }]
   });
   const posting = (bundle.jsonLd['@graph'] as any[]).find((n) => n['@type'] === 'BlogPosting');
   assert.ok(Array.isArray(posting.image));

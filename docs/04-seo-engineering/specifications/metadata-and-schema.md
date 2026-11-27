@@ -22,11 +22,11 @@
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://chouraichi-seo.com/#person",
+      "@id": "https://www.yassinechouraichi.com/#person",
       "name": "Yassine CHOURAICHI",
       "jobTitle": "SEO Specialist & Web Developer",
       "description": "Consultant SEO et développeur web accompagnant les entreprises au Maroc et à l'international.",
-      "url": "https://chouraichi-seo.com/",
+      "url": "https://www.yassinechouraichi.com/",
       "knowsAbout": [
         "Search Engine Optimization (SEO)",
         "Technical SEO",
@@ -39,18 +39,18 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://chouraichi-seo.com/#website",
+      "@id": "https://www.yassinechouraichi.com/#website",
       "name": "Yassine Chouraichi Portfolio",
-      "url": "https://chouraichi-seo.com/",
+      "url": "https://www.yassinechouraichi.com/",
       "inLanguage": ["fr", "en"]
     },
     {
       "@type": "WebPage",
-      "@id": "https://chouraichi-seo.com/#webpage",
-      "url": "https://chouraichi-seo.com/",
+      "@id": "https://www.yassinechouraichi.com/#webpage",
+      "url": "https://www.yassinechouraichi.com/",
       "name": "Consultant SEO au Maroc | Yassine Chouraichi",
-      "isPartOf": { "@id": "https://chouraichi-seo.com/#website" },
-      "about": { "@id": "https://chouraichi-seo.com/#person" },
+      "isPartOf": { "@id": "https://www.yassinechouraichi.com/#website" },
+      "about": { "@id": "https://www.yassinechouraichi.com/#person" },
       "inLanguage": "fr"
     }
   ]
@@ -64,9 +64,9 @@
   "@graph": [
     {
       "@type": "Service",
-      "@id": "https://chouraichi-seo.com/seo/referencement-technique#service",
+      "@id": "https://www.yassinechouraichi.com/seo/referencement-technique#service",
       "name": "Audit et Optimisation SEO Technique",
-      "provider": { "@id": "https://chouraichi-seo.com/#person" },
+      "provider": { "@id": "https://www.yassinechouraichi.com/#person" },
       "serviceType": "Technical Search Engine Optimization",
       "description": "Optimisation avancée du crawl budget, de l'indexabilité, des Core Web Vitals et du rendu JavaScript.",
       "areaServed": [
@@ -77,16 +77,16 @@
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://chouraichi-seo.com/seo/referencement-technique#breadcrumb",
+      "@id": "https://www.yassinechouraichi.com/seo/referencement-technique#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://chouraichi-seo.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Services SEO", "item": "https://chouraichi-seo.com/seo/" },
-        { "@type": "ListItem", "position": 3, "name": "SEO Technique", "item": "https://chouraichi-seo.com/seo/referencement-technique" }
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.yassinechouraichi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services SEO", "item": "https://www.yassinechouraichi.com/seo/" },
+        { "@type": "ListItem", "position": 3, "name": "SEO Technique", "item": "https://www.yassinechouraichi.com/seo/referencement-technique" }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://chouraichi-seo.com/seo/referencement-technique#faq",
+      "@id": "https://www.yassinechouraichi.com/seo/referencement-technique#faq",
       "mainEntity": [
         {
           "@type": "Question",

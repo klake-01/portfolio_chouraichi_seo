@@ -218,7 +218,7 @@ When a request matches a playbook, follow it and only plan the deltas. Improve t
 <!-- WEE:L04:START -->
 ### L04 — SEO Engineering  (status: APPROVED, v1.1, 2026-11-15)
 - **Inventory:** `docs/04-seo-engineering/inventory/inventory.json` & `website-inventory.xlsx`. 42 total pages (40 indexable routes + 2 noindex conversion/privacy portals). 100% synchronized with trailing slash standard.
-- **URL & Routing Rules:** Lowercase, hyphen-delimited, maximum 2–3 segments depth (`/seo/[slug]/`). Absolute HTTPS canonicals. Root French canonical is strictly `https://chouraichi-seo.com/`. Rogue `/fr/` permanently returns HTTP 301 to `/`. English routes use `/en/`.
+- **URL & Routing Rules:** Lowercase, hyphen-delimited, maximum 2–3 segments depth (`/seo/[slug]/`). Absolute HTTPS canonicals. Root French canonical is strictly `https://www.yassinechouraichi.com/`. Rogue `/fr/` permanently returns HTTP 301 to `/`. English routes use `/en/`.
 - **Metadata Standards:** 100% compliant with SERP rules: `<title>` strictly 50–60 characters (0 violations across 42 pages), `<meta name="description">` strictly 120–155 characters (0 violations across 42 pages).
 - **On-Page & H1 Rules:** Exactly one `<h1>` per page. Mandatory inclusion of primary target search keyword in `<h1>` across all commercial/mother pages (22/22 verified).
 - **Prerender & Inlinks:** Pre-rendered HTML in `dist/` contains full breadcrumbs and crawlable semantic footer distributing 21 static inlinks to every Mother Page.

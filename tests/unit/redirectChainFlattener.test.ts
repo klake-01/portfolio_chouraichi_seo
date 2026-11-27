@@ -10,7 +10,7 @@ describe('Phase 6 Unit: Redirect Path Normalization', () => {
     expect(normalizeRedirectPath('blog/seo-maroc')).toBe('/blog/seo-maroc/');
     expect(normalizeRedirectPath('/BLOG/SEO-MAROC/')).toBe('/blog/seo-maroc/');
     expect(normalizeRedirectPath('//blog///seo-maroc///')).toBe('/blog/seo-maroc/');
-    expect(normalizeRedirectPath('https://chouraichi-seo.com/blog/guide/')).toBe('/blog/guide/');
+    expect(normalizeRedirectPath('https://www.yassinechouraichi.com/blog/guide/')).toBe('/blog/guide/');
   });
 
   it('preserves file extensions without adding a trailing slash', () => {

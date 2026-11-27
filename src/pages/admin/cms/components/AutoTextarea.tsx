@@ -5,7 +5,7 @@ export type AutoTextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement
 };
 
 const LINK_RE = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
-const isInternal = (url: string) => url.startsWith('/') || /^https?:\/\/(www\.)?chouraichi-seo\.com/i.test(url);
+const isInternal = (url: string) => url.startsWith('/') || /^https?:\/\/(www\.)?yassinechouraichi\.com/i.test(url);
 
 /**
  * Renders the same text as the textarea with links coloured. Only colour/background/decoration

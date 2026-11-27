@@ -269,7 +269,7 @@ export function buildEditorialPrompt(
 - Do not invent fake statistics or unverified client data. If empirical data is needed, explicitly insert "[VERIFY DATA: empirical metric needed]".
 - Zero decorative emojis. Use semantic markdown.`;
 
-  const system = `Tu es le rédacteur en chef et consultant SEO senior pour Yassine CHOURAICHI (yassinechouraichi.com / chouraichi-seo.com).
+  const system = `Tu es le rédacteur en chef et consultant SEO senior pour Yassine CHOURAICHI (www.yassinechouraichi.com).
 Tu génères du contenu éditorial de niveau expert, hautement informatif et sans blabla.
 ${antiSlopGuidelines}`;
 
@@ -418,7 +418,7 @@ async function streamOpenRouterOnce(options: {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey}`,
-        'HTTP-Referer': 'https://chouraichi-seo.com',
+        'HTTP-Referer': 'https://www.yassinechouraichi.com',
         'X-Title': 'Y.CHOURAICHI SEO CMS',
       },
       body: JSON.stringify({

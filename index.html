@@ -3,6 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Tag Manager with Consent Mode v2: everything denied until the visitor accepts (cookie banner).
+         A stored choice is re-applied before GTM loads. Loaded only on the production domain, never in the admin. -->
+    <script>
+      (function (w, d, id) {
+        w.dataLayer = w.dataLayer || [];
+        w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+        w.gtag('consent', 'default', {
+          ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          functionality_storage: 'denied', personalization_storage: 'denied', security_storage: 'granted', wait_for_update: 500
+        });
+        try {
+          var c = JSON.parse(localStorage.getItem('yc_cookie_consent_v1') || 'null');
+          if (c && typeof c.necessary === 'boolean') {
+            var g = function (v) { return v ? 'granted' : 'denied'; };
+            w.gtag('consent', 'update', {
+              ad_storage: g(c.marketing), analytics_storage: g(c.analytics), ad_user_data: g(c.marketing),
+              ad_personalization: g(c.marketing), functionality_storage: g(c.functional), personalization_storage: g(c.functional)
+            });
+          }
+        } catch (e) {}
+        w.__ycConsentDefaults = true;
+        if (!/(^|\.)yassinechouraichi\.com$/.test(w.location.hostname)) return;
+        if (w.location.pathname.indexOf('/my-admin-portfolio-dashboard') === 0) return;
+        w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+        d.head.appendChild(s);
+      })(window, document, 'GTM-KB4MC5RK');
+    </script>
     <title>Consultant SEO au Maroc | Yassine Chouraichi</title>
     <meta
       name="description"
@@ -15,12 +45,12 @@
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://chouraichi-seo.com/" />
+    <link rel="canonical" href="https://www.yassinechouraichi.com/" />
 
     <!-- Multilingual Hreflang Tags -->
-    <link rel="alternate" hreflang="fr" href="https://chouraichi-seo.com/fr/" />
-    <link rel="alternate" hreflang="en" href="https://chouraichi-seo.com/en/" />
-    <link rel="alternate" hreflang="x-default" href="https://chouraichi-seo.com/" />
+    <link rel="alternate" hreflang="fr" href="https://www.yassinechouraichi.com/fr/" />
+    <link rel="alternate" hreflang="en" href="https://www.yassinechouraichi.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.yassinechouraichi.com/" />
 
     <!-- Open Graph Metadata -->
     <meta property="og:type" content="website" />
@@ -29,10 +59,10 @@
       property="og:description"
       content="Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité."
     />
-    <meta property="og:url" content="https://chouraichi-seo.com/" />
+    <meta property="og:url" content="https://www.yassinechouraichi.com/" />
     <meta property="og:site_name" content="Yassine CHOURAICHI" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:image" content="https://chouraichi-seo.com/Yassine_chouraichi_website.webp" />
+    <meta property="og:image" content="https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,7 +71,7 @@
       name="twitter:description"
       content="Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité."
     />
-    <meta name="twitter:image" content="https://chouraichi-seo.com/Yassine_chouraichi_website.webp" />
+    <meta name="twitter:image" content="https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp" />
 
     <!-- Preload Hero LCP Image for instant discovery & sub-second render -->
     <link
@@ -89,11 +119,11 @@
         "@graph": [
           {
             "@type": "Person",
-            "@id": "https://chouraichi-seo.com/#person",
+            "@id": "https://www.yassinechouraichi.com/#person",
             "name": "Yassine CHOURAICHI",
             "jobTitle": "SEO Specialist & Web Developer",
             "description": "Consultant SEO et développeur web. J'accompagne les entreprises au Maroc et à l'international pour développer leur visibilité organique sur Google.",
-            "url": "https://chouraichi-seo.com/",
+            "url": "https://www.yassinechouraichi.com/",
             "knowsAbout": [
               "Search Engine Optimization (SEO)",
               "Technical SEO",
@@ -106,21 +136,21 @@
           },
           {
             "@type": "WebSite",
-            "@id": "https://chouraichi-seo.com/#website",
+            "@id": "https://www.yassinechouraichi.com/#website",
             "name": "Yassine Chouraichi Portfolio",
-            "url": "https://chouraichi-seo.com/",
+            "url": "https://www.yassinechouraichi.com/",
             "inLanguage": ["fr", "en"]
           },
           {
             "@type": "WebPage",
-            "@id": "https://chouraichi-seo.com/#webpage",
-            "url": "https://chouraichi-seo.com/",
+            "@id": "https://www.yassinechouraichi.com/#webpage",
+            "url": "https://www.yassinechouraichi.com/",
             "name": "Consultant SEO au Maroc | Yassine Chouraichi",
             "isPartOf": {
-              "@id": "https://chouraichi-seo.com/#website"
+              "@id": "https://www.yassinechouraichi.com/#website"
             },
             "about": {
-              "@id": "https://chouraichi-seo.com/#person"
+              "@id": "https://www.yassinechouraichi.com/#person"
             },
             "inLanguage": "fr"
           }

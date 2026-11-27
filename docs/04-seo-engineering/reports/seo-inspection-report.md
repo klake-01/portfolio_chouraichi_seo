@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-14  
 **Project:** Yassine Chouraichi Portfolio (`ychouraichi-portfolio`)  
-**Domain:** `https://chouraichi-seo.com/`  
+**Domain:** `https://www.yassinechouraichi.com/`  
 **Engineer:** WEE SEO Engineering Agent  
 **Status:** Complete with known limitations  
 

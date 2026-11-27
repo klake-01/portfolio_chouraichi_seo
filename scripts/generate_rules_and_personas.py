@@ -11,7 +11,7 @@ os.makedirs(os.path.join(PERSONAS_DIR, "english"), exist_ok=True)
 # 1. Global Content Rules
 with open(os.path.join(RULES_DIR, "global_content_rules.md"), "w", encoding="utf-8") as f:
     f.write("""# Global Content Creation Rules & Editorial Standards
-**Brand:** Yassine CHOURAICHI | **Domain:** chouraichi-seo.com
+**Brand:** Yassine CHOURAICHI | **Domain:** www.yassinechouraichi.com
 **Target Markets:** Morocco (MA), France (FR), United States (USA), United Kingdom (UK), United Arab Emirates (UAE / GCC)
 
 ---
@@ -130,12 +130,12 @@ with open(os.path.join(RULES_DIR, "schema_rules.md"), "w", encoding="utf-8") as 
 1. **WebPage Node**:
    - `@id`: Canonical URL + `#webpage`
    - `inLanguage`: `fr-MA` (for French) or `en` (for English)
-   - `isPartOf`: Global WebSite entity (`https://chouraichi-seo.com/#website`)
-   - `about`: Reference to Global Person entity (`https://chouraichi-seo.com/#person`)
+   - `isPartOf`: Global WebSite entity (`https://www.yassinechouraichi.com/#website`)
+   - `about`: Reference to Global Person entity (`https://www.yassinechouraichi.com/#person`)
 2. **Service / ProfessionalService Node**:
    - `@type`: `Service` or `ProfessionalService`
    - `@id`: Canonical URL + `#service`
-   - `provider`: Reference to Person (`https://chouraichi-seo.com/#person`)
+   - `provider`: Reference to Person (`https://www.yassinechouraichi.com/#person`)
    - `areaServed`: Geo coordinates or Country nodes (MA, FR, US, GB, AE)
 3. **BreadcrumbList Node**:
    - Hierarchical list with Position 1 (Home), Position 2 (Silo Hub), Position 3 (Current Page).

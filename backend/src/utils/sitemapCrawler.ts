@@ -12,7 +12,7 @@
 import crypto from 'node:crypto';
 import type { PrismaClient } from '@prisma/client';
 
-export const SITE = 'https://chouraichi-seo.com';
+export const SITE = 'https://www.yassinechouraichi.com';
 const FRONTEND = process.env.FRONTEND_INTERNAL_ORIGIN || 'http://frontend';
 
 export interface PageVerdict {

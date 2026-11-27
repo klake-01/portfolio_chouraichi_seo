@@ -36,7 +36,7 @@ export const sanitizeCtaHref = (raw?: string) => {
 };
 
 export const isExternalCtaHref = (url: string) =>
-  /^(mailto:|tel:)/i.test(url) || (/^https?:\/\//i.test(url) && !/^https?:\/\/(www\.)?chouraichi-seo\.com/i.test(url));
+  /^(mailto:|tel:)/i.test(url) || (/^https?:\/\//i.test(url) && !/^https?:\/\/(www\.)?yassinechouraichi\.com/i.test(url));
 
 const NOTE: Record<string, { fr: string; en: string }> = {
   BOOK_CALL: { fr: 'Échange de 30 min', en: '30-minute call' }

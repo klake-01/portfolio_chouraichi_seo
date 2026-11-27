@@ -1,92 +1,52 @@
-# OpenReplay: self-hosted on the website's server
+# OpenReplay: self-hosted next to the website (same PC, same Cloudflare Tunnel)
 
 Analytics & Behavior works without OpenReplay (first-party events, consent-gated). OpenReplay adds
-**session replays** and **click heatmaps**. This guide installs it on the same Ubuntu server as the
-website, as a separate stack: the portfolio's `docker-compose.yml` is never merged with it.
+**session replays** and **click heatmaps** at `https://replay.yassinechouraichi.com`.
 
-Sources: docs.openreplay.com (deployment/deploy-docker, configuration/proxy-settings, sdk/constructor,
-deployment/upgrade, configuration/cleanup-storage), verified 2026-11-26. Where the docs are silent this
-guide says so and tells you what to check instead of guessing.
+It runs as its own Docker Compose stack (OpenReplay's official `scripts/docker-compose`, release v1.28.0),
+not inside the portfolio's `docker-compose.yml`: it is ~20 containers with its own Postgres, Redis, ClickHouse
+and object storage, fixed container names and migration profiles that DeployOS would replace or rename.
+It shares the machine and the Cloudflare Tunnel with DeployOS.
 
-## 0. Requirements (from the docs)
+```
+visitor ─HTTPS─▶ Cloudflare ─▶ tunnel connector (deployos-cloudflared, network deployos-net)
+                                 ├─ www.yassinechouraichi.com, yassinechouraichi.com ─▶ http://deployos-proxy:80 ─▶ portfolio
+                                 └─ replay.yassinechouraichi.com ─▶ http://host.docker.internal:8090 ─▶ OpenReplay nginx
+```
 
-| | Minimum |
+## 0. Requirements
+
+| | |
 |---|---|
-| OS | Ubuntu 20.04 LTS (x86) |
-| CPU / RAM / disk | 2 vCPU · 8 GB · 50 GB **for OpenReplay alone**, so on a shared server plan 8 GB free on top of the site |
-| Network | public IP, a DNS name for OpenReplay, HTTPS (the tracker refuses insecure ingest outside `__DISABLE_SECURE_MODE`, a dev-only flag) |
+| RAM / disk | ~8 GB RAM and 50 GB disk for OpenReplay on top of the site (docs minimum) |
+| HTTPS | provided by Cloudflare; OpenReplay's Caddy (ports 80/443, Let's Encrypt) is disabled by `docker-compose.portfolio.yaml` |
+| Tools | Docker Desktop (or Docker on Linux), Git Bash: `git`, `openssl`, `envsubst` |
 
-The Docker Compose install is labelled **experimental** by OpenReplay. If the server is short on RAM,
-use a separate small VPS instead: nothing below changes except the IP the subdomain points to.
-
-### When the website runs on DeployOS (recommended: a separate server for OpenReplay)
-
-DeployOS's Traefik owns ports 80/443 on its server and only routes to containers DeployOS deploys itself.
-OpenReplay's installer is its own multi-container stack with its own proxy, so it is **not** deployed as a
-DeployOS project (it is not part of the portfolio's `docker-compose.yml`). DeployOS does not document routing a
-domain to a container it did not deploy, so:
-
-- **Recommended:** install OpenReplay on a separate small VPS (it needs 8 GB RAM on its own anyway) and point
-  `replay.chouraichi-seo.com` at that VPS. Follow §1–§4 there unchanged.
-- Same server only if you can route `replay.` outside Traefik (e.g. a Cloudflare Tunnel you manage yourself,
-  §3 option A, with OpenReplay's proxy on `127.0.0.1:880`). Check that DeployOS's own Cloudflare automation does
-  not rewrite that tunnel's ingress rules before relying on it.
-
-Connecting the portfolio on DeployOS replaces §5: see "§5 on DeployOS" below.
-
-## 1. DNS
-
-Create `replay.chouraichi-seo.com` pointing to the server (or to the Cloudflare Tunnel, §3).
-
-## 2. Install (on the server)
+## 1–3. Install and route
 
 ```bash
-# Official installer (Docker Compose flavour). DOMAIN_NAME is the only documented variable.
-export DOMAIN_NAME=replay.chouraichi-seo.com
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/openreplay/openreplay/main/scripts/docker-compose/docker-install.sh)"
+bash deploy/openreplay/install.sh      # from the repository root; re-run any time to restart/repair
 ```
 
-The installer writes a `common.env` next to its compose file (needed for upgrades, §6). Keep that folder.
+The script clones OpenReplay into `~/openreplay` (outside the repo), generates its secrets once in
+`~/openreplay/scripts/docker-compose/common.env` (**keep that file**), disables Caddy, publishes OpenReplay's
+nginx on `127.0.0.1:8090` only, pulls the images and starts the stack (first run also creates buckets and schemas).
 
-**Ports.** OpenReplay's reverse proxy listens on 80/443 by default. The website's nginx/Cloudflare
-already owns those ports on this server. The Docker install page does not document how to change them,
-so after the install run:
+Manage it from `~/openreplay/scripts/docker-compose`: `docker compose ps`, `docker compose logs -f http`,
+`docker compose stop`, `docker compose up -d`.
 
-```bash
-docker ps --format 'table {{.Names}}\t{{.Ports}}'
-```
+Cloudflare → Zero Trust → Networks → Tunnels → the tunnel used by DeployOS → Published application routes:
 
-and, if OpenReplay's proxy container binds `0.0.0.0:80/443`, edit its port mapping in the installer's
-compose file to internal ports (e.g. `127.0.0.1:880:80` and `127.0.0.1:8443:443`), then
-`docker compose up -d` in that folder. The website stack must keep 80/443.
+| Hostname | Service |
+|---|---|
+| `replay.yassinechouraichi.com` | `http://host.docker.internal:8090` |
 
-## 3. Route `replay.<domain>` to OpenReplay
-
-OpenReplay requires `X-Forwarded-For`, `X-Forwarded-Proto` and SSL. Public paths it serves include
-`/ingest`, `/api`, `/v2/api`, `/static`, `/script`, `/mobs`, `/sessions-assets`, `/ws-assist`.
-
-**Option A: Cloudflare Tunnel** (if the site already uses one) — add an ingress rule *before* the catch-all:
-
-```yaml
-# /etc/cloudflared/config.yml (excerpt)
-ingress:
-  - hostname: replay.chouraichi-seo.com
-    service: http://127.0.0.1:880
-    originRequest:
-      httpHostHeader: replay.chouraichi-seo.com
-  - hostname: chouraichi-seo.com
-    service: http://127.0.0.1:3000
-  - service: http_status:404
-```
-
-Cloudflare terminates TLS and sends `X-Forwarded-Proto: https`.
-
-**Option B: host nginx in front of both stacks**: see `nginx-replay.conf.example` in this folder.
+Cloudflare terminates TLS and forwards `X-Forwarded-For` / `X-Forwarded-Proto: https`, which OpenReplay's nginx uses.
 
 ## 4. Create the project and keys
 
-1. Open `https://replay.chouraichi-seo.com/signup`, create the admin account.
-2. Preferences → Projects → create "chouraichi-seo.com", copy the **project key**.
+1. Open `https://replay.yassinechouraichi.com/signup`, create the admin account.
+2. Preferences → Projects → create "www.yassinechouraichi.com", copy the **project key**.
 3. Preferences → Account → copy the **organization API key** (secret).
 
 ## 5. Connect the portfolio
@@ -95,8 +55,8 @@ Create `.env` next to the portfolio's `docker-compose.yml` (never commit it):
 
 ```bash
 OPENREPLAY_PROJECT_KEY=<project key>                                  # public by design
-OPENREPLAY_INGEST_POINT=https://replay.chouraichi-seo.com/ingest
-OPENREPLAY_DASHBOARD_URL=https://replay.chouraichi-seo.com
+OPENREPLAY_INGEST_POINT=https://replay.yassinechouraichi.com/ingest
+OPENREPLAY_DASHBOARD_URL=https://replay.yassinechouraichi.com
 OPENREPLAY_API_KEY=<organization API key>                             # secret, backend only
 ```
 
@@ -156,7 +116,11 @@ OpenReplay keeps session metadata in its Postgres and **expires recording files 
 ## 8. Backups
 
 OpenReplay does not document a backup procedure. `backup.sh` in this folder dumps its Postgres and
-mirrors its object storage; set the container names it prints with `docker ps` first.
+mirrors its object storage. With `install.sh` the names are:
+
+```bash
+OR_PG_CONTAINER=postgres OR_MINIO_VOLUME=openreplay_miniodata bash deploy/openreplay/backup.sh ./backups/openreplay
+```
 
 ## 9. Privacy (GDPR / Loi 09-08)
 

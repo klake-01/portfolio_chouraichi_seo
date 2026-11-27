@@ -56,7 +56,7 @@ We add one principal expandable navigation group — **ARTICLES & CONTENU** — 
 │  🛡  Paramètres & Sécurité                   │
 ├──────────────────────────────────────────────┤
 │ [YC] Yassine CHOURAICHI                      │
-│      admin@chouraichi-seo.com                │
+│      admin@yassinechouraichi.com                │
 │      Rôle : Administrateur            Actif  │
 │  [ Site Public ↗ ]       [ ↪ Quitter ]       │
 └──────────────────────────────────────────────┘

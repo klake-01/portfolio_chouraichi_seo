@@ -36,17 +36,17 @@ describe('Article Domain Utilities (Phase 1 Unit Gate)', () => {
       expect(buildArticleUrlPath('SEO Audit Morocco', 'en')).toBe('/en/blog/seo-audit-morocco/');
 
       expect(buildCanonicalArticleUrl('Audit SEO Maroc', 'fr')).toBe(
-        'https://chouraichi-seo.com/blog/audit-seo-maroc/'
+        'https://www.yassinechouraichi.com/blog/audit-seo-maroc/'
       );
       expect(buildCanonicalArticleUrl('SEO Audit Morocco', 'en')).toBe(
-        'https://chouraichi-seo.com/en/blog/seo-audit-morocco/'
+        'https://www.yassinechouraichi.com/en/blog/seo-audit-morocco/'
       );
 
       expect(buildArticleCanonicalUrl('Guide Core Web Vitals', 'fr')).toBe(
-        'https://chouraichi-seo.com/blog/guide-core-web-vitals/'
+        'https://www.yassinechouraichi.com/blog/guide-core-web-vitals/'
       );
       expect(buildArticleCanonicalUrl('Core Web Vitals Guide', 'en')).toBe(
-        'https://chouraichi-seo.com/en/blog/core-web-vitals-guide/'
+        'https://www.yassinechouraichi.com/en/blog/core-web-vitals-guide/'
       );
     });
   });

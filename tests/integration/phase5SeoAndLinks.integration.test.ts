@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 
 const API_BASE = process.env.E2E_API_URL || 'http://localhost:4000';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 
 describe('Deterministic SEO Scorer, site_pages vs internal_links Graph & Schema.org Integration Gate (Phase 5)', () => {

@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 
 const API_BASE = process.env.E2E_API_URL || 'http://localhost:4000';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 
 describe('Phase 6 Integration Gate: Publishing, 301 Redirect Chain Flattening, Public Blog & Sitemap', () => {
@@ -148,7 +148,7 @@ describe('Phase 6 Integration Gate: Publishing, 301 Redirect Chain Flattening, P
     expect(sitemapRes.headers.get('content-type')).toContain('application/xml');
     const xml = await sitemapRes.text();
     expect(xml).toContain('<urlset');
-    expect(xml).toContain(`https://chouraichi-seo.com/blog/${thirdSlug}/`);
+    expect(xml).toContain(`https://www.yassinechouraichi.com/blog/${thirdSlug}/`);
   });
 
   it('6. Admin /api/v1/admin/redirects CRUD allows manual redirect management', async () => {

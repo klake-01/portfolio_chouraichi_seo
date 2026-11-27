@@ -1174,7 +1174,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
             </ul>
             <label className="block">
               <span className="text-xs font-medium text-[#525650]">Adresse du tableau de bord</span>
-              <input value={form.openreplayUrl} onChange={(e) => setForm({ ...form, openreplayUrl: e.target.value })} placeholder="https://replay.chouraichi-seo.com" inputMode="url" className={`${FIELD} mt-1 font-mono text-[13px]`} data-testid="settings-openreplay-url" />
+              <input value={form.openreplayUrl} onChange={(e) => setForm({ ...form, openreplayUrl: e.target.value })} placeholder="https://replay.yassinechouraichi.com" inputMode="url" className={`${FIELD} mt-1 font-mono text-[13px]`} data-testid="settings-openreplay-url" />
             </label>
             <p className="text-xs leading-relaxed text-[#72776E]">
               Le traceur du site s’active au build avec <code className="rounded bg-[#F4F5F1] px-1 font-mono">VITE_OPENREPLAY_PROJECT_KEY</code> et{' '}

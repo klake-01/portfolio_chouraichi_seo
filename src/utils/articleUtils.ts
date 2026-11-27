@@ -19,8 +19,8 @@ export function slugifyArticleTitle(input: string): string {
 export function buildCanonicalArticleUrl(slug: string, language: 'fr' | 'en'): string {
   const cleanSlug = slugifyArticleTitle(slug);
   return language === 'en'
-    ? `https://chouraichi-seo.com/en/blog/${cleanSlug}/`
-    : `https://chouraichi-seo.com/blog/${cleanSlug}/`;
+    ? `https://www.yassinechouraichi.com/en/blog/${cleanSlug}/`
+    : `https://www.yassinechouraichi.com/blog/${cleanSlug}/`;
 }
 
 export function formatArticleStatusLabel(status: string): {

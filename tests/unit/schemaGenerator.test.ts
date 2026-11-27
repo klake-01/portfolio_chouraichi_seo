@@ -8,7 +8,7 @@ describe('Schema.org Generator & Validator (Phase 5 Unit Gate)', () => {
       seoTitle: 'Guide Architecture SEO & Core Web Vitals 2026',
       slug: 'guide-architecture-seo',
       metaDescription: 'Comprendre et maîtriser le crawl budget et les Core Web Vitals.',
-      canonicalUrl: 'https://chouraichi-seo.com/blog/guide-architecture-seo/',
+      canonicalUrl: 'https://www.yassinechouraichi.com/blog/guide-architecture-seo/',
       language: 'fr',
       wordCount: 1200,
       publishedAt: '2026-03-15T10:00:00Z',
@@ -17,7 +17,7 @@ describe('Schema.org Generator & Validator (Phase 5 Unit Gate)', () => {
         slug: 'seo-technique',
         siloPath: '/seo/referencement-technique/'
       },
-      featuredImageUrl: 'https://chouraichi-seo.com/uploads/guide.webp'
+      featuredImageUrl: 'https://www.yassinechouraichi.com/uploads/guide.webp'
     });
 
     expect(bundle.isValid).toBe(true);
@@ -49,7 +49,7 @@ describe('Schema.org Generator & Validator (Phase 5 Unit Gate)', () => {
     const bundle = generateArticleJsonLd({
       title: 'Article avec FAQ',
       slug: 'article-avec-faq',
-      canonicalUrl: 'https://chouraichi-seo.com/blog/article-avec-faq/',
+      canonicalUrl: 'https://www.yassinechouraichi.com/blog/article-avec-faq/',
       language: 'fr',
       faqItems: [
         {

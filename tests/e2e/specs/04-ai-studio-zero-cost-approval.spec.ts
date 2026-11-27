@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { ArticlesCmsPage } from '../pages/ArticlesCmsPage';
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 
 // The standalone "Studio IA" page was removed: providers are configured in

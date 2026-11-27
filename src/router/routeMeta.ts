@@ -46,8 +46,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Engineering high-performance custom websites, web applications and digital platforms for international enterprises. Sub-second speed and native SEO.'
       : 'Création de site web au Maroc : site vitrine, e-commerce et sur-mesure. Performance ultra-rapide, SEO intégré et tarifs transparents. Devis sous 24h.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/'
-      : 'https://chouraichi-seo.com/web-development/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/'
+      : 'https://www.yassinechouraichi.com/web-development/';
   } else if (currentRoute === 'web-dev-custom') {
     title = isEn
       ? 'Bespoke Web Software Development | Tailored Engineering'
@@ -56,8 +56,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Bespoke web software development for scaling startups and enterprises. Clean TypeScript, decoupled APIs, zero vendor lock-in, and full code ownership.'
       : 'Ingénierie web sur mesure au Maroc : architectures performantes, zéro CMS lock-in, code propriétaire et conformité CNDP. Consultez nos experts.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/custom-development/'
-      : 'https://chouraichi-seo.com/web-development/custom-development/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/custom-development/'
+      : 'https://www.yassinechouraichi.com/web-development/custom-development/';
   } else if (currentRoute === 'web-dev-ecommerce') {
     title = isEn
       ? 'Ecommerce Website Development | Fast & High Conversion'
@@ -66,8 +66,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Custom ecommerce website development engineered for high sales conversion: instant page loads, international payment gateways, and friction-free checkout.'
       : 'Conception de boutiques e-commerce à forte conversion au Maroc : passerelle CMI, paiement carte bancaire, vitesse sub-seconde et SEO de fiches produits.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/ecommerce/'
-      : 'https://chouraichi-seo.com/web-development/ecommerce/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/ecommerce/'
+      : 'https://www.yassinechouraichi.com/web-development/ecommerce/';
   } else if (currentRoute === 'web-dev-web-applications') {
     title = isEn
       ? 'React Web Application Development | Modern SaaS Portals'
@@ -76,8 +76,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'React and Next.js web application development: responsive dashboards, SaaS client portals, real-time interfaces, and resilient TypeScript backends.'
       : 'Développement d’applications web React, Next.js et TypeScript au Maroc. Plateformes SaaS, portails clients B2B et interfaces ultra-rapides et sécurisées.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/web-applications/'
-      : 'https://chouraichi-seo.com/web-development/web-applications/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/web-applications/'
+      : 'https://www.yassinechouraichi.com/web-development/web-applications/';
   } else if (currentRoute === 'web-dev-mobile-apps') {
     title = isEn
       ? 'Mobile App Development Services | iOS & Android Apps'
@@ -86,8 +86,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Full-cycle mobile app development services for iOS and Android. Cross-platform React Native and Flutter engineering with seamless backend integrations.'
       : 'Développement d’applications mobiles iOS et Android au Maroc. Applications React Native et Flutter, design UX mobile et intégration API temps réel.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/mobile-apps/'
-      : 'https://chouraichi-seo.com/web-development/mobile-apps/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/mobile-apps/'
+      : 'https://www.yassinechouraichi.com/web-development/mobile-apps/';
   } else if (currentRoute === 'web-dev-wordpress') {
     title = isEn
       ? 'Custom WordPress Development | Headless & Lightweight'
@@ -96,8 +96,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Custom WordPress development built for high-performance publishing: custom Gutenberg blocks, zero plugin bloat, sub-second TTFB, and rock-solid security.'
       : 'Développement WordPress sur mesure au Maroc : thèmes Gutenberg personnalisés, zéro constructeur lourd, sécurité blindée et PageSpeed 95+ garanti.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/wordpress/'
-      : 'https://chouraichi-seo.com/web-development/wordpress/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/wordpress/'
+      : 'https://www.yassinechouraichi.com/web-development/wordpress/';
   } else if (currentRoute === 'web-dev-ux-ui-design') {
     title = isEn
       ? 'UX UI Design Services | High-Conversion Product Design'
@@ -106,8 +106,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'User-centric UX UI design services: deep user journey research, Figma interactive design systems, responsive wireframes, and measurable conversion lift.'
       : 'Design UX/UI stratégique au Maroc : wireframes interactifs, prototypes Figma, design systems scalables et optimisation du taux de conversion (CRO).';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/ux-ui-design/'
-      : 'https://chouraichi-seo.com/web-development/ux-ui-design/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/ux-ui-design/'
+      : 'https://www.yassinechouraichi.com/web-development/ux-ui-design/';
   } else if (currentRoute === 'web-dev-maintenance-performance') {
     title = isEn
       ? 'Website Maintenance & Optimization | 24/7 SLA Support'
@@ -116,8 +116,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Proactive website maintenance and optimization: 24/7 uptime monitoring, security patching, Core Web Vitals speed tuning, and SLA-backed support.'
       : 'Contrats de maintenance web au Maroc : infogérance, mises à jour critiques, monitoring 24/7, optimisation Core Web Vitals et conformité CNDP continue.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/maintenance-performance/'
-      : 'https://chouraichi-seo.com/web-development/maintenance-performance/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/maintenance-performance/'
+      : 'https://www.yassinechouraichi.com/web-development/maintenance-performance/';
   } else if (currentRoute === 'web-dev-website-redesign') {
     title = isEn
       ? 'SEO Website Redesign Services | Zero Ranking Loss Plan'
@@ -126,8 +126,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Strategic SEO website redesign services: modern full-stack UI overhaul, 301 redirect architecture, and seamless migration with zero organic traffic loss.'
       : 'Refonte de site internet au Maroc avec maintien strict du SEO : plan de redirection 301, modernisation graphique, vitesse accrue et zéro perte de trafic.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/website-redesign/'
-      : 'https://chouraichi-seo.com/web-development/website-redesign/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/website-redesign/'
+      : 'https://www.yassinechouraichi.com/web-development/website-redesign/';
   } else if (currentRoute === 'web-dev-pricing') {
     title = isEn
       ? 'Web Development Cost Estimate | Transparent Rates 2026'
@@ -136,8 +136,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Web development cost estimate & transparent pricing guide: showcase websites, custom web apps, and ecommerce. Transparent written quotes in 24 hours.'
       : 'Guide transparent des tarifs de création de site web au Maroc en 2026 : site vitrine, e-commerce, application sur-mesure. Devis clair sous 24h.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/pricing/'
-      : 'https://chouraichi-seo.com/web-development/pricing/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/pricing/'
+      : 'https://www.yassinechouraichi.com/web-development/pricing/';
   } else if (currentRoute === 'seo') {
     title = isEn
       ? 'International SEO Consulting & Strategy | Y.CHOURAICHI'
@@ -146,8 +146,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Scale your organic search visibility with senior SEO consulting by Yassine Chouraichi. Technical audits, commercial intent clustering, Core Web Vitals, and compound ROI.'
       : 'Développez votre acquisition organique avec un accompagnement SEO stratégique sur mesure par Yassine Chouraichi. Audits techniques, cocons sémantiques et rentabilité pérenne.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/'
-      : 'https://chouraichi-seo.com/seo/';
+      ? 'https://www.yassinechouraichi.com/en/seo/'
+      : 'https://www.yassinechouraichi.com/seo/';
   } else if (currentRoute === 'local-seo') {
     title = isEn
       ? 'Local SEO Services | Google Map Pack & Maps · Y.CHOURAICHI'
@@ -156,8 +156,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Drive high-intent local customers to your business. Comprehensive Google Business Profile optimization, citation audits, and prominent map pack rankings.'
       : 'Optimisez votre visibilité locale au Maroc sur Google Maps et dans les recherches de proximité. Attirez des clients dans votre zone de chalandise.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/local-seo/'
-      : 'https://chouraichi-seo.com/seo/referencement-local/';
+      ? 'https://www.yassinechouraichi.com/en/seo/local-seo/'
+      : 'https://www.yassinechouraichi.com/seo/referencement-local/';
   } else if (currentRoute === 'technical-seo') {
     title = isEn
       ? 'Technical SEO Consultant | Crawl & Speed · Y.CHOURAICHI'
@@ -166,8 +166,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Resolve complex technical bottlenecks preventing indexation. Advanced crawl budget audits, JavaScript rendering optimization, and Core Web Vitals fixes.'
       : 'Éliminez les blocages techniques qui freinent Googlebot. Optimisation du crawl budget, de l’indexabilité, des Core Web Vitals et du rendu JavaScript.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/technical-seo/'
-      : 'https://chouraichi-seo.com/seo/referencement-technique/';
+      ? 'https://www.yassinechouraichi.com/en/seo/technical-seo/'
+      : 'https://www.yassinechouraichi.com/seo/referencement-technique/';
   } else if (currentRoute === 'seo-audit') {
     title = isEn
       ? 'Comprehensive SEO Audit | In-Depth Diagnostic · Y.CHOURAICHI'
@@ -176,8 +176,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Uncover hidden ranking barriers and revenue opportunities with an exhaustive SEO audit. Technical, semantic, and competitor analysis with a clear roadmap.'
       : 'Audit SEO approfondi de votre site web par Yassine Chouraichi. Diagnostic technique, sémantique et concurrentiel avec feuille de route opérationnelle.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/seo-audit/'
-      : 'https://chouraichi-seo.com/seo/audit-seo/';
+      ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/'
+      : 'https://www.yassinechouraichi.com/seo/audit-seo/';
   } else if (currentRoute === 'ecommerce-seo') {
     title = isEn
       ? 'Ecommerce SEO Services | Scale Online Revenue · Y.CHOURAICHI'
@@ -186,8 +186,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Turn search queries into steady online orders. Strategic category architecture, clean faceted navigation handling, and high-impact product page SEO.'
       : 'Générez plus de ventes en ligne grâce au SEO e-commerce : gestion du crawl des facettes, balisage Schema et positionnement des fiches produits.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/ecommerce-seo/'
-      : 'https://chouraichi-seo.com/seo/seo-ecommerce/';
+      ? 'https://www.yassinechouraichi.com/en/seo/ecommerce-seo/'
+      : 'https://www.yassinechouraichi.com/seo/seo-ecommerce/';
   } else if (currentRoute === 'international-seo') {
     title = isEn
       ? 'Multilingual SEO Strategy | Global Growth · Y.CHOURAICHI'
@@ -196,8 +196,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Expand seamlessly into foreign markets. Flawless reciprocal hreflang architecture, localized search intent alignment, and international domain strategy.'
       : 'Développez votre audience sur les marchés étrangers. Déploiement rigoureux des balises hreflang, architecture multi-pays et ciblage sémantique localisé.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/international-seo/'
-      : 'https://chouraichi-seo.com/seo/seo-international/';
+      ? 'https://www.yassinechouraichi.com/en/seo/international-seo/'
+      : 'https://www.yassinechouraichi.com/seo/seo-international/';
   } else if (currentRoute === 'keyword-research-content') {
     title = isEn
       ? 'Search Intent Keyword Research | Topic Maps · Y.CHOURAICHI'
@@ -206,8 +206,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Target the exact search queries that drive commercial conversions. Exhaustive keyword mapping, buyer intent clustering, and topical authority silos.'
       : 'Ciblez les requêtes à fort potentiel de conversion. Cartographie sémantique complète, analyse de l’intention d’achat et cocons sémantiques interconnectés.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/keyword-research-content/'
-      : 'https://chouraichi-seo.com/seo/recherche-mots-cles-contenu/';
+      ? 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/'
+      : 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/';
   } else if (currentRoute === 'geo-ai-search') {
     title = isEn
       ? 'Generative Engine Optimization | AI Search · Y.CHOURAICHI'
@@ -216,8 +216,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Position your brand prominently within AI search engines. Authoritative entity management, direct answer formatting for ChatGPT, Perplexity, and Gemini.'
       : 'Positionnez votre marque dans les réponses des moteurs d intelligence artificielle : ChatGPT, Perplexity et Google AI Overviews. Visibilité d avenir.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/geo-ai-search/'
-      : 'https://chouraichi-seo.com/seo/geo-recherche-ia/';
+      ? 'https://www.yassinechouraichi.com/en/seo/geo-ai-search/'
+      : 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/';
   } else if (currentRoute === 'seo-maroc') {
     title = isEn
       ? 'SEO Services in Morocco | Organic Growth · Y.CHOURAICHI'
@@ -226,8 +226,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Dedicated SEO and organic growth services for Moroccan businesses and international companies targeting Morocco. Sustainable Google rankings and qualified traffic.'
       : 'Référencement naturel dédié aux entreprises et PME au Maroc. Développez une présence pérenne sur Google face aux concurrents de votre secteur d activité.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/seo-morocco/'
-      : 'https://chouraichi-seo.com/seo/seo-maroc/';
+      ? 'https://www.yassinechouraichi.com/en/seo/seo-morocco/'
+      : 'https://www.yassinechouraichi.com/seo/seo-maroc/';
   } else if (currentRoute === 'consulting-pricing') {
     title = isEn
       ? 'SEO Consulting Pricing & Monthly Retainers | Yassine Chouraichi'
@@ -236,8 +236,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Discover transparent SEO consulting fees and monthly retainers in Morocco. Predictable investment with documented ROI for SMEs and international brands.'
       : 'Tarifs SEO transparents au Maroc dès 3 500 DH par mois. Accompagnement technique sur-mesure, audits avancés et modèle de retour sur investissement validé.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/seo/consulting-pricing/'
-      : 'https://chouraichi-seo.com/seo/tarifs-consultant-seo/';
+      ? 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/'
+      : 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/';
   } else if (currentRoute === 'pricing') {
     title = isEn
       ? 'SEO & Web Development Pricing : Packages & Retainers'
@@ -246,8 +246,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Transparent pricing starting from 1,500 DH (~$150 / 140 €). Explore tailored monthly retainers, technical audits, and instant project cost estimation.'
       : 'Tarification transparente des prestations SEO dès 1 500 DH. Forfaits mensuels, audits techniques et simulateur d’investissement en direct.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/pricing/'
-      : 'https://chouraichi-seo.com/pricing/';
+      ? 'https://www.yassinechouraichi.com/en/pricing/'
+      : 'https://www.yassinechouraichi.com/pricing/';
   } else if (currentRoute === 'book-a-call') {
     title = isEn
       ? 'Book a Free 30-Min Strategy Call | Yassine Chouraichi'
@@ -256,8 +256,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Schedule a free 30-minute one-on-one consultation with senior consultant Yassine CHOURAICHI to inspect your search performance and growth priorities.'
       : 'Planifiez un entretien individuel offert de 30 minutes avec Yassine CHOURAICHI pour diagnostiquer vos freins de visibilité et définir votre plan d’action.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/book-a-call/'
-      : 'https://chouraichi-seo.com/book-a-call/';
+      ? 'https://www.yassinechouraichi.com/en/book-a-call/'
+      : 'https://www.yassinechouraichi.com/book-a-call/';
     noindex = true;
   } else if (currentRoute === 'blog') {
     title = isEn
@@ -267,8 +267,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'In-depth engineering blueprints, Core Web Vitals case studies, and advanced SEO experiments by Yassine Chouraichi.'
       : 'Analyses approfondies, guides d’ingénierie SEO, benchmarks et méthodologies d’acquisition Google par Yassine Chouraichi.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/blog/'
-      : 'https://chouraichi-seo.com/blog/';
+      ? 'https://www.yassinechouraichi.com/en/blog/'
+      : 'https://www.yassinechouraichi.com/blog/';
   } else if (currentRoute === 'blog-article') {
     title = isEn
       ? 'SEO Article & Technical Guide | Yassine Chouraichi'
@@ -277,8 +277,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Strategic SEO engineering and organic growth article by Yassine Chouraichi.'
       : 'Analyse stratégique et guide d’optimisation SEO technique par Yassine Chouraichi.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/blog/'
-      : 'https://chouraichi-seo.com/blog/';
+      ? 'https://www.yassinechouraichi.com/en/blog/'
+      : 'https://www.yassinechouraichi.com/blog/';
   } else if (currentRoute === 'privacy-policy') {
     title = isEn
       ? 'Privacy Policy | Data Protection & GDPR | Yassine Chouraichi'
@@ -287,8 +287,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Transparent privacy policy detailing data processing, retention, international security, and user rights under GDPR and Moroccan Law 09-08.'
       : 'Politique de confidentialité officielle encadrant la collecte, le traitement et vos droits d’accès selon la Loi 09-08 marocaine (CNDP) et le RGPD européen.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/privacy-policy/'
-      : 'https://chouraichi-seo.com/privacy-policy/';
+      ? 'https://www.yassinechouraichi.com/en/privacy-policy/'
+      : 'https://www.yassinechouraichi.com/privacy-policy/';
   } else if (currentRoute === 'cookie-policy') {
     title = isEn
       ? 'Cookie Policy : Tracker Inventory & Data Privacy Guide'
@@ -297,8 +297,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Comprehensive cookie inventory, session storage disclosure, Google Consent Mode v2, technical tracking mechanisms and direct preference management.'
       : 'Inventaire transparent des cookies et traceurs, conformité directive ePrivacy et centre de gestion des préférences utilisateurs.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/cookie-policy/'
-      : 'https://chouraichi-seo.com/cookie-policy/';
+      ? 'https://www.yassinechouraichi.com/en/cookie-policy/'
+      : 'https://www.yassinechouraichi.com/cookie-policy/';
   } else if (currentRoute === 'terms') {
     title = isEn
       ? 'Terms and Conditions | Legal Agreements · Y.CHOURAICHI'
@@ -307,8 +307,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Terms governing SEO consulting engagements, web development deliverables, obligation of means, intellectual property, and billing.'
       : 'Conditions contractuelles régissant les prestations de conseil SEO, les livrables d’ingénierie web, l’obligation de moyens et la propriété intellectuelle.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/terms-and-conditions/'
-      : 'https://chouraichi-seo.com/terms-and-conditions/';
+      ? 'https://www.yassinechouraichi.com/en/terms-and-conditions/'
+      : 'https://www.yassinechouraichi.com/terms-and-conditions/';
   } else if (currentRoute === 'legal-notice') {
     title = isEn
       ? 'Legal Notice & Imprint : Statutory Disclosure Guide'
@@ -317,8 +317,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Statutory disclosure regarding site ownership, professional registration, cloud hosting infrastructure, and publishing director.'
       : 'Informations réglementaires obligatoires relatives à l’éditeur du site, son immatriculation, l’hébergeur et la direction de la publication.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/legal-notice/'
-      : 'https://chouraichi-seo.com/legal-notice/';
+      ? 'https://www.yassinechouraichi.com/en/legal-notice/'
+      : 'https://www.yassinechouraichi.com/legal-notice/';
   } else if (currentRoute === 'accessibility') {
     title = isEn
       ? 'Accessibility Statement : WCAG 2.2 AA · Y.CHOURAICHI'
@@ -327,8 +327,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Formal accessibility commitment, keyboard navigability specifications, screen reader compliance, high-contrast support, and direct contact details.'
       : 'Engagement formel en matière d’accessibilité numérique, navigabilité clavier, compatibilité lecteurs d’écran et conformité WCAG 2.2 niveau AA.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/accessibility/'
-      : 'https://chouraichi-seo.com/accessibility/';
+      ? 'https://www.yassinechouraichi.com/en/accessibility/'
+      : 'https://www.yassinechouraichi.com/accessibility/';
   } else if (currentRoute === 'privacy-requests') {
     title = isEn
       ? 'Privacy Requests | Exercise Your Rights | Yassine Chouraichi'
@@ -337,8 +337,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Direct portal to submit data access, rectification, objection, or erasure requests under applicable international privacy laws.'
       : 'Formulaire officiel et sécurisé pour exercer vos droits d’accès, de rectification, de suppression ou d’opposition sur vos données personnelles.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/privacy-requests/'
-      : 'https://chouraichi-seo.com/privacy-requests/';
+      ? 'https://www.yassinechouraichi.com/en/privacy-requests/'
+      : 'https://www.yassinechouraichi.com/privacy-requests/';
     noindex = true;
   } else if (currentRoute === 'disclaimer') {
     title = isEn
@@ -348,12 +348,12 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Professional disclosure clarifying search engine ranking limits, generative AI variations, and the historical nature of case studies.'
       : 'Mise en garde professionnelle précisant l’obligation de moyens en SEO, la variabilité des moteurs IA et la portée des études de cas publiées.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/disclaimer/'
-      : 'https://chouraichi-seo.com/disclaimer/';
+      ? 'https://www.yassinechouraichi.com/en/disclaimer/'
+      : 'https://www.yassinechouraichi.com/disclaimer/';
   } else if (currentRoute === 'admin-dashboard') {
     title = 'Système d’Administration Sécurisé | Yassine Chouraichi';
     description = 'Espace de gestion interne et suivi des prospects.';
-    canonical = 'https://chouraichi-seo.com/my-admin-portfolio-dashboard';
+    canonical = 'https://www.yassinechouraichi.com/my-admin-portfolio-dashboard';
     noindex = true;
   } else if (currentRoute === '404') {
     title = isEn
@@ -362,7 +362,7 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
     description = isEn
       ? 'The requested page could not be found on this domain.'
       : 'La page demandée est introuvable sur ce domaine.';
-    canonical = 'https://chouraichi-seo.com/';
+    canonical = 'https://www.yassinechouraichi.com/';
   } else {
     // Homepage
     title = isEn
@@ -372,8 +372,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       ? 'Work with Yassine Chouraichi to improve search visibility, attract qualified organic traffic and build a stronger online presence.'
       : 'Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité.';
     canonical = isEn
-      ? 'https://chouraichi-seo.com/en/'
-      : 'https://chouraichi-seo.com/';
+      ? 'https://www.yassinechouraichi.com/en/'
+      : 'https://www.yassinechouraichi.com/';
   }
 
   document.title = title;

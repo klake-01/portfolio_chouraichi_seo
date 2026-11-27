@@ -154,7 +154,7 @@ erDiagram
 10. **`site_pages` (`SitePage`) — Dedicated Website URL Inventory**:
     - `id` (UUID PK)
     - `urlPath` (VarChar 255 `@unique` — normalized relative path with trailing slash, e.g. `'/seo/audit-seo/'` or `'/blog/guide-audit-seo-maroc/'`)
-    - `canonicalUrl` (VarChar 255 `@unique` — e.g. `'https://chouraichi-seo.com/seo/audit-seo/'`)
+    - `canonicalUrl` (VarChar 255 `@unique` — e.g. `'https://www.yassinechouraichi.com/seo/audit-seo/'`)
     - `language` (VarChar 5 — `'fr'` | `'en'`)
     - `pageType` (VarChar 40 — `'MOTHER_HUB'`, `'CHILD_SILO'`, `'BLOG_ARTICLE'`, `'CONVERSION'`, `'LEGAL'`)
     - `title` (VarChar 255), `h1` (VarChar 255?), `headingsJson` (Json?), `contentSummary` (Text?)

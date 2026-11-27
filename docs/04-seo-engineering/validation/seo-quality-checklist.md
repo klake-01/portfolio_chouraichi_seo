@@ -10,7 +10,7 @@ This checklist is executed to certify the technical and strategic SEO quality of
 | **All Indexable URLs Defined** | Every public URL has a clear search intent and target cluster. | **[x] PASS** | Cataloged in `inventory/inventory.json`. |
 | **Prerender HTML Completeness** | Generated HTML in `dist/` contains hardcoded titles, meta, and JSON-LD. | **[x] PASS** | Verified across all canonical pages via `scripts/check_html_seo.py`. |
 | **Single H1 Tag** | Exactly one `<h1>` per page matching the primary search theme. | **[x] PASS** | Verified in `scripts/seoPlugin.ts` and React views. |
-| **Absolute Self-Canonicals** | All canonical tags declare full HTTPS URLs without relative paths. | **[x] PASS** | `https://chouraichi-seo.com/...` verified on all pages. |
+| **Absolute Self-Canonicals** | All canonical tags declare full HTTPS URLs without relative paths. | **[x] PASS** | `https://www.yassinechouraichi.com/...` verified on all pages. |
 | **Bidirectional Hreflang Tags** | Every multilingual URL has reciprocal `fr`, `en`, and `x-default` links. | **[x] PASS** | Verified in `index.html` and `scripts/seoPlugin.ts`. |
 | **Utility Page Index Control** | Booking, privacy requests, and 404 pages flagged `noindex, nofollow`. | **[x] PASS** | Verified on `P025`, `P026`, `P039`, `P040`, `404.html`. |
 | **Schema.org Graph Integrity** | Structured data graphs include `Person`, `WebSite`, `Service`, `FAQPage`. | **[x] PASS** | Validated JSON-LD schemas embedded in `<head>`. |

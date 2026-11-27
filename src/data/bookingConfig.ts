@@ -304,7 +304,7 @@ export function generateIcsContent(data: {
     'CALSCALE:GREGORIAN',
     'METHOD:REQUEST',
     'BEGIN:VEVENT',
-    `UID:${Date.now()}@chouraichi-seo.com`,
+    `UID:${Date.now()}@yassinechouraichi.com`,
     `DTSTAMP:${startIso}Z`,
     `DTSTART:${startIso}`,
     `DTEND:${endIso}`,

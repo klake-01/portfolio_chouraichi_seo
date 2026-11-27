@@ -2,8 +2,8 @@
 
 **Source Intelligence:** [SERP-création-de-site-web-Maroc-ma-20261115-1650.xlsx](../competitor-research/SERP-création-de-site-web-Maroc-ma-20261115-1650.xlsx)  
 **Primary Keyword:** `création de site web Maroc` (Intent: Commercial, Vol: 5,400/mo cluster)  
-**Target URL (French):** `https://chouraichi-seo.com/web-development/`  
-**Target URL (English):** `https://chouraichi-seo.com/en/web-development/`  
+**Target URL (French):** `https://www.yassinechouraichi.com/web-development/`  
+**Target URL (English):** `https://www.yassinechouraichi.com/en/web-development/`  
 **Target Word Count:** ~2,500 words  
 **Page Pattern:** 8-Part Mother Page Section Formula ([docs/05-design-system/page-patterns/mother-page-blueprint.md](../../../../05-design-system/page-patterns/mother-page-blueprint.md))
 
@@ -16,7 +16,7 @@
 | **Title Tag** | `Création Site Web Maroc : Agence Digital & Tarifs 2026` | **54 chars** (Rule: 50–60 chars) | PASS |
 | **Meta Description** | `Création de site web au Maroc : site vitrine, e-commerce et sur-mesure. Performance ultra-rapide, SEO intégré et tarifs transparents. Devis sous 24h.` | **151 chars** (Rule: 120–155 chars) | PASS |
 | **Single H1 Tag** | `Création de Site Web au Maroc : Sites Performants, SEO & Sur-Mesure` | Explicit primary keyword containment | PASS |
-| **Canonical URL** | `https://chouraichi-seo.com/web-development/` | Absolute HTTPS self-referential | PASS |
+| **Canonical URL** | `https://www.yassinechouraichi.com/web-development/` | Absolute HTTPS self-referential | PASS |
 | **Hreflang Pairs** | `fr`: `.../web-development/`, `en`: `.../en/web-development/`, `x-default`: `.../web-development/` | Reciprocal | PASS |
 
 ---

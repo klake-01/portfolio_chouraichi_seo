@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { CrmTablesPage } from '../pages/CrmTablesPage';
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 
 test.describe('Phase 0.5 Quality Gate: CRM Soft-Delete, Restoration, Bulk Purge & Regression', () => {

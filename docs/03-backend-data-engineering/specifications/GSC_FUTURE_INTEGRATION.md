@@ -21,15 +21,15 @@ In accordance with Requirement #9 of the Final Architecture Corrections:
 flowchart LR
     subgraph CoreCMS["Core Editorial, Inventory & Keyword Domain"]
         Article["Article Record (articles)\nid: UUID | translationGroupId: UUID\nlanguage: 'fr' | 'en'"]
-        SitePage["Website Inventory (site_pages)\nid: UUID | articleId: UUID?\ncanonicalUrl: https://chouraichi-seo.com/blog/audit-seo-maroc/"]
+        SitePage["Website Inventory (site_pages)\nid: UUID | articleId: UUID?\ncanonicalUrl: https://www.yassinechouraichi.com/blog/audit-seo-maroc/"]
         Keyword["Planned Keyword (keywords)\nnormalizedKeyword: audit seo maroc\ncountry: 'MA' (Non-Nullable)"]
         Article -->|1:1 Sync on Publish| SitePage
         Article -->|article_keywords| Keyword
     end
 
     subgraph GSCDomain["Isolated Dormant GSC Domain"]
-        GSCProp["GscProperty (gsc_properties)\nsc-domain:chouraichi-seo.com"]
-        GSCPerf["GscPerformance (gsc_performance)\nsitePageId: UUID? -> site_pages.id\ncanonicalUrl: https://chouraichi-seo.com/blog/audit-seo-maroc/\nqueryText: 'prix audit technique site web casablanca'\nimpressions: 1,420 | clicks: 84 | ctr: 5.91% | pos: 3.4"]
+        GSCProp["GscProperty (gsc_properties)\nsc-domain:www.yassinechouraichi.com"]
+        GSCPerf["GscPerformance (gsc_performance)\nsitePageId: UUID? -> site_pages.id\ncanonicalUrl: https://www.yassinechouraichi.com/blog/audit-seo-maroc/\nqueryText: 'prix audit technique site web casablanca'\nimpressions: 1,420 | clicks: 84 | ctr: 5.91% | pos: 3.4"]
         GSCProp --> GSCPerf
     end
 

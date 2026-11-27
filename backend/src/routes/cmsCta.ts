@@ -21,7 +21,7 @@ const routeAliases = ROUTE_ALIASES as Record<string, string>;
  * - Redirects are served site-wide: nginx asks `/__redirect/<path>` before falling back to the SPA.
  */
 
-const SITE = 'https://chouraichi-seo.com';
+const SITE = 'https://www.yassinechouraichi.com';
 const FRONTEND = process.env.FRONTEND_INTERNAL_ORIGIN || 'http://frontend';
 const CTA_FIELDS = ['ctaType', 'title', 'description', 'buttonText', 'destinationUrl', 'visualStyle'] as const;
 
@@ -388,7 +388,7 @@ export async function cmsCtaRoutes(server: FastifyInstance) {
   async function createRedirect(rawSource: string, rawTarget: string) {
     const source = normalizeRedirectPath(rawSource);
     const target = normalizeRedirectPath(rawTarget);
-    if (/^https?:\/\//i.test(rawTarget.trim()) && !/^https?:\/\/(www\.)?chouraichi-seo\.com/i.test(rawTarget.trim())) {
+    if (/^https?:\/\//i.test(rawTarget.trim()) && !/^https?:\/\/(www\.)?yassinechouraichi\.com/i.test(rawTarget.trim())) {
       return { ok: false as const, message: 'Destination externe non prise en charge : une 301 doit rester sur le site.' };
     }
     if (source === '/' || /^\/(api|my-admin|__redirect|assets)\b/.test(source)) {
@@ -589,7 +589,7 @@ export async function cmsCtaRoutes(server: FastifyInstance) {
       })
     );
     const checks = [
-      { id: 'robots', label: 'robots.txt déclare le sitemap principal', ok: /Sitemap:\s*https:\/\/chouraichi-seo\.com\/sitemap\.xml/i.test(robots.text) },
+      { id: 'robots', label: 'robots.txt déclare le sitemap principal', ok: /Sitemap:\s*https:\/\/www\.yassinechouraichi\.com\/sitemap\.xml/i.test(robots.text) },
       { id: 'index', label: 'sitemap.xml est un index servi par le site', ok: index.status === 200 && index.text.includes('<sitemapindex') },
       { id: 'pages', label: 'sitemap-pages.xml (pages du site) accessible', ok: pagesMap.status === 200 && count(pagesMap.text) > 0, detail: `${count(pagesMap.text)} URL` },
       { id: 'articles', label: 'sitemap-articles.xml liste tous les articles indexables', ok: articlesMap.status === 200 && included.every((r) => articlesMap.text.includes(`<loc>${r.url}</loc>`)), detail: `${count(articlesMap.text)} URL` },

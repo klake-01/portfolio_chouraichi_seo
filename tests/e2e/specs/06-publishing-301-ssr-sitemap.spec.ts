@@ -12,7 +12,7 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
     if (createdArticleId) {
       try {
         const loginRes = await request.post('http://localhost:4000/api/v1/auth/login', {
-          data: { email: 'admin@chouraichi-seo.com', password: 'AdminSecure2026!' }
+          data: { email: 'admin@yassinechouraichi.com', password: 'AdminSecure2026!' }
         });
         const cookies = loginRes.headers()['set-cookie'] || '';
         const tokenMatch = cookies.match(/session_token=[^;]+/);
@@ -36,7 +36,7 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
   }) => {
     // 1. Create and Publish article via API
     const loginRes = await request.post('http://localhost:4000/api/v1/auth/login', {
-      data: { email: 'admin@chouraichi-seo.com', password: 'AdminSecure2026!' }
+      data: { email: 'admin@yassinechouraichi.com', password: 'AdminSecure2026!' }
     });
     expect(loginRes.status()).toBe(200);
     const cookies = loginRes.headers()['set-cookie'] || '';
@@ -64,7 +64,7 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
 
     // 2. Admin Login & Navigate to Templates & Redirections View
     const cmsPage = new ArticlesCmsPage(page);
-    await cmsPage.gotoAdminAndLogin('admin@chouraichi-seo.com', 'AdminSecure2026!');
+    await cmsPage.gotoAdminAndLogin('admin@yassinechouraichi.com', 'AdminSecure2026!');
 
     await page.click('[data-testid="nav-cms-templates"]');
     await expect(page.locator('[data-testid="cta-section"]')).toBeVisible({ timeout: 8000 });
@@ -81,7 +81,7 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
 
     // 3. Switch to Sitemap XML tab & Verify dynamic sitemap link
     await page.click('[data-testid="templates-tab-sitemap"]');
-    await expect(page.locator('[data-testid="sitemap-index-url"]')).toHaveText('https://chouraichi-seo.com/sitemap.xml', { timeout: 20000 });
+    await expect(page.locator('[data-testid="sitemap-index-url"]')).toHaveText('https://www.yassinechouraichi.com/sitemap.xml', { timeout: 20000 });
     // Main sitemap is an index that references the articles sitemap
     const indexRes = await request.get('http://localhost:3000/sitemap.xml');
     expect(await indexRes.text()).toContain('/sitemap-articles.xml');

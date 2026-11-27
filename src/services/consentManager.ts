@@ -24,12 +24,15 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     // Standard Global Privacy Control property
     globalPrivacyControl?: boolean;
+    __ycConsentDefaults?: boolean;
   }
 }
 
 // Initial Google Consent Mode v2 default setup
 export function initGoogleConsentModeDefaults(): void {
   if (typeof window === 'undefined') return;
+  // index.html already set the defaults (and re-applied the stored choice) before GTM loaded.
+  if (window.__ycConsentDefaults) return;
 
   window.dataLayer = window.dataLayer || [];
   if (!window.gtag) {

@@ -5,7 +5,7 @@
 ## 1. Automated HTML SEO Audit Script
 Static pre-rendered files in `dist/` must be audited automatically post-build:
 ```bash
-python scripts/check_html_seo.py dist/ --base https://chouraichi-seo.com
+python scripts/check_html_seo.py dist/ --base https://www.yassinechouraichi.com
 ```
 
 ### Quality Thresholds & Pass Criteria:
@@ -29,13 +29,13 @@ test('should verify SEO metadata on Technical SEO page (FR)', async ({ page }) =
 
   // 2. Canonical Tag
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-  expect(canonical).toBe('https://chouraichi-seo.com/seo/referencement-technique');
+  expect(canonical).toBe('https://www.yassinechouraichi.com/seo/referencement-technique');
 
   // 3. Hreflang Tags
   const hreflangFr = await page.locator('link[hreflang="fr"]').getAttribute('href');
   const hreflangEn = await page.locator('link[hreflang="en"]').getAttribute('href');
-  expect(hreflangFr).toBe('https://chouraichi-seo.com/seo/referencement-technique');
-  expect(hreflangEn).toBe('https://chouraichi-seo.com/en/seo/technical-seo');
+  expect(hreflangFr).toBe('https://www.yassinechouraichi.com/seo/referencement-technique');
+  expect(hreflangEn).toBe('https://www.yassinechouraichi.com/en/seo/technical-seo');
 
   // 4. Schema.org JSON-LD Presence
   const jsonLdContent = await page.locator('script[type="application/ld+json"]').textContent();

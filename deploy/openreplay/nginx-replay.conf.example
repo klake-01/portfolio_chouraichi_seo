@@ -2,10 +2,10 @@
 # Assumes OpenReplay's own proxy was moved to 127.0.0.1:880 and a certificate exists for the subdomain.
 server {
     listen 443 ssl http2;
-    server_name replay.chouraichi-seo.com;
+    server_name replay.yassinechouraichi.com;
 
-    ssl_certificate     /etc/letsencrypt/live/replay.chouraichi-seo.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/replay.chouraichi-seo.com/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/replay.yassinechouraichi.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/replay.yassinechouraichi.com/privkey.pem;
 
     client_max_body_size 50m;   # recording batches and assets
 
@@ -25,6 +25,6 @@ server {
 
 server {
     listen 80;
-    server_name replay.chouraichi-seo.com;
+    server_name replay.yassinechouraichi.com;
     return 301 https://$host$request_uri;
 }

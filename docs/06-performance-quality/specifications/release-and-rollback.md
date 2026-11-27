@@ -42,7 +42,7 @@ Every production release follows a deterministic 5-stage progression:
 - Deploy container behind reverse proxy (Nginx / Cloudflare CDN).
 
 ### Stage 5: Post-Deployment Smoke Check
-- Send HTTP GET request to `https://chouraichi-seo.com/` and check response code is `200 OK`.
+- Send HTTP GET request to `https://www.yassinechouraichi.com/` and check response code is `200 OK`.
 - Validate SSL certificate validity and security headers (`HSTS`, `CSP`).
 
 ---

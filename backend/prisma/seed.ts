@@ -4,8 +4,9 @@ import argon2 from 'argon2';
 const prisma = new PrismaClient();
 
 async function main() {
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
-  const defaultPassword = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
+  const adminEmail = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
+  const defaultPassword = process.env.ADMIN_PASSWORD;
+  if (!defaultPassword) throw new Error('ADMIN_PASSWORD is required to seed the admin account');
 
   const existingAdmin = await prisma.adminUser.findUnique({
     where: { email: adminEmail }

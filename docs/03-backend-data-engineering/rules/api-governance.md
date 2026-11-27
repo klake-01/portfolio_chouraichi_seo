@@ -31,5 +31,5 @@ To prevent scraping, spam submissions, and Denial of Service (DoS):
    - Limit: 5 failed attempts per IP / username before temporary lockout.
 
 ## 4. Security Headers & CORS Policy
-- **CORS:** Restrict `Access-Control-Allow-Origin` strictly to the production frontend domain (`https://chouraichi-seo.com`) and local development origins (`http://localhost:3000`, `http://127.0.0.1:3000`). Wildcard `*` origins are forbidden on authenticated endpoints.
+- **CORS:** Restrict `Access-Control-Allow-Origin` strictly to the production frontend domain (`https://www.yassinechouraichi.com`) and local development origins (`http://localhost:3000`, `http://127.0.0.1:3000`). Wildcard `*` origins are forbidden on authenticated endpoints.
 - **CSRF Protection:** Authenticated administrative requests using browser cookies must validate SameSite `Lax` or `Strict` and require an anti-CSRF token header (`x-csrf-token`).

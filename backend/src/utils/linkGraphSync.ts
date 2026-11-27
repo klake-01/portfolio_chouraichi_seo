@@ -12,7 +12,7 @@
 import type { PrismaClient } from '@prisma/client';
 import { buildArticleCanonicalUrl, buildArticleUrlPath } from './articleUtils.js';
 
-const SITE_HOST = /^https?:\/\/(www\.)?chouraichi-seo\.com/i;
+const SITE_HOST = /^https?:\/\/(www\.)?yassinechouraichi\.com/i;
 
 const GENERIC_ANCHORS = new Set([
   'cliquez ici', 'en savoir plus', 'lire la suite', 'ici', 'lien', 'page', 'cet article', 'voir plus',
@@ -75,7 +75,7 @@ const stripTags = (html: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-/** "/seo/audit-seo" , "https://chouraichi-seo.com/seo/audit-seo/?x#y" -> "/seo/audit-seo/" */
+/** "/seo/audit-seo" , "https://www.yassinechouraichi.com/seo/audit-seo/?x#y" -> "/seo/audit-seo/" */
 export function normalizeSitePath(href: string): string | null {
   const raw = (href || '').trim();
   if (!raw || raw.startsWith('#') || /^(mailto|tel|javascript):/i.test(raw)) return null;

@@ -57,7 +57,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               1. Scope and Acceptance of Terms
             </h2>
             <p>
-              These Terms and Conditions govern access to and use of <strong className="text-slate-900">https://chouraichi-seo.com/</strong> and define the commercial relationship between Yassine CHOURAICHI ([LEGAL_ENTITY_NAME]) and any business client contracting consulting services, technical audits, or web development engagements.
+              These Terms and Conditions govern access to and use of <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> and define the commercial relationship between Yassine CHOURAICHI ([LEGAL_ENTITY_NAME]) and any business client contracting consulting services, technical audits, or web development engagements.
             </p>
             <p>
               Initiating a formal inquiry, requesting an audit, or approving a written quotation implies unreserved acceptance of these terms, superseding any contrary purchaser conditions unless expressly agreed in writing.
@@ -170,7 +170,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               1. Champ d’application et opposabilité
             </h2>
             <p>
-              Les présentes Conditions Générales régissent l’utilisation du site <strong className="text-slate-900">https://chouraichi-seo.com/</strong> ainsi que l’ensemble des prestations de conseil en référencement naturel, d’audits techniques et d’ingénierie web conclues entre Yassine CHOURAICHI ([NOM_DE_L_ENTREPRISE]) et ses clients professionnels.
+              Les présentes Conditions Générales régissent l’utilisation du site <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> ainsi que l’ensemble des prestations de conseil en référencement naturel, d’audits techniques et d’ingénierie web conclues entre Yassine CHOURAICHI ([NOM_DE_L_ENTREPRISE]) et ses clients professionnels.
             </p>
             <p>
               Toute commande ou acceptation d’une proposition commerciale implique l’adhésion entière et sans réserve du client à ces conditions, qui prévalent sur tout autre document commercial de l’acheteur sauf accord écrit dérogatoire.

@@ -117,7 +117,7 @@ export function normalizePath(href: string): string | null {
   if (!raw || raw.startsWith('#')) return null;
   let path: string;
   if (raw.startsWith('/') && !raw.startsWith('//')) path = raw;
-  else if (/^https?:\/\/(www\.)?chouraichi-seo\.com/i.test(raw)) path = raw.replace(/^https?:\/\/(www\.)?chouraichi-seo\.com/i, '') || '/';
+  else if (/^https?:\/\/(www\.)?yassinechouraichi\.com/i.test(raw)) path = raw.replace(/^https?:\/\/(www\.)?yassinechouraichi\.com/i, '') || '/';
   else return null;
   path = (path.split(/[?#]/)[0] || '/').toLowerCase();
   if (!path.endsWith('/') && !/\.[a-z0-9]{2,5}$/.test(path)) path = `${path}/`;

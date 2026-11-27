@@ -12,7 +12,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
     // 1. Authenticate as Admin via API
     const loginRes = await request.post('http://localhost:4000/api/v1/auth/login', {
       data: {
-        email: 'admin@chouraichi-seo.com',
+        email: 'admin@yassinechouraichi.com',
         password: 'AdminSecure2026!'
       }
     });
@@ -127,7 +127,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
     const editor = new ArticleEditorPage(page);
 
     // Login & navigate to articles library
-    await cms.gotoAdminAndLogin('admin@chouraichi-seo.com', 'AdminSecure2026!');
+    await cms.gotoAdminAndLogin('admin@yassinechouraichi.com', 'AdminSecure2026!');
     await cms.openArticlesLibrary();
 
     // Search to ensure row is immediately focused and filtered
@@ -179,7 +179,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
     const editor = new ArticleEditorPage(page);
 
     // Login & navigate to articles library
-    await cms.gotoAdminAndLogin('admin@chouraichi-seo.com', 'AdminSecure2026!');
+    await cms.gotoAdminAndLogin('admin@yassinechouraichi.com', 'AdminSecure2026!');
     await cms.openArticlesLibrary();
 
     // Search to ensure row is immediately focused and filtered

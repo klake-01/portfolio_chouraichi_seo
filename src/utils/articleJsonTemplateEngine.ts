@@ -109,7 +109,7 @@ export interface MasterArticleTemplateJson {
 }
 
 export const MasterArticleTemplateSchema = z.object({
-  $schema: z.string().optional().default('https://chouraichi-seo.com/schemas/cms-article-template.v1.json'),
+  $schema: z.string().optional().default('https://www.yassinechouraichi.com/schemas/cms-article-template.v1.json'),
   templateVersion: z.string().optional().default('1.0'),
   exportedAt: z.string().optional(),
   instructions: z.string().optional(),
@@ -264,7 +264,7 @@ export function generateBlankMasterTemplate(lang: 'fr' | 'en' = 'fr'): MasterArt
   const isFr = lang === 'fr';
 
   return {
-    $schema: 'https://chouraichi-seo.com/schemas/cms-article-template.v1.json',
+    $schema: 'https://www.yassinechouraichi.com/schemas/cms-article-template.v1.json',
     templateVersion: '1.0',
     exportedAt: new Date().toISOString(),
     instructions: isFr
@@ -748,7 +748,7 @@ export function exportArticleToMasterTemplate(
     | undefined;
 
   return {
-    $schema: 'https://chouraichi-seo.com/schemas/cms-article-template.v1.json',
+    $schema: 'https://www.yassinechouraichi.com/schemas/cms-article-template.v1.json',
     templateVersion: '1.0',
     exportedAt: new Date().toISOString(),
     instructions:

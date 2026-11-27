@@ -40,7 +40,7 @@ export function normalizeSitePath(href: string): string | null {
   if (!raw || raw.startsWith('#') || /^(mailto|tel|javascript):/i.test(raw)) return null;
   let path: string;
   if (raw.startsWith('/') && !raw.startsWith('//')) path = raw;
-  else if (/^https?:\/\/(www\.)?chouraichi-seo\.com/i.test(raw)) path = raw.replace(/^https?:\/\/(www\.)?chouraichi-seo\.com/i, '') || '/';
+  else if (/^https?:\/\/(www\.)?yassinechouraichi\.com/i.test(raw)) path = raw.replace(/^https?:\/\/(www\.)?yassinechouraichi\.com/i, '') || '/';
   else return null;
   path = (path.split(/[?#]/)[0] || '/').replace(/\/{2,}/g, '/').toLowerCase();
   if (!path.endsWith('/') && !/\.[a-z0-9]{2,5}$/.test(path)) path = `${path}/`;
@@ -285,7 +285,7 @@ export const InlineLinkTool: React.FC<InlineLinkToolProps> = ({
   };
 
   const q = query.trim().toLowerCase();
-  const isExternal = /^https?:\/\//i.test(query.trim()) && !/chouraichi-seo\.com/i.test(query.trim());
+  const isExternal = /^https?:\/\//i.test(query.trim()) && !/yassinechouraichi\.com/i.test(query.trim());
   const filtered = useMemo(() => {
     const list = targets || [];
     if (!q) return list;

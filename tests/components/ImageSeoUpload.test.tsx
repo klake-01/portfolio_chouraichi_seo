@@ -8,9 +8,9 @@ import { isGenericFilename, slugifyFilename, suggestFilename, uploadMedia } from
 
 const DEFAULTS = {
   creator: 'Yassine Chouraichi',
-  creditLine: 'Yassine Chouraichi, chouraichi-seo.com',
+  creditLine: 'Yassine Chouraichi, www.yassinechouraichi.com',
   copyrightNotice: '© 2026 Yassine Chouraichi',
-  licenseUrl: 'https://chouraichi-seo.com/legal-notice/'
+  licenseUrl: 'https://www.yassinechouraichi.com/legal-notice/'
 };
 
 const ASSETS = [
@@ -101,7 +101,7 @@ describe('ImageUploadDialog', () => {
       keywords: ['délais seo', 'seo maroc', 'calendrier'],
       creator: 'Yassine Chouraichi',
       copyrightNotice: '© 2026 Yassine Chouraichi',
-      licenseUrl: 'https://chouraichi-seo.com/legal-notice/',
+      licenseUrl: 'https://www.yassinechouraichi.com/legal-notice/',
       language: 'fr'
     });
   });

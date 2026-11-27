@@ -3,7 +3,7 @@
 **Last verified:** 2026-11-14
 
 ## 1. Executive Narrative
-The **Yassine Chouraichi Portfolio** (`https://chouraichi-seo.com/`) is a high-performance, bilingual (French & English) commercial website showcasing independent consulting and technical SEO engineering services. It is designed to capture organic search demand in Morocco, France, and international markets for high-intent search terms (e.g. *Consultant SEO Maroc*, *Audit SEO*, *Référencement technique*, *E-commerce SEO*).
+The **Yassine Chouraichi Portfolio** (`https://www.yassinechouraichi.com/`) is a high-performance, bilingual (French & English) commercial website showcasing independent consulting and technical SEO engineering services. It is designed to capture organic search demand in Morocco, France, and international markets for high-intent search terms (e.g. *Consultant SEO Maroc*, *Audit SEO*, *Référencement technique*, *E-commerce SEO*).
 
 The project blends modern client-side Single Page Application (SPA) interactivity with static build-time prerendering to ensure immediate indexing, zero cumulative layout shift (CLS), and sub-second Largest Contentful Paint (LCP) times.
 

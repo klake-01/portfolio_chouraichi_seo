@@ -9,7 +9,7 @@ const esc = (v: string) =>
   v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export const isExternalHref = (url: string) =>
-  /^(mailto:|tel:)/i.test(url) || (/^https?:\/\//i.test(url) && !/^https?:\/\/(www\.)?chouraichi-seo\.com/i.test(url));
+  /^(mailto:|tel:)/i.test(url) || (/^https?:\/\//i.test(url) && !/^https?:\/\/(www\.)?yassinechouraichi\.com/i.test(url));
 
 export function renderCtaAside(attrs: Record<string, unknown>): string {
   const ctaType = esc(String(attrs.ctaType || 'CUSTOM'));

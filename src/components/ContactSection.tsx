@@ -59,7 +59,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     return 'strategy';
   });
 
-  const directEmail = t.directEmail || 'contact@chouraichi-seo.com';
+  const directEmail = t.directEmail || 'contact@yassinechouraichi.com';
   const bookingBasePath = isEn ? '/en/book-a-call/' : '/book-a-call/';
 
   const handleCopyEmail = () => {

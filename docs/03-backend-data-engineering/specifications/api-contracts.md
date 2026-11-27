@@ -87,7 +87,7 @@
     "success": true,
     "data": {
       "bookingId": "c4d5e6f7-a8b9-0c1d-2e3f-4a5b6c7d8e9f",
-      "calendarLink": "https://chouraichi-seo.com/api/v1/bookings/.../calendar.ics"
+      "calendarLink": "https://www.yassinechouraichi.com/api/v1/bookings/.../calendar.ics"
     }
   }
   ```
@@ -146,7 +146,7 @@
 ### 3.1 Admin Login
 - **Endpoint:** `POST /api/v1/auth/login`
 - **Rate Limit:** 5 attempts / 15 minutes per IP
-- **Request Body:** `{ "email": "admin@chouraichi-seo.com", "password": "..." }`
+- **Request Body:** `{ "email": "admin@yassinechouraichi.com", "password": "..." }`
 - **Response `200 OK`:** Sets `Set-Cookie: session_token=...; HttpOnly; Secure; SameSite=Strict; Path=/api/`
 - **Error `401 Unauthorized`:** `{ "success": false, "error": { "code": "INVALID_CREDENTIALS" } }`
 

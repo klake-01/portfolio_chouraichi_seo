@@ -36,7 +36,7 @@ export function generateArticleJsonLd(article: SchemaArticleInput): GeneratedSch
   const schemaTypes: string[] = ['BlogPosting', 'BreadcrumbList', 'Person', 'Organization'];
 
   const lang = article.language || 'fr';
-  const baseUrl = 'https://chouraichi-seo.com';
+  const baseUrl = 'https://www.yassinechouraichi.com';
   const canonical = article.canonicalUrl || `${baseUrl}/${lang === 'en' ? 'en/' : ''}blog/${article.slug}/`;
   const headline = (article.seoTitle || article.title || '').trim();
   const description = (article.metaDescription || article.excerpt || article.title || '').trim();

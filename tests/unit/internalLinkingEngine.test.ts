@@ -11,7 +11,7 @@ describe('Internal Linking Graph Engine (Phase 5 Unit Gate)', () => {
     {
       id: 'p-home',
       urlPath: '/',
-      canonicalUrl: 'https://chouraichi-seo.com/',
+      canonicalUrl: 'https://www.yassinechouraichi.com/',
       language: 'fr',
       pageType: 'HOME',
       title: 'Accueil',
@@ -22,7 +22,7 @@ describe('Internal Linking Graph Engine (Phase 5 Unit Gate)', () => {
     {
       id: 'p-audit',
       urlPath: '/seo/audit-seo/',
-      canonicalUrl: 'https://chouraichi-seo.com/seo/audit-seo/',
+      canonicalUrl: 'https://www.yassinechouraichi.com/seo/audit-seo/',
       language: 'fr',
       pageType: 'MOTHER_PAGE',
       title: 'Audit SEO Technique',
@@ -35,7 +35,7 @@ describe('Internal Linking Graph Engine (Phase 5 Unit Gate)', () => {
     {
       id: 'p-orphan',
       urlPath: '/seo/guide-crawler/',
-      canonicalUrl: 'https://chouraichi-seo.com/seo/guide-crawler/',
+      canonicalUrl: 'https://www.yassinechouraichi.com/seo/guide-crawler/',
       language: 'fr',
       pageType: 'CHILD_PAGE',
       title: 'Guide Crawler',
@@ -72,7 +72,7 @@ describe('Internal Linking Graph Engine (Phase 5 Unit Gate)', () => {
       {
         id: 'p-target',
         urlPath: '/seo/consultant-seo/',
-        canonicalUrl: 'https://chouraichi-seo.com/seo/consultant-seo/',
+        canonicalUrl: 'https://www.yassinechouraichi.com/seo/consultant-seo/',
         language: 'fr',
         pageType: 'CHILD_PAGE',
         title: 'Consultant SEO',
@@ -80,10 +80,10 @@ describe('Internal Linking Graph Engine (Phase 5 Unit Gate)', () => {
         outgoingLinksCount: 0,
         isIndexable: true
       },
-      { id: 'p-src-1', urlPath: '/a1/', canonicalUrl: 'https://chouraichi-seo.com/a1/', language: 'fr', pageType: 'ARTICLE', title: 'A1', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true },
-      { id: 'p-src-2', urlPath: '/a2/', canonicalUrl: 'https://chouraichi-seo.com/a2/', language: 'fr', pageType: 'ARTICLE', title: 'A2', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true },
-      { id: 'p-src-3', urlPath: '/a3/', canonicalUrl: 'https://chouraichi-seo.com/a3/', language: 'fr', pageType: 'ARTICLE', title: 'A3', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true },
-      { id: 'p-src-4', urlPath: '/a4/', canonicalUrl: 'https://chouraichi-seo.com/a4/', language: 'fr', pageType: 'ARTICLE', title: 'A4', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true }
+      { id: 'p-src-1', urlPath: '/a1/', canonicalUrl: 'https://www.yassinechouraichi.com/a1/', language: 'fr', pageType: 'ARTICLE', title: 'A1', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true },
+      { id: 'p-src-2', urlPath: '/a2/', canonicalUrl: 'https://www.yassinechouraichi.com/a2/', language: 'fr', pageType: 'ARTICLE', title: 'A2', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true },
+      { id: 'p-src-3', urlPath: '/a3/', canonicalUrl: 'https://www.yassinechouraichi.com/a3/', language: 'fr', pageType: 'ARTICLE', title: 'A3', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true },
+      { id: 'p-src-4', urlPath: '/a4/', canonicalUrl: 'https://www.yassinechouraichi.com/a4/', language: 'fr', pageType: 'ARTICLE', title: 'A4', incomingLinksCount: 0, outgoingLinksCount: 1, isIndexable: true }
     ];
 
     const links: InternalLinkEdge[] = [

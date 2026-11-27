@@ -55,7 +55,7 @@ async function bootstrap() {
   await server.register(cors, {
     origin: (origin, cb) => {
       // Allow localhost, internal Docker frontend, or direct requests
-      if (!origin || origin.includes('localhost') || origin.includes('127.0.0.1') || origin.includes('chouraichi-seo.com')) {
+      if (!origin || origin.includes('localhost') || origin.includes('127.0.0.1') || origin.includes('yassinechouraichi.com')) {
         cb(null, true);
         return;
       }

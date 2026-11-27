@@ -4,7 +4,7 @@
 
 ## 1. Editorial Pipeline Stages
 
-All content generated for `chouraichi-seo.com` must pass through the four designated pipeline gates:
+All content generated for `www.yassinechouraichi.com` must pass through the four designated pipeline gates:
 
 ```
 [1. Content Brief] ──> [2. Draft Production] ──> [3. Editorial Approval] ──> [4. Production Deployment]
@@ -30,4 +30,4 @@ All content generated for `chouraichi-seo.com` must pass through the four design
 ## 3. Experience, Expertise, Authoritativeness, and Trustworthiness (E-E-A-T)
 - Every technical claim must be backed by tangible implementation methodologies (e.g. citing Google Search Central documentation, Chromium Core Web Vitals specifications, or W3C standards).
 - Case study metrics must specify verifiable context (e.g. "Croissance de +140% du trafic organique en 6 mois pour une boutique e-commerce B2B").
-- Author bios must link to the canonical Person entity (`https://chouraichi-seo.com/#person`).
+- Author bios must link to the canonical Person entity (`https://www.yassinechouraichi.com/#person`).

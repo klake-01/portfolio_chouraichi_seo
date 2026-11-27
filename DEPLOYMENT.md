@@ -1,6 +1,14 @@
-# Deploying on DeployOS
+# Deploying www.yassinechouraichi.com on DeployOS
 
 The repository is described by `docker-compose.yml` (what runs) and `.deployos/` (what Compose cannot say).
+Production runs on DeployOS on the owner's machine, published through a Cloudflare Tunnel; no inbound port is open.
+
+```
+visitor ─HTTPS─▶ Cloudflare ─▶ tunnel connector "deployos-cloudflared" (DeployOS, network deployos-net)
+   www.yassinechouraichi.com, yassinechouraichi.com ─▶ http://deployos-proxy:80 (Traefik) ─▶ frontend (nginx)
+                                                                         /api, /uploads, /blog, sitemaps ─▶ backend
+   replay.yassinechouraichi.com ─▶ http://host.docker.internal:8090 ─▶ OpenReplay (deploy/openreplay)
+```
 
 ## Services
 
@@ -8,40 +16,66 @@ The repository is described by `docker-compose.yml` (what runs) and `.deployos/`
 |---|---|---|---|---|
 | `migrate` | job (tier 1) | — | no | `docker-entrypoint.sh migrate`: `prisma db push` (fails rather than lose data) + upsert seeds. Policy `on-change`. |
 | `backend` | HTTP, internal | 4000 | no | Fastify API, health `/api/v1/health`. Starts after `migrate` exits 0. Volume `uploads_data` → `/app/uploads`. |
-| `frontend` | HTTP | 80 | yes, `chouraichi-seo.com` | nginx + prerendered site, health `/healthz`; proxies `/api`, `/uploads`, `/blog`, sitemaps to `backend:4000`. |
-| `postgres` | managed PostgreSQL 16 | 5432 | no | alias `postgres`; generated `DATABASE_URL`. Back it up from the Backups page. |
+| `frontend` | HTTP | 80 | yes | nginx + prerendered site, health `/healthz`; proxies `/api`, `/uploads`, `/blog`, sitemaps to `backend:4000`; 301 `yassinechouraichi.com` → `www`. |
+| `postgres` | managed PostgreSQL 16 | 5432 | no | alias `postgres`; generated `DATABASE_URL`. Username must not be `postgres` (reserved by DeployOS): use `portfolio_user`. |
 | `redis` | managed Redis 7, no auth | 6379 | no | alias `redis`; rate limiting only (API falls back to memory). |
 
-## Variables to set in DeployOS
+The compose file publishes no host port; local ports live in `docker-compose.local.yml`.
 
-Required: `POSTGRES_PASSWORD` (or let DeployOS generate the database credentials), `JWT_SECRET`, `COOKIE_SECRET`,
-`ADMIN_PASSWORD`. Optional: `ADMIN_EMAIL`, `ENCRYPTION_KEY`, the four `OPENREPLAY_*` variables
-(see `deploy/openreplay/README.md` → "§5 on DeployOS"). Generate secrets with `openssl rand -hex 32`.
+## Values
 
-- Never reuse the local `.env` values in production.
-- Changing `JWT_SECRET`/`ENCRYPTION_KEY` later makes the AI-provider keys stored in the database unreadable
-  (re-enter them in the admin).
+Production values are kept outside git in `.env.production` (generate secrets with `openssl rand -hex 32`).
+
+| Where in DeployOS | Name | Value |
+|---|---|---|
+| Databases → PostgreSQL | Username / Password | `portfolio_user` / `POSTGRES_PASSWORD` |
+| Databases → Redis | No password | ticked |
+| backend | `JWT_SECRET`, `COOKIE_SECRET`, `ENCRYPTION_KEY` | secrets |
+| backend | `MOCK_AI_RESPONSES` / `SITEMAP_CRAWL` | `false` / `on` |
+| backend | `OPENREPLAY_DASHBOARD_URL` | `https://replay.yassinechouraichi.com` |
+| backend | `OPENREPLAY_PROJECT_KEY`, `OPENREPLAY_API_KEY` | from OpenReplay (empty = replay off) |
+| migrate | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@yassinechouraichi.com` / secret |
+| frontend (build) | `VITE_OPENREPLAY_INGEST_POINT` | `https://replay.yassinechouraichi.com/ingest` |
+| frontend (build) | `VITE_OPENREPLAY_PROJECT_KEY` | OpenReplay project key (empty = replay off) |
+
+- Changing `JWT_SECRET`/`ENCRYPTION_KEY` later makes the AI-provider keys stored in the database unreadable.
 - The migrate job re-applies `ADMIN_PASSWORD` to the admin account on every run.
+- Frontend values are baked in at build time: change them, then **redeploy** (not restart).
 
 ## Steps
 
-1. Commit and push the branch (DeployOS only sees committed files; `.env`, `backups/`, `scratch/` are ignored).
-2. DeployOS → new project from the repository → review the analysis: conflicts, environment inventory,
-   security findings (the `sk-or-v1-mock-…` strings in `tests/` are fake fixtures), deployment plan.
-3. Set the variables above, deploy, then check the readiness report.
-4. Moving existing content: restore a `pg_dump` of the local database into the managed PostgreSQL, and copy the
-   uploads volume (`docker run --rm -v portfolio_version_2_uploads_data:/v alpine tar c /v`) into the
-   project's `uploads_data` volume. Volume file backups are not automatic on DeployOS yet.
+1. **Cloudflare Tunnel for DeployOS** (Zero Trust → Networks → Tunnels): create a tunnel (Cloudflared), copy its
+   token into `DepOS/.env` → `CLOUDFLARE_TUNNEL_TOKEN=`, start DeployOS with the connector:
+   `docker compose --profile tunnel up -d` (in the DeployOS folder). Public application routes of that tunnel:
+   `www.yassinechouraichi.com` and `yassinechouraichi.com` → `http://deployos-proxy:80`,
+   `replay.yassinechouraichi.com` → `http://host.docker.internal:8090`. A hostname can belong to one tunnel only:
+   remove it from any other tunnel first. DNS must be the tunnel CNAMEs (no A records).
+2. **DeployOS → Deploy app** from `klake-01/portfolio_chouraichi_seo`, branch `main`; set the values above; Networking:
+   frontend domains `www.yassinechouraichi.com` + `yassinechouraichi.com`, delete the backend `.localhost` domain;
+   Resources: backend 768 MB / timeout 180 s. Deploy.
+3. **OpenReplay**: `bash deploy/openreplay/install.sh`, sign up, then set the three `OPENREPLAY_*` values and redeploy
+   (see `deploy/openreplay/README.md`).
+4. **Google Tag Manager / GA4**: one-time container import and settings in `deploy/gtm/README.md`.
+5. **Search Console**: Domain property `yassinechouraichi.com`, submit `https://www.yassinechouraichi.com/sitemap.xml`.
+
+### Checks
+
+- `https://www.yassinechouraichi.com/` 200, `https://yassinechouraichi.com/x/` → 301 to `www`.
+- `/robots.txt`, `/sitemap.xml`, `/llms.txt` use `https://www.yassinechouraichi.com`.
+- Accept cookies, browse: Admin → Analytics & Behavior shows the visit; GA4 Realtime shows it; OpenReplay → Sessions.
+
+### Moving existing content
+
+Restore a `pg_dump` of the local database into the managed PostgreSQL, run `deploy/rename-domain.sql` on it if it
+predates the domain change, and copy the uploads volume
+(`docker run --rm -v portfolio_version_2_uploads_data:/v alpine tar c /v`) into the project's `uploads_data` volume.
 
 ## Local run
 
 ```bash
-cp .env.example .env        # fill in values; uncomment COMPOSE_FILE to publish backend/db ports locally
+cp .env.example .env        # fill in values and uncomment COMPOSE_FILE: site on http://localhost:3000
 docker compose up -d --build
 ```
-
-Host ports for the backend (4000), PostgreSQL and Redis live in `docker-compose.local.yml`, which DeployOS never
-reads, so in production only the frontend is published.
 
 Where Compose builds are not allowed, build the images yourself (the job shares the backend image):
 

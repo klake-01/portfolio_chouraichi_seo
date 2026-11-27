@@ -38,8 +38,8 @@ describe('markdownParser Unit Tests', () => {
   });
 
   it('formats images into <figure> with <img> and <figcaption>', () => {
-    const md = '![Architecture Crawler SEO](https://chouraichi-seo.com/images/crawler.webp)';
+    const md = '![Architecture Crawler SEO](https://www.yassinechouraichi.com/images/crawler.webp)';
     const html = parseMarkdownToHtml(md);
-    expect(html).toContain('<figure><img src="https://chouraichi-seo.com/images/crawler.webp" alt="Architecture Crawler SEO" loading="lazy" /><figcaption>Architecture Crawler SEO</figcaption></figure>');
+    expect(html).toContain('<figure><img src="https://www.yassinechouraichi.com/images/crawler.webp" alt="Architecture Crawler SEO" loading="lazy" /><figcaption>Architecture Crawler SEO</figcaption></figure>');
   });
 });

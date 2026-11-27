@@ -208,10 +208,10 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
                         : 'Pour exercer vos droits ou poser une question légale :'}
                     </p>
                     <a
-                      href="mailto:contact@chouraichi-seo.com"
+                      href="mailto:contact@yassinechouraichi.com"
                       className="text-xs font-bold text-slate-900 hover:text-[#92CC64] underline block break-all"
                     >
-                      contact@chouraichi-seo.com
+                      contact@yassinechouraichi.com
                     </a>
                   </div>
                 </div>

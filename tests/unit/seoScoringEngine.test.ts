@@ -50,7 +50,7 @@ describe('Deterministic SEO Scoring Engine (Phase 5 Unit Gate)', () => {
       metaDescription:
         'Découvrez comment réaliser un audit SEO technique complet à Casablanca pour propulser votre visibilité organique Google et corriger vos Core Web Vitals.',
       wordCount: 1100,
-      canonicalUrl: 'https://chouraichi-seo.com/blog/audit-seo-technique-casablanca/',
+      canonicalUrl: 'https://www.yassinechouraichi.com/blog/audit-seo-technique-casablanca/',
       robotsDirective: 'index,follow',
       contentHtml: `
         <h2>1. Diagnostic du crawl</h2>

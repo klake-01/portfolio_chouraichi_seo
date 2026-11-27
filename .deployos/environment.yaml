@@ -49,7 +49,7 @@ variables:
     public: true
     buildTime: true
   - name: OPENREPLAY_INGEST_POINT
-    description: Public HTTPS ingest URL of the self-hosted OpenReplay (https://replay.chouraichi-seo.com/ingest). Frontend build argument.
+    description: Public HTTPS ingest URL of the self-hosted OpenReplay (https://replay.yassinechouraichi.com/ingest). Frontend build argument.
     services: [frontend]
     required: false
     secret: false

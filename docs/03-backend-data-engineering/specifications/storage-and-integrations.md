@@ -8,7 +8,7 @@
   - When non-technical admin users upload images for blog articles or client audit files:
   - Storage Backend: S3-compatible object storage (Cloudflare R2 or AWS S3).
   - Image Pipeline: Automatic conversion to WebP with WebP multi-resolution responsive derivatives (mobile, tablet, desktop) generated at upload time via `sharp`.
-  - Direct Serving: Delivered via global CDN edge caching (`cdn.chouraichi-seo.com`).
+  - Direct Serving: Delivered via global CDN edge caching (`cdn.yassinechouraichi.com`).
 
 ## 2. Transactional Email Integrations
 

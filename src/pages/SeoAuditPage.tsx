@@ -287,7 +287,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
     }
     linkCanonical.setAttribute(
       'href',
-      isEn ? 'https://chouraichi-seo.com/en/seo/seo-audit/' : 'https://chouraichi-seo.com/seo/audit-seo/'
+      isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/' : 'https://www.yassinechouraichi.com/seo/audit-seo/'
     );
 
     // Dynamic Favicon Injection for SEO Audit
@@ -315,10 +315,10 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
       '@graph': [
         {
           '@type': 'ProfessionalService',
-          '@id': 'https://chouraichi-seo.com/#organization',
+          '@id': 'https://www.yassinechouraichi.com/#organization',
           name: 'Yassine Chouraichi · Consultant SEO & Software Engineer',
-          url: 'https://chouraichi-seo.com',
-          logo: 'https://chouraichi-seo.com/logo-256.webp',
+          url: 'https://www.yassinechouraichi.com',
+          logo: 'https://www.yassinechouraichi.com/logo-256.webp',
           priceRange: '1500 DH - 15000 DH',
           address: {
             '@type': 'PostalAddress',
@@ -327,11 +327,11 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
         },
         {
           '@type': 'Service',
-          '@id': isEn ? 'https://chouraichi-seo.com/en/seo/seo-audit/#service' : 'https://chouraichi-seo.com/seo/audit-seo/#service',
+          '@id': isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/#service' : 'https://www.yassinechouraichi.com/seo/audit-seo/#service',
           name: isEn ? 'Comprehensive SEO Audit Services' : 'Audit SEO Approfondi & Diagnostic Complet',
-          url: isEn ? 'https://chouraichi-seo.com/en/seo/seo-audit/' : 'https://chouraichi-seo.com/seo/audit-seo/',
+          url: isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/' : 'https://www.yassinechouraichi.com/seo/audit-seo/',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#organization'
+            '@id': 'https://www.yassinechouraichi.com/#organization'
           },
           description: descContent,
           areaServed: ['MA', 'FR', 'GB', 'US', 'AE'],
@@ -362,25 +362,25 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
         },
         {
           '@type': 'BreadcrumbList',
-          '@id': isEn ? 'https://chouraichi-seo.com/en/seo/seo-audit/#breadcrumb' : 'https://chouraichi-seo.com/seo/audit-seo/#breadcrumb',
+          '@id': isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/#breadcrumb' : 'https://www.yassinechouraichi.com/seo/audit-seo/#breadcrumb',
           itemListElement: [
             {
               '@type': 'ListItem',
               position: 1,
               name: isEn ? 'Home' : 'Accueil',
-              item: isEn ? 'https://chouraichi-seo.com/en/' : 'https://chouraichi-seo.com/'
+              item: isEn ? 'https://www.yassinechouraichi.com/en/' : 'https://www.yassinechouraichi.com/'
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: isEn ? 'SEO Services' : 'Services SEO',
-              item: isEn ? 'https://chouraichi-seo.com/en/seo/' : 'https://chouraichi-seo.com/seo/'
+              item: isEn ? 'https://www.yassinechouraichi.com/en/seo/' : 'https://www.yassinechouraichi.com/seo/'
             },
             {
               '@type': 'ListItem',
               position: 3,
               name: isEn ? 'SEO Audit Services' : 'Audit SEO Approfondi',
-              item: isEn ? 'https://chouraichi-seo.com/en/seo/seo-audit/' : 'https://chouraichi-seo.com/seo/audit-seo/'
+              item: isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/' : 'https://www.yassinechouraichi.com/seo/audit-seo/'
             }
           ]
         }

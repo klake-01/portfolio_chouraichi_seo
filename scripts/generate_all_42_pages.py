@@ -273,16 +273,16 @@ def generate_schema(p):
         "@graph": [
             {
                 "@type": "WebSite",
-                "@id": "https://chouraichi-seo.com/#website",
-                "url": "https://chouraichi-seo.com/",
+                "@id": "https://www.yassinechouraichi.com/#website",
+                "url": "https://www.yassinechouraichi.com/",
                 "name": "Yassine CHOURAICHI",
                 "inLanguage": locale_code
             },
             {
                 "@type": "Person",
-                "@id": "https://chouraichi-seo.com/#person",
+                "@id": "https://www.yassinechouraichi.com/#person",
                 "name": "Yassine CHOURAICHI",
-                "url": "https://chouraichi-seo.com/",
+                "url": "https://www.yassinechouraichi.com/",
                 "jobTitle": "Senior SEO Consultant & Web Developer",
                 "knowsAbout": [
                     "Search Engine Optimization",
@@ -301,10 +301,10 @@ def generate_schema(p):
                 "description": p.get("desc", ""),
                 "inLanguage": locale_code,
                 "isPartOf": {
-                    "@id": "https://chouraichi-seo.com/#website"
+                    "@id": "https://www.yassinechouraichi.com/#website"
                 },
                 "about": {
-                    "@id": "https://chouraichi-seo.com/#person"
+                    "@id": "https://www.yassinechouraichi.com/#person"
                 }
             },
             {
@@ -313,7 +313,7 @@ def generate_schema(p):
                 "name": p["pname"],
                 "url": canonical,
                 "provider": {
-                    "@id": "https://chouraichi-seo.com/#person"
+                    "@id": "https://www.yassinechouraichi.com/#person"
                 },
                 "description": p.get("desc", ""),
                 "areaServed": [
@@ -332,7 +332,7 @@ def generate_schema(p):
                         "@type": "ListItem",
                         "position": 1,
                         "name": "Home",
-                        "item": "https://chouraichi-seo.com/" if lang == "fr" else "https://chouraichi-seo.com/en/"
+                        "item": "https://www.yassinechouraichi.com/" if lang == "fr" else "https://www.yassinechouraichi.com/en/"
                     },
                     {
                         "@type": "ListItem",

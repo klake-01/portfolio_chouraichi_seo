@@ -27,7 +27,7 @@ import {
 } from '../utils/behaviorMetrics.js';
 import { buildArticleUrlPath } from '../utils/articleUtils.js';
 
-const SITE = 'https://chouraichi-seo.com';
+const SITE = 'https://www.yassinechouraichi.com';
 const MAX_ROWS = 250_000;
 
 const rangeSchema = z.object({

@@ -1,6 +1,6 @@
 # Legal Information Required
 
-**Website:** https://chouraichi-seo.com/  
+**Website:** https://www.yassinechouraichi.com/  
 **Status:** Architecture Implemented with Standard Compliance Placeholders  
 **Date:** November 10, 2026
 

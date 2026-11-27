@@ -1,4 +1,4 @@
-# robots.txt for https://chouraichi-seo.com
+# robots.txt for https://www.yassinechouraichi.com
 User-agent: *
 Allow: /
 
@@ -9,4 +9,4 @@ Disallow: /api/
 # Booking and privacy-request pages stay crawlable on purpose: they carry
 # <meta name="robots" content="noindex">, which Google can only read if it may crawl them.
 
-Sitemap: https://chouraichi-seo.com/sitemap.xml
+Sitemap: https://www.yassinechouraichi.com/sitemap.xml

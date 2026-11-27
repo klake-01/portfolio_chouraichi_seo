@@ -203,7 +203,7 @@ async function main() {
         urlPath = `${urlPath}/`;
       }
       const language = urlPath.startsWith('/en/') || urlPath === '/en' ? 'en' : 'fr';
-      const canonicalUrl = p.canonical || `https://chouraichi-seo.com${urlPath}`;
+      const canonicalUrl = p.canonical || `https://www.yassinechouraichi.com${urlPath}`;
 
       await prisma.sitePage.upsert({
         where: { urlPath },

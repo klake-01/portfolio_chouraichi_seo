@@ -7,7 +7,7 @@ async function main() {
   if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) {
     throw new Error('ADMIN_PASSWORD is required in production (the built-in default is public).');
   }
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+  const adminEmail = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
   const defaultPassword = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 
   console.log(`Hashing password for ${adminEmail}...`);

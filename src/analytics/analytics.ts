@@ -231,6 +231,33 @@ async function startOpenReplay() {
 
 // ------------------------------------------------------------------ public API
 
+// Keys sent with the previous dataLayer event: GTM keeps pushed values, so stale ones are reset to undefined.
+let gtmPreviousKeys: string[] = [];
+const toSnake = (key: string) => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+
+/** Mirrors a consented event into the Google Tag Manager dataLayer (GA4-style names). */
+function pushToDataLayer(name: AnalyticsEventName, page: PageContext, properties?: QueuedEvent['properties']) {
+  const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
+  if (!Array.isArray(dataLayer)) return;
+  const params: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(properties || {})) params[toSnake(key)] = value;
+  const payload: Record<string, unknown> = {};
+  for (const key of gtmPreviousKeys) if (!(key in params)) payload[key] = undefined;
+  gtmPreviousKeys = Object.keys(params);
+  dataLayer.push({
+    ...payload,
+    event: name,
+    event_category: EVENTS[name].category,
+    event_kind: EVENTS[name].kind,
+    page_location: window.location.href,
+    page_path: page.path,
+    page_title: page.title || document.title,
+    page_type: page.pageType,
+    page_language: page.language,
+    ...params
+  });
+}
+
 /** Records an event (ignored without consent). Conversions are sent immediately. */
 export function track(name: AnalyticsEventName, properties?: QueuedEvent['properties']) {
   if (!state.enabled || !state.page || !EVENTS[name]) return;
@@ -258,6 +285,11 @@ export function track(name: AnalyticsEventName, properties?: QueuedEvent['proper
   state.queue.push(event);
   try {
     state.tracker?.event(name, { ...properties, path: event.path, pageType: event.pageType });
+  } catch {
+    /* ignore */
+  }
+  try {
+    pushToDataLayer(name, state.page, properties);
   } catch {
     /* ignore */
   }

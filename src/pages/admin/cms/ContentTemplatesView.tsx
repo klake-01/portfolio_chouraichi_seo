@@ -382,7 +382,7 @@ export const ContentTemplatesView: React.FC = () => {
     if (para?.textContent?.trim()) patch.description = para.textContent.trim().replace(/\s+/g, ' ').slice(0, 240);
     if (link?.textContent?.trim()) patch.buttonText = link.textContent.trim().slice(0, 40);
     const href = link?.getAttribute('href') || '';
-    if (href) patch.destinationUrl = href.replace(/^https?:\/\/(www\.)?chouraichi-seo\.com/i, '') || '/';
+    if (href) patch.destinationUrl = href.replace(/^https?:\/\/(www\.)?yassinechouraichi\.com/i, '') || '/';
     if (!Object.keys(patch).length) {
       setFormError('Aucun titre, paragraphe ou lien trouvé dans ce HTML.');
       return;
@@ -822,8 +822,8 @@ export const ContentTemplatesView: React.FC = () => {
                       <li key={c.url} className="flex items-center justify-between gap-3 py-2">
                         <span className="min-w-0">
                           <span className="block text-[#171916]">{c.label}</span>
-                          <a href={c.url.replace('https://chouraichi-seo.com', '')} target="_blank" rel="noreferrer" className="block truncate font-mono text-xs text-[#276A3C] hover:underline">
-                            {c.url.replace('https://chouraichi-seo.com', '')}
+                          <a href={c.url.replace('https://www.yassinechouraichi.com', '')} target="_blank" rel="noreferrer" className="block truncate font-mono text-xs text-[#276A3C] hover:underline">
+                            {c.url.replace('https://www.yassinechouraichi.com', '')}
                           </a>
                         </span>
                         <span className="shrink-0 text-xs tabular-nums text-[#72776E]">{c.count} URL</span>
@@ -896,7 +896,7 @@ export const ContentTemplatesView: React.FC = () => {
                       <li key={a.id} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6" data-testid="sitemap-article-row">
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium text-[#171916]">{a.title}</p>
-                          <p className="truncate font-mono text-xs text-[#72776E]">{a.url.replace('https://chouraichi-seo.com', '')}</p>
+                          <p className="truncate font-mono text-xs text-[#72776E]">{a.url.replace('https://www.yassinechouraichi.com', '')}</p>
                         </div>
                         <span className="flex shrink-0 items-center gap-2 text-xs">
                           {a.lastmod && <span className="text-[#9A9E96]">{new Date(a.lastmod).toLocaleDateString('fr-FR')}</span>}

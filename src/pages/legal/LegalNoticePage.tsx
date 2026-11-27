@@ -51,13 +51,13 @@ export const LegalNoticePage: React.FC<LegalNoticePageProps> = ({
               1. Site Publisher and Editorial Governance
             </h2>
             <p>
-              In compliance with international electronic commerce regulations and transparency standards, the website <strong className="text-slate-900">https://chouraichi-seo.com/</strong> is published by:
+              In compliance with international electronic commerce regulations and transparency standards, the website <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> is published by:
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs text-slate-700">
               <p><strong>Publisher Identity:</strong> Yassine CHOURAICHI</p>
               <p><strong>Professional Title:</strong> Senior SEO Consultant and Web Architect</p>
               <p><strong>Director of Publication:</strong> Yassine CHOURAICHI</p>
-              <p><strong>Editorial Contact:</strong> contact@chouraichi-seo.com</p>
+              <p><strong>Editorial Contact:</strong> contact@yassinechouraichi.com</p>
               <p><strong>Professional Telephone:</strong> [TELEPHONE_NUMBER]</p>
             </div>
           </section>
@@ -127,13 +127,13 @@ export const LegalNoticePage: React.FC<LegalNoticePageProps> = ({
               1. Éditeur du site et direction de publication
             </h2>
             <p>
-              En vertu des dispositions légales et réglementaires relatives à la confiance dans l’économie numérique, le site <strong className="text-slate-900">https://chouraichi-seo.com/</strong> est édité par :
+              En vertu des dispositions légales et réglementaires relatives à la confiance dans l’économie numérique, le site <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> est édité par :
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs text-slate-700">
               <p><strong>Éditeur responsable :</strong> Yassine CHOURAICHI</p>
               <p><strong>Activité :</strong> Consultant Senior en Référencement Naturel et Ingénierie Web</p>
               <p><strong>Directeur de la publication :</strong> Yassine CHOURAICHI</p>
-              <p><strong>Adresse de contact :</strong> contact@chouraichi-seo.com</p>
+              <p><strong>Adresse de contact :</strong> contact@yassinechouraichi.com</p>
               <p><strong>Téléphone professionnel :</strong> [NUMERO_TELEPHONE]</p>
             </div>
           </section>

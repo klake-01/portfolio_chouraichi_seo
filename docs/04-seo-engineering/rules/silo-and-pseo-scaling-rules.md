@@ -16,8 +16,8 @@ As the platform scales from 42 pages to 500+ pages (spanning programmatic local 
 ```mermaid
 flowchart TD
     subgraph Level0["Level 0: Domain Roots"]
-        RootFR["https://chouraichi-seo.com/"]
-        RootEN["https://chouraichi-seo.com/en/"]
+        RootFR["https://www.yassinechouraichi.com/"]
+        RootEN["https://www.yassinechouraichi.com/en/"]
     end
 
     subgraph Level1["Level 1: Mother Service Hubs"]

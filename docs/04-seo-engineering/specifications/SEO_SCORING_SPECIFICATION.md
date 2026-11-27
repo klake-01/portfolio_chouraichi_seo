@@ -80,7 +80,7 @@ All rules are stored in `seo_rules` (`backend/prisma/seed-cms.ts`) with `isAdvis
 ### Category 9: Technical SEO, Canonical & Bilingual Hreflang (8 Points)
 | Rule ID | Rule Name | Severity | Advisory? | Weight | Deterministic Validation Logic |
 |---|---|---|---|---|---|
-| `TECH_CANONICAL_VALID` | Self-Referential HTTPS Canonical URL | `CRITICAL` | No | 4 | `canonicalUrl` matches `https://chouraichi-seo.com/(en/)?blog/<slug>/`. |
+| `TECH_CANONICAL_VALID` | Self-Referential HTTPS Canonical URL | `CRITICAL` | No | 4 | `canonicalUrl` matches `https://www.yassinechouraichi.com/(en/)?blog/<slug>/`. |
 | `TECH_HREFLANG_READY` | Bilingual Translation Group & Robots Integrity | `NOTICE` | Yes | 4 | Verifies valid `robotsDirective` (`index,follow`) and checks if the `TranslationGroup` has a linked `fr`/`en` sibling for `hreflang` pairing. |
 
 ### Category 10: Schema.org Structured Data (8 Points)

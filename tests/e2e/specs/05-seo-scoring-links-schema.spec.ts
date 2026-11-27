@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { ArticlesCmsPage } from '../pages/ArticlesCmsPage';
 import { SeoAuditsPage } from '../pages/SeoAuditsPage';
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 const ARTIFACTS_DIR =
   'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9';

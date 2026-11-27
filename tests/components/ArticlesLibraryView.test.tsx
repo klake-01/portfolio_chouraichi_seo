@@ -30,7 +30,7 @@ const baseFrArticle: CmsArticle = {
   searchIntent: 'INFORMATIONAL',
   seoTitle: 'Guide Audit Technique 2026',
   metaDescription: 'Meta test',
-  canonicalUrl: 'https://chouraichi-seo.com/blog/guide-audit-technique-2026/',
+  canonicalUrl: 'https://www.yassinechouraichi.com/blog/guide-audit-technique-2026/',
   robotsDirective: 'index,follow',
   technicalSeoScore: 84,
   editorialQualityScore: 80,

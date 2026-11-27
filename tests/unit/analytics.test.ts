@@ -75,16 +75,47 @@ describe('Analytics consent gating', () => {
   });
 });
 
+describe('Google Tag Manager dataLayer', () => {
+  beforeEach(() => {
+    __resetAnalyticsForTests();
+    localStorage.clear();
+    sessionStorage.clear();
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true })));
+    window.history.replaceState(null, '', '/seo/audit-seo/');
+    (window as any).dataLayer = [];
+  });
+
+  const gtmEvents = () => ((window as any).dataLayer as Record<string, unknown>[]).filter((e) => typeof e.event === 'string');
+
+  it('pushes nothing before consent, then page views and events with GA4-style parameters', () => {
+    initAnalytics();
+    trackPageView({ ...page('/seo/audit-seo/'), title: 'Audit SEO' });
+    track('cta_click', { label: 'x' });
+    expect(gtmEvents()).toHaveLength(0);
+
+    saveConsentPreferences({ functional: false, analytics: true, marketing: false });
+    track('cta_click', { label: 'Book', ctaId: 'cta-1', ctaType: 'AUDIT' });
+    track('scroll_depth', { percent: 50 });
+
+    const [view, cta, scroll] = gtmEvents();
+    expect(view).toMatchObject({ event: 'page_view', page_path: '/seo/audit-seo/', page_title: 'Audit SEO', page_type: 'service', page_language: 'fr' });
+    expect(String(view.page_location)).toMatch(/\/seo\/audit-seo\/$/);
+    expect(cta).toMatchObject({ event: 'cta_click', event_kind: 'interaction', label: 'Book', cta_id: 'cta-1', cta_type: 'AUDIT' });
+    // Values from the previous event are cleared so GTM does not attach them to this one.
+    expect(scroll).toMatchObject({ event: 'scroll_depth', percent: 50, label: undefined, cta_id: undefined });
+  });
+});
+
 describe('Classification', () => {
   it('traffic source from UTM first, then referrer', () => {
-    expect(classifySource('https://www.google.com/', '', 'chouraichi-seo.com').source).toBe('organic');
-    expect(classifySource('https://chatgpt.com/', '', 'chouraichi-seo.com').source).toBe('ai');
-    expect(classifySource('https://www.linkedin.com/feed/', '', 'chouraichi-seo.com').source).toBe('social');
-    expect(classifySource('https://example.org/x', '', 'chouraichi-seo.com')).toMatchObject({ source: 'referral', detail: 'example.org' });
-    expect(classifySource('https://chouraichi-seo.com/seo/', '', 'chouraichi-seo.com').source).toBe('direct');
-    expect(classifySource('', '', 'chouraichi-seo.com').source).toBe('direct');
-    expect(classifySource('https://www.google.com/', '?utm_source=newsletter&utm_medium=email', 'chouraichi-seo.com')).toMatchObject({ source: 'email', detail: 'newsletter' });
-    expect(classifySource('', '?utm_source=linkedin&utm_medium=cpc&utm_campaign=q4', 'chouraichi-seo.com').utm).toMatchObject({ campaign: 'q4' });
+    expect(classifySource('https://www.google.com/', '', 'www.yassinechouraichi.com').source).toBe('organic');
+    expect(classifySource('https://chatgpt.com/', '', 'www.yassinechouraichi.com').source).toBe('ai');
+    expect(classifySource('https://www.linkedin.com/feed/', '', 'www.yassinechouraichi.com').source).toBe('social');
+    expect(classifySource('https://example.org/x', '', 'www.yassinechouraichi.com')).toMatchObject({ source: 'referral', detail: 'example.org' });
+    expect(classifySource('https://www.yassinechouraichi.com/seo/', '', 'www.yassinechouraichi.com').source).toBe('direct');
+    expect(classifySource('', '', 'www.yassinechouraichi.com').source).toBe('direct');
+    expect(classifySource('https://www.google.com/', '?utm_source=newsletter&utm_medium=email', 'www.yassinechouraichi.com')).toMatchObject({ source: 'email', detail: 'newsletter' });
+    expect(classifySource('', '?utm_source=linkedin&utm_medium=cpc&utm_campaign=q4', 'www.yassinechouraichi.com').utm).toMatchObject({ campaign: 'q4' });
   });
 
   it('click targets: contact intents, CTA blocks, hero, navigation, links', () => {
@@ -94,7 +125,7 @@ describe('Classification', () => {
         <section><a id="hero" href="/book-a-call/">Réserver un appel</a></section>
         <section>
           <a id="wa" href="https://wa.me/2126000000">WhatsApp</a>
-          <a id="mail" href="mailto:contact@chouraichi-seo.com">Écrire</a>
+          <a id="mail" href="mailto:contact@yassinechouraichi.com">Écrire</a>
           <a id="pdf" href="/files/guide.pdf">Guide</a>
           <aside data-cms-block="cta" data-cta-id="cta-call" data-cta-type="BOOK_CALL"><a id="cta" href="/book-a-call/"><span id="ctaspan">Go</span></a></aside>
           <a id="int" href="/seo/">Hub</a>
@@ -102,7 +133,7 @@ describe('Classification', () => {
           <button id="tagged" data-track="case_study_open" data-track-label="Étude Atlas">Voir</button>
         </section>
       </main>`;
-    const c = (id: string) => classifyClick(document.getElementById(id)!, 'chouraichi-seo.com');
+    const c = (id: string) => classifyClick(document.getElementById(id)!, 'www.yassinechouraichi.com');
     expect(c('wa')?.name).toBe('whatsapp_click');
     expect(c('mail')?.name).toBe('email_click');
     expect(c('pdf')?.name).toBe('download_click');

@@ -2,6 +2,9 @@
 # (only docker-compose.override.yml is merged automatically). It is enabled locally through
 # COMPOSE_FILE in the git-ignored .env, so `docker compose up` keeps working as before.
 services:
+  frontend:
+    ports:
+      - "127.0.0.1:3000:80"
   backend:
     ports:
       - "127.0.0.1:4000:4000"

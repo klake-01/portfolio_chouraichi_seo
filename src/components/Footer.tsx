@@ -103,10 +103,10 @@ export const Footer: React.FC<FooterProps> = ({
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-3.5 h-3.5 text-[#92CC64] shrink-0" />
                   <a
-                    href="mailto:contact@chouraichi-seo.com"
+                    href="mailto:contact@yassinechouraichi.com"
                     className="hover:text-white transition-colors font-medium"
                   >
-                    contact@chouraichi-seo.com
+                    contact@yassinechouraichi.com
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -117,7 +117,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <div className="pt-6 text-xs text-[#9CA39B]/80 font-mono">
-              chouraichi-seo.com
+              www.yassinechouraichi.com
             </div>
           </div>
 
@@ -509,7 +509,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="flex items-center gap-3 flex-wrap">
             <span>© {new Date().getFullYear()} Yassine CHOURAICHI. {t.copyright}</span>
             <span aria-hidden="true" className="text-white/20">·</span>
-            <span className="font-mono text-white/70">chouraichi-seo.com</span>
+            <span className="font-mono text-white/70">www.yassinechouraichi.com</span>
           </div>
 
           <div className="flex items-center gap-3 flex-wrap text-[11px] text-[#9CA39B]/80">

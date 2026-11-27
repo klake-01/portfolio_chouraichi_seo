@@ -8,15 +8,15 @@
 ## 1. Canonical & Hreflang Integrity
 
 ### 1.1 Canonical Tag Standards
-- **Strictly Absolute URLs:** Relative canonical paths (`href="/seo/seo-audit"`) are **strictly forbidden**. All canonical tags must declare the full HTTPS origin (`href="https://chouraichi-seo.com/seo/audit-seo/"`).
+- **Strictly Absolute URLs:** Relative canonical paths (`href="/seo/seo-audit"`) are **strictly forbidden**. All canonical tags must declare the full HTTPS origin (`href="https://www.yassinechouraichi.com/seo/audit-seo/"`).
 - **Self-Referential by Default:** Every indexable URL must declare a self-referential canonical tag matching its exact URL.
 - **Strict Trailing Slash Rule:**
   - All directory and routing paths must end with a trailing slash (`/`).
-  - Example: `https://chouraichi-seo.com/`, `https://chouraichi-seo.com/en/`, `https://chouraichi-seo.com/seo/referencement-local/`.
+  - Example: `https://www.yassinechouraichi.com/`, `https://www.yassinechouraichi.com/en/`, `https://www.yassinechouraichi.com/seo/referencement-local/`.
   - Inconsistent slashes (`/seo/referencement-local` vs `/seo/referencement-local/`) cause duplicate crawl cycles and split link equity.
 
 ### 1.2 Homepage Routing & The Rogue `/fr/` Prohibition
-- **The Golden Rule:** The French homepage canonical is strictly `https://chouraichi-seo.com/`.
+- **The Golden Rule:** The French homepage canonical is strictly `https://www.yassinechouraichi.com/`.
 - **Rogue `/fr/` Elimination:** The URL path `/fr/` must **NEVER** serve HTTP 200 or render HTML directly. It must issue an immediate **HTTP 301 Permanent Redirect** to `/`.
 - **Language Switcher Behavior:**
   - When clicking "EN" from the homepage: navigate to `/en/`.
@@ -29,9 +29,9 @@
 - Every multilingual page must declare reciprocal `<link rel="alternate" hreflang="...">` tags for all linguistic counterparts.
 - **x-default Requirement:** Every page cluster must designate an `x-default` fallback pointing to the international root or French canonical:
   ```html
-  <link rel="alternate" hreflang="fr" href="https://chouraichi-seo.com/seo/audit-seo/" />
-  <link rel="alternate" hreflang="en" href="https://chouraichi-seo.com/en/seo/seo-audit/" />
-  <link rel="alternate" hreflang="x-default" href="https://chouraichi-seo.com/seo/audit-seo/" />
+  <link rel="alternate" hreflang="fr" href="https://www.yassinechouraichi.com/seo/audit-seo/" />
+  <link rel="alternate" hreflang="en" href="https://www.yassinechouraichi.com/en/seo/seo-audit/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.yassinechouraichi.com/seo/audit-seo/" />
   ```
 - **Hreflang Reciprocity:** If Page A points to Page B as English, Page B **MUST** point back to Page A as French. Any asymmetry results in Google dropping hreflang annotations.
 

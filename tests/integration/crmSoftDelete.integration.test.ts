@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 
 const API_BASE = process.env.E2E_API_URL || 'http://localhost:4000';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 
 describe('CRM Soft-Delete, Restoration & Bulk Purge API Integration Gate (Phase 0.5)', () => {

@@ -59,14 +59,14 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               1. Data Controller Identity and Governance
             </h2>
             <p>
-              The website accessible at <strong className="text-slate-900">https://chouraichi-seo.com/</strong> is published and operated by Yassine CHOURAICHI, independent consultant in Search Engine Optimization and Web Architecture, acting as Data Controller within the meaning of applicable international privacy frameworks.
+              The website accessible at <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> is published and operated by Yassine CHOURAICHI, independent consultant in Search Engine Optimization and Web Architecture, acting as Data Controller within the meaning of applicable international privacy frameworks.
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs text-slate-700">
               <p><strong>Legal Entity:</strong> [LEGAL_ENTITY_NAME]</p>
               <p><strong>Registered Address:</strong> [REGISTERED_OFFICE_ADDRESS]</p>
               <p><strong>Registration Number:</strong> [BUSINESS_REGISTRATION_NUMBER]</p>
               <p><strong>Tax ID / ICE:</strong> [TAX_VAT_ICE_NUMBER]</p>
-              <p><strong>Official Contact Email:</strong> contact@chouraichi-seo.com</p>
+              <p><strong>Official Contact Email:</strong> contact@yassinechouraichi.com</p>
             </div>
           </section>
 
@@ -283,7 +283,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               </div>
             </div>
             <p className="text-xs pt-2">
-              To exercise any statutory right, visit our dedicated <a href="/en/privacy-requests/" className="text-slate-900 font-bold underline hover:text-[#92CC64]">Privacy Requests portal</a> or email us at <strong>contact@chouraichi-seo.com</strong>.
+              To exercise any statutory right, visit our dedicated <a href="/en/privacy-requests/" className="text-slate-900 font-bold underline hover:text-[#92CC64]">Privacy Requests portal</a> or email us at <strong>contact@yassinechouraichi.com</strong>.
             </p>
           </section>
 
@@ -326,14 +326,14 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               1. Identité du responsable du traitement
             </h2>
             <p>
-              Le site internet accessible à l’adresse <strong className="text-slate-900">https://chouraichi-seo.com/</strong> est édité et exploité par Yassine CHOURAICHI, consultant indépendant en référencement naturel et architecture web, agissant en qualité de responsable du traitement des données personnelles.
+              Le site internet accessible à l’adresse <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> est édité et exploité par Yassine CHOURAICHI, consultant indépendant en référencement naturel et architecture web, agissant en qualité de responsable du traitement des données personnelles.
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs text-slate-700">
               <p><strong>Entité légale :</strong> [NOM_DE_L_ENTREPRISE]</p>
               <p><strong>Adresse du siège :</strong> [ADRESSE_SIEGE]</p>
               <p><strong>Numéro d’immatriculation :</strong> [NUMERO_RC_ICE]</p>
               <p><strong>Identifiant fiscal / ICE :</strong> [IDENTIFIANT_FISCAL_ICE]</p>
-              <p><strong>Courriel officiel de contact :</strong> contact@chouraichi-seo.com</p>
+              <p><strong>Courriel officiel de contact :</strong> contact@yassinechouraichi.com</p>
             </div>
           </section>
 
@@ -549,7 +549,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               </div>
             </div>
             <p className="text-xs pt-2">
-              Pour exercer vos prérogatives, rendez-vous sur notre <a href="/privacy-requests/" className="text-slate-900 font-bold underline hover:text-[#92CC64]">page dédiée à l’exercice des droits</a> ou contactez-nous par email à <strong>contact@chouraichi-seo.com</strong>.
+              Pour exercer vos prérogatives, rendez-vous sur notre <a href="/privacy-requests/" className="text-slate-900 font-bold underline hover:text-[#92CC64]">page dédiée à l’exercice des droits</a> ou contactez-nous par email à <strong>contact@yassinechouraichi.com</strong>.
             </p>
           </section>
 

@@ -23,9 +23,9 @@ export interface MediaDefaults {
 
 export const FALLBACK_MEDIA_DEFAULTS: MediaDefaults = {
   creator: 'Yassine Chouraichi',
-  creditLine: 'Yassine Chouraichi, chouraichi-seo.com',
+  creditLine: 'Yassine Chouraichi, www.yassinechouraichi.com',
   copyrightNotice: `© ${new Date().getFullYear()} Yassine Chouraichi`,
-  licenseUrl: 'https://chouraichi-seo.com/legal-notice/'
+  licenseUrl: 'https://www.yassinechouraichi.com/legal-notice/'
 };
 
 let defaultsCache: Promise<MediaDefaults> | null = null;

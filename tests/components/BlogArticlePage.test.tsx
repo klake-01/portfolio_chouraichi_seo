@@ -10,7 +10,7 @@ const mockArticleDetail = {
   metaDescription: 'Guide complet pour concilier SPA React et indexation Googlebot avec rendu prerender.',
   slug: 'architecture-seo-prerender',
   urlPath: '/blog/architecture-seo-prerender/',
-  canonicalUrl: 'https://chouraichi-seo.com/blog/architecture-seo-prerender/',
+  canonicalUrl: 'https://www.yassinechouraichi.com/blog/architecture-seo-prerender/',
   language: 'fr',
   contentHtml: '<h2 id="section-1">1. Introduction à l’Hydratation React</h2><p>Contenu détaillé sur le crawl Googlebot.</p><h2 id="section-2">2. Analyse des Core Web Vitals</h2><p>Optimisation du LCP et CLS.</p>',
   excerpt: 'Découvrez comment éliminer les pénalités de rendu JS sur Google.',
@@ -26,7 +26,7 @@ const mockArticleDetail = {
   },
   author: {
     name: 'Yassine Chouraichi',
-    email: 'contact@chouraichi-seo.com',
+    email: 'contact@yassinechouraichi.com',
     avatarUrl: '/logo-96.webp'
   },
   tags: [{ id: 't1', name: 'Prerender', slug: 'prerender' }],
@@ -50,7 +50,7 @@ const mockArticleDetail = {
     slug: 'seo-prerender-architecture',
     language: 'en',
     urlPath: '/en/blog/seo-prerender-architecture/',
-    canonicalUrl: 'https://chouraichi-seo.com/en/blog/seo-prerender-architecture/'
+    canonicalUrl: 'https://www.yassinechouraichi.com/en/blog/seo-prerender-architecture/'
   }
 };
 

@@ -181,7 +181,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
         .filter(Boolean)
         .map((line) => {
           const [rawPath = '', rawTitle = '', rawType = ''] = line.split(/\s*[;|\t]\s*/);
-          let path = rawPath.replace(/^https?:\/\/(www\.)?chouraichi-seo\.com/i, '').trim().toLowerCase();
+          let path = rawPath.replace(/^https?:\/\/(www\.)?yassinechouraichi\.com/i, '').trim().toLowerCase();
           if (path && !path.startsWith('/')) path = `/${path}`;
           if (path && !path.endsWith('/') && !/\.[a-z0-9]{2,5}$/.test(path)) path = `${path}/`;
           const type = TYPE_ALIASES[rawType.trim().toLowerCase()] || addType;

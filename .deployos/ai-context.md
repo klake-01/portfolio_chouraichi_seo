@@ -11,3 +11,5 @@
 - OpenReplay is a separate self-hosted stack (deploy/openreplay/README.md), not part of this project. The
   frontend only needs the public project key and ingest URL at build time; tracking starts after analytics consent.
 - Uploaded media live in the `uploads_data` volume mounted at `/app/uploads`.
+- Production domain `www.yassinechouraichi.com` (apex 301 → www in nginx), published through a Cloudflare Tunnel
+  to `deployos-proxy`. Google Tag Manager (GTM-KB4MC5RK) loads from index.html after Consent Mode defaults.

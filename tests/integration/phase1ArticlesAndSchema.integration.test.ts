@@ -3,7 +3,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { execSync } from 'node:child_process';
 
 const API_BASE = process.env.E2E_API_URL || 'http://localhost:4000';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@chouraichi-seo.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 
 describe('CMS Foundation, Articles, Bilingual Pairing & 301 Redirect Integration Gate (Phase 1)', () => {
@@ -141,7 +141,7 @@ describe('CMS Foundation, Articles, Bilingual Pairing & 301 Redirect Integration
     createdArticleIds.push(frArticle.id);
     expect(frArticle.translationGroupId).toBeTruthy();
     expect(frArticle.canonicalUrl).toBe(
-      `https://chouraichi-seo.com/blog/article-integration-phase1-fr-${ts}/`
+      `https://www.yassinechouraichi.com/blog/article-integration-phase1-fr-${ts}/`
     );
 
     // 2. Verify Version 1 snapshot created
@@ -172,7 +172,7 @@ describe('CMS Foundation, Articles, Bilingual Pairing & 301 Redirect Integration
     createdArticleIds.push(enArticle.id);
     expect(enArticle.translationGroupId).toBe(frArticle.translationGroupId);
     expect(enArticle.canonicalUrl).toBe(
-      `https://chouraichi-seo.com/en/blog/phase1-integration-article-en-${ts}/`
+      `https://www.yassinechouraichi.com/en/blog/phase1-integration-article-en-${ts}/`
     );
 
     // 4. Reject creating a second EN sibling in the same TranslationGroup with 409 SIBLING_ALREADY_EXISTS
@@ -240,7 +240,7 @@ describe('CMS Foundation, Articles, Bilingual Pairing & 301 Redirect Integration
     });
     expect(rename2.status).toBe(200);
     const updatedBody = (await rename2.json()).data;
-    expect(updatedBody.canonicalUrl).toBe(`https://chouraichi-seo.com/blog/${slugV3}/`);
+    expect(updatedBody.canonicalUrl).toBe(`https://www.yassinechouraichi.com/blog/${slugV3}/`);
 
     // Verify 301 redirect rules in PostgreSQL are flattened directly to /blog/<slugV3>/
     const sqlOut = execSync(

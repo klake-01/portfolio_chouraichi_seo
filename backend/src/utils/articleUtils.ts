@@ -41,7 +41,7 @@ export function buildArticleUrlPath(slug: string, language: string): string {
 
 export function buildArticleCanonicalUrl(slug: string, language: string): string {
   const path = buildArticleUrlPath(slug, language);
-  return `https://chouraichi-seo.com${path}`;
+  return `https://www.yassinechouraichi.com${path}`;
 }
 
 export function extractTextFromContentJson(contentJson: unknown): string {

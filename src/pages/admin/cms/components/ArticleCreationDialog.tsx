@@ -167,7 +167,7 @@ export const ArticleCreationDialog: React.FC<ArticleCreationDialogProps> = ({
   }, [languageCategories, categoryId]);
 
   const effectiveSlug = slug || (title.trim() ? slugifyArticleTitle(title) : '');
-  const urlPreview = `chouraichi-seo.com${language === 'en' ? '/en' : ''}/blog/${effectiveSlug || '…'}/`;
+  const urlPreview = `www.yassinechouraichi.com${language === 'en' ? '/en' : ''}/blog/${effectiveSlug || '…'}/`;
   const titleError = title.trim().length < 3 ? 'Le titre doit contenir au moins 3 caractères.' : '';
   const slugError = effectiveSlug.length < 2 ? 'Le slug doit contenir au moins 2 caractères.' : '';
   const seoTitleLen = (seoTitle || title).trim().length;

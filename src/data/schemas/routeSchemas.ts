@@ -19,17 +19,17 @@ export function updateJsonLd(route: RouteType, lang: Language) {
 
   if (route === 'web-development') {
     const canonical = isEn
-      ? 'https://chouraichi-seo.com/en/web-development/'
-      : 'https://chouraichi-seo.com/web-development/';
+      ? 'https://www.yassinechouraichi.com/en/web-development/'
+      : 'https://www.yassinechouraichi.com/web-development/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior Web Engineer & Technical SEO Consultant' : 'Développeur Web Full-Stack & Consultant SEO Senior',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -41,7 +41,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           name: isEn ? 'Web Development Services Morocco' : 'Création de Site Web au Maroc',
           serviceType: 'Web Development & Web Architecture',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           description: isEn
             ? 'Full-stack custom web development services in Morocco: corporate showcase websites, e-commerce with payment integrations, and web apps.'
@@ -60,7 +60,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           name: isEn
             ? 'Web Development Services Morocco | Fast & Custom Sites'
             : 'Création Site Web Maroc : Agence Digital & Tarifs 2026',
-          isPartOf: { '@id': 'https://chouraichi-seo.com/#website' },
+          isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
           inLanguage: isEn ? 'en' : 'fr'
         },
         {
@@ -71,7 +71,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
               '@type': 'ListItem',
               position: 1,
               name: isEn ? 'Home' : 'Accueil',
-              item: isEn ? 'https://chouraichi-seo.com/en/' : 'https://chouraichi-seo.com/'
+              item: isEn ? 'https://www.yassinechouraichi.com/en/' : 'https://www.yassinechouraichi.com/'
             },
             {
               '@type': 'ListItem',
@@ -193,8 +193,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
     faqsEn: { q: string; a: string }[];
   }> = {
     'web-dev-custom': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/custom-development/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/custom-development/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/custom-development/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/custom-development/',
       nameFr: 'Développement Web Sur Mesure au Maroc',
       nameEn: 'Bespoke Web Software Development',
       serviceType: 'Custom Web Engineering & Software Architecture',
@@ -226,8 +226,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-ecommerce': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/ecommerce/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/ecommerce/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/ecommerce/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/ecommerce/',
       nameFr: 'Création Site E-Commerce au Maroc',
       nameEn: 'Ecommerce Website Development',
       serviceType: 'Ecommerce Engineering & Payment Integration',
@@ -259,8 +259,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-web-applications': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/web-applications/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/web-applications/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/web-applications/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/web-applications/',
       nameFr: 'Développement Application Web React & SaaS',
       nameEn: 'React Web Application Development',
       serviceType: 'Web Application & SaaS Engineering',
@@ -292,8 +292,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-mobile-apps': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/mobile-apps/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/mobile-apps/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/mobile-apps/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/mobile-apps/',
       nameFr: 'Développement Application Mobile iOS & Android',
       nameEn: 'Mobile App Development Services',
       serviceType: 'Mobile Application Development',
@@ -325,8 +325,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-wordpress': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/wordpress/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/wordpress/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/wordpress/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/wordpress/',
       nameFr: 'Développement WordPress Sur Mesure',
       nameEn: 'Custom WordPress Development',
       serviceType: 'WordPress Engineering & Headless CMS',
@@ -358,8 +358,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-ux-ui-design': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/ux-ui-design/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/ux-ui-design/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/ux-ui-design/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/ux-ui-design/',
       nameFr: 'Conception UX UI Design Web',
       nameEn: 'UX UI Design Services',
       serviceType: 'UI/UX Design & Design Systems',
@@ -391,8 +391,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-maintenance-performance': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/maintenance-performance/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/maintenance-performance/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/maintenance-performance/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/maintenance-performance/',
       nameFr: 'Maintenance Site Web & Optimisation Performance',
       nameEn: 'Website Maintenance and Optimization',
       serviceType: 'Web Maintenance & Core Web Vitals Optimization',
@@ -424,8 +424,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-website-redesign': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/website-redesign/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/website-redesign/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/website-redesign/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/website-redesign/',
       nameFr: 'Refonte de Site Web SEO au Maroc',
       nameEn: 'SEO Website Redesign Services',
       serviceType: 'Website Redesign & SEO Migration',
@@ -457,8 +457,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       ]
     },
     'web-dev-pricing': {
-      canonicalFr: 'https://chouraichi-seo.com/web-development/pricing/',
-      canonicalEn: 'https://chouraichi-seo.com/en/web-development/pricing/',
+      canonicalFr: 'https://www.yassinechouraichi.com/web-development/pricing/',
+      canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/pricing/',
       nameFr: 'Tarifs Création de Site Web au Maroc',
       nameEn: 'Web Development Cost Estimate',
       serviceType: 'Engineering Pricing & Cost Estimation',
@@ -494,7 +494,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   if (route in WEB_DEV_CHILD_SCHEMAS) {
     const config = WEB_DEV_CHILD_SCHEMAS[route];
     const canonical = isEn ? config.canonicalEn : config.canonicalFr;
-    const motherHub = isEn ? 'https://chouraichi-seo.com/en/web-development/' : 'https://chouraichi-seo.com/web-development/';
+    const motherHub = isEn ? 'https://www.yassinechouraichi.com/en/web-development/' : 'https://www.yassinechouraichi.com/web-development/';
     const motherHubName = isEn ? 'Web Development Services' : 'Création de Site Web';
     const breadcrumbName = isEn ? config.breadcrumbEn : config.breadcrumbFr;
     const faqs = isEn ? config.faqsEn : config.faqsFr;
@@ -504,10 +504,10 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior Web Engineer & Technical SEO Consultant' : 'Développeur Web Full-Stack & Consultant SEO Senior',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -519,7 +519,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           name: isEn ? config.nameEn : config.nameFr,
           serviceType: config.serviceType,
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           description: isEn ? config.descEn : config.descFr,
           areaServed: [
@@ -535,7 +535,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#webpage`,
           url: canonical,
           name: isEn ? config.pageTitleEn : config.pageTitleFr,
-          isPartOf: { '@id': 'https://chouraichi-seo.com/#website' },
+          isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
           inLanguage: isEn ? 'en' : 'fr'
         },
         {
@@ -546,7 +546,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
               '@type': 'ListItem',
               position: 1,
               name: isEn ? 'Home' : 'Accueil',
-              item: isEn ? 'https://chouraichi-seo.com/en/' : 'https://chouraichi-seo.com/'
+              item: isEn ? 'https://www.yassinechouraichi.com/en/' : 'https://www.yassinechouraichi.com/'
             },
             {
               '@type': 'ListItem',
@@ -581,16 +581,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'seo') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/' : 'https://chouraichi-seo.com/seo/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/' : 'https://www.yassinechouraichi.com/seo/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior Technical SEO Consultant' : 'Consultant Senior en Référencement Naturel',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -601,7 +601,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'International SEO Consulting & Strategy' : 'Conseil et Stratégie SEO au Maroc',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Search Engine Optimization',
           description: isEn
@@ -627,7 +627,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -638,16 +638,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'local-seo') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/local-seo/' : 'https://chouraichi-seo.com/seo/referencement-local/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/local-seo/' : 'https://www.yassinechouraichi.com/seo/referencement-local/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior Technical SEO Consultant' : 'Consultant Senior en Référencement Naturel',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -683,7 +683,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'Local SEO & Google Maps Optimization' : 'Référencement Local & Pack Google Maps Maroc',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Local SEO Services',
           description: isEn
@@ -709,7 +709,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -720,16 +720,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'technical-seo') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/technical-seo/' : 'https://chouraichi-seo.com/seo/referencement-technique/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/technical-seo/' : 'https://www.yassinechouraichi.com/seo/referencement-technique/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior Technical SEO Consultant & Software Engineer' : 'Consultant Senior SEO Technique & Développeur Web',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -740,7 +740,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'Technical SEO Consulting & Engineering' : 'Prestations de SEO Technique & Vitesse Web',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Technical Search Engine Optimization',
           description: isEn
@@ -767,7 +767,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -778,16 +778,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'seo-audit') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/seo-audit/' : 'https://chouraichi-seo.com/seo/audit-seo/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/' : 'https://www.yassinechouraichi.com/seo/audit-seo/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior Technical SEO Consultant & Forensic Auditor' : 'Consultant Senior SEO & Auditeur Technique',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -798,7 +798,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'Comprehensive SEO Audit & Architecture Diagnostic' : 'Audit SEO Approfondi & Diagnostic Stratégique',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Forensic SEO Audit',
           description: isEn
@@ -825,7 +825,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -836,16 +836,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'ecommerce-seo') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/ecommerce-seo/' : 'https://chouraichi-seo.com/seo/seo-ecommerce/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/ecommerce-seo/' : 'https://www.yassinechouraichi.com/seo/seo-ecommerce/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior E-Commerce SEO Consultant & Software Engineer' : 'Consultant Senior SEO E-Commerce & Ingénieur Web',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -856,7 +856,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'E-Commerce SEO Services & Category Architecture' : 'Prestations de SEO E-Commerce & Architecture de Catalogue',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'E-commerce Search Engine Optimization',
           description: isEn
@@ -883,7 +883,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -894,16 +894,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'international-seo') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/international-seo/' : 'https://chouraichi-seo.com/seo/seo-international/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/international-seo/' : 'https://www.yassinechouraichi.com/seo/seo-international/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior International SEO Consultant & Architect' : 'Consultant Senior SEO International & Architecte Web',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -914,7 +914,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'Multilingual SEO Strategy & International Expansion' : 'Prestations de SEO International & Stratégie Multilingue',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'International Search Engine Optimization',
           description: isEn
@@ -941,7 +941,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -952,16 +952,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'keyword-research-content') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/keyword-research-content/' : 'https://chouraichi-seo.com/seo/recherche-mots-cles-contenu/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/' : 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior SEO Consultant & Web Software Engineer' : 'Consultant Senior SEO & Ingénieur Web',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -972,7 +972,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'Search Intent Keyword Research & Topical Clusters' : 'Recherche de Mots-Clés SEO & Cocons Sémantiques',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Search Intent Keyword Research',
           description: isEn
@@ -999,7 +999,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -1010,16 +1010,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'geo-ai-search') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/geo-ai-search/' : 'https://chouraichi-seo.com/seo/geo-recherche-ia/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/geo-ai-search/' : 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior SEO Consultant & AI Search Engineer' : 'Consultant Senior SEO & Ingénieur Moteurs IA',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -1030,7 +1030,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'Generative Engine Optimization (GEO) & AI Search' : 'GEO & Référencement Moteurs IA (AEO)',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Generative Engine Optimization',
           description: isEn
@@ -1057,7 +1057,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -1068,16 +1068,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'seo-maroc') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/seo-morocco/' : 'https://chouraichi-seo.com/seo/seo-maroc/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-morocco/' : 'https://www.yassinechouraichi.com/seo/seo-maroc/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior SEO Specialist & Web Developer' : 'Consultant Senior SEO & Développeur Web',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -1088,7 +1088,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'SEO Services in Morocco' : 'Référencement Naturel au Maroc (SEO PME & B2B)',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Search Engine Optimization',
           description: isEn
@@ -1115,7 +1115,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -1126,16 +1126,16 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'consulting-pricing') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/seo/consulting-pricing/' : 'https://chouraichi-seo.com/seo/tarifs-consultant-seo/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/' : 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Person',
-          '@id': 'https://chouraichi-seo.com/#person',
+          '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
           jobTitle: isEn ? 'Senior SEO Specialist & Web Developer' : 'Consultant Senior SEO & Développeur Web',
-          url: 'https://chouraichi-seo.com/',
+          url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
             'https://github.com/yassine-chouraichi'
@@ -1146,7 +1146,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#service`,
           name: isEn ? 'SEO Consulting Pricing & Retainers' : 'Tarifs SEO & Forfaits de Conseil au Maroc',
           provider: {
-            '@id': 'https://chouraichi-seo.com/#person'
+            '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'SEO Consulting and Strategy',
           description: isEn
@@ -1180,7 +1180,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
-            '@id': 'https://chouraichi-seo.com/#website',
+            '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi'
           }
         }
@@ -1191,7 +1191,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   if (route === 'pricing') {
-    const canonical = isEn ? 'https://chouraichi-seo.com/en/pricing/' : 'https://chouraichi-seo.com/pricing/';
+    const canonical = isEn ? 'https://www.yassinechouraichi.com/en/pricing/' : 'https://www.yassinechouraichi.com/pricing/';
     const data = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -1217,19 +1217,19 @@ export function updateJsonLd(route: RouteType, lang: Language) {
   }
 
   // Default Homepage Schema
-  const canonicalUrl = isEn ? 'https://chouraichi-seo.com/en/' : 'https://chouraichi-seo.com/';
+  const canonicalUrl = isEn ? 'https://www.yassinechouraichi.com/en/' : 'https://www.yassinechouraichi.com/';
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Person',
-        '@id': 'https://chouraichi-seo.com/#person',
+        '@id': 'https://www.yassinechouraichi.com/#person',
         name: 'Yassine CHOURAICHI',
         jobTitle: isEn ? 'SEO Specialist & Web Developer' : 'Consultant SEO & Développeur Web',
         description: isEn
           ? 'Independent SEO consultant and web developer helping businesses improve search visibility and attract qualified clients.'
           : "Consultant SEO et développeur web. J'accompagne les entreprises au Maroc et à l'international pour développer leur visibilité organique sur Google.",
-        url: 'https://chouraichi-seo.com/',
+        url: 'https://www.yassinechouraichi.com/',
         knowsAbout: [
           'Search Engine Optimization (SEO)',
           'Technical SEO',
@@ -1242,9 +1242,9 @@ export function updateJsonLd(route: RouteType, lang: Language) {
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://chouraichi-seo.com/#website',
+        '@id': 'https://www.yassinechouraichi.com/#website',
         name: 'Yassine Chouraichi Portfolio',
-        url: 'https://chouraichi-seo.com/',
+        url: 'https://www.yassinechouraichi.com/',
         inLanguage: ['fr', 'en']
       },
       {
@@ -1258,10 +1258,10 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           ? 'Work with Yassine Chouraichi to improve search visibility, attract qualified organic traffic and build a stronger online presence.'
           : 'Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité.',
         isPartOf: {
-          '@id': 'https://chouraichi-seo.com/#website'
+          '@id': 'https://www.yassinechouraichi.com/#website'
         },
         about: {
-          '@id': 'https://chouraichi-seo.com/#person'
+          '@id': 'https://www.yassinechouraichi.com/#person'
         },
         inLanguage: isEn ? 'en' : 'fr'
       }

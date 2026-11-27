@@ -53,7 +53,7 @@ const sheet1Data = [
     'PAGE-001',
     'Homepage (French Morocco)',
     'Homepage / Root',
-    'https://chouraichi-seo.com/',
+    'https://www.yassinechouraichi.com/',
     'fr-MA',
     'Morocco (National)',
     'Indexable',
@@ -71,7 +71,7 @@ const sheet1Data = [
     'PAGE-002',
     'Homepage (English International)',
     'Homepage / Localized',
-    'https://chouraichi-seo.com/en/',
+    'https://www.yassinechouraichi.com/en/',
     'en',
     'Europe & International',
     'Indexable',
@@ -753,9 +753,9 @@ const sheet3Data = [
     'Identity Yassine CHOURAICHI, section navigation links, official domain reference, and copyright.',
     'Haut de page',
     'Back to top',
-    'Yassine CHOURAICHI, chouraichi-seo.com',
+    'Yassine CHOURAICHI, www.yassinechouraichi.com',
     'Domain Identity, Accessibility, Schema validation',
-    'Official production domain chouraichi-seo.com reference',
+    'Official production domain www.yassinechouraichi.com reference',
     'Complete',
     'Implemented',
     'Zero hyphen punctuation in visible text'
@@ -789,14 +789,14 @@ const sheet4Data = [
   ],
   [
     'fr-MA / fr',
-    'https://chouraichi-seo.com/',
+    'https://www.yassinechouraichi.com/',
     'Consultant SEO au Maroc | Yassine Chouraichi',
     44,
     'Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité.',
     144,
     'J’aide les entreprises à gagner en visibilité sur Google et à attirer des clients qualifiés.',
-    'https://chouraichi-seo.com/',
-    'fr-MA -> https://chouraichi-seo.com/?lang=fr, x-default -> https://chouraichi-seo.com/',
+    'https://www.yassinechouraichi.com/',
+    'fr-MA -> https://www.yassinechouraichi.com/?lang=fr, x-default -> https://www.yassinechouraichi.com/',
     'index, follow, max-image-preview:large',
     'Consultant SEO au Maroc | Yassine Chouraichi',
     'Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité.',
@@ -807,14 +807,14 @@ const sheet4Data = [
   ],
   [
     'en',
-    'https://chouraichi-seo.com/en/',
+    'https://www.yassinechouraichi.com/en/',
     'SEO Consultant | Yassine Chouraichi',
     35,
     'Work with Yassine Chouraichi to improve search visibility, attract qualified organic traffic and build a stronger online presence.',
     128,
     'I help businesses grow their search visibility and attract qualified customers.',
-    'https://chouraichi-seo.com/en/',
-    'en -> https://chouraichi-seo.com/?lang=en',
+    'https://www.yassinechouraichi.com/en/',
+    'en -> https://www.yassinechouraichi.com/?lang=en',
     'index, follow, max-image-preview:large',
     'SEO Consultant | Yassine Chouraichi',
     'Work with Yassine Chouraichi to improve search visibility, attract qualified organic traffic and build a stronger online presence.',
@@ -1054,18 +1054,18 @@ const sheet8Data = [
     'Implemented',
     'Validated (Schema.org)',
     'None',
-    '@id: https://chouraichi-seo.com/#person. No invented phone or address.'
+    '@id: https://www.yassinechouraichi.com/#person. No invented phone or address.'
   ],
   [
     'WebSite',
     'Global / All',
     'Declares official digital website entity',
     '@type, @id, name, url, inLanguage',
-    'Production domain: chouraichi-seo.com',
+    'Production domain: www.yassinechouraichi.com',
     'Implemented',
     'Validated (Schema.org)',
     'None',
-    '@id: https://chouraichi-seo.com/#website'
+    '@id: https://www.yassinechouraichi.com/#website'
   ],
   [
     'WebPage',
@@ -1076,7 +1076,7 @@ const sheet8Data = [
     'Implemented',
     'Validated (Schema.org)',
     'None',
-    '@id: https://chouraichi-seo.com/#webpage'
+    '@id: https://www.yassinechouraichi.com/#webpage'
   ],
   [
     'WebPage',
@@ -1087,7 +1087,7 @@ const sheet8Data = [
     'Implemented',
     'Validated (Schema.org)',
     'None',
-    '@id: https://chouraichi-seo.com/en/#webpage'
+    '@id: https://www.yassinechouraichi.com/en/#webpage'
   ]
 ];
 const ws8 = XLSX.utils.aoa_to_sheet(sheet8Data);
@@ -1114,7 +1114,7 @@ const sheet9Data = [
   ['CHK-02', 'Metadata', 'Unique Meta Description', 'Dedicated description 120-160 characters with CTA', 'FR: 144 chars, EN: 128 chars. Actionable.', 'Passed', 'High', 'index.html & i18n data', '2026-11-08', 'Verified'],
   ['CHK-03', 'Headings', 'Single H1 per Locale', 'Exactly one semantic H1 tag on the homepage', 'Single H1 dynamically synced per active language', 'Passed', 'Critical', 'Hero.tsx DOM audit', '2026-11-08', 'Verified'],
   ['CHK-04', 'Content', 'Zero Hyphen Punctuation', 'No hyphens/dashes used as punctuation in visible copy', 'Copy rigorously scrubbed of dash punctuation in visible DOM', 'Passed', 'High', 'Content audit script', '2026-11-08', 'Strict compliance with rule'],
-  ['CHK-05', 'Technical', 'Canonical Tag Verification', 'Self-referencing canonical pointing to chouraichi-seo.com', 'https://chouraichi-seo.com/ configured', 'Passed', 'Critical', 'index.html link tag', '2026-11-08', 'No staging URLs'],
+  ['CHK-05', 'Technical', 'Canonical Tag Verification', 'Self-referencing canonical pointing to www.yassinechouraichi.com', 'https://www.yassinechouraichi.com/ configured', 'Passed', 'Critical', 'index.html link tag', '2026-11-08', 'No staging URLs'],
   ['CHK-06', 'International', 'Hreflang Tags', 'Bidirectional annotations for fr-MA, en, and x-default', 'Configured in index.html and sitemap.xml', 'Passed', 'High', 'index.html & sitemap.xml', '2026-11-08', 'Verified'],
   ['CHK-07', 'Structured Data', 'Schema.org JSON-LD', 'Valid Person, WebSite, and WebPage schema with zero hallucinations', 'Passed validation with verified properties only', 'Passed', 'High', 'Schema validator output', '2026-11-08', 'Verified'],
   ['CHK-08', 'Crawlers', 'Robots.txt Configuration', 'Allows public assets and declares sitemap.xml', 'public/robots.txt verified', 'Passed', 'Medium', 'robots.txt file', '2026-11-08', 'Verified'],
@@ -1144,7 +1144,7 @@ const sheet10Data = [
   [
     '2026-11-08',
     'Global Project',
-    'Transitioned brand to Yassine CHOURAICHI with chouraichi-seo.com',
+    'Transitioned brand to Yassine CHOURAICHI with www.yassinechouraichi.com',
     'Official brand confirmation and master brief execution',
     'Generic placeholder brand',
     'Confirmed Yassine CHOURAICHI brand identity',

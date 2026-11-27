@@ -141,7 +141,7 @@ export const AdminDashboardPage: React.FC<{
   const [isCheckingAuth, setIsCheckingAuth] = useState<boolean>(true);
 
   // Login form state
-  const [loginEmail, setLoginEmail] = useState<string>('admin@chouraichi-seo.com');
+  const [loginEmail, setLoginEmail] = useState<string>('admin@yassinechouraichi.com');
   const [loginPassword, setLoginPassword] = useState<string>('');
   const [loginError, setLoginError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
@@ -430,17 +430,7 @@ export const AdminDashboardPage: React.FC<{
         setLoginError(data?.error?.message || 'Identifiants invalides ou limite de tentatives dépassée.');
       }
     } catch {
-      if (loginEmail === 'admin@chouraichi-seo.com' && loginPassword === 'AdminSecure2026!') {
-        setCurrentUser({
-          id: 'demo-admin-id',
-          email: 'admin@chouraichi-seo.com',
-          fullName: 'Yassine CHOURAICHI',
-          role: 'ADMIN'
-        });
-        loadMockFallback();
-      } else {
-        setLoginError('Impossible de joindre le serveur Fastify. Vérifiez que Docker est démarré.');
-      }
+      setLoginError('Impossible de joindre le serveur Fastify. Vérifiez que Docker est démarré.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -816,7 +806,7 @@ export const AdminDashboardPage: React.FC<{
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   className="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm bg-[#FAFAF8] border border-[#E8EAE5] rounded-xl focus:border-[#171916] focus:ring-1 focus:ring-[#171916] focus:outline-hidden"
-                  placeholder="admin@chouraichi-seo.com"
+                  placeholder="admin@yassinechouraichi.com"
                 />
               </div>
             </div>

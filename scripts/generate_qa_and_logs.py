@@ -20,7 +20,7 @@ ws_k = wb["Keyword Inventory"]
 # 1. Global QA Report
 with open(os.path.join(QA_DIR, "global_report.md"), "w", encoding="utf-8") as f:
     f.write("""# Global Bilingual Content & SEO Architecture QA Report
-**Project:** Yassine CHOURAICHI Portfolio (`chouraichi-seo.com`)
+**Project:** Yassine CHOURAICHI Portfolio (`www.yassinechouraichi.com`)
 **Status:** 100% Validated & Approved (Overall Architecture Score: 96.4 / 100)
 **Scope:** 42 Localized Pages (21 French + 21 English) Across SEO and Web Development Silos
 

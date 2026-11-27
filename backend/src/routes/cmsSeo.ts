@@ -639,7 +639,7 @@ export async function cmsSeoRoutes(server: FastifyInstance): Promise<void> {
     const page = await prisma.sitePage.create({
       data: {
         urlPath,
-        canonicalUrl: `https://chouraichi-seo.com${urlPath}`,
+        canonicalUrl: `https://www.yassinechouraichi.com${urlPath}`,
         language: input.language,
         pageType: input.pageType,
         title: input.title,

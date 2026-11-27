@@ -16,8 +16,8 @@
 | **Sole Primary Keyword** | **`création de site web Maroc`** | **`web development services Morocco`** |
 | **Search Intent** | Commercial / Transactional | Commercial / B2B |
 | **Monthly Cluster Volume** | **5,400 / month** (Morocco Market) | Global / Regional B2B |
-| **Cannibalization Policy** | **Strictly Exclusive:** No other page on `chouraichi-seo.com` may target or declare this keyword as primary. | **Strictly Exclusive** |
-| **Sole Primary URL Owner** | `https://chouraichi-seo.com/web-development/` | `https://chouraichi-seo.com/en/web-development/` |
+| **Cannibalization Policy** | **Strictly Exclusive:** No other page on `www.yassinechouraichi.com` may target or declare this keyword as primary. | **Strictly Exclusive** |
+| **Sole Primary URL Owner** | `https://www.yassinechouraichi.com/web-development/` | `https://www.yassinechouraichi.com/en/web-development/` |
 | **Assigned Page ID** | `P043` | `P044` |
 | **Inventory Silo & Color** | `Web Development` (Tech Cyan: Hex `#CFFAFE` / Text `#0E7490`) | `Web Development` (Tech Cyan: Hex `#CFFAFE` / Text `#0E7490`) |
 

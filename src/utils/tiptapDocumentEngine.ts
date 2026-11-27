@@ -28,7 +28,7 @@ export function formatInlineMarkdown(escaped: string): string {
   html = html.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
   html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, url: string) => {
     const safe = /^https?:\/\//i.test(url) || url.startsWith('/') ? url : '#';
-    const external = /^https?:\/\//i.test(safe) && !/chouraichi-seo\.com/i.test(safe);
+    const external = /^https?:\/\//i.test(safe) && !/yassinechouraichi\.com/i.test(safe);
     return `<a href="${safe}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
   });
   return html;
@@ -168,7 +168,7 @@ export function serializeTiptapDocToHtml(doc: TiptapDoc): string {
         const rawUrl = String(attrs.destinationUrl || '/book-a-call/');
         const safeUrl = /^(https?:\/\/|\/|mailto:|tel:)/i.test(rawUrl) ? rawUrl : '#';
         const external =
-          /^(mailto:|tel:)/i.test(safeUrl) || (/^https?:\/\//i.test(safeUrl) && !/^https?:\/\/(www\.)?chouraichi-seo\.com/i.test(safeUrl));
+          /^(mailto:|tel:)/i.test(safeUrl) || (/^https?:\/\//i.test(safeUrl) && !/^https?:\/\/(www\.)?yassinechouraichi\.com/i.test(safeUrl));
         rendered.push(
           `<aside data-cms-block="cta" data-cta-type="${ctaType}" data-cta-style="${style}"${trackingId ? ` data-cta-id="${trackingId}"` : ''}><h3>${title}</h3>${desc ? `<p>${escapeHtml(desc)}</p>` : ''}<a href="${escapeHtml(safeUrl)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${btnText}</a></aside>`
         );

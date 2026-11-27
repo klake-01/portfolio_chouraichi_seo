@@ -1,0 +1,14 @@
+# Overrides for OpenReplay's official scripts/docker-compose/docker-compose.yaml when it runs on the same machine
+# as DeployOS behind a Cloudflare Tunnel (copied next to it by install.sh, loaded through COMPOSE_FILE).
+# - Cloudflare terminates TLS, so OpenReplay's Caddy (which wants ports 80/443 and Let's Encrypt) is disabled.
+# - OpenReplay's nginx is published on loopback only; the tunnel reaches it at http://host.docker.internal:<port>.
+# - The object-storage console is not exposed on the network.
+services:
+  caddy:
+    profiles: ["disabled"]
+  nginx-openreplay:
+    ports:
+      - "127.0.0.1:${OPENREPLAY_PORT:-8090}:80"
+  minio:
+    ports: !override
+      - "127.0.0.1:9001:9001"

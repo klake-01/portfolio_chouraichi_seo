@@ -9,7 +9,7 @@ describe('InternalLinkingView Component (Phase 5 RTL Gate)', () => {
       {
         id: 'p-1',
         urlPath: '/',
-        canonicalUrl: 'https://chouraichi-seo.com/',
+        canonicalUrl: 'https://www.yassinechouraichi.com/',
         language: 'fr',
         pageType: 'HOME',
         title: 'Accueil',
@@ -20,7 +20,7 @@ describe('InternalLinkingView Component (Phase 5 RTL Gate)', () => {
       {
         id: 'p-orphan',
         urlPath: '/seo/guide-crawler/',
-        canonicalUrl: 'https://chouraichi-seo.com/seo/guide-crawler/',
+        canonicalUrl: 'https://www.yassinechouraichi.com/seo/guide-crawler/',
         language: 'fr',
         pageType: 'CHILD_PAGE',
         title: 'Guide Crawler',
@@ -50,7 +50,7 @@ describe('InternalLinkingView Component (Phase 5 RTL Gate)', () => {
         {
           id: 'p-orphan',
           urlPath: '/seo/guide-crawler/',
-          canonicalUrl: 'https://chouraichi-seo.com/seo/guide-crawler/',
+          canonicalUrl: 'https://www.yassinechouraichi.com/seo/guide-crawler/',
           language: 'fr',
           pageType: 'CHILD_PAGE',
           title: 'Guide Crawler',

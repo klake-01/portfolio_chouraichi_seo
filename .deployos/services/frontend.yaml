@@ -3,7 +3,8 @@ role: frontend
 port: 80
 public: true
 domains:
-  - chouraichi-seo.com
+  - www.yassinechouraichi.com
+  - yassinechouraichi.com
 healthcheck:
   type: http
   path: /healthz

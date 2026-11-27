@@ -30,7 +30,7 @@ Use this playbook whenever you need to build or enhance:
    - `<title>`: strictly 50–60 characters.
    - `<meta name="description">`: strictly 120–155 characters.
    - `<h1>`: single H1 containing the exact primary search keyword.
-4. Define canonical URL with trailing slash standard (e.g., `https://chouraichi-seo.com/web-development/silo/`).
+4. Define canonical URL with trailing slash standard (e.g., `https://www.yassinechouraichi.com/web-development/silo/`).
 
 ### Step 2: Route & Schema Registration
 1. **Route Parser (`src/router/routeParser.ts`):** Register route literal and slug matching.
