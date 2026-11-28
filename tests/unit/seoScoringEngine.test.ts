@@ -131,6 +131,6 @@ describe('Deterministic SEO Scoring Engine (Phase 5 Unit Gate)', () => {
     const h1Result = res.results.find((r) => r.ruleId === 'HDG_SINGLE_H1');
     expect(h1Result).toBeDefined();
     expect(h1Result?.passed).toBe(false);
-    expect(h1Result?.findingDetails).toContain('1 balise(s) H1');
+    expect(h1Result?.findingDetails).toContain('1 H1 dans le corps');
   });
 });

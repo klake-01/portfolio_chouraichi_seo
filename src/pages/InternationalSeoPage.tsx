@@ -300,7 +300,7 @@ export const InternationalSeoPage: React.FC<InternationalSeoPageProps> = ({
                     </span>{' '}
                     search{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">architecture</span>
+                      <span className="relative z-10 text-[#171916]">architecture.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -317,7 +317,6 @@ export const InternationalSeoPage: React.FC<InternationalSeoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 ) : (
                   <>
@@ -327,7 +326,7 @@ export const InternationalSeoPage: React.FC<InternationalSeoPageProps> = ({
                     </span>{' '}
                     multilingue{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">sans faille</span>
+                      <span className="relative z-10 text-[#171916]">sans faille.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -344,7 +343,6 @@ export const InternationalSeoPage: React.FC<InternationalSeoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 )}
               </h1>

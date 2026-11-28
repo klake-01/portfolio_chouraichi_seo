@@ -362,7 +362,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                     </span>{' '}
                     on{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Google</span>
+                      <span className="relative z-10 text-[#171916]">Google.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -379,7 +379,6 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 ) : (
                   <>
@@ -389,7 +388,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                     </span>{' '}
                     sur{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Google</span>
+                      <span className="relative z-10 text-[#171916]">Google.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -406,7 +405,6 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 )}
               </h1>

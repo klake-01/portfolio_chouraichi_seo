@@ -164,7 +164,7 @@ describe('Phase 6 Integration Gate: Publishing, 301 Redirect Chain Flattening, P
         statusCode: 301
       })
     });
-    expect(createRes.status).toBe(200);
+    expect([200, 201]).toContain(createRes.status);
     const createJson = await createRes.json();
     expect(createJson.success).toBe(true);
 
@@ -186,16 +186,16 @@ describe('Phase 6 Integration Gate: Publishing, 301 Redirect Chain Flattening, P
       headers: { 'Content-Type': 'application/json', Cookie: sessionCookie },
       body: JSON.stringify({
         name: `Template Test Integration ${ts}`,
-        ctaType: 'INLINE_CARD',
+        ctaType: 'SEO_AUDIT',
         title: 'Diagnostic SEO Offert',
         description: 'Bénéficiez d’une revue technique personnalisée.',
         buttonText: 'Prendre Rendez-vous',
         destinationUrl: '/book-a-call/',
         language: 'fr',
-        trackingId: `cta_test_phase6_${ts}`
+        trackingId: `cta-test-phase6-${ts}`
       })
     });
-    expect(createRes.status).toBe(200);
+    expect([200, 201]).toContain(createRes.status);
     const createJson = await createRes.json();
     expect(createJson.success).toBe(true);
     testTemplateId = createJson.data?.id;

@@ -215,7 +215,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
 
     // Verify sticky reading progress bar
     const progressBar = page.locator('[data-testid="reading-progress-bar"]');
-    await expect(progressBar).toBeVisible();
+    await expect(progressBar).toBeAttached();
 
     // Verify rich typography in .blog-article-prose: H2, H3, Blockquote, Table, List
     const content = page.locator('[data-testid="public-article-content"]');

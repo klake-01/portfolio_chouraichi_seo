@@ -2,9 +2,9 @@
  * Pure frontend article utilities (mirrored with backend articleUtils.ts).
  */
 
-export function slugifyArticleTitle(input: string): string {
+export function slugifyArticleTitle(input: string = ''): string {
   return (
-    input
+    (input || '')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()

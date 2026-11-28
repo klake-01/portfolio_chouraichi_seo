@@ -170,8 +170,8 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
     try {
       const res = await fetch('/api/v1/admin/seo/overview', { credentials: 'include' });
       if (!res.ok) throw new Error(`Erreur ${res.status}`);
-      const json = await res.json();
-      const list: OverviewRow[] = json.data || [];
+      const json = await res.json().catch(() => ({}));
+      const list: OverviewRow[] = Array.isArray(json.data) ? json.data : Array.isArray(json.data?.rows) ? json.data.rows : [];
       setRows(list);
       setSelectedId((current) => (current && list.some((r) => r.id === current) ? current : list[0]?.id || ''));
     } catch (err: any) {
@@ -227,7 +227,8 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
     }
   };
 
-  const outdatedCount = rows.filter((r) => !r.audit || r.audit.isStale).length;
+  const safeRows = Array.isArray(rows) ? rows : [];
+  const outdatedCount = safeRows.filter((r) => !r.audit || r.audit.isStale).length;
 
   const runBulk = async () => {
     setBulkRunning(true);
@@ -258,25 +259,25 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
   // ---- Article list ----
   const listCounts = useMemo(
     () => ({
-      all: rows.length,
-      fix: rows.filter((r) => r.audit && r.audit.criticalCount > 0).length,
-      unaudited: rows.filter((r) => !r.audit).length,
-      stale: rows.filter((r) => r.audit?.isStale).length
+      all: safeRows.length,
+      fix: safeRows.filter((r) => r.audit && r.audit.criticalCount > 0).length,
+      unaudited: safeRows.filter((r) => !r.audit).length,
+      stale: safeRows.filter((r) => r.audit?.isStale).length
     }),
-    [rows]
+    [safeRows]
   );
 
   const visibleRows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return rows.filter((r) => {
+    return safeRows.filter((r) => {
       if (listFilter === 'fix' && !(r.audit && r.audit.criticalCount > 0)) return false;
       if (listFilter === 'unaudited' && r.audit) return false;
       if (listFilter === 'stale' && !r.audit?.isStale) return false;
       return !q || r.title.toLowerCase().includes(q) || r.slug.includes(q);
     });
-  }, [rows, query, listFilter]);
+  }, [safeRows, query, listFilter]);
 
-  const selectedRow = rows.find((r) => r.id === selectedId);
+  const selectedRow = safeRows.find((r) => r.id === selectedId);
 
   // ---- Rules ----
   const results = audit?.results || [];

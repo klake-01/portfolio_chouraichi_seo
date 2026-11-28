@@ -297,6 +297,10 @@ export default function App() {
         <Navbar
           lang={lang}
           onToggleLang={handleToggleLang}
+          langHrefs={{
+            fr: getTargetLangUrl(currentRoute, 'fr').split('#')[0],
+            en: getTargetLangUrl(currentRoute, 'en').split('#')[0]
+          }}
           t={t.nav}
           onOpenContact={() => scrollToContact()}
           onNavigate={navigateTo}
@@ -663,6 +667,10 @@ export default function App() {
           <Footer
             lang={lang}
             onToggleLang={handleToggleLang}
+            langHrefs={{
+              fr: getTargetLangUrl(currentRoute, 'fr').split('#')[0],
+              en: getTargetLangUrl(currentRoute, 'en').split('#')[0]
+            }}
             t={t.footer}
             nav={t.nav}
             onNavigate={navigateTo}

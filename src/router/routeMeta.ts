@@ -386,9 +386,9 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   updateMetaTag('meta[name="twitter:title"]', 'content', title);
   updateMetaTag('meta[name="twitter:description"]', 'content', description);
 
-  // Robots meta: noindex for privacy request portal
+  // Robots meta: utility pages (booking, privacy requests) stay out of the index but pass link equity
   if (noindex) {
-    updateMetaTag('meta[name="robots"]', 'content', 'noindex, nofollow');
+    updateMetaTag('meta[name="robots"]', 'content', 'noindex, follow');
   } else {
     updateMetaTag('meta[name="robots"]', 'content', 'index, follow');
   }

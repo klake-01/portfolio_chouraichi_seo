@@ -1,76 +1,72 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { InternalLinkingView } from '../../src/pages/admin/cms/InternalLinkingView';
 
 describe('InternalLinkingView Component (Phase 5 RTL Gate)', () => {
   const mockGraphData = {
-    nodes: [
+    generatedAt: new Date().toISOString(),
+    pages: [
       {
         id: 'p-1',
         urlPath: '/',
-        canonicalUrl: 'https://www.yassinechouraichi.com/',
-        language: 'fr',
-        pageType: 'HOME',
         title: 'Accueil',
-        incomingLinksCount: 5,
-        outgoingLinksCount: 10,
-        isIndexable: true
+        pageType: 'HOME',
+        language: 'fr',
+        siloPath: null,
+        primaryKeyword: 'consultant seo',
+        articleId: null,
+        isIndexable: true,
+        incoming: 5,
+        incomingCta: 0,
+        outgoing: 10
       },
       {
         id: 'p-orphan',
         urlPath: '/seo/guide-crawler/',
-        canonicalUrl: 'https://www.yassinechouraichi.com/seo/guide-crawler/',
-        language: 'fr',
-        pageType: 'CHILD_PAGE',
         title: 'Guide Crawler',
+        pageType: 'CHILD_PAGE',
+        language: 'fr',
         siloPath: '/seo/',
-        incomingLinksCount: 0,
-        outgoingLinksCount: 0,
-        isIndexable: true
+        primaryKeyword: 'guide crawler google',
+        articleId: null,
+        isIndexable: true,
+        incoming: 0,
+        incomingCta: 0,
+        outgoing: 0
       }
     ],
-    edges: [
+    links: [
       {
         id: 'l-1',
-        sourcePageId: 'p-1',
+        sourceArticleId: null,
+        sourceTitle: 'Accueil',
+        sourcePath: '/',
         targetPageId: 'p-orphan',
+        targetTitle: 'Guide Crawler',
+        targetPath: '/seo/guide-crawler/',
+        targetType: 'CHILD_PAGE',
         anchorText: 'guide crawler google',
-        anchorType: 'NATURAL',
-        isContextual: true,
-        sourcePage: { id: 'p-1', urlPath: '/', title: 'Accueil' },
-        targetPage: { id: 'p-orphan', urlPath: '/seo/guide-crawler/', title: 'Guide Crawler' }
+        anchorType: 'EXACT',
+        contextSnippet: 'Découvrez notre guide crawler google pour optimiser.',
+        isContextual: true
       }
     ],
+    brokenLinks: [],
+    anchorAlerts: [],
+    articleScores: [],
     stats: {
-      totalPages: 2,
-      totalLinks: 1,
-      orphanPagesCount: 1,
-      orphanPages: [
-        {
-          id: 'p-orphan',
-          urlPath: '/seo/guide-crawler/',
-          canonicalUrl: 'https://www.yassinechouraichi.com/seo/guide-crawler/',
-          language: 'fr',
-          pageType: 'CHILD_PAGE',
-          title: 'Guide Crawler',
-          siloPath: '/seo/',
-          incomingLinksCount: 0,
-          outgoingLinksCount: 0,
-          isIndexable: true
-        }
-      ],
-      avgInDegree: 0.5,
-      siloClusters: [
-        {
-          siloPath: '/seo/',
-          totalPages: 1,
-          intraSiloLinks: 0,
-          crossSiloLinks: 1,
-          orphanPagesCount: 1
-        }
-      ],
-      anchorConcentrationAlerts: []
+      pages: 2,
+      liveArticles: 1,
+      contextualLinks: 1,
+      ctaLinks: 0,
+      articlesWithoutIncoming: 0,
+      articlesUnderLinked: 1,
+      moneyPagesWithoutLinks: 1,
+      brokenLinks: 0,
+      redirectedLinks: 0,
+      avgOutgoingPerArticle: 1,
+      linkScore: 82
     }
   };
 
@@ -104,7 +100,7 @@ describe('InternalLinkingView Component (Phase 5 RTL Gate)', () => {
     );
   });
 
-  it('renders graph metrics cards and orphan pages alert banner', async () => {
+  it('renders graph metrics cards and orphan pages count', async () => {
     render(<InternalLinkingView />);
 
     await waitFor(() => {
@@ -113,19 +109,22 @@ describe('InternalLinkingView Component (Phase 5 RTL Gate)', () => {
       expect(screen.getByTestId('total-links-card')).toBeInTheDocument();
       expect(screen.getByTestId('orphan-pages-card')).toBeInTheDocument();
       expect(screen.getByTestId('orphan-count')).toHaveTextContent('1');
-      expect(screen.getByTestId('orphan-pages-banner')).toBeInTheDocument();
     });
 
-    expect(screen.getAllByText('/seo/guide-crawler/').length).toBeGreaterThan(0);
+    expect(screen.getByText('Score de maillage')).toBeInTheDocument();
   });
 
-  it('renders create link action button and subtabs', async () => {
+  it('renders subtabs and navigates to pages view with add URLs capability', async () => {
     render(<InternalLinkingView />);
 
     await waitFor(() => {
-      expect(screen.getByTestId('create-internal-link-btn')).toBeInTheDocument();
-      expect(screen.getByText('Pages du Site (2)')).toBeInTheDocument();
-      expect(screen.getByText('Pages Orphelines (1)')).toBeInTheDocument();
+      expect(screen.getByTestId('tab-sub-todo')).toBeInTheDocument();
+      expect(screen.getByTestId('tab-sub-pages')).toBeInTheDocument();
+      expect(screen.getByTestId('tab-sub-links')).toBeInTheDocument();
     });
+
+    fireEvent.click(screen.getByTestId('tab-sub-pages'));
+    expect(screen.getByTestId('add-urls-btn')).toBeInTheDocument();
+    expect(screen.getByTestId('linking-page-search')).toBeInTheDocument();
   });
 });

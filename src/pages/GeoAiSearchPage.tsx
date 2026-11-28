@@ -298,7 +298,7 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                     </span>{' '}
                     in{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">generative AI answers</span>
+                      <span className="relative z-10 text-[#171916]">generative AI answers.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -342,7 +342,6 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 )}
               </h1>

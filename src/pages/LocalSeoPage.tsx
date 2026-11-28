@@ -397,7 +397,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                     high intent nearby customers
                   </span>{' '}
                   <span className="relative inline-block sm:whitespace-nowrap">
-                    <span className="relative z-10 text-[#171916]">on Google Maps</span>
+                    <span className="relative z-10 text-[#171916]">on Google Maps.</span>
                     <svg
                       className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                       viewBox="0 0 260 14"
@@ -414,7 +414,6 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                       />
                     </svg>
                   </span>
-                  .
                 </>
               ) : (
                 <>
@@ -423,7 +422,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                     référencement local performant
                   </span>{' '}
                   <span className="relative inline-block sm:whitespace-nowrap">
-                    <span className="relative z-10 text-[#171916]">sur Google Maps</span>
+                    <span className="relative z-10 text-[#171916]">sur Google Maps.</span>
                     <svg
                       className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                       viewBox="0 0 260 14"
@@ -440,7 +439,6 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                       />
                     </svg>
                   </span>
-                  .
                 </>
               )}
             </h1>

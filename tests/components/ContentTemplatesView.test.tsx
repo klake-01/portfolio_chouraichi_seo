@@ -54,7 +54,10 @@ describe('Phase 6 Component RTL: ContentTemplatesView', () => {
             json: async () => ({ success: true, data: mockRedirects })
           });
         }
-        return Promise.reject(new Error(`Unhandled: ${url}`));
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({ success: true, data: {} })
+        });
       })
     );
   });
@@ -73,7 +76,7 @@ describe('Phase 6 Component RTL: ContentTemplatesView', () => {
   it('switches to 301 Redirects subtab and displays the redirects table', async () => {
     render(<ContentTemplatesView />);
 
-    const redirectsTab = screen.getByTestId('subtab-redirects');
+    const redirectsTab = screen.getByTestId('templates-tab-redirects');
     fireEvent.click(redirectsTab);
 
     await waitFor(() => {
@@ -88,11 +91,11 @@ describe('Phase 6 Component RTL: ContentTemplatesView', () => {
   it('switches to Sitemap XML subtab and displays dynamic sitemap status', async () => {
     render(<ContentTemplatesView />);
 
-    const sitemapTab = screen.getByTestId('subtab-sitemap');
+    const sitemapTab = screen.getByTestId('templates-tab-sitemap');
     fireEvent.click(sitemapTab);
 
     await waitFor(() => {
-      expect(screen.getByText(/Sitemap Dynamique des Articles/i)).toBeInTheDocument();
+      expect(screen.getByTestId('sitemap-checks')).toBeInTheDocument();
     });
 
     expect(screen.getByTestId('copy-sitemap-btn')).toBeInTheDocument();

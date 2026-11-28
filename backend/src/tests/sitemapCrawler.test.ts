@@ -64,3 +64,51 @@ test('pages sitemap: loc, content lastmod and hreflang alternates, XML-escaped',
   assert.match(xml, /<loc>https:\/\/www.yassinechouraichi.com\/a&amp;b\/<\/loc>/);
   assert.match(xml, /xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
 });
+
+// --- Startup crawl while the frontend is not up yet (it starts after the backend) ---------------
+import { crawlSitePages } from '../utils/sitemapCrawler.js';
+
+function fakePrisma(paths: string[]) {
+  const updates: Array<{ id: string; data: any }> = [];
+  const prisma = {
+    sitePage: {
+      findMany: async () => paths.map((urlPath, i) => ({ id: `p${i}`, urlPath, contentHash: null, origin: 'INVENTORY' })),
+      update: async (args: { where: { id: string }; data: any }) => { updates.push({ id: args.where.id, data: args.data }); return {}; },
+      create: async () => ({})
+    }
+  };
+  return { prisma: prisma as any, updates };
+}
+
+const okHtml = (path: string) =>
+  `<!doctype html><html><head><link rel="canonical" href="https://www.yassinechouraichi.com${path}" /></head><body><h1>T</h1></body></html>`;
+
+test('frontend unreachable: the crawl aborts and no page loses its sitemap state', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async () => { throw new TypeError('fetch failed'); }) as any;
+  try {
+    const { prisma, updates } = fakePrisma(['/', '/seo/']);
+    await assert.rejects(crawlSitePages(prisma), /frontend not reachable/);
+    assert.equal(updates.length, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('a single network error keeps that page as it was; answered pages are updated', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (url: string) => {
+    const path = new URL(url).pathname;
+    if (path === '/seo/') throw new TypeError('timeout');
+    return new Response(okHtml(path), { status: 200, headers: { 'content-type': 'text/html' } });
+  }) as any;
+  try {
+    const { prisma, updates } = fakePrisma(['/', '/seo/']);
+    const summary = await crawlSitePages(prisma);
+    assert.deepEqual(updates.map((u) => u.id), ['p0']);
+    assert.equal(updates[0].data.inSitemap, true);
+    assert.equal(summary.inSitemap, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

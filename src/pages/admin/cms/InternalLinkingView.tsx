@@ -337,7 +337,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
   const noIncomingArticles = articles.filter((a) => a.incoming === 0);
   const moneyWithout = pages.filter((p) => MONEY.has(p.pageType) && p.incoming === 0);
   const toFix = data?.brokenLinks || [];
-  const todoCount = toFix.length + underLinked.length + (data?.anchorAlerts.length || 0);
+  const todoCount = toFix.length + underLinked.length + (data?.anchorAlerts?.length || 0);
 
   const open = (articleId: string, options?: LinkingOpenOptions) => onOpenArticleEditor?.(articleId, options);
 
@@ -608,7 +608,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
               ),
               'todo-money'
             )}
-            {data.anchorAlerts.length > 0 &&
+            {(data?.anchorAlerts?.length || 0) > 0 &&
               section(
                 'Ancres sur-utilisées',
                 data.anchorAlerts.length,

@@ -56,12 +56,21 @@ Production values are kept outside git in `.env.production` (generate secrets wi
 3. **OpenReplay**: `bash deploy/openreplay/install.sh`, sign up, then set the three `OPENREPLAY_*` values and redeploy
    (see `deploy/openreplay/README.md`).
 4. **Google Tag Manager / GA4**: one-time container import and settings in `deploy/gtm/README.md`.
-5. **Search Console**: Domain property `yassinechouraichi.com`, submit `https://www.yassinechouraichi.com/sitemap.xml`.
+5. **Cloudflare cache for HTML** (Caching → Cache Rules → Create rule "HTML edge cache"): when
+   hostname equals `www.yassinechouraichi.com` and URI path does not start with `/api/`, `/uploads/`,
+   `/my-admin-portfolio-dashboard` and does not end with `.xml` → Eligible for cache, Edge TTL "Use cache-control
+   header" (nginx sends `s-maxage=600`), Browser TTL "Respect origin". After each deploy: Caching →
+   Configuration → Purge Everything.
+6. **Search Console**: Domain property `yassinechouraichi.com`, submit `https://www.yassinechouraichi.com/sitemap.xml`
+   only after `/sitemap-pages.xml` lists URLs (admin → "Mettre à jour le sitemap").
 
 ### Checks
 
 - `https://www.yassinechouraichi.com/` 200, `https://yassinechouraichi.com/x/` → 301 to `www`.
 - `/robots.txt`, `/sitemap.xml`, `/llms.txt` use `https://www.yassinechouraichi.com`.
+- `/api/v1/health` 200. If it is 502, the backend is down (DeployOS → backend logs); pages still load and
+  `/sitemap.xml` falls back to the build-time list (`X-Sitemap-Source: static-fallback` header).
+- Page source of `/seo/audit-seo/` contains `data-prerendered` and the full page text (static prerender).
 - Accept cookies, browse: Admin → Analytics & Behavior shows the visit; GA4 Realtime shows it; OpenReplay → Sessions.
 
 ### Moving existing content

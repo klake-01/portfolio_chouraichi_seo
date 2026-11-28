@@ -1283,8 +1283,8 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
     language: (article.language === 'en' ? 'en' : 'fr') as 'fr' | 'en'
   };
   const canonicalPreview = buildCanonicalArticleUrl(slug || article.slug, article.language);
-  const serptitleLen = (seoTitle || title).trim().length;
-  const metaDescLen = metaDescription.trim().length;
+  const serptitleLen = (seoTitle || title || '').trim().length;
+  const metaDescLen = (metaDescription || '').trim().length;
   const publicPath = article.language === 'en' ? `/en/blog/${slug || article.slug}/` : `/blog/${slug || article.slug}/`;
   const failingRules = (liveSeoAudit?.results || []).filter((r) => !r.passed);
   const docLinks = collectDocLinks((doc.content || []).map((n) => extractNodePlainText(n)));
@@ -1964,15 +1964,15 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
          <div className="flex items-center gap-2.5 min-w-0">
           <span className="min-w-0 flex items-center gap-1.5">
             <span className="shrink-0 hidden @[2.5rem]:inline-flex items-center h-6 px-1.5 rounded-md border border-[#E8EAE5] text-[11px] font-semibold tracking-wide text-[#525650]">
-              {article.language.toUpperCase()}
+              {(article.language || 'fr').toUpperCase()}
             </span>
             {oppositeSibling && (
               <button
                 type="button"
                 data-testid="editor-switch-translation-btn"
                 onClick={() => onSwitchArticle(oppositeSibling.id)}
-                title={`Ouvrir la version ${oppositeSibling.language.toUpperCase()}`}
-                aria-label={`Ouvrir la version ${oppositeSibling.language.toUpperCase()}`}
+                title={`Ouvrir la version ${(oppositeSibling.language || 'en').toUpperCase()}`}
+                aria-label={`Ouvrir la version ${(oppositeSibling.language || 'en').toUpperCase()}`}
                 className="hidden @[6rem]:inline-flex shrink-0 items-center gap-1 h-6 px-1.5 rounded-md text-[11px] font-semibold tracking-wide text-[#276A3C] hover:bg-[#EBF6E4] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
               >
                 <Languages className="w-3 h-3" />

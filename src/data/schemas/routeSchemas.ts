@@ -1198,6 +1198,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
         {
           '@type': 'Product',
           '@id': `${canonical}#pricing`,
+          image: 'https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp',
           name: isEn ? 'SEO & Web Development Services Pricing' : 'Tarifs des Services SEO & Développement Web',
           description: isEn
             ? 'Transparent SEO and web development pricing starting from 1,500 DH. Tailored monthly retainers and technical audits.'

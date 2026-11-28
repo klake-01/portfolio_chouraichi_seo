@@ -389,7 +389,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                     </span>{' '}
                     engineered in{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Morocco</span>
+                      <span className="relative z-10 text-[#171916]">Morocco.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -406,7 +406,6 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 ) : (
                   <>
@@ -416,7 +415,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                     </span>{' '}
                     sur-mesure au{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Maroc</span>
+                      <span className="relative z-10 text-[#171916]">Maroc.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -433,7 +432,6 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 )}
               </h1>

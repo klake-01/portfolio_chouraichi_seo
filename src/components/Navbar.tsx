@@ -30,6 +30,8 @@ import { Button } from './ui/Button';
 interface NavbarProps {
   lang: Language;
   onToggleLang: (newLang: Language) => void;
+  /** URL of this page in each language (crawlable switcher links). */
+  langHrefs: Record<Language, string>;
   t: LocaleContent['nav'];
   onOpenContact: () => void;
   onNavigate?: (path: string) => void;
@@ -38,6 +40,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   lang,
   onToggleLang,
+  langHrefs,
   t,
   onOpenContact,
   onNavigate,
@@ -219,9 +222,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center gap-3 shrink-0">
               {/* Language Selector */}
               <div className="flex items-center bg-[#F1F2EE] rounded-xl p-1 border border-[#E8EAE5] text-xs font-medium">
-                <button
-                  type="button"
-                  onClick={() => onToggleLang('fr')}
+                <a
+                  href={langHrefs.fr}
+                  hrefLang="fr"
+                  lang="fr"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onToggleLang('fr');
+                  }}
                   className={`px-2.5 py-1 rounded-lg transition-all duration-200 cursor-pointer ${
                     lang === 'fr'
                       ? 'bg-white text-[#171916] shadow-[0_1px_4px_rgba(23,25,22,0.08)] font-bold'
@@ -230,10 +238,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="FR (Français)"
                 >
                   FR
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onToggleLang('en')}
+                </a>
+                <a
+                  href={langHrefs.en}
+                  hrefLang="en"
+                  lang="en"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onToggleLang('en');
+                  }}
                   className={`px-2.5 py-1 rounded-lg transition-all duration-200 cursor-pointer ${
                     lang === 'en'
                       ? 'bg-white text-[#171916] shadow-[0_1px_4px_rgba(23,25,22,0.08)] font-bold'
@@ -242,7 +255,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="EN (English)"
                 >
                   EN
-                </button>
+                </a>
               </div>
 
               {/* Primary CTA (Button Component with Brand Green) */}
@@ -1083,24 +1096,34 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center justify-between text-xs text-[#525650]">
               <span>Choisir la langue / Select language :</span>
               <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => onToggleLang('fr')}
+                <a
+                  href={langHrefs.fr}
+                  hrefLang="fr"
+                  lang="fr"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onToggleLang('fr');
+                  }}
                   className={`px-3 py-1.5 rounded-md text-xs font-semibold ${
                     lang === 'fr' ? 'bg-[#171916] text-white' : 'bg-[#F1F2EE] text-[#171916]'
                   }`}
                 >
                   Français
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onToggleLang('en')}
+                </a>
+                <a
+                  href={langHrefs.en}
+                  hrefLang="en"
+                  lang="en"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onToggleLang('en');
+                  }}
                   className={`px-3 py-1.5 rounded-md text-xs font-semibold ${
                     lang === 'en' ? 'bg-[#171916] text-white' : 'bg-[#F1F2EE] text-[#171916]'
                   }`}
                 >
                   English
-                </button>
+                </a>
               </div>
             </div>
 

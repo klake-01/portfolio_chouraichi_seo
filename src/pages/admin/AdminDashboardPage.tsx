@@ -422,15 +422,21 @@ export const AdminDashboardPage: React.FC<{
         credentials: 'include'
       });
 
-      const data = await res.json();
-      if (res.ok && data.success) {
+      // 502/503/504 come from the proxy (nginx or Cloudflare) when the API container is down:
+      // their body is not JSON, so say what happened instead of a parse error.
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        setLoginError(`Le serveur API ne répond pas (HTTP ${res.status}). Réessayez dans une minute ; si cela persiste, vérifiez le service backend dans DeployOS.`);
+        return;
+      }
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.success) {
         setCurrentUser(data.data.user);
         loadDashboardData();
       } else {
         setLoginError(data?.error?.message || 'Identifiants invalides ou limite de tentatives dépassée.');
       }
     } catch {
-      setLoginError('Impossible de joindre le serveur Fastify. Vérifiez que Docker est démarré.');
+      setLoginError('Impossible de joindre le serveur API. Vérifiez votre connexion, puis réessayez.');
     } finally {
       setIsLoggingIn(false);
     }

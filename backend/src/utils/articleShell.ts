@@ -22,7 +22,8 @@ export async function loadAppShell(lang: 'fr' | 'en'): Promise<string | null> {
     const res = await fetch(`${SHELL_ORIGIN}${lang === 'en' ? '/en/blog/' : '/blog/'}`, { signal: AbortSignal.timeout(3000) });
     if (!res.ok) return hit?.html || null;
     const html = await res.text();
-    if (!html.includes('<div id="root">') || !html.includes('</head>')) return hit?.html || null;
+    // The hub is prerendered: #root carries attributes (data-prerendered) and the hub's content.
+    if (!/<div id="root"[\s>]/.test(html) || !html.includes('</head>')) return hit?.html || null;
     shellCache.set(key, { html, at: Date.now() });
     return html;
   } catch {
@@ -91,7 +92,7 @@ export function composeArticleDocument(shell: string, opts: { lang: 'fr' | 'en';
     .replace(/<html lang="[^"]*"/i, `<html lang="${opts.lang}"`);
 
   const headEnd = doc.indexOf('</head>');
-  const rootStart = doc.indexOf('<div id="root">');
+  const rootStart = doc.search(/<div id="root"[\s>]/);
   const bodyEnd = doc.lastIndexOf('</body>');
   if (headEnd < 0 || rootStart < 0 || bodyEnd < rootStart) return null;
 

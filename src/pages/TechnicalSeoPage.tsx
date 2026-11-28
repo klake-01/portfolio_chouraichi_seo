@@ -400,7 +400,7 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                     </span>{' '}
                     and{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">instant indexation</span>
+                      <span className="relative z-10 text-[#171916]">instant indexation.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -417,7 +417,6 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 ) : (
                   <>
@@ -427,7 +426,7 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                     </span>{' '}
                     sans{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">aucun frein d’exploration</span>
+                      <span className="relative z-10 text-[#171916]">aucun frein d’exploration.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -444,7 +443,6 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 )}
               </h1>

@@ -11,6 +11,8 @@ import { BrandLogo } from './BrandLogo';
 interface FooterProps {
   lang: Language;
   onToggleLang: (newLang: Language) => void;
+  /** URL of this page in each language (crawlable switcher links). */
+  langHrefs: Record<Language, string>;
   t: LocaleContent['footer'];
   nav: LocaleContent['nav'];
   onNavigate?: (path: string) => void;
@@ -21,6 +23,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({
   lang,
   onToggleLang,
+  langHrefs,
   t,
   nav,
   onNavigate,
@@ -60,6 +63,7 @@ export const Footer: React.FC<FooterProps> = ({
   const geoAiPath = isEn ? '/en/seo/geo-ai-search/' : '/seo/geo-recherche-ia/';
   const keywordResearchPath = isEn ? '/en/seo/keyword-research-content/' : '/seo/recherche-mots-cles-contenu/';
   const internationalSeoPath = isEn ? '/en/seo/international-seo/' : '/seo/seo-international/';
+  const consultingPricingPath = isEn ? '/en/seo/consulting-pricing/' : '/seo/tarifs-consultant-seo/';
   const blogPath = isEn ? '/en/blog/' : '/blog/';
   const homePath = isEn ? '/en/' : '/';
   const privacyPath = isEn ? '/en/privacy-policy/' : '/privacy-policy/';
@@ -331,6 +335,15 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
+                <a
+                  href={blogPath}
+                  onClick={(e) => handleLinkClick(e, blogPath)}
+                  className="hover:text-white transition-colors block font-semibold text-[#92CC64]"
+                >
+                  {isEn ? 'SEO & Web Blog' : 'Blog & Articles SEO'}
+                </a>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={onOpenAuditModal}
@@ -346,6 +359,15 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-white transition-colors block text-[#92CC64] font-semibold"
                 >
                   {isEn ? 'All Pricing & Packages' : 'Grille Tarifaire Complète'}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={consultingPricingPath}
+                  onClick={(e) => handleLinkClick(e, consultingPricingPath)}
+                  className="hover:text-white transition-colors block"
+                >
+                  {isEn ? 'SEO Consultant Rates' : 'Tarifs Consultant SEO'}
                 </a>
               </li>
               <li>
@@ -477,9 +499,14 @@ export const Footer: React.FC<FooterProps> = ({
                 {isEn ? 'Select language:' : 'Changer de langue :'}
               </span>
               <div className="flex items-center gap-2 text-xs">
-                <button
-                  type="button"
-                  onClick={() => onToggleLang('fr')}
+                <a
+                  href={langHrefs.fr}
+                  hrefLang="fr"
+                  lang="fr"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onToggleLang('fr');
+                  }}
                   className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
                     lang === 'fr'
                       ? 'bg-[#92CC64] text-[#171916] font-bold'
@@ -487,10 +514,15 @@ export const Footer: React.FC<FooterProps> = ({
                   }`}
                 >
                   Français
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onToggleLang('en')}
+                </a>
+                <a
+                  href={langHrefs.en}
+                  hrefLang="en"
+                  lang="en"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onToggleLang('en');
+                  }}
                   className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
                     lang === 'en'
                       ? 'bg-[#92CC64] text-[#171916] font-bold'
@@ -498,7 +530,7 @@ export const Footer: React.FC<FooterProps> = ({
                   }`}
                 >
                   English
-                </button>
+                </a>
               </div>
             </div>
           </div>

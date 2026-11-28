@@ -110,7 +110,8 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
     // 6. Verify Article Page loaded
     await blogPage.verifyArticleLoaded(testArticleTitle);
     await expect(page.locator('h2#section-intro')).toBeVisible();
-    await expect(page.locator('text=Sommaire de l’Article')).toBeVisible();
+    // The table of contents exists twice by design (mobile <details> + desktop sidebar).
+    await expect(page.getByRole('navigation', { name: 'Sommaire' }).getByText('Sommaire de l’Article')).toBeVisible();
 
     // Capture screenshot of Public Blog Article
     await page.screenshot({

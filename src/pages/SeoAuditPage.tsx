@@ -451,7 +451,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                     </span>{' '}
                     and{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">organic revenue</span>
+                      <span className="relative z-10 text-[#171916]">organic revenue.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -468,7 +468,6 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 ) : (
                   <>
@@ -478,7 +477,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                     </span>{' '}
                     de votre{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">site web</span>
+                      <span className="relative z-10 text-[#171916]">site web.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -495,7 +494,6 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 )}
               </h1>

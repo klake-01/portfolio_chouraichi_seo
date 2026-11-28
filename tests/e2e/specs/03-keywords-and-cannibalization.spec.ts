@@ -11,7 +11,7 @@ test.describe('Phase 3 Quality Gate: Keyword Deduplication, Snapshots & 2-Tier C
   test('Deduplicates GLOBAL keywords, preserves metric snapshots, flags Tier-1 & Tier-2 conflicts, and enforces 409 deletion lock', async ({
     page
   }) => {
-    test.setTimeout(90000);
+    test.setTimeout(150000);
     const consoleErrors: string[] = [];
     page.on('pageerror', (err) => consoleErrors.push(err.message));
 

@@ -384,7 +384,7 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                   </span>{' '}
                   and capture{' '}
                   <span className="relative inline-block sm:whitespace-nowrap">
-                    <span className="relative z-10 text-[#171916]">qualified international demand</span>
+                    <span className="relative z-10 text-[#171916]">qualified international demand.</span>
                     <svg
                       className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                       viewBox="0 0 260 14"
@@ -401,7 +401,6 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                       />
                     </svg>
                   </span>
-                  .
                 </>
               ) : (
                 <>
@@ -411,7 +410,7 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                   </span>{' '}
                   avec un accompagnement SEO{' '}
                   <span className="relative inline-block sm:whitespace-nowrap">
-                    <span className="relative z-10 text-[#171916]">stratégique sur mesure</span>
+                    <span className="relative z-10 text-[#171916]">stratégique sur mesure.</span>
                     <svg
                       className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                       viewBox="0 0 260 14"
@@ -428,7 +427,6 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                       />
                     </svg>
                   </span>
-                  .
                 </>
               )}
             </h1>

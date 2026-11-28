@@ -3128,6 +3128,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
       '@graph': [
         {
           '@type': 'Product',
+          image: 'https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp',
           name: 'Services SEO & Développement Web',
           description: 'Tarification transparente dès 1 500 DH. Forfaits mensuels et audits techniques.',
           offers: {
@@ -3158,6 +3159,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
       '@graph': [
         {
           '@type': 'Product',
+          image: 'https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp',
           name: 'SEO & Web Development Consulting',
           description: 'Transparent pricing starting from 1,500 DH ($150). Tailored retainers and technical audits.',
           offers: {
@@ -3251,12 +3253,12 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
     if (transformed.includes('name="robots"')) {
       transformed = transformed.replace(
         /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
-        '<meta name="robots" content="noindex, nofollow" />'
+        '<meta name="robots" content="noindex, follow" />'
       );
     } else {
       transformed = transformed.replace(
         '</head>',
-        '  <meta name="robots" content="noindex, nofollow" />\n</head>'
+        '  <meta name="robots" content="noindex, follow" />\n</head>'
       );
     }
   }

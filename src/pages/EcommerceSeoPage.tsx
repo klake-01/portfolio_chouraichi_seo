@@ -304,7 +304,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                     </span>{' '}
                     for your{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">online store</span>
+                      <span className="relative z-10 text-[#171916]">online store.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -321,7 +321,6 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 ) : (
                   <>
@@ -331,7 +330,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                     </span>{' '}
                     avec une stratégie SEO{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">e-commerce éprouvée</span>
+                      <span className="relative z-10 text-[#171916]">e-commerce éprouvée.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -348,7 +347,6 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                         />
                       </svg>
                     </span>
-                    .
                   </>
                 )}
               </h1>

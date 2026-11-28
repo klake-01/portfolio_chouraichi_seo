@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import { SeoAuditsView } from '../../src/pages/admin/cms/SeoAuditsView';
 
 describe('SeoAuditsView Component (Phase 5 RTL Gate)', () => {
@@ -74,6 +74,22 @@ describe('SeoAuditsView Component (Phase 5 RTL Gate)', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn((url: string) => {
+        if (url.includes('/api/v1/admin/seo/overview')) {
+          return Promise.resolve({
+            ok: true,
+            json: async () => ({
+              success: true,
+              data: mockArticles.map((a) => ({
+                id: a.id,
+                title: a.title,
+                slug: a.slug,
+                language: a.language,
+                updatedAt: a.updatedAt,
+                audit: mockAudit
+              }))
+            })
+          });
+        }
         if (url.includes('/api/v1/admin/articles') && !url.includes('seo-audit')) {
           return Promise.resolve({
             ok: true,
@@ -110,8 +126,8 @@ describe('SeoAuditsView Component (Phase 5 RTL Gate)', () => {
       expect(screen.getByTestId('score-b-card')).toBeInTheDocument();
     });
 
-    expect(screen.getByText('Score A • Technique & Indexabilité')).toBeInTheDocument();
-    expect(screen.getByText('Score B • Qualité Éditoriale & Clichés')).toBeInTheDocument();
+    expect(within(screen.getByTestId('score-a-card')).getByText('Technique')).toBeInTheDocument();
+    expect(within(screen.getByTestId('score-b-card')).getByText('Éditorial')).toBeInTheDocument();
   });
 
   it('renders deterministic rules breakdown table and 1-click audit button', async () => {
@@ -120,8 +136,10 @@ describe('SeoAuditsView Component (Phase 5 RTL Gate)', () => {
     await waitFor(() => {
       expect(screen.getByTestId('run-seo-audit-btn')).toBeInTheDocument();
       expect(screen.getByTestId('rules-list')).toBeInTheDocument();
-      expect(screen.getByTestId('rule-row-META_TITLE_PRESENT')).toBeInTheDocument();
     });
+
+    fireEvent.click(screen.getByTestId('audit-rules-view-all'));
+    expect(screen.getByTestId('rule-row-META_TITLE_PRESENT')).toBeInTheDocument();
 
     expect(screen.getByText('Balise SEO Title Configurée')).toBeInTheDocument();
   });

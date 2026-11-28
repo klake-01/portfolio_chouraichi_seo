@@ -167,14 +167,15 @@ const Dialog: React.FC<{ title: string; subtitle?: string; onClose: () => void; 
   </RadixDialog.Root>
 );
 
-const DestinationChip: React.FC<{ d: CtaTemplate['destination'] }> = ({ d }) => {
+const DestinationChip: React.FC<{ d?: CtaTemplate['destination'] }> = ({ d }) => {
+  if (!d) return null;
   const map = {
     OK: ['bg-[#EEF5E8] text-[#276A3C]', 'Page en ligne'],
     EXTERNAL: ['bg-[#F4F5F1] text-[#525650]', 'Externe'],
-    REDIRECT: ['bg-[#FFF6E5] text-[#8A5A00]', `Redirige vers ${d.detail}`],
+    REDIRECT: ['bg-[#FFF6E5] text-[#8A5A00]', `Redirige vers ${d.detail || ''}`],
     UNKNOWN: ['bg-[#FEF3F2] text-[#B42318]', 'Page introuvable']
   } as const;
-  const [cls, label] = map[d.status];
+  const [cls, label] = map[d.status] || map.UNKNOWN;
   return <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${cls}`}>{label}</span>;
 };
 
@@ -532,7 +533,7 @@ export const ContentTemplatesView: React.FC = () => {
   const sitemapList: Array<{ id: string; title: string; url: string; included: boolean; reason: string | null; lastmod: string | null }> = sitemap
     ? sitemapScope === 'pages'
       ? sitemap.pages || []
-      : sitemap.articles
+      : sitemap.articles || []
     : [];
   const checks = form ? runCtaChecks(form, pages.map((p) => p.urlPath)) : [];
   const passed = checks.filter((c) => c.ok).length;
@@ -626,8 +627,8 @@ export const ContentTemplatesView: React.FC = () => {
                     <div className="px-3 py-2">
                       <dt className="text-[#72776E]">Articles</dt>
                       <dd className="mt-0.5 font-semibold tabular-nums text-[#171916]" data-testid={`cta-usage-${t.trackingId}`}>
-                        {t.usage.articles}
-                        {t.usage.outdated > 0 && <span className="ml-1 font-medium text-[#9A5B00]">· {t.usage.outdated} à mettre à jour</span>}
+                        {t.usage?.articles ?? 0}
+                        {(t.usage?.outdated ?? 0) > 0 && <span className="ml-1 font-medium text-[#9A5B00]">· {t.usage?.outdated} à mettre à jour</span>}
                       </dd>
                     </div>
                     <div className="px-3 py-2">
@@ -646,7 +647,7 @@ export const ContentTemplatesView: React.FC = () => {
                         <button type="button" onClick={() => ctaAction(`/api/v1/admin/cta-templates/${t.id}/duplicate`, 'POST', () => `« ${t.name} » dupliqué.`)} className={BTN_GHOST} data-testid={`cta-duplicate-${t.trackingId}`}>
                           <Copy className="h-4 w-4" /> Dupliquer
                         </button>
-                        {t.usage.outdated > 0 && (
+                        {(t.usage?.outdated ?? 0) > 0 && (
                           <button type="button" onClick={() => syncTemplate(t)} disabled={syncing === t.id} className={BTN_SECONDARY} data-testid={`cta-sync-${t.trackingId}`}>
                             {syncing === t.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />} Synchroniser
                           </button>
@@ -736,7 +737,7 @@ export const ContentTemplatesView: React.FC = () => {
               <p className="mt-1 text-sm text-[#72776E]">Ajoutez une 301 quand une page change d’adresse ou disparaît, pour conserver son trafic et ses liens.</p>
             </div>
           ) : (
-            <ul className="divide-y divide-[#EEF0EB]">
+            <ul className="divide-y divide-[#EEF0EB]" data-testid="redirects-table">
               {visibleRedirects.map((r) => (
                 <li key={r.id} className={`grid gap-3 px-4 py-3 sm:px-6 lg:grid-cols-[minmax(0,1fr)_10rem_auto] lg:items-center ${r.isActive ? '' : 'opacity-60'}`} data-testid={`redirect-row-${r.sourcePath}`}>
                   <div className="min-w-0">
@@ -812,13 +813,14 @@ export const ContentTemplatesView: React.FC = () => {
                         window.setTimeout(() => setCopied(false), 1500);
                       }}
                       aria-label="Copier l’URL du sitemap"
+                      data-testid="copy-sitemap-btn"
                       className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E8EAE5] text-[#525650] hover:bg-[#F7F8F5]"
                     >
                       {copied ? <Check className="h-4 w-4 text-[#276A3C]" /> : <Copy className="h-4 w-4" />}
                     </button>
                   </div>
                   <ul className="mt-4 divide-y divide-[#EEF0EB] text-sm">
-                    {sitemap.children.map((c) => (
+                    {(sitemap?.children || []).map((c) => (
                       <li key={c.url} className="flex items-center justify-between gap-3 py-2">
                         <span className="min-w-0">
                           <span className="block text-[#171916]">{c.label}</span>
@@ -852,7 +854,7 @@ export const ContentTemplatesView: React.FC = () => {
                     </button>
                   </div>
                   <ul className="mt-2 space-y-2">
-                    {sitemap.checks.map((c) => (
+                    {(sitemap?.checks || []).map((c) => (
                       <li key={c.id} className="flex items-start gap-2 text-sm" data-testid={`sitemap-check-${c.id}`} data-ok={c.ok}>
                         {c.ok ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4E9A3A]" /> : <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#B42318]" />}
                         <span className="text-[#2A2D29]">
@@ -873,7 +875,7 @@ export const ContentTemplatesView: React.FC = () => {
                     label="Contenu"
                     testIdPrefix="sitemap-scope"
                     options={[
-                      ['articles', <>Articles <span className="text-[#9A9E96]">{sitemap.articles.length}</span></>],
+                      ['articles', <>Articles <span className="text-[#9A9E96]">{(sitemap?.articles || []).length}</span></>],
                       ['pages', <>Pages du site <span className="text-[#9A9E96]">{(sitemap.pages || []).length}</span></>]
                     ]}
                   />
@@ -889,7 +891,7 @@ export const ContentTemplatesView: React.FC = () => {
                     ]}
                   />
                 </div>
-                <ul className="divide-y divide-[#EEF0EB]">
+                <ul className="divide-y divide-[#EEF0EB]" data-testid="redirects-table">
                   {sitemapList
                     .filter((a) => sitemapFilter === 'all' || (sitemapFilter === 'in' ? a.included : !a.included))
                     .map((a) => (

@@ -56,15 +56,38 @@ const TypographicCover: React.FC<{ category?: string | null; size: 'lg' | 'sm' }
   </div>
 );
 
+/**
+ * Article list included by nginx (SSI) into the hub's HTML and parsed by src/main.tsx: used once,
+ * as the first state, so the hub shows its articles without a loading state or a second request.
+ */
+type HubWindow = Window & { __ycBlogHubData?: { lang?: string; articles?: PublicArticleItem[] } };
+
+// Read-only during render (React may discard a render attempt and run the initializer again);
+// the data is consumed in the mount effect below.
+function readIncludedArticles(lang: Language): PublicArticleItem[] | null {
+  if (typeof window === 'undefined') return null;
+  const data = (window as HubWindow).__ycBlogHubData;
+  if (!data || data.lang !== lang || !Array.isArray(data.articles)) return null;
+  return data.articles;
+}
+
 export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) => {
   const isEn = lang === 'en';
-  const [articles, setArticles] = useState<PublicArticleItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [included] = useState(() => readIncludedArticles(lang));
+  const [articles, setArticles] = useState<PublicArticleItem[]>(included || []);
+  const [isLoading, setIsLoading] = useState(!included);
   const [loadError, setLoadError] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const skipFirstFetch = React.useRef(!!included);
 
   useEffect(() => {
+    if (skipFirstFetch.current) {
+      // Used once: a later visit to the hub (client navigation) loads a fresh list.
+      skipFirstFetch.current = false;
+      delete (window as HubWindow).__ycBlogHubData;
+      return;
+    }
     let isMounted = true;
     setIsLoading(true);
     setLoadError(false);
