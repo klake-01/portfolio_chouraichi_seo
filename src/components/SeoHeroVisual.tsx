@@ -120,7 +120,7 @@ export const SeoHeroVisual: React.FC<SeoHeroVisualProps> = ({ lang = 'fr' }) => 
         />
         <img
           src="/pages_componente/page of seo/seo-mint-organic-blobs.webp"
-          alt=""
+          alt="Stratégie de référencement naturel et croissance de trafic Google"
           width={1024}
           height={682}
           decoding="async"

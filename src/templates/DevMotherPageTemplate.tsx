@@ -315,7 +315,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
             <Button
               variant="secondary"
               size="lg"
-              onClick={() => onNavigate(isEn ? '/en/pricing/?service=web' : '/pricing/?service=web')}
+              onClick={() => onNavigate(isEn ? '/en/pricing/#web' : '/pricing/#web')}
               icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
               iconPosition="right"
               iconAnimation="horizontal"
@@ -518,7 +518,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                     <span className="text-xs font-bold text-[#171916] uppercase tracking-wider">{tech.name}</span>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FAFAF8] text-[#525650] font-semibold border border-[#E8EAE5]">{tech.badge}</span>
                   </div>
-                  <h4 className="text-sm font-bold text-[#171916] mb-1.5">{tech.title}</h4>
+                  <h3 className="text-sm font-bold text-[#171916] mb-1.5">{tech.title}</h3>
                   <p className="text-xs text-[#525650] leading-relaxed">{tech.desc}</p>
                 </div>
               </div>
@@ -760,7 +760,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(isEn ? '/en/pricing/?service=web' : '/pricing/?service=web')}
+                onClick={() => onNavigate(isEn ? '/en/pricing/#web' : '/pricing/#web')}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -892,7 +892,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                 <Button
                   variant="darkSecondary"
                   size="lg"
-                  onClick={() => onNavigate(isEn ? '/en/pricing/?service=web' : '/pricing/?service=web')}
+                  onClick={() => onNavigate(isEn ? '/en/pricing/#web' : '/pricing/#web')}
                   className="w-full sm:w-auto cursor-pointer justify-center"
                 >
                   {data.finalCta.secondaryButton}

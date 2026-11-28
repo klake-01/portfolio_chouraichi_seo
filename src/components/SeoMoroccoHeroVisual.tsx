@@ -122,7 +122,7 @@ export const SeoMoroccoHeroVisual: React.FC<SeoMoroccoHeroVisualProps> = ({ lang
         />
         <img
           src="/pages_componente/seo-maroc/seo-morocco-abstract-blobs.webp"
-          alt=""
+          alt="Référencement naturel au Maroc et visibilité moteurs de recherche"
           width={1024}
           height={682}
           decoding="async"

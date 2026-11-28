@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const uxUiDesignPath = isEn ? '/en/web-development/ux-ui-design/' : '/web-development/ux-ui-design/';
   const maintenancePath = isEn ? '/en/web-development/maintenance-performance/' : '/web-development/maintenance-performance/';
   const websiteRedesignPath = isEn ? '/en/web-development/website-redesign/' : '/web-development/website-redesign/';
-  const devPricingPath = isEn ? '/en/pricing/?service=web' : '/pricing/?service=web';
+  const devPricingPath = isEn ? '/en/pricing/#web' : '/pricing/#web';
   const pricingPath = isEn ? '/en/pricing/' : '/pricing/';
   const bookingPath = isEn ? '/en/book-a-call/' : '/book-a-call/';
 
@@ -209,12 +209,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 href={blogPath}
                 onClick={(e) => handleLinkClick(e, blogPath)}
-                className="hover:text-[#171916] transition-colors whitespace-nowrap shrink-0 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-[#171916] hover:after:w-full after:transition-all after:duration-200 flex items-center gap-1.5"
+                className="hover:text-[#171916] transition-colors whitespace-nowrap shrink-0 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-[#171916] hover:after:w-full after:transition-all after:duration-200"
               >
-                <span>{isEn ? 'Blog' : 'Blog'}</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 bg-[#EBF6E4] text-[#276A3C] rounded font-semibold border border-[#C8E5B4]/50">
-                  {isEn ? 'New' : 'New'}
-                </span>
+                Blog
               </a>
             </nav>
 
@@ -338,7 +335,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-magnifying-glass.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -363,7 +360,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-speedometer-gauge.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -388,7 +385,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-document-edit.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -421,7 +418,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-map-pin.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -446,7 +443,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-shopping-cart.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -471,7 +468,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-price-tag.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -504,7 +501,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-ai-growth.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -529,7 +526,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
                           <img
                             src="/pages_componente/icon-shield-check.webp"
-                            alt=""
+                            alt="" aria-hidden="true"
                             width={26}
                             height={26}
                             className="w-6 h-6 object-contain"
@@ -744,8 +741,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="space-y-3">
                     {/* Actionable Pricing Link Card */}
                     <a
-                      href={pricingPath + '?service=web'}
-                      onClick={(e) => handleLinkClick(e, pricingPath + '?service=web')}
+                      href={pricingPath + '#web'}
+                      onClick={(e) => handleLinkClick(e, pricingPath + '#web')}
                       className="group block p-3.5 rounded-2xl bg-[#FAFAF8] border border-[#E8EAE5] hover:border-[#7DB950]/50 hover:bg-[#EBF6E4]/30 transition-all duration-200 shadow-sm"
                     >
                       <div className="flex items-center justify-between mb-1.5">
@@ -863,7 +860,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-shield-check.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={20}
                       height={20}
                       className="w-5 h-5 object-contain"
@@ -877,7 +874,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-map-pin.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -891,7 +888,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-magnifying-glass.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -905,7 +902,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-speedometer-gauge.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -919,7 +916,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-document-edit.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -933,7 +930,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-map-pin.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -947,7 +944,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-shopping-cart.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -961,7 +958,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-ai-growth.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -975,7 +972,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <img
                       src="/pages_componente/icon-map-pin.webp"
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={18}
                       height={18}
                       className="w-4.5 h-4.5 object-contain"
@@ -1052,8 +1049,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     {isEn ? 'Website Maintenance & Speed' : 'Maintenance & Vitesse Web'}
                   </a>
                   <a
-                    href={pricingPath + '?service=web'}
-                    onClick={(e) => handleLinkClick(e, pricingPath + '?service=web')}
+                    href={pricingPath + '#web'}
+                    onClick={(e) => handleLinkClick(e, pricingPath + '#web')}
                     className="block text-[#276A3C] font-semibold hover:text-[#7DB950] py-1 pt-1.5 border-t border-[#E8EAE5]"
                   >
                     {isEn ? 'Pricing & Cost Estimator' : 'Tarifs & Simulateur Web'}
@@ -1085,9 +1082,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="text-lg font-bold text-[#171916] hover:text-[#7DB950] transition-colors py-3 border-b border-[#E8EAE5] flex items-center justify-between"
             >
               <span>{isEn ? 'Blog & Technical Articles' : 'Blog & Analyses Stratégiques'}</span>
-              <span className="text-xs font-mono px-2 py-0.5 bg-[#EBF6E4] text-[#276A3C] rounded font-semibold">
-                {isEn ? 'Coming Soon' : 'Bientôt'}
-              </span>
             </a>
           </nav>
 

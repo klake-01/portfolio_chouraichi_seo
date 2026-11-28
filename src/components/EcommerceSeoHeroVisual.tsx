@@ -128,7 +128,7 @@ export const EcommerceSeoHeroVisual: React.FC<EcommerceSeoHeroVisualProps> = ({ 
         />
         <img
           src="/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs.webp"
-          alt=""
+          alt="Optimisation SEO e-commerce et architecture marchande"
           width={1024}
           height={682}
           decoding="async"

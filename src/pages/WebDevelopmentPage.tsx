@@ -49,7 +49,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
   };
 
   const bookingPath = isEn ? '/en/book-a-call/' : '/book-a-call/';
-  const pricingPath = isEn ? '/en/pricing/?service=web' : '/pricing/?service=web';
+  const pricingPath = isEn ? '/en/pricing/#web' : '/pricing/#web';
 
   // Scroll Reveal triggers for choreographed entrance motion
   const { ref: statsRef, isVisible: statsVisible } = useScrollReveal<HTMLElement>({ threshold: 0.05, rootMargin: '40px 0px 0px 0px' });

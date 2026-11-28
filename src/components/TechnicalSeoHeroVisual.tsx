@@ -123,7 +123,7 @@ export const TechnicalSeoHeroVisual: React.FC<TechnicalSeoHeroVisualProps> = ({ 
         />
         <img
           src="/pages_componente/page of technical seo/technical-seo-abstract-blobs.webp"
-          alt=""
+          alt="Ingénierie SEO technique et optimisation Core Web Vitals"
           width={1024}
           height={682}
           decoding="async"

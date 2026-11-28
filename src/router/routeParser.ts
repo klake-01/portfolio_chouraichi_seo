@@ -139,8 +139,8 @@ export function parseRoute(): RouteInfo {
     normalized === '/web-development/pricing' ||
     normalized === '/web-development/tarifs'
   ) {
-    if (typeof window !== 'undefined' && !window.location.search.includes('service=web')) {
-      const target = lang === 'en' ? '/en/pricing/?service=web' : '/pricing/?service=web';
+    if (typeof window !== 'undefined' && !window.location?.hash?.includes('web')) {
+      const target = lang === 'en' ? '/en/pricing/#web' : '/pricing/#web';
       window.history.replaceState(null, '', target);
     }
     return { route: 'pricing', lang };
@@ -317,8 +317,8 @@ export function getTargetLangUrl(currentRoute: RouteType, newLang: Language): st
   }
   if (currentRoute === 'web-dev-pricing') {
     return newLang === 'en'
-      ? '/en/pricing/?service=web'
-      : '/pricing/?service=web';
+      ? '/en/pricing/#web'
+      : '/pricing/#web';
   }
   if (currentRoute === 'seo') {
     return newLang === 'en' ? '/en/seo/' : '/seo/';

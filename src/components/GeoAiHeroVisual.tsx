@@ -126,7 +126,7 @@ export const GeoAiHeroVisual: React.FC<GeoAiHeroVisualProps> = ({ lang = 'fr' })
         />
         <img
           src="/pages_componente/geo-ai-search/geo-ai-abstract-blobs.webp"
-          alt=""
+          alt="Référencement IA générative et moteurs de réponse"
           width={1024}
           height={682}
           decoding="async"

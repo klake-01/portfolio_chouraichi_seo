@@ -136,7 +136,7 @@ export const ProfileVisual: React.FC<ProfileVisualProps> = ({
               />
               <img
                 src="/layered-mint-green-organic-blobs.webp"
-                alt=""
+                alt="Yassine Chouraichi - Consultant SEO et Architecte Web"
                 aria-hidden="true"
                 width={1024}
                 height={682}

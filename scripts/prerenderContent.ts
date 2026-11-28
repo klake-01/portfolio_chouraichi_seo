@@ -121,11 +121,17 @@ async function main() {
       pageBody = withInclude;
     }
     const rootAttrs = `data-prerendered="${marker}"${blogHubLang ? ' data-render="client"' : ''}`;
-    const next = html.replace(/<div id="root">[\s\S]*?<\/noscript>/, () => `<div id="root" ${rootAttrs}>${pageBody}</div>`);
+    let next = html.replace(/<div id="root">[\s\S]*?<\/noscript>/, () => `<div id="root" ${rootAttrs}>${pageBody}</div>`);
     if (next === html) {
       failures.push(`${urlPath}: #root skeleton not found`);
       continue;
     }
+    // Cloudflare Scrape Shield safeguard: wrap mailto links in <!--email_off--> comments
+    // to prevent Cloudflare from generating 404 links to /cdn-cgi/l/email-protection.
+    next = next.replace(
+      /(?<!<!--email_off-->)(<a\s+[^>]*href=["']mailto:[^"']+["'][^>]*>[\s\S]*?<\/a>)(?!<!--\/email_off-->)/gi,
+      '<!--email_off-->$1<!--/email_off-->'
+    );
     fs.writeFileSync(file, next, 'utf8');
     rendered++;
 

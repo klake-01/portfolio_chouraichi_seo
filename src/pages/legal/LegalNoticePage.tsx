@@ -26,6 +26,7 @@ export const LegalNoticePage: React.FC<LegalNoticePageProps> = ({
     { id: 'hosting', label: 'Cloud Hosting Infrastructure' },
     { id: 'ip', label: 'Intellectual Property and Copyright' },
     { id: 'hyperlinks', label: 'Hyperlinks and External Liability' },
+    { id: 'jurisdiction', label: 'Applicable Law and Dispute Settlement' },
   ];
 
   return (
@@ -51,71 +52,98 @@ export const LegalNoticePage: React.FC<LegalNoticePageProps> = ({
               1. Site Publisher and Editorial Governance
             </h2>
             <p>
-              In compliance with international electronic commerce regulations and transparency standards, the website <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> is published by:
+              In full compliance with international electronic commerce regulations, digital service transparency directives, and consumer protection standards, the digital platform available at <strong className="text-slate-900">https://www.yassinechouraichi.com/</strong> is owned, authored, and edited by:
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs text-slate-700">
               <p><strong>Publisher Identity:</strong> Yassine CHOURAICHI</p>
-              <p><strong>Professional Title:</strong> Senior SEO Consultant and Web Architect</p>
+              <p><strong>Professional Title:</strong> Senior Search Engine Optimization Consultant and Web Application Architect</p>
               <p><strong>Director of Publication:</strong> Yassine CHOURAICHI</p>
               <p><strong>Editorial Contact:</strong> contact@yassinechouraichi.com</p>
               <p><strong>Professional Telephone:</strong> [TELEPHONE_NUMBER]</p>
+              <p><strong>Professional Practice:</strong> Technical SEO Auditing, Core Web Vitals Engineering, Full-Stack Web Development, and Search Architecture</p>
             </div>
+            <p className="text-xs text-slate-600">
+              The director of publication oversees the editorial integrity of all published articles, case studies, technical whitepapers, and software benchmarks presented on this domain.
+            </p>
           </section>
 
           {/* Section 2 */}
           <section id="registration" className="space-y-3 scroll-mt-32">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              2. Corporate and Statutory Registration
+              2. Corporate Status and Statutory Identifiers
             </h2>
             <p>
-              The consultancy operates under formal statutory registration:
+              The consultancy operates as a legally registered commercial activity adhering to statutory taxation, corporate governance, and professional disclosure rules:
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs text-slate-700">
               <p><strong>Operating Entity:</strong> [LEGAL_ENTITY_NAME]</p>
               <p><strong>Registered Corporate Address:</strong> [REGISTERED_OFFICE_ADDRESS]</p>
               <p><strong>Commercial Registry (RC):</strong> [BUSINESS_REGISTRATION_NUMBER]</p>
-              <p><strong>Common Identifier of Enterprise (ICE):</strong> [TAX_VAT_ICE_NUMBER]</p>
-              <p><strong>Tax ID / Professional Tax:</strong> [PROFESSIONAL_TAX_NUMBER]</p>
-              <p><strong>Professional Liability Insurance:</strong> [INSURANCE_CARRIER_NAME] (Policy No: [INSURANCE_POLICY_NUMBER])</p>
+              <p><strong>Common Enterprise Identifier (ICE):</strong> [TAX_VAT_ICE_NUMBER]</p>
+              <p><strong>Tax Identification Number (IF / TP):</strong> [PROFESSIONAL_TAX_NUMBER]</p>
+              <p><strong>Professional Indemnity Insurance:</strong> [INSURANCE_CARRIER_NAME] (Policy Certificate No: [INSURANCE_POLICY_NUMBER])</p>
             </div>
+            <p className="text-xs text-slate-600">
+              Professional services are delivered internationally under formalized commercial agreements, service level milestones, and binding confidentiality clauses.
+            </p>
           </section>
 
           {/* Section 3 */}
           <section id="hosting" className="space-y-3 scroll-mt-32">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              3. Cloud Hosting Infrastructure
+              3. Cloud Hosting Infrastructure and Network Architecture
             </h2>
             <p>
-              This website is hosted on high availability, enterprise grade cloud infrastructure:
+              This website is deployed on containerized, high-availability cloud infrastructure designed for maximum fault tolerance, strict SSL/TLS cryptographic encryption, and sub-second global edge delivery:
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs text-slate-700">
-              <p><strong>Hosting Provider:</strong> [HOSTING_PROVIDER_NAME] (e.g. Vercel Inc. / Hostinger International)</p>
-              <p><strong>Headquarters:</strong> [HOSTING_PROVIDER_ADDRESS]</p>
-              <p><strong>Technical Website:</strong> [HOSTING_PROVIDER_WEBSITE]</p>
-              <p><strong>Server Data Center Locations:</strong> Frankfurt (Germany) / Paris (France) / Global Edge CDN</p>
+              <p><strong>Cloud Infrastructure Provider:</strong> [HOSTING_PROVIDER_NAME] (e.g. Hostinger International Ltd. / Cloudflare Edge Network)</p>
+              <p><strong>Provider Headquarters:</strong> [HOSTING_PROVIDER_ADDRESS]</p>
+              <p><strong>Official Technical Website:</strong> [HOSTING_PROVIDER_WEBSITE]</p>
+              <p><strong>Data Center Geographic Regions:</strong> Frankfurt am Main (Germany) / Paris (France) / Global Distributed Edge PoPs</p>
+              <p><strong>Infrastructure Security:</strong> ISO 27001 certified physical facilities, automated DDoS mitigation, and daily encrypted data snapshots</p>
             </div>
+            <p className="text-xs text-slate-600">
+              No server-side user tracking or unconsented persistent cookie storage is executed without explicit user consent via our integrated consent management interface.
+            </p>
           </section>
 
           {/* Section 4 */}
           <section id="ip" className="space-y-3 scroll-mt-32">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              4. Intellectual Property and Copyright
+              4. Intellectual Property, Software Code Rights, and Copyright
             </h2>
             <p>
-              All elements comprising this website (including texts, visual designs, custom icons, graphics, software components, interactive modules, and architecture) are protected under international copyright and intellectual property legislation.
+              The entirety of this website—including but not limited to written editorial content, research findings, architectural diagrams, custom iconography, visual layouts, frontend codebases, custom scripts, and database schema representations—constitutes an original intellectual creation protected by international copyright laws, the Berne Convention, and intellectual property treaties.
             </p>
             <p className="text-xs text-slate-600">
-              Any total or partial reproduction, representation, modification, or publication without the prior written consent of Yassine CHOURAICHI is strictly prohibited and constitutes copyright infringement punishable by civil and criminal penalties.
+              All proprietary rights remain strictly reserved. Any reproduction, dissemination, translation, public performance, scraping, extraction, or incorporation into automated artificial intelligence models or third-party datasets without prior written authorization from Yassine CHOURAICHI is strictly prohibited and constitutes an actionable infringement under applicable civil and criminal statutes.
             </p>
           </section>
 
           {/* Section 5 */}
           <section id="hyperlinks" className="space-y-3 scroll-mt-32">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              5. Hyperlinks and External Liability
+              5. Hyperlinks, Outbound References, and Third-Party Liabilities
             </h2>
             <p>
-              The site may provide hyperlinks directing users to external third party websites. As these resources are operated independently, Yassine CHOURAICHI exercises no ongoing operational control over their content, updates, or privacy standards and disclaims any legal liability arising from their access.
+              This platform frequently links to external technical documentation, official search engine developer guides, academic publications, and web standards consortia (W3C, WHATWG). Because these external resources are operated by autonomous third parties, Yassine CHOURAICHI maintains no editorial control over their future modifications, security practices, or uptime, and expressly disclaims any liability for damages arising from reliance upon third-party hyperlinks.
+            </p>
+            <p className="text-xs text-slate-600">
+              Furthermore, while all consulting frameworks reflect proven empirical methodologies, search engine algorithms (including Google Core Updates and Generative AI overviews) undergo continuous automated revision. Past client performance figures cited across case studies do not constitute an explicit legal warranty of identical future outcomes.
+            </p>
+          </section>
+
+          {/* Section 6 */}
+          <section id="jurisdiction" className="space-y-3 scroll-mt-32">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              6. Applicable Law, International Jurisdiction, and Dispute Resolution
+            </h2>
+            <p>
+              These legal terms and any contractual or non-contractual disputes arising from the use of this website or professional advisory services shall be governed by and construed in accordance with substantive applicable commercial laws, without giving effect to any principles of conflicts of law.
+            </p>
+            <p className="text-xs text-slate-600">
+              In the event of any controversy, claim, or difference of interpretation, the parties agree to seek an amicable and constructive settlement in good faith prior to initiating formal litigation. Failing amicable resolution within thirty (30) days of formal written notice, exclusive territorial jurisdiction shall lie with the competent commercial courts having jurisdiction over the registered activity of the publisher.
             </p>
           </section>
         </div>

@@ -482,7 +482,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
             { label: 'Score Core Web Vitals', value: '98/100', change: 'Progression depuis 48' },
           ],
           methodologyNotes: 'Données vérifiées via Google Search Console et analytics de conversion.',
-          image: '/src/assets/images/project_saas_analytics_1794156535272.webp',
+          image: '/images/project_saas_analytics_1794156535272.webp',
           imageAlt: 'Tableau de bord de trafic organique pour une solution B2B SaaS avec progression de 184% des visites issues des moteurs de recherche.',
         },
         {
@@ -502,7 +502,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
             { label: 'Taux de Conversion Mobile', value: '3.9%', change: 'Progression de 1.4%' },
           ],
           methodologyNotes: 'Suivi via analytics e-commerce et rapports de performance Search Console.',
-          image: '/src/assets/images/project_ecommerce_organic_1794156535213.webp',
+          image: '/images/project_ecommerce_organic_1794156535213.webp',
           imageAlt: 'Refonte sémantique et optimisation des catégories e-commerce générant plus de 210% de chiffre d’affaires organique.',
         },
         {
@@ -522,7 +522,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
             { label: 'Score Ergonomie Mobile', value: '100%', change: 'Zéro anomalie technique' },
           ],
           methodologyNotes: 'Contrôlé via Google Lighthouse CI et rapports d’ergonomie.',
-          image: '/src/assets/images/project_architectural_portfolio_1794156536130.webp',
+          image: '/images/project_architectural_portfolio_1794156536130.webp',
           imageAlt: 'Développement web sur mesure et positionnement local sur Google pour un cabinet d’architecture contemporaine.',
         },
       ],
@@ -1019,7 +1019,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
             { label: 'Core Web Vitals', value: '98/100', change: 'Up from baseline 48' },
           ],
           methodologyNotes: 'Verified Search Console and analytics tracking with clean attribution.',
-          image: '/src/assets/images/project_saas_analytics_1794156535272.webp',
+          image: '/images/project_saas_analytics_1794156535272.webp',
           imageAlt: 'Organic search growth dashboard for B2B SaaS platform showing 184% increase in qualified organic traffic.',
         },
         {
@@ -1039,7 +1039,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
             { label: 'Mobile Conversion Rate', value: '3.9%', change: '+1.4% improvement' },
           ],
           methodologyNotes: 'Tracked via merchant analytics and Search Console performance reports.',
-          image: '/src/assets/images/project_ecommerce_organic_1794156535213.webp',
+          image: '/images/project_ecommerce_organic_1794156535213.webp',
           imageAlt: 'Semantic restructuring and e-commerce category optimization resulting in 210% organic revenue growth.',
         },
         {
@@ -1059,7 +1059,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
             { label: 'Mobile Usability Score', value: '100%', change: 'Zero technical crawl errors' },
           ],
           methodologyNotes: 'Audited using Google Lighthouse CI and Search Console field data.',
-          image: '/src/assets/images/project_architectural_portfolio_1794156536130.webp',
+          image: '/images/project_architectural_portfolio_1794156536130.webp',
           imageAlt: 'Custom web development and local search visibility for contemporary architecture practice.',
         },
       ],

@@ -122,7 +122,7 @@ export const LocalSeoHeroVisual: React.FC<LocalSeoHeroVisualProps> = ({ lang = '
         />
         <img
           src="/pages_componente/page of local seo/local-seo-abstract-blobs.webp"
-          alt=""
+          alt="Référencement local Google Maps et visibilité régionale"
           width={1024}
           height={682}
           decoding="async"

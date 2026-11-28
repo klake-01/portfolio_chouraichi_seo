@@ -408,16 +408,22 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
     </image:image>`)
         .join('');
     };
-    const hubEntries = (['fr', 'en'] as const)
-      .map((lang) => {
-        const latest = indexable.find((a) => a.language === lang);
-        if (!latest) return null;
-        return `  <url>
-    <loc>https://www.yassinechouraichi.com${lang === 'en' ? '/en' : ''}/blog/</loc>
-    <lastmod>${(latest.updatedAt || new Date()).toISOString()}</lastmod>
+    const hubEntries = (['fr', 'en'] as const).map((lang) => {
+      const latest = indexable.find((a) => a.language === lang);
+      const lastmod = (latest?.updatedAt || new Date()).toISOString();
+      const hubLoc = `https://www.yassinechouraichi.com${lang === 'en' ? '/en' : ''}/blog/`;
+      const frLoc = 'https://www.yassinechouraichi.com/blog/';
+      const enLoc = 'https://www.yassinechouraichi.com/en/blog/';
+      return `  <url>
+    <loc>${hubLoc}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="${frLoc}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${frLoc}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>
   </url>`;
-      })
-      .filter(Boolean) as string[];
+    });
 
     const urlEntries = indexable.map((art) => {
       const loc = buildArticleCanonicalUrl(art.slug, art.language);

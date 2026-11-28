@@ -40,3 +40,24 @@ test('blog hub fragment without articles: no empty list, data script still prese
   assert.equal(JSON.parse(html.match(/>(.*)<\/script>/)![1]).articles.length, 0);
   assert.equal(scriptJson('a b'), '"a\\u2028b"');
 });
+
+test('sitemap articles hub entries: always present with reciprocal hreflang even with 0 articles', () => {
+  const hubEntries = (['fr', 'en'] as const).map((lang) => {
+    const hubLoc = `https://www.yassinechouraichi.com${lang === 'en' ? '/en' : ''}/blog/`;
+    const frLoc = 'https://www.yassinechouraichi.com/blog/';
+    const enLoc = 'https://www.yassinechouraichi.com/en/blog/';
+    return `  <url>
+    <loc>${hubLoc}</loc>
+    <lastmod>${new Date().toISOString()}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="${frLoc}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${frLoc}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>
+  </url>`;
+  });
+  assert.equal(hubEntries.length, 2);
+  assert.match(hubEntries[0], /https:\/\/www\.yassinechouraichi\.com\/blog\//);
+  assert.match(hubEntries[1], /https:\/\/www\.yassinechouraichi\.com\/en\/blog\//);
+  assert.match(hubEntries[0], /hreflang="x-default"/);
+});

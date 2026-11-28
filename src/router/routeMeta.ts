@@ -258,7 +258,6 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/book-a-call/'
       : 'https://www.yassinechouraichi.com/book-a-call/';
-    noindex = true;
   } else if (currentRoute === 'blog') {
     title = isEn
       ? 'SEO Blog & Search Growth Insights | Yassine Chouraichi'
@@ -339,7 +338,6 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/privacy-requests/'
       : 'https://www.yassinechouraichi.com/privacy-requests/';
-    noindex = true;
   } else if (currentRoute === 'disclaimer') {
     title = isEn
       ? 'Disclaimer & SEO Reality : Algorithmic Risk Guidance'

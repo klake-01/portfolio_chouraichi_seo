@@ -126,7 +126,7 @@ export const InternationalSeoHeroVisual: React.FC<InternationalSeoHeroVisualProp
         />
         <img
           src="/pages_componente/international-seo/international-seo-abstract-blobs.webp"
-          alt=""
+          alt="Architecture SEO international et déploiement multilingue"
           width={1024}
           height={682}
           decoding="async"

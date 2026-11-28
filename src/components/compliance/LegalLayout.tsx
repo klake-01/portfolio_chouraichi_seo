@@ -207,12 +207,12 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
                         ? 'For any request regarding privacy or your rights under law:'
                         : 'Pour exercer vos droits ou poser une question légale :'}
                     </p>
-                    <a
-                      href="mailto:contact@yassinechouraichi.com"
-                      className="text-xs font-bold text-slate-900 hover:text-[#92CC64] underline block break-all"
-                    >
-                      contact@yassinechouraichi.com
-                    </a>
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html:
+                          '<!--email_off--><a href="mailto:contact@yassinechouraichi.com" class="text-xs font-bold text-slate-900 hover:text-[#92CC64] underline block break-all">contact@yassinechouraichi.com</a><!--/email_off-->',
+                      }}
+                    />
                   </div>
                 </div>
               </div>

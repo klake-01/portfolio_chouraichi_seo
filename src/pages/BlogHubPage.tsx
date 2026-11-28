@@ -348,6 +348,64 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
           </>
         )}
 
+        {/* Editorial Pillars & Search Engineering Framework */}
+        <section className="mt-16 sm:mt-24 pt-12 border-t border-[#E8EAE5]">
+          <div className="max-w-3xl mb-10">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#276A3C] font-bold block mb-2">
+              {isEn ? 'EDITORIAL PILLARS & SEARCH ARCHITECTURE' : 'LIGNES ÉDITORIALES & INGÉNIERIE SEO'}
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#171916]">
+              {isEn
+                ? 'Empirical SEO Engineering, Core Web Vitals, and Organic Growth Blueprint'
+                : 'Méthodologie d’Ingénierie SEO, Core Web Vitals et Architecture de Recherche'}
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#525650] leading-relaxed">
+              {isEn
+                ? 'Our publications dissect the intersection of modern software engineering and search engine indexing mechanics. We reject speculative guesswork in favor of reproducible data, server-side log analysis, and documented Google Search Console performance benchmarks.'
+                : 'Nos publications décryptent les mécanismes profonds de l’exploration, de l’indexation et de la pertinence algorithmique de Google. Loin des recettes superficielles, chaque analyse repose sur des tests réels, l’analyse des logs de serveurs et des données de trafic vérifiées.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-white border border-[#E8EAE5] shadow-2xs">
+              <span className="text-xs font-bold text-[#276A3C] uppercase tracking-wider block mb-2 font-mono">01 · TECH</span>
+              <h3 className="text-base font-bold text-[#171916] mb-2">{isEn ? 'Technical SEO & Crawlability' : 'SEO Technique & Rendu'}</h3>
+              <p className="text-xs text-[#525650] leading-relaxed">
+                {isEn
+                  ? 'Server-side rendering, hydration debugging, crawl budget preservation, XML sitemaps, and strict canonicalization contracts.'
+                  : 'Rendu côté serveur, résolution des conflits d’hydratation, préservation du budget de crawl, sitemaps XML et balisage canonique.'}
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white border border-[#E8EAE5] shadow-2xs">
+              <span className="text-xs font-bold text-[#276A3C] uppercase tracking-wider block mb-2 font-mono">02 · SPEED</span>
+              <h3 className="text-base font-bold text-[#171916] mb-2">{isEn ? 'Core Web Vitals & Latency' : 'Core Web Vitals & Vitesse'}</h3>
+              <p className="text-xs text-[#525650] leading-relaxed">
+                {isEn
+                  ? 'Targeting sub-second LCP, zero CLS, and instant INP through image pipeline compression, edge CDN caching, and modern bundle splitting.'
+                  : 'Atteinte de scores Core Web Vitals parfaits (LCP sub-seconde, CLS nul, INP fluide) via compression d’assets et mise en cache edge.'}
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white border border-[#E8EAE5] shadow-2xs">
+              <span className="text-xs font-bold text-[#276A3C] uppercase tracking-wider block mb-2 font-mono">03 · E-COMMERCE</span>
+              <h3 className="text-base font-bold text-[#171916] mb-2">{isEn ? 'E-Commerce & Faceted Silos' : 'E-Commerce & Filtres Facettés'}</h3>
+              <p className="text-xs text-[#525650] leading-relaxed">
+                {isEn
+                  ? 'Structured data, Merchant schema, faceted filter governance, category pagination, and conversion-focused commercial content hubs.'
+                  : 'Gestion des filtres facettés, données structurées Merchant, pagination propre et maillage interne orienté conversion marchande.'}
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl bg-white border border-[#E8EAE5] shadow-2xs">
+              <span className="text-xs font-bold text-[#276A3C] uppercase tracking-wider block mb-2 font-mono">04 · GLOBAL</span>
+              <h3 className="text-base font-bold text-[#171916] mb-2">{isEn ? 'International & Hreflang' : 'SEO International & Hreflang'}</h3>
+              <p className="text-xs text-[#525650] leading-relaxed">
+                {isEn
+                  ? 'Bidirectional hreflang tag alignment, geographic market targeting, multi-region content parity, and international legal compliance.'
+                  : 'Alignement bilatéral des balises hreflang, ciblage géographique par pays, parité sémantique et conformité réglementaire.'}
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Conversion */}
         <section className="mt-20 sm:mt-28 rounded-3xl bg-[#171B19] text-white px-6 py-10 sm:px-12 sm:py-14 grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">

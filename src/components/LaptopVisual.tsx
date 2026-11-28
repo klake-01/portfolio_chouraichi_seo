@@ -134,7 +134,7 @@ export const LaptopVisual: React.FC<LaptopVisualProps> = ({ lang = 'fr' }) => {
             />
             <img
               src="/layered-mint-green-organic-blobs.webp"
-              alt=""
+              alt="Console d'audit et métriques de performance web"
               aria-hidden="true"
               width={1024}
               height={682}

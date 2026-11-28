@@ -106,12 +106,12 @@ export const Footer: React.FC<FooterProps> = ({
               <div className="space-y-2.5 text-xs text-[#9CA39B]">
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-3.5 h-3.5 text-[#92CC64] shrink-0" />
-                  <a
-                    href="mailto:contact@yassinechouraichi.com"
-                    className="hover:text-white transition-colors font-medium"
-                  >
-                    contact@yassinechouraichi.com
-                  </a>
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html:
+                        '<!--email_off--><a href="mailto:contact@yassinechouraichi.com" class="hover:text-white transition-colors font-medium">contact@yassinechouraichi.com</a><!--/email_off-->',
+                    }}
+                  />
                 </div>
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-3.5 h-3.5 text-[#92CC64] shrink-0" />
@@ -372,8 +372,8 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={pricingPath + '?service=web'}
-                  onClick={(e) => handleLinkClick(e, pricingPath + '?service=web')}
+                  href={pricingPath + '#web'}
+                  onClick={(e) => handleLinkClick(e, pricingPath + '#web')}
                   className="hover:text-white transition-colors block"
                 >
                   {isEn ? 'Web Development Estimator' : 'Simulateur de Devis Web'}

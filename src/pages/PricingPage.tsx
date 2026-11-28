@@ -303,6 +303,11 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
         </div>
 
         {/* Pricing Cards Grid */}
+        <h2 className="sr-only">
+          {isEn
+            ? 'Available Retainers and Fixed-Price Engineering Packages'
+            : 'Formules d’Accompagnement et Forfaits d’Ingénierie'}
+        </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20 items-stretch">
           {activeTiers.map((tier) => (
             <div

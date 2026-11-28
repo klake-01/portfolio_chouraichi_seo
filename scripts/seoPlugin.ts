@@ -3048,7 +3048,6 @@ const PAGES_META: Record<string, PageSeoMeta> = {
     alternateEn: 'https://www.yassinechouraichi.com/en/privacy-requests/',
     h1: 'Portail d’Exercice des Droits Personnels',
     heroDesc: 'Portail sécurisé pour exercer vos droits d’accès, de rectification, d’effacement ou d’opposition au titre de la Loi 09-08 marocaine.',
-    noindex: true,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -3067,7 +3066,6 @@ const PAGES_META: Record<string, PageSeoMeta> = {
     alternateEn: 'https://www.yassinechouraichi.com/en/privacy-requests/',
     h1: 'Privacy Rights Request Portal',
     heroDesc: 'Data subject access request portal allowing you to exercise your statutory rights under international privacy laws.',
-    noindex: true,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -3182,7 +3180,6 @@ const PAGES_META: Record<string, PageSeoMeta> = {
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/book-a-call/',
     alternateEn: 'https://www.yassinechouraichi.com/en/book-a-call/',
-    noindex: true,
     h1: 'Analysons Votre Plateforme et Définissons Vos Priorités Commerciales.',
     heroDesc:
       'Un échange stratégique individuel de 30 minutes avec Yassine CHOURAICHI. Diagnostic des freins de visibilité et plan d’action opérationnel.',
@@ -3202,7 +3199,6 @@ const PAGES_META: Record<string, PageSeoMeta> = {
     ogLocale: 'en_US',
     alternateFr: 'https://www.yassinechouraichi.com/book-a-call/',
     alternateEn: 'https://www.yassinechouraichi.com/en/book-a-call/',
-    noindex: true,
     h1: 'Let’s Inspect Your Platform and Define Your Growth Priorities.',
     heroDesc:
       'A focused, one-on-one strategic session directly with Yassine CHOURAICHI. We review your current traffic barriers, inspect technical bottlenecks, and map out concrete solutions.',
@@ -3507,12 +3503,12 @@ export const REDIRECT_MAP: Record<string, string> = {
   '/en/tarifs/': '/en/pricing/',
   '/fr/pricing': '/pricing/',
   '/fr/pricing/': '/pricing/',
-  '/web-development/pricing': '/pricing/?service=web',
-  '/web-development/pricing/': '/pricing/?service=web',
-  '/en/web-development/pricing': '/en/pricing/?service=web',
-  '/en/web-development/pricing/': '/en/pricing/?service=web',
-  '/fr/web-development/pricing': '/pricing/?service=web',
-  '/fr/web-development/pricing/': '/pricing/?service=web',
+  '/web-development/pricing': '/pricing/#web',
+  '/web-development/pricing/': '/pricing/#web',
+  '/en/web-development/pricing': '/en/pricing/#web',
+  '/en/web-development/pricing/': '/en/pricing/#web',
+  '/fr/web-development/pricing': '/pricing/#web',
+  '/fr/web-development/pricing/': '/pricing/#web',
   '/fr/book-a-call': '/book-a-call/',
   '/fr/book-a-call/': '/book-a-call/',
   '/contact': '/#contact',
@@ -3908,10 +3904,10 @@ export function seoPrerenderPlugin(): Plugin {
       write301Fallback('fr/web-development/website-redesign', '/web-development/website-redesign/');
       writeRoute('en/web-development/website-redesign', 'web-dev-website-redesign-en');
 
-      // 2k. Web Development Pricing & Estimates (Consolidated to Authoritative /pricing/?service=web)
-      write301Fallback('web-development/pricing', '/pricing/?service=web');
-      write301Fallback('fr/web-development/pricing', '/pricing/?service=web');
-      write301Fallback('en/web-development/pricing', '/en/pricing/?service=web');
+      // 2k. Web Development Pricing & Estimates (Consolidated to Authoritative /pricing/#web)
+      write301Fallback('web-development/pricing', '/pricing/#web');
+      write301Fallback('fr/web-development/pricing', '/pricing/#web');
+      write301Fallback('en/web-development/pricing', '/en/pricing/#web');
 
       // 3. /seo/index.html & /en/seo/index.html (redirect /fr/seo to /seo/)
       writeRoute('seo', 'seo-fr');

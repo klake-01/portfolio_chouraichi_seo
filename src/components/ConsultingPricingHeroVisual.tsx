@@ -122,7 +122,7 @@ export const ConsultingPricingHeroVisual: React.FC<ConsultingPricingHeroVisualPr
         />
         <img
           src="/pages_componente/consulting-pricing/consulting-pricing-abstract-blobs.webp"
-          alt=""
+          alt="Tarification et forfaits de conseil SEO - illustration graphique"
           width={1024}
           height={682}
           decoding="async"

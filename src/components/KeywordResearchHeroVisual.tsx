@@ -126,7 +126,7 @@ export const KeywordResearchHeroVisual: React.FC<KeywordResearchHeroVisualProps>
         />
         <img
           src="/pages_componente/keyword-research/keyword-research-abstract-blobs.webp"
-          alt=""
+          alt="Recherche de mots-clés et cartographie des intentions d'achat"
           width={1024}
           height={682}
           decoding="async"

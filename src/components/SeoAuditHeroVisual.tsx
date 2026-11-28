@@ -123,7 +123,7 @@ export const SeoAuditHeroVisual: React.FC<SeoAuditHeroVisualProps> = ({ lang = '
           />
           <img
             src="/pages_componente/page of seo audit/seo-audit-abstract-blobs.webp"
-            alt=""
+            alt="Audit SEO technique approfondi et exploration de site"
             width={1024}
             height={682}
             className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(39,106,60,0.18)] opacity-95 transition-all duration-700 group-hover:scale-105 group-hover:brightness-105"
