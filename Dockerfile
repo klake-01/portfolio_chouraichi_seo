@@ -3,14 +3,27 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-# Install dependencies
+# Mitigate Docker bridge IPv6 DNS hangs and high-concurrency socket drops during npm ci
+ENV NPM_CONFIG_MAXSOCKETS=4 \
+    NPM_CONFIG_FETCH_RETRIES=6 \
+    NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=2000 \
+    NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT=30000 \
+    NPM_CONFIG_FETCH_TIMEOUT=120000
+
+# Install dependencies with retry recovery for transient npm CDN drops
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN for attempt in 1 2 3; do \
+      NODE_OPTIONS="--dns-result-order=ipv4first" npm ci --no-audit --no-fund && break; \
+      if [ "$attempt" = "3" ]; then exit 1; fi; \
+      echo "npm ci attempt $attempt failed, retrying in 5s..."; \
+      rm -rf node_modules; \
+      sleep 5; \
+    done
 
 # Ensure Linux musl native bindings exist even when package-lock.json was updated on Windows (npm/cli#4828)
 RUN ARCH=$([ "$(uname -m)" = "aarch64" ] && echo "arm64" || echo "x64") \
   && (node -e "require.resolve('@rolldown/binding-linux-${ARCH}-musl')" 2>/dev/null \
-    || npm install --no-save --no-audit --no-fund \
+    || NODE_OPTIONS="--dns-result-order=ipv4first" npm install --no-save --no-audit --no-fund \
       "@rolldown/binding-linux-${ARCH}-musl@$(node -p "require('./node_modules/rolldown/package.json').version")" \
       "@tailwindcss/oxide-linux-${ARCH}-musl@$(node -p "require('./node_modules/@tailwindcss/oxide/package.json').version")" \
       "lightningcss-linux-${ARCH}-musl@$(node -p "require('./node_modules/lightningcss/package.json').version")")
