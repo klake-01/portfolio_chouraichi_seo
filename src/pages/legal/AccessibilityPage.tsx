@@ -120,7 +120,10 @@ export const AccessibilityPage: React.FC<AccessibilityPageProps> = ({
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 text-slate-700">
               <p><strong>Accessibility Lead:</strong> Yassine CHOURAICHI</p>
-              <p><strong>Direct Email:</strong> contact@yassinechouraichi.com</p>
+              <p>
+                <strong>Direct Email:</strong>{' '}
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off-->chouraichi116@gmail.com<!--/email_off-->' }} />
+              </p>
               <p><strong>Guaranteed Response:</strong> Within 48 business hours to offer direct assistance or alternative material.</p>
             </div>
           </section>
@@ -202,7 +205,10 @@ export const AccessibilityPage: React.FC<AccessibilityPageProps> = ({
             </p>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 text-slate-700">
               <p><strong>Référent accessibilité :</strong> Yassine CHOURAICHI</p>
-              <p><strong>Email direct :</strong> contact@yassinechouraichi.com</p>
+              <p>
+                <strong>Email direct :</strong>{' '}
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off-->chouraichi116@gmail.com<!--/email_off-->' }} />
+              </p>
               <p><strong>Délai de prise en charge :</strong> Réponse personnalisée sous 48 heures ouvrées.</p>
             </div>
           </section>

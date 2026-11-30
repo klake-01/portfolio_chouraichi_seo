@@ -141,6 +141,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     )}
                   </button>
                 </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#E8EAE5] mt-3">
+                  <a
+                    href="https://wa.me/212681345765"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-[#171916] hover:text-[#25D366] transition-colors flex items-center gap-2 font-mono"
+                    title={isEn ? 'Chat directly on WhatsApp' : 'Discuter directement sur WhatsApp'}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+                    <span>WhatsApp : 06 81 34 57 65</span>
+                  </a>
+                  <a
+                    href="tel:+212681345765"
+                    className="text-xs font-semibold text-[#525650] hover:text-[#171916] transition-colors underline"
+                  >
+                    +212 681 345 765
+                  </a>
+                </div>
               </div>
 
               {/* Expectations & Trust Checklist */}

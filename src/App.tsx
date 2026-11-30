@@ -9,7 +9,8 @@ import { Hero } from './components/Hero';
 import { TrustStrip } from './components/TrustStrip';
 import { Footer } from './components/Footer';
 import { PageLoader } from './components/PageLoader';
-import { Activity } from 'lucide-react';
+import { WhatsAppWidget } from './components/whatsapp/WhatsAppWidget';
+
 import { Language, CONTENT } from './data/portfolioData';
 
 // Code-split below-the-fold sections & subpages to protect Core Web Vitals
@@ -632,24 +633,8 @@ export default function App() {
       {/* Floating Quick Health Audit Button, Footer & Compliance Modals (Excluded on Admin Portal) */}
       {currentRoute !== 'admin-dashboard' && (
         <>
-          <div className="fixed bottom-6 right-6 z-40">
-            <button
-              onClick={() => setIsAuditModalOpen(true)}
-              className="group relative flex items-center gap-2.5 px-4 py-2.5 bg-white/95 backdrop-blur-md text-[#171916] text-xs font-bold rounded-full border border-[#E8EAE5] shadow-[0_6px_24px_rgba(23,25,22,0.10)] hover:shadow-[0_10px_32px_rgba(146,204,100,0.24)] hover:border-[#92CC64] transition-all duration-300 hover:-translate-y-1 active:scale-95 cursor-pointer select-none"
-              title={lang === 'fr' ? 'Tester la santé SEO de votre site' : 'Check your website SEO health'}
-            >
-              {/* Animated pulsing live radar dot */}
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#92CC64] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7DB950]" />
-              </span>
-              <Activity className="w-3.5 h-3.5 text-[#7DB950] transition-transform duration-300 group-hover:scale-110" />
-              <span className="hidden sm:inline tracking-tight">
-                {lang === 'fr' ? 'Audit SEO 5 Points' : '5-Point SEO Check'}
-              </span>
-              <span className="sm:hidden font-bold">SEO</span>
-            </button>
-          </div>
+          {/* Floating WhatsApp Contact Widget (Available on all public pages) */}
+          <WhatsAppWidget lang={lang} />
 
           {/* Quick Audit Interactive Modal (Deferred & Lazy Loaded) */}
           {isAuditModalOpen && (

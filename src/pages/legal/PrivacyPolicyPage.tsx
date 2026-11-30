@@ -66,7 +66,11 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               <p><strong>Registered Address:</strong> [REGISTERED_OFFICE_ADDRESS]</p>
               <p><strong>Registration Number:</strong> [BUSINESS_REGISTRATION_NUMBER]</p>
               <p><strong>Tax ID / ICE:</strong> [TAX_VAT_ICE_NUMBER]</p>
-              <p><strong>Official Contact Email:</strong> contact@yassinechouraichi.com</p>
+              <p>
+                <strong>Official Contact Email:</strong>{' '}
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off-->chouraichi116@gmail.com<!--/email_off-->' }} />
+              </p>
+              <p><strong>Phone / WhatsApp:</strong> +212 681 345 765</p>
             </div>
           </section>
 
@@ -333,7 +337,11 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               <p><strong>Adresse du siège :</strong> [ADRESSE_SIEGE]</p>
               <p><strong>Numéro d’immatriculation :</strong> [NUMERO_RC_ICE]</p>
               <p><strong>Identifiant fiscal / ICE :</strong> [IDENTIFIANT_FISCAL_ICE]</p>
-              <p><strong>Courriel officiel de contact :</strong> contact@yassinechouraichi.com</p>
+              <p>
+                <strong>Courriel officiel de contact :</strong>{' '}
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off-->chouraichi116@gmail.com<!--/email_off-->' }} />
+              </p>
+              <p><strong>Téléphone / WhatsApp :</strong> +212 681 345 765</p>
             </div>
           </section>
 

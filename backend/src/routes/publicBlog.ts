@@ -63,7 +63,8 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
       limit?: string;
     };
 
-    const lang = query.lang === 'en' ? 'en' : 'fr';
+    const rawLang = query.lang;
+    const langFilter = rawLang === 'all' ? null : (rawLang === 'en' ? 'en' : 'fr');
     const page = Math.max(1, parseInt(query.page || '1', 10));
     const limit = Math.min(50, Math.max(1, parseInt(query.limit || '12', 10)));
     const skip = (page - 1) * limit;
@@ -71,8 +72,10 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
     const where: any = {
       status: ArticleStatus.PUBLISHED,
       deletedAt: null,
-      language: lang
     };
+    if (langFilter) {
+      where.language = langFilter;
+    }
 
     if (query.category) {
       where.category = {
@@ -203,12 +206,12 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
   // a crawlable list of the published articles (links, excerpts, dates) plus the same data as JSON,
   // which the client reuses as its first state (no loading flash, no second request).
   server.get('/api/v1/public/blog-hub-fragment', async (req: FastifyRequest, reply: FastifyReply) => {
-    const lang = (req.query as { lang?: string }).lang === 'en' ? 'en' : 'fr';
-    const res = await server.inject({ method: 'GET', url: `/api/v1/public/articles?lang=${lang}&limit=50` });
+    const uiLang = (req.query as { lang?: string }).lang === 'en' ? 'en' : 'fr';
+    const res = await server.inject({ method: 'GET', url: '/api/v1/public/articles?lang=all&limit=50' });
     if (res.statusCode !== 200) return reply.status(503).type('text/html; charset=utf-8').send('');
     const articles: HubArticle[] = res.json()?.data?.articles || [];
     reply.header('Cache-Control', 'public, max-age=0, s-maxage=300');
-    return reply.type('text/html; charset=utf-8').send(renderBlogHubFragment(lang, articles));
+    return reply.type('text/html; charset=utf-8').send(renderBlogHubFragment(uiLang, articles));
   });
 
   // ============================================================================

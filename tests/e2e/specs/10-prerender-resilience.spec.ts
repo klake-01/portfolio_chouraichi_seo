@@ -65,7 +65,7 @@ test.describe('Spec 10: static prerender, hydration and backend outage behaviour
 
   test('10.4 SEO fixes from the AuditScrape report', async ({ page }) => {
     const book = await (await page.request.get('/book-a-call/')).text();
-    expect(book).toContain('<meta name="robots" content="noindex, follow" />');
+    expect(book).toContain('<meta name="robots" content="index, follow" />');
     const pricing = await (await page.request.get('/pricing/')).text();
     expect(pricing).toMatch(/"@type": "Product",\s*"image": "https:\/\/www\.yassinechouraichi\.com\/Yassine_chouraichi_website\.webp"/);
     const head = await page.request.get('/seo/');
@@ -73,10 +73,11 @@ test.describe('Spec 10: static prerender, hydration and backend outage behaviour
   });
 
   test('10.6 blog hubs: published articles are in the server HTML and shown without a loading state', async ({ page }) => {
+    const api = await (await page.request.get('/api/v1/public/articles?lang=all&limit=50')).json();
+    const expected: string[] = api.data.articles.map((a: { urlPath: string }) => a.urlPath);
+
     for (const lang of ['fr', 'en'] as const) {
       const hub = lang === 'en' ? '/en/blog/' : '/blog/';
-      const api = await (await page.request.get(`/api/v1/public/articles?lang=${lang}&limit=50`)).json();
-      const expected: string[] = api.data.articles.map((a: { urlPath: string }) => a.urlPath);
 
       const html = await (await page.request.get(hub)).text();
       expect(html, `${hub} SSI processed`).not.toContain('include virtual');
@@ -94,9 +95,9 @@ test.describe('Spec 10: static prerender, hydration and backend outage behaviour
       page.removeAllListeners('request');
       page.removeAllListeners('pageerror');
     }
-    // Client navigation to the hub (no include on that path) still loads the list from the API.
+    // Client navigation to the hub (no include on that path) still loads the unified list from the API.
     await page.goto('/seo/', { waitUntil: 'networkidle' });
-    const apiResponse = page.waitForResponse((r) => r.url().includes('/api/v1/public/articles?lang=fr'));
+    const apiResponse = page.waitForResponse((r) => r.url().includes('/api/v1/public/articles?lang=all'));
     await page.locator('footer a[href="/blog/"]').first().click();
     await page.waitForURL('**/blog/');
     expect((await apiResponse).status()).toBe(200);

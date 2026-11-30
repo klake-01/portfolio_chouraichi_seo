@@ -112,10 +112,11 @@ test.describe('Final Release Gate: Complete Staging Multi-Device E2E Regression 
     await page.goto('/book-a-call/', { waitUntil: 'networkidle' });
     await expect(page.locator('h1')).toBeVisible();
 
-    // Verify robots meta is noindex, follow on booking
+    // Verify robots meta is index, follow on booking (reconciled to eliminate IDX-005)
     const robots = await page.locator('meta[name="robots"]').getAttribute('content');
-    expect(robots).toContain('noindex');
+    expect(robots).toContain('index');
     expect(robots).toContain('follow');
+    expect(robots).not.toContain('noindex');
   });
 
   test('07.5 Admin CMS Workspace, Overview KPIs & Sitemap HTTP 200 Verification', async ({ page, request }) => {

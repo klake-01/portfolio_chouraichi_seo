@@ -736,7 +736,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
       description:
         'Que vous ayez besoin d’un audit technique complet, d’une stratégie de référencement naturel ou de la refonte de votre site web, partagez moi votre situation actuelle et vos ambitions.',
       directTitle: 'Contact direct',
-      directEmail: 'contact@yassinechouraichi.com',
+      directEmail: 'chouraichi116@gmail.com',
       copyLabel: 'Copier',
       copiedLabel: 'Copié',
       trust1: 'Confidentialité assurée concernant vos données et votre projet',
@@ -1273,7 +1273,7 @@ export const CONTENT: Record<Language, LocaleContent> = {
       description:
         'Whether you need a technical audit of an existing platform or a ground up organic growth strategy, tell me about your current baseline and goals.',
       directTitle: 'Direct Inquiries',
-      directEmail: 'contact@yassinechouraichi.com',
+      directEmail: 'chouraichi116@gmail.com',
       copyLabel: 'Copy',
       copiedLabel: 'Copied',
       trust1: 'Confidentiality guaranteed regarding your project and data',

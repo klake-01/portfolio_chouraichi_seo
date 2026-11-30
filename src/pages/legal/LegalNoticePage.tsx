@@ -58,8 +58,11 @@ export const LegalNoticePage: React.FC<LegalNoticePageProps> = ({
               <p><strong>Publisher Identity:</strong> Yassine CHOURAICHI</p>
               <p><strong>Professional Title:</strong> Senior Search Engine Optimization Consultant and Web Application Architect</p>
               <p><strong>Director of Publication:</strong> Yassine CHOURAICHI</p>
-              <p><strong>Editorial Contact:</strong> contact@yassinechouraichi.com</p>
-              <p><strong>Professional Telephone:</strong> [TELEPHONE_NUMBER]</p>
+              <p>
+                <strong>Editorial Contact:</strong>{' '}
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off-->chouraichi116@gmail.com<!--/email_off-->' }} />
+              </p>
+              <p><strong>Professional Telephone:</strong> +212 681 345 765 (06 81 34 57 65)</p>
               <p><strong>Professional Practice:</strong> Technical SEO Auditing, Core Web Vitals Engineering, Full-Stack Web Development, and Search Architecture</p>
             </div>
             <p className="text-xs text-slate-600">
@@ -161,8 +164,11 @@ export const LegalNoticePage: React.FC<LegalNoticePageProps> = ({
               <p><strong>Éditeur responsable :</strong> Yassine CHOURAICHI</p>
               <p><strong>Activité :</strong> Consultant Senior en Référencement Naturel et Ingénierie Web</p>
               <p><strong>Directeur de la publication :</strong> Yassine CHOURAICHI</p>
-              <p><strong>Adresse de contact :</strong> contact@yassinechouraichi.com</p>
-              <p><strong>Téléphone professionnel :</strong> [NUMERO_TELEPHONE]</p>
+              <p>
+                <strong>Adresse de contact :</strong>{' '}
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off-->chouraichi116@gmail.com<!--/email_off-->' }} />
+              </p>
+              <p><strong>Téléphone professionnel :</strong> +212 681 345 765 (06 81 34 57 65)</p>
             </div>
           </section>
 

@@ -60,16 +60,45 @@ const TypographicCover: React.FC<{ category?: string | null; size: 'lg' | 'sm' }
  * Article list included by nginx (SSI) into the hub's HTML and parsed by src/main.tsx: used once,
  * as the first state, so the hub shows its articles without a loading state or a second request.
  */
-type HubWindow = Window & { __ycBlogHubData?: { lang?: string; articles?: PublicArticleItem[] } };
+type HubWindow = Window & {
+  __ycBlogHubData?: { lang?: string; scope?: string; articles?: PublicArticleItem[] };
+};
 
 // Read-only during render (React may discard a render attempt and run the initializer again);
 // the data is consumed in the mount effect below.
 function readIncludedArticles(lang: Language): PublicArticleItem[] | null {
   if (typeof window === 'undefined') return null;
   const data = (window as HubWindow).__ycBlogHubData;
-  if (!data || data.lang !== lang || !Array.isArray(data.articles)) return null;
+  if (!data || !Array.isArray(data.articles)) return null;
+  if (data.scope !== 'all' && data.lang !== lang) return null;
   return data.articles;
 }
+
+/** Editorial language tag badge cleanly separating FR and EN articles in the unified grid. */
+const LanguageBadge: React.FC<{ articleLang: string; uiIsEn: boolean }> = ({ articleLang, uiIsEn }) => {
+  const isEnArticle = articleLang === 'en';
+  return (
+    <span
+      data-testid={`article-lang-badge-${isEnArticle ? 'en' : 'fr'}`}
+      aria-label={
+        isEnArticle
+          ? uiIsEn ? 'English article' : 'Article en anglais'
+          : uiIsEn ? 'French article' : 'Article en français'
+      }
+      className={`inline-flex items-center gap-1.5 h-[22px] px-2 rounded-md text-[11px] font-semibold tracking-[0.04em] uppercase border shrink-0 ${
+        isEnArticle
+          ? 'bg-[#F1F9E9] text-[#276A3C] border-[#C8E5B4]'
+          : 'bg-[#F1F2EE] text-[#171916] border-[#DDE0D8]'
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`w-1.5 h-1.5 rounded-full ${isEnArticle ? 'bg-[#6FAE42]' : 'bg-[#171916]'}`}
+      />
+      <span>{isEnArticle ? 'EN' : 'FR'}</span>
+    </span>
+  );
+};
 
 export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) => {
   const isEn = lang === 'en';
@@ -78,6 +107,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
   const [isLoading, setIsLoading] = useState(!included);
   const [loadError, setLoadError] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState<'ALL' | 'fr' | 'en'>('ALL');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const skipFirstFetch = React.useRef(!!included);
 
@@ -92,7 +122,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
     setIsLoading(true);
     setLoadError(false);
 
-    fetch(`/api/v1/public/articles?lang=${lang}&limit=50`)
+    fetch('/api/v1/public/articles?lang=all&limit=50')
       .then((res) => res.json())
       .then((json) => {
         if (!isMounted) return;
@@ -110,36 +140,65 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
     };
   }, [lang]);
 
+  const { frCount, enCount } = React.useMemo(() => {
+    let fr = 0;
+    let en = 0;
+    articles.forEach((a) => {
+      if (a.language === 'en') en += 1;
+      else fr += 1;
+    });
+    return { frCount: fr, enCount: en };
+  }, [articles]);
+
+  const langScopedArticles = React.useMemo(() => {
+    if (selectedLanguage === 'ALL') return articles;
+    return articles.filter((a) => (selectedLanguage === 'en' ? a.language === 'en' : a.language !== 'en'));
+  }, [articles, selectedLanguage]);
+
   const categories = React.useMemo(() => {
     const map = new Map<string, { name: string; count: number }>();
-    articles.forEach((a) => {
+    langScopedArticles.forEach((a) => {
       if (!a.category) return;
       const cur = map.get(a.category.slug);
       map.set(a.category.slug, { name: a.category.name, count: (cur?.count || 0) + 1 });
     });
     return Array.from(map.entries()).map(([slug, v]) => ({ slug, ...v }));
-  }, [articles]);
+  }, [langScopedArticles]);
+
+  const handleSelectLanguage = (nextLang: 'ALL' | 'fr' | 'en') => {
+    setSelectedLanguage(nextLang);
+    if (selectedCategory !== 'ALL' && nextLang !== 'ALL') {
+      const hasCat = articles.some(
+        (a) =>
+          (nextLang === 'en' ? a.language === 'en' : a.language !== 'en') &&
+          a.category?.slug === selectedCategory
+      );
+      if (!hasCat) setSelectedCategory('ALL');
+    }
+  };
 
   const filteredArticles = React.useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return articles.filter((a) => {
+    return langScopedArticles.filter((a) => {
       const matchesCategory = selectedCategory === 'ALL' || a.category?.slug === selectedCategory;
       const matchesSearch =
         !q ||
         a.title.toLowerCase().includes(q) ||
         (a.excerpt || '').toLowerCase().includes(q) ||
-        (a.category?.name || '').toLowerCase().includes(q);
+        (a.category?.name || '').toLowerCase().includes(q) ||
+        a.language.toLowerCase() === q;
       return matchesCategory && matchesSearch;
     });
-  }, [articles, selectedCategory, searchQuery]);
+  }, [langScopedArticles, selectedCategory, searchQuery]);
 
-  const isFiltering = selectedCategory !== 'ALL' || !!searchQuery.trim();
+  const isFiltering = selectedLanguage !== 'ALL' || selectedCategory !== 'ALL' || !!searchQuery.trim();
   const [lead, ...rest] = filteredArticles;
   // The lead story only reads as "featured" on the unfiltered index.
   const showLead = !isFiltering && !!lead;
   const gridItems = showLead ? rest : filteredArticles;
 
-  const hrefFor = (a: PublicArticleItem) => (isEn ? `/en/blog/${a.slug}/` : `/blog/${a.slug}/`);
+  const hrefFor = (a: PublicArticleItem) =>
+    a.urlPath || (a.language === 'en' ? `/en/blog/${a.slug}/` : `/blog/${a.slug}/`);
   const dateFor = (a: PublicArticleItem, month: 'short' | 'long' = 'short') =>
     a.publishedAt
       ? new Date(a.publishedAt).toLocaleDateString(isEn ? 'en-US' : 'fr-FR', { year: 'numeric', month, day: 'numeric' })
@@ -147,6 +206,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
   const readLabel = (m: number) => `${m} min ${isEn ? 'read' : 'de lecture'}`;
   const resetFilters = () => {
     setSearchQuery('');
+    setSelectedLanguage('ALL');
     setSelectedCategory('ALL');
   };
 
@@ -181,26 +241,73 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
         </div>
 
         {/* Toolbar */}
-        <div className="mt-8 sm:mt-10 py-3 border-y border-[#E8EAE5] flex flex-col-reverse md:flex-row md:items-center justify-between gap-3">
-          <div role="group" aria-label={isEn ? 'Filter by category' : 'Filtrer par catégorie'} className="-mx-1 px-1 flex items-center gap-1 overflow-x-auto scrollbar-none">
-            <button type="button" aria-pressed={selectedCategory === 'ALL'} onClick={() => setSelectedCategory('ALL')} className={chip(selectedCategory === 'ALL')}>
-              {isEn ? 'All' : 'Tous'}
-              <span className={`tabular-nums text-xs ${selectedCategory === 'ALL' ? 'text-white/60' : 'text-[#9CA39B]'}`}>{articles.length}</span>
-            </button>
-            {categories.map((c) => (
-              <button
-                key={c.slug}
-                type="button"
-                aria-pressed={selectedCategory === c.slug}
-                onClick={() => setSelectedCategory(c.slug)}
-                className={chip(selectedCategory === c.slug)}
-              >
-                {c.name}
+        <div className="mt-8 sm:mt-10 py-3 border-y border-[#E8EAE5] flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
+            {/* Editorial Language Segmented Filter */}
+            <div
+              role="group"
+              aria-label={isEn ? 'Filter by article language' : 'Filtrer par langue'}
+              data-testid="blog-language-filter"
+              className="inline-flex self-start shrink-0 items-center p-1 rounded-full bg-[#F1F2EE] border border-[#E8EAE5]"
+            >
+              {(
+                [
+                  { id: 'ALL' as const, label: isEn ? 'All' : 'Toutes', count: articles.length },
+                  { id: 'fr' as const, label: 'FR', count: frCount },
+                  { id: 'en' as const, label: 'EN', count: enCount },
+                ] as const
+              ).map((tab) => {
+                const active = selectedLanguage === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleSelectLanguage(tab.id)}
+                    className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs transition-all cursor-pointer ${FOCUS} ${
+                      active
+                        ? 'bg-white text-[#171916] font-semibold shadow-[0_1px_2px_rgba(23,25,22,0.08)]'
+                        : 'text-[#525650] hover:text-[#171916] font-medium'
+                    }`}
+                  >
+                    {tab.id !== 'ALL' && (
+                      <span
+                        aria-hidden="true"
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          tab.id === 'en' ? 'bg-[#6FAE42]' : 'bg-[#171916]'
+                        }`}
+                      />
+                    )}
+                    <span>{tab.label}</span>
+                    <span className="tabular-nums text-[11px] text-[#72776E]">{tab.count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="hidden sm:block w-px h-5 bg-[#E8EAE5] shrink-0" aria-hidden="true" />
+
+            {/* Category Pills */}
+            <div role="group" aria-label={isEn ? 'Filter by category' : 'Filtrer par catégorie'} className="-mx-1 px-1 flex items-center gap-1 overflow-x-auto scrollbar-none min-w-0">
+              <button type="button" aria-pressed={selectedCategory === 'ALL'} onClick={() => setSelectedCategory('ALL')} className={chip(selectedCategory === 'ALL')}>
+                {isEn ? 'All topics' : 'Tous'}
+                <span className={`tabular-nums text-xs ${selectedCategory === 'ALL' ? 'text-white/60' : 'text-[#9CA39B]'}`}>{langScopedArticles.length}</span>
               </button>
-            ))}
+              {categories.map((c) => (
+                <button
+                  key={c.slug}
+                  type="button"
+                  aria-pressed={selectedCategory === c.slug}
+                  onClick={() => setSelectedCategory(c.slug)}
+                  className={chip(selectedCategory === c.slug)}
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <label className="relative block w-full md:w-72">
+          <label className="relative block w-full lg:w-72 shrink-0">
             <span className="sr-only">{isEn ? 'Search articles' : 'Rechercher un article'}</span>
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA39B] pointer-events-none" aria-hidden="true" />
             <input
@@ -281,7 +388,8 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
                   )}
                 </div>
                 <div className="lg:col-span-5">
-                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#72776E]">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[13px] text-[#72776E]">
+                    <LanguageBadge articleLang={lead.language} uiIsEn={isEn} />
                     {lead.category && <span className="font-semibold text-[#276A3C]">{lead.category.name}</span>}
                     {lead.category && <span aria-hidden="true">·</span>}
                     {dateFor(lead, 'long') && <time dateTime={lead.publishedAt || undefined}>{dateFor(lead, 'long')}</time>}
@@ -329,7 +437,8 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
                           <TypographicCover category={article.category?.name} size="sm" />
                         )}
                       </div>
-                      <p className="mt-4 flex flex-wrap items-center gap-x-2 text-xs text-[#72776E]">
+                      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-[#72776E]">
+                        <LanguageBadge articleLang={article.language} uiIsEn={isEn} />
                         {article.category && <span className="font-semibold text-[#276A3C]">{article.category.name}</span>}
                         {article.category && <span aria-hidden="true">·</span>}
                         {dateFor(article) && <time dateTime={article.publishedAt || undefined}>{dateFor(article)}</time>}

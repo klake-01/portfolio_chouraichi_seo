@@ -210,7 +210,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
                     <span
                       dangerouslySetInnerHTML={{
                         __html:
-                          '<!--email_off--><a href="mailto:contact@yassinechouraichi.com" class="text-xs font-bold text-slate-900 hover:text-[#92CC64] underline block break-all">contact@yassinechouraichi.com</a><!--/email_off-->',
+                          '<!--email_off--><a href="mailto:chouraichi116@gmail.com" class="text-xs font-bold text-slate-900 hover:text-[#92CC64] underline block break-all">chouraichi116@gmail.com</a><!--/email_off-->',
                       }}
                     />
                   </div>

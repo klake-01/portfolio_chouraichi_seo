@@ -126,11 +126,23 @@ async function main() {
       failures.push(`${urlPath}: #root skeleton not found`);
       continue;
     }
-    // Cloudflare Scrape Shield safeguard: wrap mailto links in <!--email_off--> comments
+    // Cloudflare Scrape Shield safeguard: wrap mailto links and plaintext email addresses in <!--email_off--> comments
     // to prevent Cloudflare from generating 404 links to /cdn-cgi/l/email-protection.
     next = next.replace(
       /(?<!<!--email_off-->)(<a\s+[^>]*href=["']mailto:[^"']+["'][^>]*>[\s\S]*?<\/a>)(?!<!--\/email_off-->)/gi,
       '<!--email_off-->$1<!--/email_off-->'
+    );
+    next = next.replace(
+      /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/gi,
+      (match, email, offset, fullStr) => {
+        const before = fullStr.slice(0, offset);
+        const lastOpen = before.lastIndexOf('<!--email_off-->');
+        const lastClose = before.lastIndexOf('<!--/email_off-->');
+        if (lastOpen !== -1 && lastOpen > lastClose) {
+          return match;
+        }
+        return `<!--email_off-->${match}<!--/email_off-->`;
+      }
     );
     fs.writeFileSync(file, next, 'utf8');
     rendered++;

@@ -7,6 +7,14 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
+# Ensure Linux musl native bindings exist even when package-lock.json was updated on Windows (npm/cli#4828)
+RUN ARCH=$([ "$(uname -m)" = "aarch64" ] && echo "arm64" || echo "x64") \
+  && (node -e "require.resolve('@rolldown/binding-linux-${ARCH}-musl')" 2>/dev/null \
+    || npm install --no-save --no-audit --no-fund \
+      "@rolldown/binding-linux-${ARCH}-musl@$(node -p "require('./node_modules/rolldown/package.json').version")" \
+      "@tailwindcss/oxide-linux-${ARCH}-musl@$(node -p "require('./node_modules/@tailwindcss/oxide/package.json').version")" \
+      "lightningcss-linux-${ARCH}-musl@$(node -p "require('./node_modules/lightningcss/package.json').version")")
+
 # Copy source code and configuration
 COPY . .
 

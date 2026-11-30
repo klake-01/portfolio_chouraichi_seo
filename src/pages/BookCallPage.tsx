@@ -289,7 +289,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
 
               <p className="text-sm sm:text-base text-[#525650] leading-relaxed max-w-2xl mx-auto">
                 {isEn
-                  ? 'A focused, one-on-one strategic session directly with Yassine CHOURAICHI. We review your current traffic barriers, inspect technical bottlenecks, and map out concrete solutions.'
+                  ? 'A focused, confidential 30-minute strategic consultation directly with Yassine CHOURAICHI. Together, we analyze your current search visibility hurdles, inspect technical crawl or indexation bottlenecks, benchmark Core Web Vitals performance, and map out an actionable engineering roadmap tailored to your commercial objectives.'
                   : 'Un échange stratégique individuel de 30 minutes avec Yassine CHOURAICHI. Nous examinons vos freins de visibilité, vos blocages techniques et traçons votre plan d’action opérationnel.'}
               </p>
             </div>

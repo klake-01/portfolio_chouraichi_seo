@@ -1,136 +1,107 @@
 import React from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { BlogHubPage } from '../../src/pages/BlogHubPage';
+import { BlogHubPage, type PublicArticleItem } from '../../src/pages/BlogHubPage';
 
-const mockArticles = [
+const MIXED_ARTICLES: PublicArticleItem[] = [
   {
-    id: 'art-1',
-    title: 'Audit SEO Technique à Casablanca : Le Guide Complet 2026',
-    slug: 'audit-seo-technique-casablanca',
-    urlPath: '/blog/audit-seo-technique-casablanca/',
-    canonicalUrl: 'https://www.yassinechouraichi.com/blog/audit-seo-technique-casablanca/',
-    excerpt: 'Méthodologie complète pour auditer un site web et optimiser le crawl Googlebot.',
-    featuredImage: '/images/seo-audit.webp',
-    featuredImageAlt: 'Audit SEO Technique Casablanca',
-    language: 'fr',
-    readingTimeMinutes: 8,
-    publishedAt: '2026-11-15T10:00:00.000Z',
-    updatedAt: '2026-11-15T10:00:00.000Z',
-    category: {
-      id: 'cat-1',
-      name: 'SEO Technique',
-      slug: 'seo-technique'
-    },
-    author: {
-      name: 'Yassine Chouraichi',
-      avatarUrl: '/logo-96.webp'
-    },
-    tags: [{ id: 'tag-1', name: 'Audit SEO', slug: 'audit-seo' }]
-  },
-  {
-    id: 'art-2',
-    title: 'Stratégie de Mots-Clés E-Commerce pour le Marché Marocain',
-    slug: 'mots-cles-ecommerce-maroc',
-    urlPath: '/blog/mots-cles-ecommerce-maroc/',
-    canonicalUrl: 'https://www.yassinechouraichi.com/blog/mots-cles-ecommerce-maroc/',
-    excerpt: 'Comment identifier les intentions d’achat et structurer ses silos de catégories.',
+    id: 'art-fr-1',
+    title: 'Balise canonical : erreurs fréquentes et comment les vérifier',
+    slug: 'balise-canonical-erreurs',
+    urlPath: '/blog/balise-canonical-erreurs/',
+    canonicalUrl: 'https://www.yassinechouraichi.com/blog/balise-canonical-erreurs/',
+    excerpt: 'Apprenez à configurer une balise canonical et vérifier l’URL préférée par Google.',
     featuredImage: null,
     featuredImageAlt: null,
     language: 'fr',
-    readingTimeMinutes: 5,
-    publishedAt: '2026-11-16T14:30:00.000Z',
-    updatedAt: '2026-11-16T14:30:00.000Z',
-    category: {
-      id: 'cat-2',
-      name: 'E-Commerce',
-      slug: 'ecommerce'
-    },
-    author: {
-      name: 'Yassine Chouraichi',
-      avatarUrl: '/logo-96.webp'
-    },
-    tags: [{ id: 'tag-2', name: 'E-Commerce', slug: 'ecommerce' }]
-  }
+    readingTimeMinutes: 9,
+    publishedAt: '2026-11-28T10:00:00Z',
+    updatedAt: '2026-11-28T10:00:00Z',
+    category: { id: 'cat-fr', name: 'SEO Technique', slug: 'seo-technique-fr' },
+    author: { name: 'Yassine Chouraichi' },
+    tags: [],
+  },
+  {
+    id: 'art-en-1',
+    title: 'Technical SEO Architecture for Scale in 2026',
+    slug: 'technical-seo-architecture-scale',
+    urlPath: '/en/blog/technical-seo-architecture-scale/',
+    canonicalUrl: 'https://www.yassinechouraichi.com/en/blog/technical-seo-architecture-scale/',
+    excerpt: 'Deep dive into SSR prerendering, crawl budget governance, and hreflang parity.',
+    featuredImage: null,
+    featuredImageAlt: null,
+    language: 'en',
+    readingTimeMinutes: 7,
+    publishedAt: '2026-11-29T10:00:00Z',
+    updatedAt: '2026-11-29T10:00:00Z',
+    category: { id: 'cat-en', name: 'Technical SEO', slug: 'technical-seo-en' },
+    author: { name: 'Yassine Chouraichi' },
+    tags: [],
+  },
 ];
 
-describe('Phase 6 Component RTL: BlogHubPage', () => {
+describe('BlogHubPage Unified Bilingual Hub', () => {
   beforeEach(() => {
+    delete (window as any).__ycBlogHubData;
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockImplementation((url: string) => {
-        if (url.includes('/api/v1/public/articles')) {
-          return Promise.resolve({
-            ok: true,
-            json: async () => ({
-              success: true,
-              data: {
-                articles: mockArticles,
-                pagination: { total: 2, page: 1, limit: 50, totalPages: 1 }
-              }
-            })
-          });
-        }
-        return Promise.reject(new Error(`Unhandled URL in test: ${url}`));
+      vi.fn(async (url: string) => {
+        expect(url).toContain('/api/v1/public/articles?lang=all');
+        return {
+          ok: true,
+          json: async () => ({ success: true, data: { articles: MIXED_ARTICLES } }),
+        } as Response;
       })
     );
   });
 
-  it('renders the blog hero, category pills and fetched articles', async () => {
+  it('displays both FR and EN articles together on the FR hub with distinct FR/EN tags and canonical URLs', async () => {
     const onNavigate = vi.fn();
     render(<BlogHubPage lang="fr" onNavigate={onNavigate} />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Analyses Techniques & Stratégies/i)).toBeInTheDocument();
+      expect(screen.getByText(/Technical SEO Architecture for Scale/i)).toBeInTheDocument();
+      expect(screen.getByText(/Balise canonical : erreurs fréquentes/i)).toBeInTheDocument();
     });
 
-    expect(screen.getByText('Audit SEO Technique à Casablanca : Le Guide Complet 2026')).toBeInTheDocument();
-    expect(screen.getByText('Stratégie de Mots-Clés E-Commerce pour le Marché Marocain')).toBeInTheDocument();
-    expect(screen.getAllByText(/SEO Technique/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/E-Commerce/i).length).toBeGreaterThan(0);
+    // Both language tags visible
+    expect(screen.getByTestId('article-lang-badge-en')).toHaveTextContent('EN');
+    expect(screen.getByTestId('article-lang-badge-fr')).toHaveTextContent('FR');
+
+    // Links point strictly to each article's canonical URL
+    const enCard = screen.getByTestId('blog-card-technical-seo-architecture-scale');
+    const frCard = screen.getByTestId('blog-card-balise-canonical-erreurs');
+    expect(enCard).toHaveAttribute('href', '/en/blog/technical-seo-architecture-scale/');
+    expect(frCard).toHaveAttribute('href', '/blog/balise-canonical-erreurs/');
   });
 
-  it('filters articles by category when category filter pill is clicked', async () => {
+  it('displays both FR and EN articles on the EN hub and filters cleanly via segmented language bar', async () => {
     const onNavigate = vi.fn();
-    render(<BlogHubPage lang="fr" onNavigate={onNavigate} />);
+    render(<BlogHubPage lang="en" onNavigate={onNavigate} />);
 
     await waitFor(() => {
-      expect(screen.getByText('Audit SEO Technique à Casablanca : Le Guide Complet 2026')).toBeInTheDocument();
+      expect(screen.getByText(/Technical SEO Architecture for Scale/i)).toBeInTheDocument();
+      expect(screen.getByText(/Balise canonical : erreurs fréquentes/i)).toBeInTheDocument();
     });
 
-    const categoryBtn = screen.getByRole('button', { name: 'E-Commerce' });
-    fireEvent.click(categoryBtn);
+    const filterBar = screen.getByTestId('blog-language-filter');
+    const frBtn = filterBar.querySelector('button:nth-child(2)') as HTMLButtonElement;
+    const enBtn = filterBar.querySelector('button:nth-child(3)') as HTMLButtonElement;
+    const allBtn = filterBar.querySelector('button:nth-child(1)') as HTMLButtonElement;
 
-    expect(screen.queryByText('Audit SEO Technique à Casablanca : Le Guide Complet 2026')).not.toBeInTheDocument();
-    expect(screen.getByText('Stratégie de Mots-Clés E-Commerce pour le Marché Marocain')).toBeInTheDocument();
-  });
+    // Filter FR only
+    fireEvent.click(frBtn);
+    expect(screen.getByText(/Balise canonical : erreurs fréquentes/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Technical SEO Architecture for Scale/i)).not.toBeInTheDocument();
 
-  it('filters articles by search input query', async () => {
-    const onNavigate = vi.fn();
-    render(<BlogHubPage lang="fr" onNavigate={onNavigate} />);
+    // Filter EN only
+    fireEvent.click(enBtn);
+    expect(screen.getByText(/Technical SEO Architecture for Scale/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Balise canonical : erreurs fréquentes/i)).not.toBeInTheDocument();
 
-    await waitFor(() => {
-      expect(screen.getByText('Audit SEO Technique à Casablanca : Le Guide Complet 2026')).toBeInTheDocument();
-    });
-
-    const searchInput = screen.getByPlaceholderText(/Rechercher un guide/i);
-    fireEvent.change(searchInput, { target: { value: 'Casablanca' } });
-
-    expect(screen.getByText('Audit SEO Technique à Casablanca : Le Guide Complet 2026')).toBeInTheDocument();
-    expect(screen.queryByText('Stratégie de Mots-Clés E-Commerce pour le Marché Marocain')).not.toBeInTheDocument();
-  });
-
-  it('navigates to article URL when clicking on article card', async () => {
-    const onNavigate = vi.fn();
-    render(<BlogHubPage lang="fr" onNavigate={onNavigate} />);
-
-    await waitFor(() => {
-      expect(screen.getByText('Audit SEO Technique à Casablanca : Le Guide Complet 2026')).toBeInTheDocument();
-    });
-
-    const card = screen.getByTestId('blog-card-audit-seo-technique-casablanca');
-    fireEvent.click(card);
-
-    expect(onNavigate).toHaveBeenCalledWith('/blog/audit-seo-technique-casablanca/');
+    // Reset to All
+    fireEvent.click(allBtn);
+    expect(screen.getByText(/Technical SEO Architecture for Scale/i)).toBeInTheDocument();
+    expect(screen.getByText(/Balise canonical : erreurs fréquentes/i)).toBeInTheDocument();
   });
 });

@@ -109,9 +109,21 @@ export const Footer: React.FC<FooterProps> = ({
                   <span
                     dangerouslySetInnerHTML={{
                       __html:
-                        '<!--email_off--><a href="mailto:contact@yassinechouraichi.com" class="hover:text-white transition-colors font-medium">contact@yassinechouraichi.com</a><!--/email_off-->',
+                        '<!--email_off--><a href="mailto:chouraichi116@gmail.com" class="hover:text-white transition-colors font-medium">chouraichi116@gmail.com</a><!--/email_off-->',
                     }}
                   />
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <span className="w-3.5 h-3.5 flex items-center justify-center text-[#25D366] shrink-0 font-bold text-xs">✆</span>
+                  <a
+                    href="https://wa.me/212681345765"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors font-medium"
+                    title={isEn ? 'Direct WhatsApp line' : 'Ligne WhatsApp directe'}
+                  >
+                    +212 681 345 765 (WhatsApp)
+                  </a>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <MapPin className="w-3.5 h-3.5 text-[#92CC64] shrink-0" />
@@ -344,13 +356,16 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={onOpenAuditModal}
-                  className="hover:text-[#92CC64] transition-colors text-left text-xs text-[#9CA39B] cursor-pointer"
+                <a
+                  href="https://wa.me/212681345765"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#92CC64] transition-colors text-left text-xs text-[#9CA39B] flex items-center gap-1.5 cursor-pointer"
+                  title={isEn ? 'Direct WhatsApp Contact (+212 681 345 765)' : 'Contact direct WhatsApp (06 81 34 57 65)'}
                 >
-                  {isEn ? '5-Point SEO Check' : 'Audit SEO 5 Points'}
-                </button>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
+                  <span>{isEn ? 'WhatsApp: +212 681 345 765' : 'WhatsApp : 06 81 34 57 65'}</span>
+                </a>
               </li>
               <li>
                 <a

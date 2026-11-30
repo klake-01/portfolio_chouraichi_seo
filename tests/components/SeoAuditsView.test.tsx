@@ -12,7 +12,8 @@ describe('SeoAuditsView Component (Phase 5 RTL Gate)', () => {
       language: 'fr',
       technicalSeoScore: 92,
       editorialQualityScore: 88,
-      status: 'PUBLISHED'
+      status: 'PUBLISHED',
+      updatedAt: '2026-11-28T12:00:00Z'
     }
   ];
 
