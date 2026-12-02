@@ -14,9 +14,9 @@ interface SeoHeroVisualProps {
 /**
  * Premium SEO Page Hero Visual with Dual-Layer Depth & GPU-Composited Mouse Interaction
  * 
- * 1. Layer 1 (Background): Soft Mint Green Organic Blobs (/pages_componente/page of seo/seo-mint-organic-blobs.webp)
+ * 1. Layer 1 (Background): Soft Mint Green Organic Blobs (/pages_componente/page-of-seo/seo-mint-organic-blobs.webp)
  *    with organic floating animation and counter-depth mouse tracking.
- * 2. Layer 2 (Foreground): 3D SEO Performance Dashboard UI (/pages_componente/page of seo/seo-performance-dashboard.webp)
+ * 2. Layer 2 (Foreground): 3D SEO Performance Dashboard UI (/pages_componente/page-of-seo/seo-performance-dashboard.webp)
  *    with hardware-accelerated 3D tilt and subtle lighting reflections.
  * 3. Floating conversion badges (+184% Growth, Top 3 Positions) with pulse animations.
  * 4. 3:2 aspect ratio preserved for zero Cumulative Layout Shift (CLS).
@@ -115,11 +115,14 @@ export const SeoHeroVisual: React.FC<SeoHeroVisualProps> = ({ lang = 'fr' }) => 
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 scale-105">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/page of seo/seo-mint-organic-blobs-m.webp"
+          srcSet="/pages_componente/page-of-seo/seo-mint-organic-blobs-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
-          src="/pages_componente/page of seo/seo-mint-organic-blobs.webp"
+          src="/pages_componente/page-of-seo/seo-mint-organic-blobs.webp"
+          srcSet="/pages_componente/page-of-seo/seo-mint-organic-blobs-768.webp 768w, /pages_componente/page-of-seo/seo-mint-organic-blobs.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt="Stratégie de référencement naturel et croissance de trafic Google"
           width={1024}
           height={682}
@@ -145,11 +148,14 @@ export const SeoHeroVisual: React.FC<SeoHeroVisualProps> = ({ lang = 'fr' }) => 
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/page of seo/seo-performance-dashboard-m.webp"
+          srcSet="/pages_componente/page-of-seo/seo-performance-dashboard-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
-          src="/pages_componente/page of seo/seo-performance-dashboard.webp"
+          src="/pages_componente/page-of-seo/seo-performance-dashboard.webp"
+          srcSet="/pages_componente/page-of-seo/seo-performance-dashboard-768.webp 768w, /pages_componente/page-of-seo/seo-performance-dashboard.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt={isEn ? 'SEO Performance Analytics Dashboard showing organic growth' : 'Tableau de bord de performance et de croissance SEO'}
           width={1024}
           height={682}
@@ -199,7 +205,7 @@ export const SeoHeroVisual: React.FC<SeoHeroVisualProps> = ({ lang = 'fr' }) => 
           transform: isHovered ? 'translateY(4px) scale(1.05)' : 'translateY(0px)',
         }}
       >
-        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#7DB950]">
+        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#3F7A1F]">
           <CheckCircle2 className="w-3.5 h-3.5" />
         </div>
         <div className="text-left">

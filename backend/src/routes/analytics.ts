@@ -29,7 +29,7 @@ const eventSchema = z.object({
   viewport: z.number().int().min(0).max(10000).optional(),
   replayUrl: z.string().url().max(500).optional(),
   properties: z
-    .record(z.union([z.string().max(200), z.number(), z.boolean(), z.null()]))
+    .record(z.string(), z.union([z.string().max(200), z.number(), z.boolean(), z.null()]))
     .refine((p) => Object.keys(p).length <= 20, 'too many properties')
     .optional()
 });
@@ -39,7 +39,7 @@ const collectSchema = z.object({
 });
 
 const consentSchema = z.object({
-  preferences: z.record(z.boolean()),
+  preferences: z.record(z.string(), z.boolean()),
   version: z.string().max(20).default('1.0.0')
 });
 

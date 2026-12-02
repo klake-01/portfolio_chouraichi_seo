@@ -137,11 +137,11 @@ export const ImageUploadDialog: React.FC<Props> = ({ file, purpose = 'inline', c
                 <RadixDialog.Title className="font-display text-base font-semibold text-[#171916]">
                   {isBanner ? 'Importer la bannière' : 'Importer une image'}
                 </RadixDialog.Title>
-                <RadixDialog.Description className="mt-0.5 text-sm text-[#72776E]">
+                <RadixDialog.Description className="mt-0.5 text-sm text-[#60655C]">
                   Ces informations sont écrites dans le nom des fichiers et dans leurs métadonnées (XMP, IPTC, EXIF).
                 </RadixDialog.Description>
               </div>
-              <RadixDialog.Close disabled={busy} aria-label="Fermer" className="rounded-md p-1.5 text-[#72776E] hover:bg-[#F1F2EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]">
+              <RadixDialog.Close disabled={busy} aria-label="Fermer" className="rounded-md p-1.5 text-[#60655C] hover:bg-[#F1F2EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]">
                 <X className="h-4 w-4" />
               </RadixDialog.Close>
             </div>
@@ -153,7 +153,7 @@ export const ImageUploadDialog: React.FC<Props> = ({ file, purpose = 'inline', c
                   {preview && <img src={preview} alt="" className="max-h-full max-w-full object-contain" />}
                 </div>
                 {file && (
-                  <p className="text-xs text-[#72776E]">
+                  <p className="text-xs text-[#60655C]">
                     <span className="block truncate font-medium text-[#525650]" title={file.name}>
                       {file.name}
                     </span>
@@ -181,7 +181,7 @@ export const ImageUploadDialog: React.FC<Props> = ({ file, purpose = 'inline', c
                       )}
                       <span>
                         <span className={c.ok ? 'text-[#525650]' : 'font-medium text-[#171916]'}>{c.label}</span>
-                        {!c.ok && <span className="block text-[#72776E]">{c.tip}</span>}
+                        {!c.ok && <span className="block text-[#60655C]">{c.tip}</span>}
                       </span>
                     </li>
                   ))}
@@ -200,7 +200,7 @@ export const ImageUploadDialog: React.FC<Props> = ({ file, purpose = 'inline', c
                       className="h-10 min-w-0 flex-1 bg-white px-3 font-mono text-[13px] text-[#171916] focus:outline-none"
                       data-testid="image-upload-filename"
                     />
-                    <span className="flex items-center border-l border-[#E8EAE5] bg-[#FAFAF8] px-2.5 font-mono text-[12px] text-[#72776E]">-xxxx.webp</span>
+                    <span className="flex items-center border-l border-[#E8EAE5] bg-[#FAFAF8] px-2.5 font-mono text-[12px] text-[#60655C]">-xxxx.webp</span>
                   </span>
                 </label>
 
@@ -295,11 +295,11 @@ export const ImageUploadDialog: React.FC<Props> = ({ file, purpose = 'inline', c
                   >
                     <span className="min-w-0">
                       <span className="block text-[13px] font-semibold text-[#171916]">Crédit et droits</span>
-                      <span className="block truncate text-xs text-[#72776E]">
+                      <span className="block truncate text-xs text-[#60655C]">
                         {rights.creator} · {rights.copyrightNotice}
                       </span>
                     </span>
-                    <ChevronDown className={`h-4 w-4 shrink-0 text-[#72776E] transition-transform duration-300 ${rightsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <ChevronDown className={`h-4 w-4 shrink-0 text-[#60655C] transition-transform duration-300 ${rightsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                   {rightsOpen && (
                     <div className="grid gap-3 border-t border-[#E8EAE5] p-3.5 sm:grid-cols-2">

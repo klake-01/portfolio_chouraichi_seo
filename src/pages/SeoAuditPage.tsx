@@ -405,7 +405,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
         <ol className="flex items-center gap-2 flex-wrap">
           {breadcrumbs.map((crumb, idx) => (
             <li key={crumb.path} className="flex items-center gap-2">
-              {idx > 0 && <span className="text-[#878A85]">/</span>}
+              {idx > 0 && <span className="text-[#5F635B]">/</span>}
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]" aria-current="page">
                   {crumb.label}
@@ -569,7 +569,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
       </section>
 
       {/* 3. Proof Stats Section (Section 34.1 Compliant Proportional Typography) */}
-      <section ref={statsRef} className="py-12 border-y border-[#E8EAE5] bg-white">
+      <div ref={statsRef} className="py-12 border-y border-[#E8EAE5] bg-white">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {content.stats.map((stat, idx) => (
@@ -595,7 +595,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 4. The Real Barriers: Diagnostic Pain Points (01-04) */}
       <section ref={bottlenecksRef} className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8">
@@ -627,7 +627,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                   <span className="font-mono text-xs font-bold text-[#276A3C] bg-[#EBF6E4] px-2.5 py-1 rounded-lg border border-[#C8E5B4]">
                     {item.num}
                   </span>
-                  <AlertCircle className="w-4 h-4 text-[#878A85] group-hover:text-[#276A3C] transition-colors" />
+                  <AlertCircle className="w-4 h-4 text-[#5F635B] group-hover:text-[#276A3C] transition-colors" />
                 </div>
                 <h3 className="font-display font-bold text-lg sm:text-xl text-[#171916] mb-2.5 group-hover:text-[#276A3C] transition-colors">
                   {item.title}
@@ -742,7 +742,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                     <span className="text-xs font-mono font-bold text-[#92CC64] uppercase tracking-wider">
                       {step.phase}
                     </span>
-                    <span className="text-xs font-mono text-white/40">
+                    <span className="text-xs font-mono text-white/65">
                       0{idx + 1}/04
                     </span>
                   </div>
@@ -796,7 +796,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#878A85] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-[#5F635B] shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-[#276A3C]' : ''
                     }`}
                   />

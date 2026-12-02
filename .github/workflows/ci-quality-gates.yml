@@ -1,97 +1,327 @@
-name: WEE Quality Gates & CI Verification
+name: Portfolio Full CI/CD Quality Gates
 
 on:
   push:
-    branches: [main, master, develop]
+    branches:
+      - main
+      - master
+      - develop
   pull_request:
-    branches: [main, master, develop]
+    branches:
+      - main
+      - master
+      - develop
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
 
 jobs:
-  quality-gates:
-    name: Execute 7-Layer Quality Gate Matrix
+  security-and-static:
+    name: Stage 1 — Security, Static Checks & Unit Tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: portfolio_user
-          # Throwaway CI database: no password (trust auth on the job-local service container).
-          POSTGRES_HOST_AUTH_METHOD: trust
-          POSTGRES_DB: portfolio_db
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+    steps:
+      - name: Checkout repository (full history for secret scan)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      redis:
-        image: redis:7-alpine
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+      - name: Install and run Gitleaks OSS secret scan
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz \
+            | tar -xz -C "$HOME/.local/bin" gitleaks
+          "$HOME/.local/bin/gitleaks" detect --source . --verbose --redact
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+
+      - name: Install frontend & backend dependencies
+        run: |
+          npm ci
+          cd backend && npm ci && npx prisma generate
+
+      - name: Dependency security audit (blocking on high/critical)
+        run: |
+          npm audit --audit-level=high
+          (cd backend && npm audit --audit-level=high)
+
+      - name: Static analysis (Semgrep — TypeScript, React, Node, secrets, Dockerfile)
+        run: |
+          # dockerfile missing-user is excluded on purpose: backend/docker-entrypoint.sh starts as root
+          # only to re-own the uploads volume, then drops to the "node" user with su-exec.
+          docker run --rm -v "$PWD:/src" semgrep/semgrep semgrep scan --error \
+            --config p/typescript --config p/react --config p/nodejs --config p/secrets --config p/dockerfile \
+            --exclude node_modules --exclude dist --exclude scratch --exclude backups --exclude reports \
+            --exclude-rule dockerfile.security.missing-user.missing-user /src
+
+      - name: Vulnerability & secret scan (Trivy filesystem, fixable HIGH/CRITICAL fail)
+        run: |
+          docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --exit-code 1 --ignore-unfixed \
+            --scanners vuln,secret --severity CRITICAL,HIGH \
+            --skip-dirs node_modules --skip-dirs backend/node_modules --skip-dirs dist /src
+
+      - name: TypeScript strict typecheck & backend build
+        run: |
+          npm run lint
+          cd backend && npm run lint && npm run build
+
+      - name: Frontend Unit & Component Tests (Vitest)
+        run: npm run test:unit
+
+      - name: Backend Unit Tests (node --test)
+        run: cd backend && npm test
+
+  build-prerender-and-seo:
+    name: Stage 2 — Full Build, SSG Prerender & SEO Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout Codebase
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: 'npm'
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
 
-      - name: Install Frontend Dependencies
+      - name: Install frontend dependencies
         run: npm ci
 
-      - name: Install Backend Dependencies & Prisma Client
-        working-directory: backend
-        run: |
-          npm ci
-          npx prisma generate
-
-      - name: Frontend TypeScript & Lint Gate
-        run: npx tsc --noEmit
-
-      - name: Backend TypeScript Compile Gate
-        working-directory: backend
+      - name: Full Production Build + SSG Prerender (60+ routes)
         run: npm run build
 
-      - name: Generate throwaway CI secrets
+      - name: Run Strict SEO & Prerender Audit Gate
+        run: npm run ci:seo
+
+      - name: HTML conformance gate (Nu HTML Checker — any error fails the build)
         run: |
-          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
-          echo "COOKIE_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          docker run --rm -v "$PWD/dist:/dist" ghcr.io/validator/validator:latest \
+            java -jar /vnu.jar --skip-non-html --errors-only /dist
 
-      - name: Run Vitest Unit, Component & API Integration Tests with Coverage
-        env:
-          DATABASE_URL: postgresql://portfolio_user@localhost:5432/portfolio_db
-          REDIS_URL: redis://localhost:6379
-        run: |
-          npx vitest run --coverage --coverage.reportsDirectory=docs/06-performance-quality/history/coverage/ci
+      - name: HTML lint gate (html-validate — recommended + a11y presets)
+        run: npm run ci:html
 
-      - name: Install Playwright Browsers (Chromium, Firefox, WebKit)
-        run: npx playwright install --with-deps
-
-      - name: Run Playwright E2E Regression Suite
-        env:
-          E2E_BASE_URL: http://localhost:3000
-          API_BASE_URL: http://localhost:4000
-        run: |
-          npx playwright test tests/e2e/specs/ --config=tests/e2e/playwright.config.ts --workers=1
-
-      - name: Archive Test Artifacts & Screenshots
+      - name: Upload SEO & Prerender Audit Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-quality-gate-results
+          name: seo-prerender-artifacts
           path: |
-            test-results/
-            playwright-report/
-          retention-days: 14
+            dist/sitemap-static.xml
+            dist/robots.txt
+            dist/llms.txt
+            dist/index.html
+            dist/en/index.html
+            dist/blog/index.html
+            dist/en/blog/index.html
+          retention-days: 7
+
+  docker-staging-e2e-and-security:
+    name: Stage 3 — Docker Staging, Nginx, Security & Playwright E2E
+    needs:
+      - security-and-static
+      - build-prerender-and-seo
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install root test dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium & system deps
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate ephemeral CI environment secrets
+        run: |
+          POSTGRES_PASSWORD=$(openssl rand -hex 16)
+          JWT_SECRET=$(openssl rand -hex 32)
+          COOKIE_SECRET=$(openssl rand -hex 32)
+          ENCRYPTION_KEY=$(openssl rand -hex 32)
+          ADMIN_EMAIL="admin@yassinechouraichi.com"
+          ADMIN_PASSWORD="CiSecure$(openssl rand -hex 8)!1"
+
+          echo "::add-mask::$POSTGRES_PASSWORD"
+          echo "::add-mask::$JWT_SECRET"
+          echo "::add-mask::$COOKIE_SECRET"
+          echo "::add-mask::$ENCRYPTION_KEY"
+          echo "::add-mask::$ADMIN_PASSWORD"
+
+          cat > .env <<EOF
+          POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+          JWT_SECRET=${JWT_SECRET}
+          COOKIE_SECRET=${COOKIE_SECRET}
+          ENCRYPTION_KEY=${ENCRYPTION_KEY}
+          ADMIN_EMAIL=${ADMIN_EMAIL}
+          ADMIN_PASSWORD=${ADMIN_PASSWORD}
+          EOF
+
+          {
+            echo "ADMIN_EMAIL=${ADMIN_EMAIL}"
+            echo "ADMIN_PASSWORD=${ADMIN_PASSWORD}"
+            echo "BASE_URL=http://127.0.0.1:3000"
+            echo "API_BASE=http://127.0.0.1:4000"
+            echo "E2E_BASE_URL=http://127.0.0.1:3000"
+            echo "E2E_API_URL=http://127.0.0.1:4000"
+            echo "API_BASE_URL=http://127.0.0.1:4000"
+            echo "API_URL=http://127.0.0.1:4000"
+          } >> "$GITHUB_ENV"
+
+      - name: Build Docker production images (frontend + backend + migrate)
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml build
+
+      - name: Boot Docker staging stack & wait for readiness
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d
+          for i in $(seq 1 45); do
+            if curl -sf http://127.0.0.1:3000/healthz >/dev/null && curl -sf http://127.0.0.1:4000/api/v1/health >/dev/null; then
+              echo "Staging frontend & backend are healthy (attempt $i)."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "ERROR: Staging services failed to become ready within 90s."
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml ps -a
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml logs --tail=80
+          exit 1
+
+      - name: Validate Nginx config syntax (nginx -t)
+        run: docker exec portfolio_frontend nginx -t
+
+      - name: Verify Nginx routing, redirects, SSI & security headers
+        run: npm run ci:nginx
+
+      - name: Run Security Hardening Suite (SQLi, JWT, Zod, XSS, 429 Rate Limit)
+        run: npm run ci:security
+
+      - name: Run Backend API Integration Suite (Vitest — 7 suites)
+        run: npm run test:integration
+
+      - name: Run Full Playwright Chromium E2E Suite (Specs 00-11, incl. a11y/security gate 11)
+        run: npx playwright test tests/e2e/specs/ --config=tests/e2e/playwright.config.ts --workers=1
+
+      - name: Container image scan (Trivy — fixable CRITICAL fails the build)
+        run: |
+          for img in $(docker compose -f docker-compose.yml -f docker-compose.ci.yml config --images | sort -u | grep -v -E '^(postgres|redis)'); do
+            echo "::group::trivy $img"
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image \
+              --exit-code 1 --ignore-unfixed --severity CRITICAL --scanners vuln "$img"
+            echo "::endgroup::"
+          done
+
+      - name: Lighthouse CI on the staging stack (budgets reported as warnings)
+        env:
+          LHCI_BASE: http://127.0.0.1:3000
+          LHCI_RUNS: "1"
+        run: |
+          for ff in mobile desktop; do
+            rm -rf .lighthouseci
+            LHCI_FORM_FACTOR=$ff npx lhci collect --config=scripts/audit/lighthouserc.cjs
+            LHCI_FORM_FACTOR=$ff npx lhci assert --config=scripts/audit/lighthouserc.cjs || true
+            LHCI_FORM_FACTOR=$ff npx lhci upload --config=scripts/audit/lighthouserc.cjs
+          done
+
+      - name: Dump container logs on failure
+        if: failure()
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml logs --tail=150
+
+      - name: Upload Playwright reports & traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-report
+          path: |
+            docs/06-performance-quality/history/playwright-report
+            test-results
+            reports/audit-raw/p4-lhci-mobile
+            reports/audit-raw/p4-lhci-desktop
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Tear down Docker CI stack and remove ephemeral .env
+        if: always()
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml down -v || true
+          rm -f .env
+
+  deploy-and-post-deploy-verify:
+    name: Stage 4 — Deploy & Post-Deploy Production Smoke
+    needs:
+      - security-and-static
+      - build-prerender-and-seo
+      - docker-staging-e2e-and-security
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Trigger DeployOS production webhook (if configured)
+        id: deploy
+        env:
+          DEPLOYOS_WEBHOOK_URL: ${{ secrets.DEPLOYOS_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DEPLOYOS_WEBHOOK_URL" ]; then
+            echo "DEPLOYOS_WEBHOOK_URL secret is not set — skipping automated webhook trigger."
+            echo "triggered=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          curl -fsSL -X POST "$DEPLOYOS_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "{\"ref\":\"${{ github.ref }}\",\"sha\":\"${{ github.sha }}\"}"
+          echo "triggered=true" >> "$GITHUB_OUTPUT"
+
+      - name: Purge Cloudflare edge cache (if configured)
+        env:
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_ZONE_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "Cloudflare secrets not configured — skipping edge cache purge."
+            exit 0
+          fi
+          curl -fsSL -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'
+
+      - name: Live production HTTPS smoke verification
+        if: steps.deploy.outputs.triggered == 'true' || vars.ENABLE_PROD_SMOKE == 'true'
+        run: |
+          sleep 20
+          curl -fsSL https://www.yassinechouraichi.com/healthz
+          curl -fsSL https://www.yassinechouraichi.com/api/v1/health
+          curl -fsSL -o /dev/null -w "%{http_code}\n" https://www.yassinechouraichi.com/sitemap.xml | grep -q "^200$"
+          curl -fsSL -o /dev/null -w "%{http_code}\n" https://www.yassinechouraichi.com/blog/ | grep -q "^200$"
+          # Security headers and the CORS lock-down must survive every deploy (audit P0-01, P8-01, P8-06).
+          headers=$(curl -fsSI https://www.yassinechouraichi.com/)
+          echo "$headers" | grep -qi '^x-content-type-options: nosniff'
+          echo "$headers" | grep -qi '^content-security-policy:.*frame-ancestors'
+          if curl -fsS -D - -o /dev/null -H 'Origin: https://evil.example' https://www.yassinechouraichi.com/api/v1/health | grep -qi '^access-control-allow-origin'; then
+            echo "::error::API grants CORS to a foreign origin"; exit 1
+          fi
+          echo "Production post-deploy smoke checks passed."

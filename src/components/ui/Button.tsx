@@ -21,6 +21,21 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   children?: React.ReactNode;
 }
 
+/** Joins class lists and drops repeated tokens (keeps the first occurrence, order preserved). */
+function uniqueClasses(...parts: string[]): string {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of parts) {
+    for (const token of part.split(/\s+/)) {
+      if (token && !seen.has(token)) {
+        seen.add(token);
+        out.push(token);
+      }
+    }
+  }
+  return out.join(' ');
+}
+
 /**
  * Premium High-Conversion Button Design System
  * 
@@ -74,15 +89,15 @@ export const Button: React.FC<ButtonProps> = ({
   // Variant classes tailored for luxury and high-conversion tactile response
   const variantClasses: Record<ButtonVariant, string> = {
     primary:
-      'bg-gradient-to-b from-[#9DE06A] via-[#92CC64] to-[#80BD52] hover:from-[#A5E876] hover:to-[#88C65A] text-[#171916] font-bold border border-[#75B247]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_8px_rgba(146,204,100,0.3),0_8px_24px_rgba(146,204,100,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_4px_16px_rgba(146,204,100,0.45),0_12px_32px_rgba(146,204,100,0.28)] hover:-translate-y-[1.5px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.18)] active:scale-[0.98]',
+      'bg-gradient-to-b from-[#9DE06A] via-[#92CC64] to-[#80BD52] hover:from-[#A5E876] hover:to-[#88C65A] text-[#171916] font-bold border border-[#75B247]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_8px_rgba(146,204,100,0.3),0_8px_24px_rgba(146,204,100,0.2)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_4px_16px_rgba(146,204,100,0.45),0_12px_32px_rgba(146,204,100,0.28)] hover:-translate-y-[1.5px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.18)]',
     secondary:
-      'bg-white hover:bg-[#FAFAF8] text-[#171916] font-semibold border border-[#E0E2DD] hover:border-[#92CC64] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_1px_3px_rgba(23,25,22,0.04),0_4px_16px_rgba(23,25,22,0.05)] hover:shadow-[0_6px_20px_rgba(146,204,100,0.12)] hover:-translate-y-[1.5px] active:scale-[0.98]',
+      'bg-white hover:bg-[#FAFAF8] text-[#171916] font-semibold border border-[#E0E2DD] hover:border-[#92CC64] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_1px_3px_rgba(23,25,22,0.04),0_4px_16px_rgba(23,25,22,0.05)] hover:shadow-[0_6px_20px_rgba(146,204,100,0.12)] hover:-translate-y-[1.5px]',
     darkSecondary:
-      'bg-white/[0.08] hover:bg-white/[0.14] text-[#FAFAF8] font-semibold border border-white/20 hover:border-[#92CC64]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_2px_12px_rgba(0,0,0,0.25)] hover:shadow-[0_6px_24px_rgba(146,204,100,0.2)] backdrop-blur-md hover:-translate-y-[1.5px] active:scale-[0.98]',
+      'bg-white/[0.08] hover:bg-white/[0.14] text-[#FAFAF8] font-semibold border border-white/20 hover:border-[#92CC64]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_2px_12px_rgba(0,0,0,0.25)] hover:shadow-[0_6px_24px_rgba(146,204,100,0.2)] backdrop-blur-md hover:-translate-y-[1.5px]',
     tertiary:
-      'bg-[#EBF6E4] hover:bg-[#dfefd6] text-[#171916] font-semibold border border-[#C8E5B4] shadow-xs hover:-translate-y-[1px] active:scale-[0.98]',
+      'bg-[#EBF6E4] hover:bg-[#dfefd6] text-[#171916] font-semibold border border-[#C8E5B4] shadow-xs hover:-translate-y-[1px]',
     ghost:
-      'bg-transparent hover:bg-[#F1F2EE] text-[#171916] font-medium border border-transparent hover:-translate-y-[1px] active:scale-[0.98]',
+      'bg-transparent hover:bg-[#F1F2EE] text-[#171916] font-medium border border-transparent hover:-translate-y-[1px]',
     link:
       'bg-transparent text-[#171916] hover:text-[#528726] p-0 h-auto rounded-none font-semibold underline-offset-4 hover:underline active:scale-100 shadow-none border-none overflow-visible',
   };
@@ -107,7 +122,15 @@ export const Button: React.FC<ButtonProps> = ({
   const disabledClasses = disabled || isLoading ? 'opacity-50 pointer-events-none cursor-not-allowed' : '';
   const widthClasses = fullWidth ? 'w-full' : '';
 
-  const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${variant !== 'link' ? sizeClasses[size] : ''} ${disabledClasses} ${widthClasses} ${className}`.trim();
+  // De-duplicated (first occurrence wins): base, variant, size and caller classes overlap.
+  const combinedClasses = uniqueClasses(
+    baseClasses,
+    variantClasses[variant],
+    variant !== 'link' ? sizeClasses[size] : '',
+    disabledClasses,
+    widthClasses,
+    className
+  );
 
   // Directional icon hover animation
   const getIconAnimationClass = () => {
@@ -172,7 +195,7 @@ export const Button: React.FC<ButtonProps> = ({
 
         {icon && iconPosition === 'right' && (
           <span
-            className={`inline-flex items-center justify-center shrink-0 transition-transform duration-200 ease-out ${getIconAnimationClass()}`}
+            className={`inline-flex items-center justify-center shrink-0 ${iconAnimation === 'none' ? '' : getIconAnimationClass()}`}
           >
             {icon}
           </span>
@@ -200,6 +223,8 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <button
       ref={buttonRef as React.RefObject<HTMLButtonElement>}
+      // Explicit default: a bare <button> inside a <form> would submit it. Callers pass type="submit".
+      type="button"
       disabled={disabled || isLoading}
       onMouseMove={handlePointerMove}
       className={combinedClasses}

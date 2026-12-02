@@ -15,9 +15,9 @@ interface SeoAuditHeroVisualProps {
  * Premium SEO Audit Hero Visual with Dual-Layer Depth & GPU-Composited Mouse Interaction
  * 
  * 1. Layer 1 (Background): Abstract Green Glassy Blobs
- *    (/pages_componente/page of seo audit/seo-audit-abstract-blobs.webp)
+ *    (/pages_componente/page-of-seo-audit/seo-audit-abstract-blobs.webp)
  * 2. Layer 2 (Foreground): 3D Diagnostic & Performance Audit UI Dashboard
- *    (/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard.webp)
+ *    (/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard.webp)
  * 3. Floating telemetry badges (Audit Score 94/100, 52 Diagnostic Checkpoints).
  * 4. 3:2 aspect ratio preserved for zero Cumulative Layout Shift (CLS).
  * 5. Touch and reduced motion aware for 60 FPS smooth rendering on mobile devices.
@@ -118,11 +118,14 @@ export const SeoAuditHeroVisual: React.FC<SeoAuditHeroVisualProps> = ({ lang = '
         <picture>
           <source
             media="(max-width: 640px)"
-            srcSet="/pages_componente/page of seo audit/seo-audit-abstract-blobs-m.webp"
+            srcSet="/pages_componente/page-of-seo-audit/seo-audit-abstract-blobs-m.webp 640w"
+            sizes="100vw"
             type="image/webp"
           />
           <img
-            src="/pages_componente/page of seo audit/seo-audit-abstract-blobs.webp"
+            src="/pages_componente/page-of-seo-audit/seo-audit-abstract-blobs.webp"
+            srcSet="/pages_componente/page-of-seo-audit/seo-audit-abstract-blobs-768.webp 768w, /pages_componente/page-of-seo-audit/seo-audit-abstract-blobs.webp 1024w"
+            sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
             alt="Audit SEO technique approfondi et exploration de site"
             width={1024}
             height={682}
@@ -147,11 +150,14 @@ export const SeoAuditHeroVisual: React.FC<SeoAuditHeroVisualProps> = ({ lang = '
         <picture>
           <source
             media="(max-width: 640px)"
-            srcSet="/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard-m.webp"
+            srcSet="/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard-m.webp 640w"
+            sizes="100vw"
             type="image/webp"
           />
           <img
-            src="/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard.webp"
+            src="/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard.webp"
+            srcSet="/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard-768.webp 768w, /pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard.webp 1024w"
+            sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
             alt={
               isEn
                 ? 'Comprehensive SEO audit telemetry dashboard showing crawl diagnostics and keyword opportunities'

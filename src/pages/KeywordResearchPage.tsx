@@ -263,11 +263,11 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
         <ol className="flex items-center flex-wrap gap-2 text-xs sm:text-sm text-[#525650]">
           {breadcrumbs.map((crumb, idx) => (
             <li key={idx} className="flex items-center gap-2">
-              {idx > 0 && <span className="text-[#878A83]">/</span>}
+              {idx > 0 && <span className="text-[#5F635B]">/</span>}
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]">{crumb.label}</span>
               ) : (
-                <button
+                <button type="button"
                   onClick={() => onNavigate(crumb.path)}
                   className="hover:text-[#276A3C] transition-colors cursor-pointer"
                 >
@@ -384,7 +384,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   <span className="font-semibold text-xs sm:text-sm text-[#171916]">
                     {isEn ? 'Commercial Intent' : 'Intention Commerciale'}
                   </span>
-                  <span className="text-xs text-[#878A83]">
+                  <span className="text-xs text-[#5F635B]">
                     {isEn ? 'Focus on ready buyers' : 'Ciblage des acheteurs actifs'}
                   </span>
                 </div>
@@ -392,7 +392,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   <span className="font-semibold text-xs sm:text-sm text-[#171916]">
                     {isEn ? 'Topical Cocooning' : 'Cocons Sémantiques'}
                   </span>
-                  <span className="text-xs text-[#878A83]">
+                  <span className="text-xs text-[#5F635B]">
                     {isEn ? 'Hermetic silo architecture' : 'Maillage interne étanche'}
                   </span>
                 </div>
@@ -400,7 +400,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   <span className="font-semibold text-xs sm:text-sm text-[#171916]">
                     {isEn ? 'E-E-A-T Quality' : 'Standards E-E-A-T'}
                   </span>
-                  <span className="text-xs text-[#878A83]">
+                  <span className="text-xs text-[#5F635B]">
                     {isEn ? 'Verified topical authority' : 'Autorité pérenne démontrée'}
                   </span>
                 </div>
@@ -417,7 +417,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
       </section>
 
       {/* 3. Proof Statistics Section */}
-      <section ref={statsRef} className="py-12 bg-white border-y border-[#E8EAE5]">
+      <div ref={statsRef} className="py-12 bg-white border-y border-[#E8EAE5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {content.stats.map((stat, i) => (
@@ -449,7 +449,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 4. Common Bottlenecks Exposed (01 to 04) */}
       <section ref={bottlenecksRef} className="py-16 sm:py-20 lg:py-24 bg-[#FDFCFB]">
@@ -481,7 +481,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   <span className="font-mono font-bold text-lg text-[#276A3C] bg-[#EBF6E4] px-3 py-1 rounded-lg">
                     {item.num}
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#878A83]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#5F635B]">
                     {isEn ? 'Critical Vulnerability' : 'Point de Blocage'}
                   </span>
                 </div>
@@ -549,7 +549,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   <ul className="space-y-2">
                     {pillar.deliverables.map((item, dIdx) => (
                       <li key={dIdx} className="flex items-center gap-2 text-xs sm:text-sm text-[#171916]">
-                        <CheckCircle2 className="w-4 h-4 text-[#7DB950] shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#3F7A1F] shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -568,7 +568,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#92CC64] text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#A9DC80] text-xs font-bold uppercase tracking-wider mb-4">
               <Zap className="w-3.5 h-3.5" />
               {isEn ? 'FOUR STAGE METHODOLOGY' : 'MÉTHODOLOGIE EN 4 ÉTAPES'}
             </div>
@@ -643,7 +643,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   key={index}
                   className="rounded-2xl border border-[#E8EAE5] bg-white overflow-hidden transition-all duration-200"
                 >
-                  <button
+                  <button type="button"
                     onClick={() => setOpenFaq(isOpen ? null : index)}
                     className="w-full text-left p-6 flex items-center justify-between gap-4 cursor-pointer hover:bg-[#F8F9F6] transition-colors"
                     aria-expanded={isOpen}

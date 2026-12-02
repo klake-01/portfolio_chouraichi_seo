@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { Suspense, useState, useEffect, useMemo } from 'react';
 import { 
   LayoutDashboard,
   Users, 
@@ -62,17 +62,17 @@ import { BrandLogo } from '../../components/BrandLogo';
 import { Button } from '../../components/ui/Button';
 import { BulkActionToolbar } from './components/BulkActionToolbar';
 import { ConfirmDeleteModal } from './components/ConfirmDeleteModal';
-import { ContentOverviewView } from './cms/ContentOverviewView';
-import { ArticlesLibraryView } from './cms/ArticlesLibraryView';
-import { MediaLibraryView } from './cms/MediaLibraryView';
-import { KeywordResearchView } from './cms/KeywordResearchView';
-import { AiProvidersSettings } from './settings/AiProvidersSettings';
-import { SeoAuditsView } from './cms/SeoAuditsView';
-import { InternalLinkingView } from './cms/InternalLinkingView';
-import { ContentTemplatesView } from './cms/ContentTemplatesView';
 import type { CmsTabId } from './cms/types';
+// Tab views are code-split: only the open tab's code is downloaded (the dashboard chunk was ~790 kB).
+const ContentOverviewView = React.lazy(() => import('./cms/ContentOverviewView').then((m) => ({ default: m.ContentOverviewView })));
+const ArticlesLibraryView = React.lazy(() => import('./cms/ArticlesLibraryView').then((m) => ({ default: m.ArticlesLibraryView })));
+const MediaLibraryView = React.lazy(() => import('./cms/MediaLibraryView').then((m) => ({ default: m.MediaLibraryView })));
+const KeywordResearchView = React.lazy(() => import('./cms/KeywordResearchView').then((m) => ({ default: m.KeywordResearchView })));
+const SeoAuditsView = React.lazy(() => import('./cms/SeoAuditsView').then((m) => ({ default: m.SeoAuditsView })));
+const InternalLinkingView = React.lazy(() => import('./cms/InternalLinkingView').then((m) => ({ default: m.InternalLinkingView })));
+const ContentTemplatesView = React.lazy(() => import('./cms/ContentTemplatesView').then((m) => ({ default: m.ContentTemplatesView })));
+const AdminSettingsPage = React.lazy(() => import('./settings/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })));
 import { BehaviorSection, BEHAVIOR_VIEWS, type BehaviorView } from './behavior/BehaviorSection';
-import { AdminSettingsPage } from './settings/AdminSettingsPage';
 
 interface AdminUser {
   id: string;
@@ -805,7 +805,7 @@ export const AdminDashboardPage: React.FC<{
                 Adresse Email Administrateur
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#72776E] absolute left-3 top-3" />
+                <Mail className="w-4 h-4 text-[#60655C] absolute left-3 top-3" />
                 <input
                   type="email"
                   required
@@ -822,7 +822,7 @@ export const AdminDashboardPage: React.FC<{
                 Mot de passe
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#72776E] absolute left-3 top-3" />
+                <Lock className="w-4 h-4 text-[#60655C] absolute left-3 top-3" />
                 <input
                   type="password"
                   required
@@ -937,9 +937,9 @@ export const AdminDashboardPage: React.FC<{
               <BrandLogo size={34} showWordmark={true} />
             </a>
 
-            <button
+            <button type="button"
               onClick={() => setIsMobileSidebarOpen(false)}
-              className="lg:hidden p-1.5 rounded-lg text-[#72776E] hover:text-[#171916] hover:bg-[#FAFAF8]"
+              className="lg:hidden p-1.5 rounded-lg text-[#60655C] hover:text-[#171916] hover:bg-[#FAFAF8]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -951,7 +951,7 @@ export const AdminDashboardPage: React.FC<{
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
-                <button
+                <button type="button"
                   key={item.id}
                   data-testid={`nav-${item.id}`}
                   onClick={() => {
@@ -965,7 +965,7 @@ export const AdminDashboardPage: React.FC<{
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#276A3C]' : 'text-[#72776E]'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#276A3C]' : 'text-[#60655C]'}`} />
                     <span>{item.label}</span>
                   </div>
                   {typeof item.badge === 'number' && (
@@ -997,7 +997,7 @@ export const AdminDashboardPage: React.FC<{
                   <span>ARTICLES &amp; CONTENU</span>
                 </div>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#72776E] transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 text-[#60655C] transition-transform duration-200 ${
                     isCmsMenuExpanded ? 'rotate-0' : '-rotate-90'
                   }`}
                 />
@@ -1026,7 +1026,7 @@ export const AdminDashboardPage: React.FC<{
                         <div className="flex items-center gap-2.5 min-w-0">
                           <SubIcon
                             className={`w-3.5 h-3.5 shrink-0 ${
-                              isSubActive ? 'text-[#276A3C]' : 'text-[#72776E]'
+                              isSubActive ? 'text-[#276A3C]' : 'text-[#60655C]'
                             }`}
                           />
                           <span className="truncate">{sub.label}</span>
@@ -1043,7 +1043,7 @@ export const AdminDashboardPage: React.FC<{
                           </span>
                         )}
                         {sub.phaseTag && (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-[#FAFAF8] border border-[#E8EAE5] text-[#72776E] shrink-0">
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-[#FAFAF8] border border-[#E8EAE5] text-[#60655C] shrink-0">
                             {sub.phaseTag}
                           </span>
                         )}
@@ -1067,7 +1067,7 @@ export const AdminDashboardPage: React.FC<{
                   <Activity className="w-3.5 h-3.5 text-[#276A3C]" />
                   <span>ANALYTICS &amp; BEHAVIOR</span>
                 </div>
-                <ChevronDown className={`w-3.5 h-3.5 text-[#72776E] transition-transform duration-200 ${isBehaviorMenuExpanded ? 'rotate-0' : '-rotate-90'}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-[#60655C] transition-transform duration-200 ${isBehaviorMenuExpanded ? 'rotate-0' : '-rotate-90'}`} />
               </button>
               {isBehaviorMenuExpanded && (
                 <div className="mt-1 space-y-1 pl-2">
@@ -1087,7 +1087,7 @@ export const AdminDashboardPage: React.FC<{
                           isSubActive ? 'bg-[#EBF6E4] text-[#276A3C] shadow-xs' : 'text-[#525650] hover:text-[#171916] hover:bg-[#FAFAF8]'
                         }`}
                       >
-                        <SubIcon className={`w-3.5 h-3.5 shrink-0 ${isSubActive ? 'text-[#276A3C]' : 'text-[#72776E]'}`} />
+                        <SubIcon className={`w-3.5 h-3.5 shrink-0 ${isSubActive ? 'text-[#276A3C]' : 'text-[#60655C]'}`} />
                         <span className="truncate">{sub.label}</span>
                       </button>
                     );
@@ -1101,7 +1101,7 @@ export const AdminDashboardPage: React.FC<{
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
                 return (
-                  <button
+                  <button type="button"
                     key={item.id}
                     data-testid={`nav-${item.id}`}
                     onClick={() => {
@@ -1115,7 +1115,7 @@ export const AdminDashboardPage: React.FC<{
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#276A3C]' : 'text-[#72776E]'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#276A3C]' : 'text-[#60655C]'}`} />
                       <span>{item.label}</span>
                     </div>
                   </button>
@@ -1136,7 +1136,7 @@ export const AdminDashboardPage: React.FC<{
                 <span className="font-bold text-xs text-[#171916] truncate block">
                   {currentUser.fullName}
                 </span>
-                <span className="text-[10px] text-[#72776E] truncate block font-mono">
+                <span className="text-[10px] text-[#60655C] truncate block font-mono">
                   {currentUser.email}
                 </span>
               </div>
@@ -1148,14 +1148,14 @@ export const AdminDashboardPage: React.FC<{
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <button
+            <button type="button"
               onClick={() => onNavigate && onNavigate('/')}
               className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-[#E8EAE5] bg-white text-[#525650] hover:bg-[#F1F2EE] hover:text-[#171916] transition-colors"
             >
               <span>Site Public</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </button>
-            <button
+            <button type="button"
               onClick={handleLogout}
               className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-white border border-[#E8EAE5] text-[#171916] hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition-colors"
             >
@@ -1175,7 +1175,7 @@ export const AdminDashboardPage: React.FC<{
           <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8EAE5] px-4 sm:px-8 py-3.5 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               {/* Mobile Hamburger Drawer Trigger */}
-              <button
+              <button type="button"
                 onClick={() => setIsMobileSidebarOpen(true)}
                 className="lg:hidden p-2 rounded-xl border border-[#E8EAE5] text-[#171916] hover:bg-[#FAFAF8]"
                 aria-label="Ouvrir le menu"
@@ -1184,7 +1184,7 @@ export const AdminDashboardPage: React.FC<{
               </button>
 
               {/* Desktop Sidebar Toggle Button */}
-              <button
+              <button type="button"
                 onClick={() => setIsSidebarCollapsed((prev) => !prev)}
                 title={isSidebarCollapsed ? "Afficher le menu latéral" : "Masquer le menu latéral"}
                 className="hidden lg:inline-flex items-center justify-center p-2 rounded-xl border border-[#E8EAE5] bg-white text-[#171916] hover:bg-[#FAFAF8] shadow-xs cursor-pointer transition-colors"
@@ -1199,10 +1199,10 @@ export const AdminDashboardPage: React.FC<{
 
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#72776E] font-mono uppercase tracking-wider">
+                  <span className="text-xs text-[#60655C] font-mono uppercase tracking-wider">
                     Console de Pilotage
                   </span>
-                  <span className="text-xs text-[#72776E]">/</span>
+                  <span className="text-xs text-[#60655C]">/</span>
                   <span className="text-xs font-bold text-[#171916]">
                     {navItems.find((n) => n.id === activeTab)?.label}
                   </span>
@@ -1216,7 +1216,7 @@ export const AdminDashboardPage: React.FC<{
                 <span>{new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
               </div>
 
-              <button
+              <button type="button"
                 onClick={loadDashboardData}
                 title="Rafraîchir les données"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-[#E8EAE5] bg-white text-[#171916] hover:bg-[#FAFAF8] shadow-xs transition-colors cursor-pointer"
@@ -1247,7 +1247,7 @@ export const AdminDashboardPage: React.FC<{
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white p-5 rounded-3xl border border-[#E8EAE5] shadow-xs hover:border-[#92CC64]/60 transition-all">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs text-[#72776E] font-medium font-mono uppercase tracking-wider">Demandes Reçues</span>
+                    <span className="text-xs text-[#60655C] font-medium font-mono uppercase tracking-wider">Demandes Reçues</span>
                     <div className="w-8 h-8 rounded-xl bg-[#EBF6E4] text-[#276A3C] flex items-center justify-center">
                       <Users className="w-4 h-4" />
                     </div>
@@ -1268,7 +1268,7 @@ export const AdminDashboardPage: React.FC<{
 
                 <div className="bg-white p-5 rounded-3xl border border-[#E8EAE5] shadow-xs hover:border-[#92CC64]/60 transition-all">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs text-[#72776E] font-medium font-mono uppercase tracking-wider">Diagnostics SEO</span>
+                    <span className="text-xs text-[#60655C] font-medium font-mono uppercase tracking-wider">Diagnostics SEO</span>
                     <div className="w-8 h-8 rounded-xl bg-[#EBF6E4] text-[#276A3C] flex items-center justify-center">
                       <FileSearch className="w-4 h-4" />
                     </div>
@@ -1288,7 +1288,7 @@ export const AdminDashboardPage: React.FC<{
 
                 <div className="bg-white p-5 rounded-3xl border border-[#E8EAE5] shadow-xs hover:border-[#92CC64]/60 transition-all">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs text-[#72776E] font-medium font-mono uppercase tracking-wider">Pages Vues Télémesurées</span>
+                    <span className="text-xs text-[#60655C] font-medium font-mono uppercase tracking-wider">Pages Vues Télémesurées</span>
                     <div className="w-8 h-8 rounded-xl bg-[#EBF6E4] text-[#276A3C] flex items-center justify-center">
                       <LineChart className="w-4 h-4" />
                     </div>
@@ -1309,7 +1309,7 @@ export const AdminDashboardPage: React.FC<{
 
                 <div className="bg-white p-5 rounded-3xl border border-[#E8EAE5] shadow-xs hover:border-[#92CC64]/60 transition-all">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs text-[#72776E] font-medium font-mono uppercase tracking-wider">Consentements Enregistrés</span>
+                    <span className="text-xs text-[#60655C] font-medium font-mono uppercase tracking-wider">Consentements Enregistrés</span>
                     <div className="w-8 h-8 rounded-xl bg-[#EBF6E4] text-[#276A3C] flex items-center justify-center">
                       <CheckCircle2 className="w-4 h-4" />
                     </div>
@@ -1340,7 +1340,7 @@ export const AdminDashboardPage: React.FC<{
                           Tendance d'Acquisition des Leads (14 Derniers Jours)
                         </h3>
                       </div>
-                      <p className="text-xs text-[#72776E]">
+                      <p className="text-xs text-[#60655C]">
                         Volume quotidien de prospects qualifiés soumis sur le portfolio
                       </p>
                     </div>
@@ -1456,7 +1456,7 @@ export const AdminDashboardPage: React.FC<{
                         Origine du Trafic & Canaux
                       </h3>
                     </div>
-                    <p className="text-xs text-[#72776E] mb-6">
+                    <p className="text-xs text-[#60655C] mb-6">
                       Distribution des conversions par canal d'acquisition
                     </p>
 
@@ -1500,7 +1500,7 @@ export const AdminDashboardPage: React.FC<{
                           Pages d'Origine des Conversions
                         </h3>
                       </div>
-                      <span className="text-[11px] text-[#72776E] font-mono">
+                      <span className="text-[11px] text-[#60655C] font-mono">
                         Attribution directe
                       </span>
                     </div>
@@ -1511,7 +1511,7 @@ export const AdminDashboardPage: React.FC<{
 
                     <div className="space-y-2.5">
                       {conversionPagesSummary.length === 0 ? (
-                        <div className="p-4 text-center text-xs text-[#72776E] bg-[#FAFAF8] rounded-2xl border border-[#E8EAE5]">
+                        <div className="p-4 text-center text-xs text-[#60655C] bg-[#FAFAF8] rounded-2xl border border-[#E8EAE5]">
                           Aucune conversion enregistrée pour le moment.
                         </div>
                       ) : (
@@ -1552,7 +1552,7 @@ export const AdminDashboardPage: React.FC<{
                           Dernières Demandes & Diagnostics
                         </h3>
                       </div>
-                      <button
+                      <button type="button"
                         onClick={() => setActiveTab('leads')}
                         className="text-xs text-[#276A3C] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                       >
@@ -1570,7 +1570,7 @@ export const AdminDashboardPage: React.FC<{
                                 {lead.fullName}
                               </span>
                               {lead.company && (
-                                <span className="text-xs text-[#72776E] truncate">
+                                <span className="text-xs text-[#60655C] truncate">
                                   · {lead.company}
                                 </span>
                               )}
@@ -1578,7 +1578,7 @@ export const AdminDashboardPage: React.FC<{
                             <div className="flex items-center gap-2 text-[11px] text-[#525650]">
                               <span className="font-medium text-[#276A3C]">{lead.serviceInterest}</span>
                               <span>•</span>
-                              <span className="font-mono text-[#72776E]">
+                              <span className="font-mono text-[#60655C]">
                                 {lead.sourcePage || '/'}
                               </span>
                             </div>
@@ -1598,7 +1598,7 @@ export const AdminDashboardPage: React.FC<{
                             >
                               {lead.status}
                             </span>
-                            <button
+                            <button type="button"
                               onClick={() => setSelectedLead(lead)}
                               className="px-2.5 py-1 text-xs font-semibold text-[#171916] bg-[#F1F2EE] hover:bg-[#EBF6E4] rounded-xl transition-colors cursor-pointer"
                             >
@@ -1651,7 +1651,7 @@ export const AdminDashboardPage: React.FC<{
                       <h3 className="font-bold text-lg text-[#171916] font-display">
                         Registre des Demandes de Contact & Prospects
                       </h3>
-                      <p className="text-xs text-[#72776E]">
+                      <p className="text-xs text-[#60655C]">
                         Traçabilité exhaustive : provenance, page d'origine, parcours et coordonnées
                       </p>
                     </div>
@@ -1696,7 +1696,7 @@ export const AdminDashboardPage: React.FC<{
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2">
                     {/* Search Bar */}
                     <div className="sm:col-span-6 relative">
-                      <Search className="w-4 h-4 text-[#72776E] absolute left-3 top-2.5" />
+                      <Search className="w-4 h-4 text-[#60655C] absolute left-3 top-2.5" />
                       <input
                         type="text"
                         value={leadSearchQuery}
@@ -1705,9 +1705,9 @@ export const AdminDashboardPage: React.FC<{
                         className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#E8EAE5] rounded-xl focus:border-[#171916] focus:ring-1 focus:ring-[#171916] focus:outline-hidden"
                       />
                       {leadSearchQuery && (
-                        <button
+                        <button type="button"
                           onClick={() => setLeadSearchQuery('')}
-                          className="absolute right-3 top-2.5 text-xs text-[#72776E] hover:text-[#171916]"
+                          className="absolute right-3 top-2.5 text-xs text-[#60655C] hover:text-[#171916]"
                         >
                           ×
                         </button>
@@ -1750,7 +1750,7 @@ export const AdminDashboardPage: React.FC<{
                 {/* Prospects Table */}
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#FAFAF8] text-[#72776E] font-semibold border-b border-[#E8EAE5]">
+                    <thead className="bg-[#FAFAF8] text-[#60655C] font-semibold border-b border-[#E8EAE5]">
                       <tr>
                         <th className="py-3.5 pl-4 pr-2 w-10">
                           <input
@@ -1782,7 +1782,7 @@ export const AdminDashboardPage: React.FC<{
                     <tbody className="divide-y divide-[#E8EAE5]">
                       {filteredLeads.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="py-12 text-center text-xs text-[#72776E]">
+                          <td colSpan={7} className="py-12 text-center text-xs text-[#60655C]">
                             {leadViewMode === 'TRASH'
                               ? 'La corbeille des prospects est vide.'
                               : 'Aucun prospect ne correspond aux critères sélectionnés.'}
@@ -1815,12 +1815,12 @@ export const AdminDashboardPage: React.FC<{
                                   className="w-4 h-4 rounded border-[#D5D9D0] text-[#276A3C] focus:ring-[#92CC64] cursor-pointer"
                                 />
                               </td>
-                              <td className="py-3.5 px-4 text-[#72776E] whitespace-nowrap font-mono text-[11px]">
+                              <td className="py-3.5 px-4 text-[#60655C] whitespace-nowrap font-mono text-[11px]">
                                 {new Date(lead.createdAt).toLocaleDateString('fr-FR')}
                               </td>
                               <td className="py-3.5 px-4">
                                 <span className="font-bold text-[#171916] block">{lead.fullName}</span>
-                                <span className="text-[11px] text-[#72776E] block">
+                                <span className="text-[11px] text-[#60655C] block">
                                   {lead.company || lead.email}
                                 </span>
                               </td>
@@ -1828,14 +1828,14 @@ export const AdminDashboardPage: React.FC<{
                                 <span className="inline-block px-2 py-0.5 rounded-md bg-[#F1F2EE] border border-[#E8EAE5] text-[10px] font-mono font-semibold text-[#171916] max-w-[200px] truncate">
                                   {lead.sourcePage || '/'}
                                 </span>
-                                <span className="text-[10px] text-[#72776E] block mt-0.5">
+                                <span className="text-[10px] text-[#60655C] block mt-0.5">
                                   {lead.referrer || 'Direct'}
                                 </span>
                               </td>
                               <td className="py-3.5 px-4 text-[#525650]">
                                 <span className="font-semibold block text-[#171916]">{lead.serviceInterest}</span>
                                 {lead.goals && (
-                                  <span className="text-[11px] text-[#72776E] block truncate max-w-[220px]">
+                                  <span className="text-[11px] text-[#60655C] block truncate max-w-[220px]">
                                     {lead.goals}
                                   </span>
                                 )}
@@ -1867,7 +1867,7 @@ export const AdminDashboardPage: React.FC<{
                               </td>
                               <td className="py-3.5 px-4 text-right">
                                 <div className="inline-flex items-center justify-end gap-1.5">
-                                  <button
+                                  <button type="button"
                                     onClick={() => setSelectedLead(lead)}
                                     className="px-3 py-1.5 text-xs font-semibold text-[#171916] bg-[#F1F2EE] hover:bg-[#EBF6E4] hover:text-[#276A3C] rounded-xl transition-all cursor-pointer whitespace-nowrap"
                                   >
@@ -1882,7 +1882,7 @@ export const AdminDashboardPage: React.FC<{
                                       aria-label={`Mettre ${lead.fullName} à la corbeille`}
                                       title="Mettre à la corbeille"
                                       data-testid="lead-delete-btn"
-                                      className="p-2 text-[#72776E] hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
+                                      className="p-2 text-[#60655C] hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
                                     >
                                       <Trash2 className="w-4 h-4" />
                                     </button>
@@ -1962,7 +1962,7 @@ export const AdminDashboardPage: React.FC<{
                       <h3 className="font-bold text-lg text-[#171916] font-display">
                         Demandes de Diagnostic Rapide (5 Points)
                       </h3>
-                      <p className="text-xs text-[#72776E]">
+                      <p className="text-xs text-[#60655C]">
                         URLs soumises via la modale d'audit préliminaire avec source et scores simulés
                       </p>
                     </div>
@@ -2005,7 +2005,7 @@ export const AdminDashboardPage: React.FC<{
 
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <div className="sm:col-span-8 relative">
-                      <Search className="w-4 h-4 text-[#72776E] absolute left-3 top-2.5" />
+                      <Search className="w-4 h-4 text-[#60655C] absolute left-3 top-2.5" />
                       <input
                         type="text"
                         value={auditSearchQuery}
@@ -2031,7 +2031,7 @@ export const AdminDashboardPage: React.FC<{
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#FAFAF8] text-[#72776E] font-semibold border-b border-[#E8EAE5]">
+                    <thead className="bg-[#FAFAF8] text-[#60655C] font-semibold border-b border-[#E8EAE5]">
                       <tr>
                         <th className="py-3.5 pl-4 pr-2 w-10">
                           <input
@@ -2063,7 +2063,7 @@ export const AdminDashboardPage: React.FC<{
                     <tbody className="divide-y divide-[#E8EAE5]">
                       {filteredAudits.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="py-12 text-center text-xs text-[#72776E]">
+                          <td colSpan={7} className="py-12 text-center text-xs text-[#60655C]">
                             {auditViewMode === 'TRASH'
                               ? 'La corbeille des audits est vide.'
                               : 'Aucun audit ne correspond aux critères sélectionnés.'}
@@ -2096,7 +2096,7 @@ export const AdminDashboardPage: React.FC<{
                                   className="w-4 h-4 rounded border-[#D5D9D0] text-[#276A3C] focus:ring-[#92CC64] cursor-pointer"
                                 />
                               </td>
-                              <td className="py-3.5 px-4 text-[#72776E] whitespace-nowrap font-mono text-[11px]">
+                              <td className="py-3.5 px-4 text-[#60655C] whitespace-nowrap font-mono text-[11px]">
                                 {new Date(a.createdAt).toLocaleDateString('fr-FR')}
                               </td>
                               <td className="py-3.5 px-4 font-bold text-[#171916]">
@@ -2107,13 +2107,13 @@ export const AdminDashboardPage: React.FC<{
                                   className="hover:underline flex items-center gap-1.5 text-[#171916]"
                                 >
                                   <span className="truncate max-w-[260px]">{a.targetUrl}</span>
-                                  <ExternalLink className="w-3 h-3 text-[#72776E] shrink-0" />
+                                  <ExternalLink className="w-3 h-3 text-[#60655C] shrink-0" />
                                 </a>
                               </td>
                               <td className="py-3.5 px-4 text-[#525650] font-mono text-[11px]">
                                 {a.prospectEmail || 'Non communiqué'}
                               </td>
-                              <td className="py-3.5 px-4 font-mono text-[10px] text-[#72776E]">
+                              <td className="py-3.5 px-4 font-mono text-[10px] text-[#60655C]">
                                 {a.sourcePage || '/'}
                               </td>
                               <td className="py-3.5 px-4">
@@ -2137,7 +2137,7 @@ export const AdminDashboardPage: React.FC<{
                               </td>
                               <td className="py-3.5 px-4 text-right">
                                 <div className="inline-flex items-center justify-end gap-1.5">
-                                  <button
+                                  <button type="button"
                                     onClick={() => setSelectedAudit(a)}
                                     className="px-2.5 py-1.5 text-xs font-semibold text-[#171916] bg-[#F1F2EE] hover:bg-[#EBF6E4] hover:text-[#276A3C] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
                                   >
@@ -2152,7 +2152,7 @@ export const AdminDashboardPage: React.FC<{
                                       aria-label={`Mettre l'audit ${a.targetUrl} à la corbeille`}
                                       title="Mettre à la corbeille"
                                       data-testid="audit-delete-btn"
-                                      className="p-2 text-[#72776E] hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
+                                      className="p-2 text-[#60655C] hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors cursor-pointer"
                                     >
                                       <Trash2 className="w-4 h-4" />
                                     </button>
@@ -2203,6 +2203,13 @@ export const AdminDashboardPage: React.FC<{
             </div>
           )}
 
+          <Suspense
+            fallback={
+              <div role="status" aria-live="polite" className="py-16 text-center text-sm text-[#60655C]">
+                Chargement…
+              </div>
+            }
+          >
           {/* Analytics & Behavior (replaces the former "Analytique & Attribution" tab) */}
           {activeTab.startsWith('behavior-') && <BehaviorSection key={activeTab} view={activeTab.replace('behavior-', '') as BehaviorView} />}
 
@@ -2298,6 +2305,7 @@ export const AdminDashboardPage: React.FC<{
           {activeTab === 'cms-templates' && (
             <ContentTemplatesView />
           )}
+          </Suspense>
         </main>
       </div>
 
@@ -2326,14 +2334,14 @@ export const AdminDashboardPage: React.FC<{
                     {selectedLead.status}
                   </span>
                 </div>
-                <p className="text-xs text-[#72776E] truncate">
+                <p className="text-xs text-[#60655C] truncate">
                   {selectedLead.company || 'Entreprise individuelle'} · Reçu le {new Date(selectedLead.createdAt).toLocaleString('fr-FR')}
                 </p>
               </div>
 
-              <button
+              <button type="button"
                 onClick={() => setSelectedLead(null)}
-                className="w-8 h-8 rounded-full bg-white border border-[#E8EAE5] text-[#72776E] hover:text-[#171916] hover:bg-[#F1F2EE] flex items-center justify-center text-sm cursor-pointer shrink-0 transition-colors"
+                className="w-8 h-8 rounded-full bg-white border border-[#E8EAE5] text-[#60655C] hover:text-[#171916] hover:bg-[#F1F2EE] flex items-center justify-center text-sm cursor-pointer shrink-0 transition-colors"
                 aria-label="Fermer"
               >
                 ✕
@@ -2350,10 +2358,10 @@ export const AdminDashboardPage: React.FC<{
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3.5 rounded-2xl bg-[#FAFAF8] border border-[#E8EAE5] flex items-center justify-between">
                     <div className="min-w-0 pr-2">
-                      <span className="text-[10px] text-[#72776E] block font-mono">Email</span>
+                      <span className="text-[10px] text-[#60655C] block font-mono">Email</span>
                       <span className="font-semibold text-[#171916] truncate block">{selectedLead.email}</span>
                     </div>
-                    <button
+                    <button type="button"
                       onClick={() => copyToClipboard(selectedLead.email, 'email')}
                       className="p-1.5 rounded-lg bg-white border border-[#E8EAE5] hover:bg-[#EBF6E4] text-[#171916] cursor-pointer shrink-0"
                       title="Copier l'email"
@@ -2364,12 +2372,12 @@ export const AdminDashboardPage: React.FC<{
 
                   <div className="p-3.5 rounded-2xl bg-[#FAFAF8] border border-[#E8EAE5] flex items-center justify-between">
                     <div className="min-w-0 pr-2">
-                      <span className="text-[10px] text-[#72776E] block font-mono">Téléphone</span>
+                      <span className="text-[10px] text-[#60655C] block font-mono">Téléphone</span>
                       <span className="font-semibold text-[#171916] truncate block">{selectedLead.phone || 'Non renseigné'}</span>
                     </div>
                     {selectedLead.phone && (
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <button
+                        <button type="button"
                           onClick={() => copyToClipboard(selectedLead.phone || '', 'phone')}
                           className="p-1.5 rounded-lg bg-white border border-[#E8EAE5] hover:bg-[#EBF6E4] text-[#171916] cursor-pointer"
                           title="Copier le numéro"
@@ -2390,7 +2398,7 @@ export const AdminDashboardPage: React.FC<{
                   {selectedLead.websiteUrl && (
                     <div className="sm:col-span-2 p-3.5 rounded-2xl bg-[#FAFAF8] border border-[#E8EAE5] flex items-center justify-between">
                       <div className="min-w-0 pr-2">
-                        <span className="text-[10px] text-[#72776E] block font-mono">Site Web Actuel</span>
+                        <span className="text-[10px] text-[#60655C] block font-mono">Site Web Actuel</span>
                         <a
                           href={selectedLead.websiteUrl}
                           target="_blank"
@@ -2417,7 +2425,7 @@ export const AdminDashboardPage: React.FC<{
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-xs">
                   <div>
-                    <span className="text-[10px] text-[#72776E] block font-mono">Page Source (Conversion)</span>
+                    <span className="text-[10px] text-[#60655C] block font-mono">Page Source (Conversion)</span>
                     <a
                       href={selectedLead.sourcePage || '/'}
                       target="_blank"
@@ -2425,15 +2433,15 @@ export const AdminDashboardPage: React.FC<{
                       className="font-bold text-[#171916] hover:text-[#276A3C] underline flex items-center gap-1 font-mono text-[11px]"
                     >
                       <span className="truncate">{selectedLead.sourcePage || '/'}</span>
-                      <ExternalLink className="w-3 h-3 text-[#72776E] shrink-0" />
+                      <ExternalLink className="w-3 h-3 text-[#60655C] shrink-0" />
                     </a>
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#72776E] block font-mono">Provenance (Referrer)</span>
+                    <span className="text-[10px] text-[#60655C] block font-mono">Provenance (Referrer)</span>
                     <span className="font-semibold text-[#171916]">{selectedLead.referrer || 'Direct / Accès direct'}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#72776E] block font-mono">Page d'Entrée (Landing)</span>
+                    <span className="text-[10px] text-[#60655C] block font-mono">Page d'Entrée (Landing)</span>
                     <span className="font-mono text-[11px] text-[#525650]">{selectedLead.landingPage || '/'}</span>
                   </div>
                 </div>
@@ -2521,9 +2529,9 @@ export const AdminDashboardPage: React.FC<{
                   <Mail className="w-4 h-4" />
                   <span>Répondre par Email</span>
                 </a>
-                <button
+                <button type="button"
                   onClick={() => setSelectedLead(null)}
-                  className="px-4 py-2.5 text-xs font-semibold text-[#72776E] hover:text-[#171916] rounded-xl hover:bg-[#F1F2EE] transition-colors cursor-pointer"
+                  className="px-4 py-2.5 text-xs font-semibold text-[#60655C] hover:text-[#171916] rounded-xl hover:bg-[#F1F2EE] transition-colors cursor-pointer"
                 >
                   Fermer
                 </button>
@@ -2544,13 +2552,13 @@ export const AdminDashboardPage: React.FC<{
                 <h3 className="font-bold text-lg text-[#171916] font-display">
                   Diagnostic Rapide 5-Points
                 </h3>
-                <p className="text-xs text-[#72776E]">
+                <p className="text-xs text-[#60655C]">
                   Demande soumise le {new Date(selectedAudit.createdAt).toLocaleDateString('fr-FR')}
                 </p>
               </div>
-              <button
+              <button type="button"
                 onClick={() => setSelectedAudit(null)}
-                className="w-7 h-7 rounded-full bg-white border border-[#E8EAE5] text-[#72776E] hover:text-[#171916] flex items-center justify-center text-xs cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white border border-[#E8EAE5] text-[#60655C] hover:text-[#171916] flex items-center justify-center text-xs cursor-pointer"
               >
                 ✕
               </button>
@@ -2558,7 +2566,7 @@ export const AdminDashboardPage: React.FC<{
 
             <div className="p-5 overflow-y-auto space-y-4 text-xs flex-1">
               <div>
-                <span className="text-[10px] text-[#72776E] block font-mono">URL Auditée</span>
+                <span className="text-[10px] text-[#60655C] block font-mono">URL Auditée</span>
                 <a
                   href={selectedAudit.targetUrl}
                   target="_blank"
@@ -2572,11 +2580,11 @@ export const AdminDashboardPage: React.FC<{
 
               <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#FAFAF8] rounded-2xl border border-[#E8EAE5]">
                 <div>
-                  <span className="text-[10px] text-[#72776E] block font-mono">Email Demandeur</span>
+                  <span className="text-[10px] text-[#60655C] block font-mono">Email Demandeur</span>
                   <span className="font-semibold text-[#171916] block truncate">{selectedAudit.prospectEmail || 'Non communiqué'}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#72776E] block font-mono">Page Source</span>
+                  <span className="text-[10px] text-[#60655C] block font-mono">Page Source</span>
                   <span className="font-mono text-[11px] text-[#171916] block truncate">{selectedAudit.sourcePage || '/'}</span>
                 </div>
               </div>
@@ -2616,7 +2624,7 @@ export const AdminDashboardPage: React.FC<{
                   <span>Restaurer</span>
                 </button>
               )}
-              <button
+              <button type="button"
                 onClick={() => setSelectedAudit(null)}
                 className="px-4 py-2 text-xs font-semibold text-[#171916] bg-white border border-[#E8EAE5] hover:bg-[#EBF6E4] rounded-xl transition-colors cursor-pointer"
               >
@@ -2672,7 +2680,7 @@ export const AdminDashboardPage: React.FC<{
             type="button"
             onClick={() => setUndoToast(null)}
             aria-label="Fermer la notification"
-            className="text-[#878A85] hover:text-white p-1 cursor-pointer"
+            className="text-[#5F635B] hover:text-white p-1 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>

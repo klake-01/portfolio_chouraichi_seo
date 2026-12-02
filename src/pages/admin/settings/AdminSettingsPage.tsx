@@ -47,7 +47,7 @@ const PasswordField: React.FC<{
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
           aria-pressed={visible}
-          className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#72776E] hover:bg-[#F1F2EE] hover:text-[#171916] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
+          className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#60655C] hover:bg-[#F1F2EE] hover:text-[#171916] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
         >
           {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
@@ -107,7 +107,7 @@ const SecuritySection: React.FC = () => {
       <div className="grid gap-2 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8">
         <div>
           <p className="text-sm font-semibold text-[#171916]">Mot de passe</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-[#72776E]">Votre mot de passe actuel est demandé avant tout changement.</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-[#60655C]">Votre mot de passe actuel est demandé avant tout changement.</p>
         </div>
         <div className="max-w-xl space-y-4">
           <PasswordField id="settings-current-password" label="Mot de passe actuel" value={current} onChange={setCurrent} autoComplete="current-password" />
@@ -120,7 +120,7 @@ const SecuritySection: React.FC = () => {
               autoComplete="new-password"
               invalid={tooShort}
               hint={
-                <span className={next.length >= 8 ? 'text-[#276A3C]' : tooShort ? 'text-[#B42318]' : 'text-[#72776E]'}>
+                <span className={next.length >= 8 ? 'text-[#276A3C]' : tooShort ? 'text-[#B42318]' : 'text-[#60655C]'}>
                   {next.length >= 8 ? '8 caractères minimum : ok' : `8 caractères minimum${next.length ? ` (${next.length}/8)` : ''}`}
                 </span>
               }
@@ -174,7 +174,7 @@ const InfrastructureSection: React.FC<{ serverLatency: number }> = ({ serverLate
           <s.icon className="h-4 w-4 shrink-0 text-[#276A3C]" aria-hidden="true" />
           <span className="min-w-0 flex-1">
             <span className="block text-[13px] font-semibold text-[#171916]">{s.name}</span>
-            <span className="block font-mono text-[11px] text-[#72776E]">{s.detail}</span>
+            <span className="block font-mono text-[11px] text-[#60655C]">{s.detail}</span>
           </span>
           <span className="shrink-0 text-xs font-semibold tabular-nums text-[#276A3C]">{s.status}</span>
         </li>
@@ -258,7 +258,7 @@ export const AdminSettingsPage: React.FC<{ serverLatency: number; initialSection
                 <h2 id={`settings-${s.id}-title`} className="font-display text-base font-semibold text-[#171916]">
                   {s.label}
                 </h2>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-[#72776E]">{s.description}</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-[#60655C]">{s.description}</p>
               </div>
             </header>
             <div className="px-5 py-5 sm:px-6">
@@ -269,7 +269,7 @@ export const AdminSettingsPage: React.FC<{ serverLatency: number; initialSection
             </div>
           </section>
         ))}
-        <p className="flex items-center gap-1.5 px-1 text-xs text-[#72776E]">
+        <p className="flex items-center gap-1.5 px-1 text-xs text-[#60655C]">
           <Check className="h-3.5 w-3.5 text-[#276A3C]" aria-hidden="true" /> Chaque section s’enregistre séparément.
         </p>
       </div>

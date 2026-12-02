@@ -111,13 +111,13 @@ const ALERT_TITLE = (a: CannibalizationAlert) =>
     : 'Intentions de recherche qui se chevauchent';
 
 const FIELD =
-  'w-full h-11 sm:h-10 px-3 bg-white border border-[#E8EAE5] rounded-xl text-sm text-[#171916] placeholder:text-[#9CA39B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25 disabled:bg-[#F7F8F5] disabled:text-[#72776E]';
+  'w-full h-11 sm:h-10 px-3 bg-white border border-[#E8EAE5] rounded-xl text-sm text-[#171916] placeholder:text-[#6E736B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25 disabled:bg-[#F7F8F5] disabled:text-[#60655C]';
 const SELECT = `${FIELD} pr-8 cursor-pointer`;
 const LABEL = 'block text-xs font-medium text-[#525650] mb-1.5';
 const FILTER_SELECT =
   'w-full sm:w-auto min-w-0 h-11 sm:h-10 pl-3 pr-8 bg-white border border-[#E8EAE5] rounded-xl text-sm text-[#171916] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25 cursor-pointer';
 const ICON_ACTION =
-  'inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#72776E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]';
+  'inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#60655C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]';
 
 const fmt = (n: number) => n.toLocaleString('fr-FR');
 
@@ -781,7 +781,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
             data-testid={`keyword-history-btn-${kw.id}`}
             aria-expanded={isExpanded}
             onClick={() => setExpandedHistoryId(isExpanded ? null : kw.id)}
-            className="inline-flex items-center gap-1 mt-0.5 text-xs text-[#72776E] hover:text-[#276A3C] cursor-pointer"
+            className="inline-flex items-center gap-1 mt-0.5 text-xs text-[#60655C] hover:text-[#276A3C] cursor-pointer"
           >
             <History className="w-3 h-3" />
             {kw.metrics.length} relevé{kw.metrics.length > 1 ? 's' : ''}
@@ -805,14 +805,14 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
 
   const renderLinks = (kw: CmsKeyword) => {
     const links = activeLinks(kw);
-    if (links.length === 0) return <span className="text-xs text-[#9CA39B]">Non assigné</span>;
+    if (links.length === 0) return <span className="text-xs text-[#6E736B]">Non assigné</span>;
     return (
       <ul className="space-y-1 min-w-0">
         {links.slice(0, 2).map((link) => (
           <li key={link.id} className="flex items-center gap-1.5 min-w-0 text-[13px]">
             <span
               className={`shrink-0 text-[10px] font-semibold uppercase tracking-wide ${
-                link.targetType === 'PRIMARY' ? 'text-[#276A3C]' : 'text-[#9CA39B]'
+                link.targetType === 'PRIMARY' ? 'text-[#276A3C]' : 'text-[#6E736B]'
               }`}
             >
               {ROLE_LABEL[link.targetType]}
@@ -826,13 +826,13 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
               disabled={isMutating}
               aria-label={`Détacher de « ${link.article.title} »`}
               title="Détacher"
-              className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-md text-[#9CA39B] hover:text-red-700 hover:bg-red-50 cursor-pointer"
+              className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-md text-[#6E736B] hover:text-red-700 hover:bg-red-50 cursor-pointer"
             >
               <Unlink className="w-3.5 h-3.5" />
             </button>
           </li>
         ))}
-        {links.length > 2 && <li className="text-xs text-[#72776E]">+ {links.length - 2} autre(s)</li>}
+        {links.length > 2 && <li className="text-xs text-[#60655C]">+ {links.length - 2} autre(s)</li>}
       </ul>
     );
   };
@@ -861,7 +861,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
         <div className="overflow-x-auto">
           <table className="text-[13px] tabular-nums">
             <thead>
-              <tr className="text-[11px] text-[#72776E] text-left">
+              <tr className="text-[11px] text-[#60655C] text-left">
                 <th className="pr-6 pb-1 font-medium">Date</th>
                 <th className="pr-6 pb-1 font-medium">Volume</th>
                 <th className="pr-6 pb-1 font-medium">KD</th>
@@ -876,7 +876,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
                   <td className="pr-6 py-0.5">{fmt(m.searchVolume)}</td>
                   <td className="pr-6 py-0.5">{m.keywordDifficulty}</td>
                   <td className="pr-6 py-0.5">{m.cpcUsd != null ? `${m.cpcUsd.toFixed(2)} $` : '—'}</td>
-                  <td className="py-0.5 text-[#72776E] whitespace-nowrap">{m.source}</td>
+                  <td className="py-0.5 text-[#60655C] whitespace-nowrap">{m.source}</td>
                 </tr>
               ))}
             </tbody>
@@ -938,23 +938,23 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
       {/* Summary strip: each cell opens its section */}
       <div className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl border border-[#E8EAE5] bg-white [&>*]:border-[#E8EAE5] overflow-hidden">
         <button type="button" onClick={() => setTab('issues')} className={`${STAT} border-b lg:border-b-0 border-r`}>
-          <span className="block text-xs text-[#72776E]">À corriger</span>
+          <span className="block text-xs text-[#60655C]">À corriger</span>
           <span className={`block mt-1 text-2xl font-semibold tabular-nums ${criticalCount ? 'text-red-700' : warningCount ? 'text-amber-800' : 'text-[#171916]'}`} data-testid="kpi-issues-count">
             {criticalCount + warningCount}
           </span>
-          <span className="block text-xs text-[#72776E] mt-0.5 tabular-nums">
+          <span className="block text-xs text-[#60655C] mt-0.5 tabular-nums">
             <span data-testid="kpi-tier1-conflicts">{summary.tier1Count}</span> entre articles · <span data-testid="kpi-tier2-conflicts">{summary.tier2Count}</span> page commerciale
           </span>
         </button>
         <button type="button" onClick={() => setTab('clusters')} className={`${STAT} border-b lg:border-b-0 lg:border-r`}>
-          <span className="block text-xs text-[#72776E]">Clusters d’articles</span>
+          <span className="block text-xs text-[#60655C]">Clusters d’articles</span>
           <span className="block mt-1 text-2xl font-semibold text-[#171916] tabular-nums" data-testid="kpi-clusters">
             {insights ? insights.summary.clusters : '—'}
           </span>
-          <span className="block text-xs text-[#72776E] mt-0.5 tabular-nums">{insights ? `sur ${insights.summary.articles} articles actifs` : ' '}</span>
+          <span className="block text-xs text-[#60655C] mt-0.5 tabular-nums">{insights ? `sur ${insights.summary.articles} articles actifs` : ' '}</span>
         </button>
         <button type="button" onClick={() => setTab('keywords')} className={`${STAT} border-r`}>
-          <span className="block text-xs text-[#72776E]">Mots-clés suivis</span>
+          <span className="block text-xs text-[#60655C]">Mots-clés suivis</span>
           <span className="block mt-1 text-2xl font-semibold text-[#171916] tabular-nums" data-testid="kpi-total-keywords">
             {summary.totalKeywords}
           </span>
@@ -962,22 +962,22 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
             <span className="h-1 flex-1 max-w-24 rounded-full bg-[#EEF0EB] overflow-hidden" aria-hidden="true">
               <span className="block h-full bg-[#92CC64]" style={{ width: `${coverage}%` }} />
             </span>
-            <span className="text-xs text-[#72776E] tabular-nums" data-testid="kpi-assigned-keywords">
+            <span className="text-xs text-[#60655C] tabular-nums" data-testid="kpi-assigned-keywords">
               {coverage} % assignés
             </span>
           </span>
         </button>
         <button type="button" onClick={() => setTab('inventory')} className={STAT}>
-          <span className="block text-xs text-[#72776E]">Pages inventoriées</span>
+          <span className="block text-xs text-[#60655C]">Pages inventoriées</span>
           <span className="block mt-1 text-2xl font-semibold text-[#171916] tabular-nums" data-testid="kpi-inventory-pages">
             {insights ? insights.summary.pages : '—'}
           </span>
-          <span className="block text-xs text-[#72776E] mt-0.5 tabular-nums">{insights ? `${insights.summary.indexablePages} indexables` : ' '}</span>
+          <span className="block text-xs text-[#60655C] mt-0.5 tabular-nums">{insights ? `${insights.summary.indexablePages} indexables` : ' '}</span>
         </button>
       </div>
 
       {/* Data sources: where the numbers come from, and where Search Console will plug in */}
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 -mt-3 text-xs text-[#72776E]" data-testid="keyword-data-sources">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 -mt-3 text-xs text-[#60655C]" data-testid="keyword-data-sources">
         <Gauge className="w-3.5 h-3.5" aria-hidden="true" />
         Sources : saisie et imports CSV ({summary.totalSnapshots} relevés datés)
         <span aria-hidden="true">·</span>
@@ -1042,14 +1042,14 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
             }`}
           >
             {t.label}
-            {t.count !== null && <span className={`text-xs tabular-nums ${t.tone === 'bad' ? 'text-red-700 font-semibold' : 'text-[#9CA39B] font-normal'}`}>{t.count}</span>}
+            {t.count !== null && <span className={`text-xs tabular-nums ${t.tone === 'bad' ? 'text-red-700 font-semibold' : 'text-[#6E736B] font-normal'}`}>{t.count}</span>}
             {tab === t.id && <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-[#276A3C]" aria-hidden="true" />}
           </button>
         ))}
       </div>
 
       <div role="tabpanel" id={`kw-panel-${tab}`} aria-labelledby={`kw-tab-${tab}`} className="space-y-6">
-      {isLoading && !insights && tab !== 'keywords' && <p className="py-10 text-center text-sm text-[#72776E]">Chargement de l’analyse…</p>}
+      {isLoading && !insights && tab !== 'keywords' && <p className="py-10 text-center text-sm text-[#60655C]">Chargement de l’analyse…</p>}
 
       {tab === 'issues' && !(isLoading && !insights) && <IssuesPanel key={issues.length} issues={issues} busyKey={busyKey} onFix={runFix} />}
 
@@ -1073,7 +1073,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
       {tab === 'inventory' && insights && <InventoryPanel pages={insights.inventory} gscConnected={!!gsc?.connected} onOpenArticle={openArticle} />}
 
       {(tab === 'clusters' || tab === 'inventory') && !insights && !isLoading && (
-        <p className="py-10 text-center text-sm text-[#72776E]">L’analyse des clusters et de l’inventaire est indisponible. Rechargez la page dans un instant.</p>
+        <p className="py-10 text-center text-sm text-[#60655C]">L’analyse des clusters et de l’inventaire est indisponible. Rechargez la page dans un instant.</p>
       )}
 
       {tab === 'keywords' && (
@@ -1095,12 +1095,12 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
                 }`}
               >
                 {t.label}
-                <span className={`text-xs tabular-nums ${t.id === 'CONFLICTS' && t.count > 0 ? 'text-red-700' : 'text-[#9CA39B]'}`}>{t.count}</span>
+                <span className={`text-xs tabular-nums ${t.id === 'CONFLICTS' && t.count > 0 ? 'text-red-700' : 'text-[#6E736B]'}`}>{t.count}</span>
               </button>
             ))}
           </div>
           <div className="relative flex-1 min-w-0">
-            <Search className="w-4 h-4 text-[#9CA39B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#6E736B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
@@ -1147,7 +1147,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
       <div className="hidden md:block rounded-2xl border border-[#E8EAE5] bg-white overflow-hidden">
         <table className="w-full table-fixed text-left text-sm" data-testid="keywords-vault-table">
           <thead>
-            <tr className="border-b border-[#E8EAE5] text-xs text-[#72776E]">
+            <tr className="border-b border-[#E8EAE5] text-xs text-[#60655C]">
               <th className="py-3 pl-4 pr-3 font-medium">Mot-clé</th>
               <th className="w-20 py-3 px-3 font-medium">Marché</th>
               <th className="w-28 py-3 px-3 font-medium">Volume / mois</th>
@@ -1161,16 +1161,16 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
           <tbody className="divide-y divide-[#EEF0EB]">
             {isLoading ? (
               <tr>
-                <td colSpan={6} className="p-10 text-center text-[#72776E]">
+                <td colSpan={6} className="p-10 text-center text-[#60655C]">
                   Chargement des mots-clés…
                 </td>
               </tr>
             ) : filteredKeywords.length === 0 ? (
               <tr>
                 <td colSpan={6} className="p-12 text-center">
-                  <KeyRound className="w-6 h-6 text-[#9CA39B] mx-auto" />
+                  <KeyRound className="w-6 h-6 text-[#6E736B] mx-auto" />
                   <p className="mt-2 font-medium text-[#171916]">{hasActiveFilters ? 'Aucun mot-clé ne correspond' : 'Aucun mot-clé pour le moment'}</p>
-                  <p className="mt-1 text-[#72776E]">
+                  <p className="mt-1 text-[#60655C]">
                     {hasActiveFilters ? 'Modifiez la recherche ou les filtres.' : 'Ajoutez un mot-clé cible ou importez un fichier CSV.'}
                   </p>
                   {hasActiveFilters && (
@@ -1194,9 +1194,9 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
                       >
                         {kw.keywordText}
                       </button>
-                      <p className="mt-0.5 text-xs text-[#72776E] truncate">{INTENT_LABEL[kw.searchIntent]}</p>
+                      <p className="mt-0.5 text-xs text-[#60655C] truncate">{INTENT_LABEL[kw.searchIntent]}</p>
                       {ownerPageByKeyword.get(kw.id) && (
-                        <p className="mt-0.5 text-[11px] text-[#72776E] [overflow-wrap:anywhere]" title="Page de service qui possède ce mot-clé">
+                        <p className="mt-0.5 text-[11px] text-[#60655C] [overflow-wrap:anywhere]" title="Page de service qui possède ce mot-clé">
                           Page : <span className="font-mono">{ownerPageByKeyword.get(kw.id)}</span>
                         </p>
                       )}
@@ -1212,7 +1212,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
                     </td>
                     <td className="py-3.5 px-3">
                       {renderVolume(kw)}
-                      <div className="xl:hidden mt-1 text-xs text-[#72776E]">
+                      <div className="xl:hidden mt-1 text-xs text-[#60655C]">
                         KD <span className={`font-medium ${kdTone(kw.keywordDifficulty).text}`}>{kw.keywordDifficulty}</span>
                       </div>
                     </td>
@@ -1253,9 +1253,9 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
       {/* Mobile list */}
       <ul className="md:hidden rounded-2xl border border-[#E8EAE5] bg-white divide-y divide-[#EEF0EB]" data-testid="keywords-mobile-list">
         {isLoading ? (
-          <li className="p-8 text-center text-sm text-[#72776E]">Chargement des mots-clés…</li>
+          <li className="p-8 text-center text-sm text-[#60655C]">Chargement des mots-clés…</li>
         ) : filteredKeywords.length === 0 ? (
-          <li className="p-8 text-center text-sm text-[#72776E]">
+          <li className="p-8 text-center text-sm text-[#60655C]">
             {hasActiveFilters ? 'Aucun mot-clé ne correspond.' : 'Aucun mot-clé pour le moment.'}
             {hasActiveFilters && (
               <button type="button" onClick={resetFilters} className={`${BTN_GHOST} mt-2 w-full`}>
@@ -1271,7 +1271,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
                   <button type="button" onClick={() => setProfileId(kw.id)} className="text-left font-medium text-[#171916] break-words cursor-pointer">
                     {kw.keywordText}
                   </button>
-                  <p className="mt-0.5 text-xs text-[#72776E]">
+                  <p className="mt-0.5 text-xs text-[#60655C]">
                     {kw.language.toUpperCase()} · {kw.country} · {INTENT_LABEL[kw.searchIntent]}
                   </p>
                   {conflictMark(kw)}
@@ -1287,19 +1287,19 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
                 <div>
-                  <p className="text-[11px] text-[#72776E] mb-0.5">Volume / mois</p>
+                  <p className="text-[11px] text-[#60655C] mb-0.5">Volume / mois</p>
                   {renderVolume(kw, false)}
                   <button
                     type="button"
                     onClick={() => setExpandedHistoryId(expandedHistoryId === kw.id ? null : kw.id)}
-                    className="inline-flex items-center gap-1 mt-0.5 min-h-[32px] text-xs text-[#72776E] cursor-pointer"
+                    className="inline-flex items-center gap-1 mt-0.5 min-h-[32px] text-xs text-[#60655C] cursor-pointer"
                   >
                     <History className="w-3 h-3" />
                     {kw.metrics.length} relevé{kw.metrics.length > 1 ? 's' : ''}
                   </button>
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#72776E] mb-0.5">Difficulté</p>
+                  <p className="text-[11px] text-[#60655C] mb-0.5">Difficulté</p>
                   {renderKd(kw)}
                 </div>
               </div>
@@ -1408,7 +1408,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
             </div>
             <div>
               <label htmlFor="kw-notes" className={LABEL}>
-                Note <span className="font-normal text-[#9CA39B]">(optionnel)</span>
+                Note <span className="font-normal text-[#6E736B]">(optionnel)</span>
               </label>
               <textarea
                 id="kw-notes"

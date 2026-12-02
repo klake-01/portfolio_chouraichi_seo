@@ -51,7 +51,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
         <div className="text-7xl sm:text-8xl font-mono font-black text-[#171916] tracking-tighter mb-6 selection:bg-[#92CC64]">
           {isBlogComingSoon ? (
             <div className="flex justify-center">
-              <div className="w-20 h-20 rounded-2xl bg-[#EBF6E4] border border-[#C8E5B4] flex items-center justify-center text-[#7DB950]">
+              <div className="w-20 h-20 rounded-2xl bg-[#EBF6E4] border border-[#C8E5B4] flex items-center justify-center text-[#3F7A1F]">
                 <BookOpen className="w-10 h-10" />
               </div>
             </div>
@@ -103,19 +103,19 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
         {/* Secondary Navigation Links */}
         <div className="pt-8 border-t border-[#E8EAE5] flex flex-wrap items-center justify-center gap-6 text-xs text-[#525650]">
-          <button
+          <button type="button"
             onClick={() => onNavigate(isEn ? '/en/#services' : '/#services')}
             className="hover:text-[#171916] hover:underline underline-offset-4 transition-colors font-medium flex items-center gap-1.5"
           >
-            <Compass className="w-3.5 h-3.5 text-[#7DB950]" />
+            <Compass className="w-3.5 h-3.5 text-[#3F7A1F]" />
             <span>{isEn ? 'Web Development Services' : 'Services Développement Web'}</span>
           </button>
           <span className="text-[#E8EAE5]">·</span>
-          <button
+          <button type="button"
             onClick={() => onNavigate(isEn ? '/en/#contact' : '/#contact')}
             className="hover:text-[#171916] hover:underline underline-offset-4 transition-colors font-medium flex items-center gap-1.5"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-[#7DB950]" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#3F7A1F]" />
             <span>{isEn ? 'Direct Contact Form' : 'Formulaire de contact direct'}</span>
           </button>
         </div>

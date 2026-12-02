@@ -15,10 +15,10 @@ interface TechnicalSeoHeroVisualProps {
  * Premium Technical SEO Hero Visual with Dual-Layer Depth & GPU-Composited Mouse Interaction
  * 
  * 1. Layer 1 (Background): Abstract Green Glassy Blobs
- *    (/pages_componente/page of technical seo/technical-seo-abstract-blobs.webp)
+ *    (/pages_componente/page-of-technical-seo/technical-seo-abstract-blobs.webp)
  *    with organic floating depth and counter-depth mouse tracking.
  * 2. Layer 2 (Foreground): 3D Web Performance Audit UI Dashboard
- *    (/pages_componente/page of technical seo/technical-seo-performance-audit.webp)
+ *    (/pages_componente/page-of-technical-seo/technical-seo-performance-audit.webp)
  *    with hardware-accelerated 3D tilt, subtle reflection and drop shadow.
  * 3. Floating telemetry badges (Core Web Vitals 98/100, LCP 0.84s sub-second performance).
  * 4. 3:2 aspect ratio preserved for zero Cumulative Layout Shift (CLS).
@@ -118,11 +118,14 @@ export const TechnicalSeoHeroVisual: React.FC<TechnicalSeoHeroVisualProps> = ({ 
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 scale-105">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/page of technical seo/technical-seo-abstract-blobs-m.webp"
+          srcSet="/pages_componente/page-of-technical-seo/technical-seo-abstract-blobs-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
-          src="/pages_componente/page of technical seo/technical-seo-abstract-blobs.webp"
+          src="/pages_componente/page-of-technical-seo/technical-seo-abstract-blobs.webp"
+          srcSet="/pages_componente/page-of-technical-seo/technical-seo-abstract-blobs-768.webp 768w, /pages_componente/page-of-technical-seo/technical-seo-abstract-blobs.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt="Ingénierie SEO technique et optimisation Core Web Vitals"
           width={1024}
           height={682}
@@ -148,11 +151,14 @@ export const TechnicalSeoHeroVisual: React.FC<TechnicalSeoHeroVisualProps> = ({ 
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/page of technical seo/technical-seo-performance-audit-m.webp"
+          srcSet="/pages_componente/page-of-technical-seo/technical-seo-performance-audit-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
-          src="/pages_componente/page of technical seo/technical-seo-performance-audit.webp"
+          src="/pages_componente/page-of-technical-seo/technical-seo-performance-audit.webp"
+          srcSet="/pages_componente/page-of-technical-seo/technical-seo-performance-audit-768.webp 768w, /pages_componente/page-of-technical-seo/technical-seo-performance-audit.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt={isEn ? 'Technical SEO and Web Performance Audit Dashboard' : 'Audit de performance web et tableau de bord SEO technique'}
           width={1024}
           height={682}
@@ -202,7 +208,7 @@ export const TechnicalSeoHeroVisual: React.FC<TechnicalSeoHeroVisualProps> = ({ 
           transform: isHovered ? 'translateY(4px) scale(1.05)' : 'translateY(0px)',
         }}
       >
-        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#7DB950]">
+        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#3F7A1F]">
           <Zap className="w-3.5 h-3.5" />
         </div>
         <div className="text-left">

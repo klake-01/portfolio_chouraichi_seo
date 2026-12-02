@@ -179,7 +179,7 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({ onSelectAsse
                 <p className="font-bold text-[#171916]">
                   Glissez-déposez une image ou sélectionnez un fichier (PNG, JPEG, WebP, AVIF, SVG)
                 </p>
-                <p className="text-[#72776E]">
+                <p className="text-[#60655C]">
                   Taille max : 10 Mo · Nom de fichier, alt, mots-clés et droits choisis avant l’import · AVIF/WebP responsives · GPS supprimé
                 </p>
               </div>
@@ -215,7 +215,7 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({ onSelectAsse
         </div>
       ) : assets.length === 0 ? (
         <div className="bg-white border border-[#E8EAE5] rounded-2xl p-10 text-center space-y-2">
-          <ImageIcon className="w-8 h-8 text-[#72776E] mx-auto" />
+          <ImageIcon className="w-8 h-8 text-[#60655C] mx-auto" />
           <p className="text-sm font-bold text-[#171916]">Aucun média dans la bibliothèque</p>
           <p className="text-xs text-[#525650]">
             Importez une image ci-dessus pour générer automatiquement les versions WebP et AVIF.
@@ -282,13 +282,13 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({ onSelectAsse
                         href={asset.publicUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#72776E] hover:text-[#276A3C] shrink-0"
+                        className="text-[#60655C] hover:text-[#276A3C] shrink-0"
                         title="Ouvrir le fichier"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </div>
-                    <div className="text-[11px] font-mono text-[#72776E]">
+                    <div className="text-[11px] font-mono text-[#60655C]">
                       {asset.width && asset.height ? `${asset.width}×${asset.height} · ` : ''}
                       {kb} Ko · {asset.mimeType}
                     </div>
@@ -299,7 +299,7 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({ onSelectAsse
                       </span>
                     </div>
                     {(asset.keywords || []).length > 0 && (
-                      <p className="truncate text-[11px] text-[#72776E]" title={(asset.keywords || []).join(', ')}>
+                      <p className="truncate text-[11px] text-[#60655C]" title={(asset.keywords || []).join(', ')}>
                         {(asset.keywords || []).join(' · ')}
                       </p>
                     )}
@@ -323,7 +323,7 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({ onSelectAsse
                         Insérer dans l&apos;article
                       </button>
                     ) : (
-                      <span className="text-[11px] font-mono text-[#72776E] truncate">
+                      <span className="text-[11px] font-mono text-[#60655C] truncate">
                         {asset.webpUrl || asset.publicUrl}
                       </span>
                     )}
@@ -354,7 +354,7 @@ export const MediaLibraryView: React.FC<MediaLibraryViewProps> = ({ onSelectAsse
             <RadixDialog.Content aria-describedby={undefined} className="dialog-panel w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-[0_24px_64px_-24px_rgba(23,25,22,0.45)] focus:outline-none" data-testid="media-metadata-dialog">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <RadixDialog.Title className="font-display text-base font-semibold text-[#171916]">Métadonnées SEO</RadixDialog.Title>
-                <RadixDialog.Close aria-label="Fermer" className="rounded-md p-1.5 text-[#72776E] hover:bg-[#F1F2EE]">
+                <RadixDialog.Close aria-label="Fermer" className="rounded-md p-1.5 text-[#60655C] hover:bg-[#F1F2EE]">
                   <X className="h-4 w-4" />
                 </RadixDialog.Close>
               </div>

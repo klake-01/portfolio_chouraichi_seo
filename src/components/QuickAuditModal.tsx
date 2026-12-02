@@ -111,7 +111,7 @@ export const QuickAuditModal: React.FC<QuickAuditModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto border border-[#E8EAE5] shadow-2xl p-6 sm:p-8 relative">
-        <button
+        <button type="button"
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-lg text-[#525650] hover:text-[#171916] hover:bg-[#F1F2EE] transition-colors"
           aria-label={t.closeLabel}
@@ -120,7 +120,7 @@ export const QuickAuditModal: React.FC<QuickAuditModalProps> = ({
         </button>
 
         <div className="flex items-center gap-2 mb-2 text-xs font-mono uppercase tracking-wider text-[#525650]">
-          <Activity className="w-4 h-4 text-[#7DB950]" />
+          <Activity className="w-4 h-4 text-[#3F7A1F]" />
           <span>{t.badge}</span>
         </div>
 
@@ -215,7 +215,7 @@ export const QuickAuditModal: React.FC<QuickAuditModalProps> = ({
               >
                 {t.ctaRemediation}
               </Button>
-              <button
+              <button type="button"
                 onClick={onClose}
                 className="text-xs text-[#525650] hover:text-[#171916] text-center py-1.5 transition-colors"
               >

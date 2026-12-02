@@ -93,9 +93,9 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
                 : 'Contrôlez la manière dont vos données et traceurs sont gérés sur ce site.'}
             </p>
           </div>
-          <button
+          <button type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
+            className="p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
             aria-label={isEn ? 'Close modal' : 'Fermer la boîte de dialogue'}
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -152,17 +152,20 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
           {/* Category 2: Functional */}
           <div className="p-4 rounded-2xl border border-slate-200 hover:border-slate-300 transition-colors space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-900">
+              <span id="cookie-pref-functional-label" className="font-bold text-slate-900">
                 {isEn ? 'Functional Preferences' : 'Préférences fonctionnelles'}
               </span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={prefs.functional}
+                  role="switch"
+                  aria-checked={prefs.functional}
+                  aria-labelledby="cookie-pref-functional-label"
                   onChange={(e) => setPrefs({ ...prefs, functional: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#92CC64] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#92CC64]"></div>
+                <span aria-hidden="true" className="block w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#92CC64] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#92CC64]"></span>
               </label>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -175,17 +178,20 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
           {/* Category 3: Analytics */}
           <div className="p-4 rounded-2xl border border-slate-200 hover:border-slate-300 transition-colors space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-900">
+              <span id="cookie-pref-analytics-label" className="font-bold text-slate-900">
                 {isEn ? 'Audience Analytics & Performance' : 'Mesure d’audience et performance'}
               </span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={prefs.analytics}
+                  role="switch"
+                  aria-checked={prefs.analytics}
+                  aria-labelledby="cookie-pref-analytics-label"
                   onChange={(e) => setPrefs({ ...prefs, analytics: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#92CC64] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#92CC64]"></div>
+                <span aria-hidden="true" className="block w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#92CC64] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#92CC64]"></span>
               </label>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -198,17 +204,20 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
           {/* Category 4: Marketing */}
           <div className="p-4 rounded-2xl border border-slate-200 hover:border-slate-300 transition-colors space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-slate-900">
+              <span id="cookie-pref-marketing-label" className="font-bold text-slate-900">
                 {isEn ? 'Marketing & Conversion Optimization' : 'Marketing et conversion'}
               </span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
                   checked={prefs.marketing}
+                  role="switch"
+                  aria-checked={prefs.marketing}
+                  aria-labelledby="cookie-pref-marketing-label"
                   onChange={(e) => setPrefs({ ...prefs, marketing: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#92CC64] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#92CC64]"></div>
+                <span aria-hidden="true" className="block w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#92CC64] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#92CC64]"></span>
               </label>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -239,7 +248,7 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="w-full sm:w-auto px-5 py-2.5 text-xs font-bold text-white bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
+              className="w-full sm:w-auto px-5 py-2.5 text-xs font-bold text-[#171916] bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
             >
               {isEn ? 'Accept All' : 'Tout accepter'}
             </button>

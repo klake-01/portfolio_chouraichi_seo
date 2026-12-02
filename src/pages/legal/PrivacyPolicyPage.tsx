@@ -292,7 +292,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
           </section>
 
           {/* Section 8 */}
-          <section id="securite" className="space-y-3 scroll-mt-32">
+          <section id="security" className="space-y-3 scroll-mt-32">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
               8. Technical and Organizational Security
             </h2>
@@ -307,7 +307,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
           </section>
 
           {/* Section 9 */}
-          <section id="reclamations" className="space-y-3 scroll-mt-32">
+          <section id="contacts" className="space-y-3 scroll-mt-32">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
               9. Supervisory Authorities and Regulatory Lodgment
             </h2>

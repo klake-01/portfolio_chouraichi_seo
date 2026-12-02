@@ -243,7 +243,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
           >
             {isEn ? 'Home' : 'Accueil'}
           </a>
-          <span className="text-[#878A85]">/</span>
+          <span className="text-[#5F635B]">/</span>
           <a
             href={pricingPath}
             onClick={(e) => {
@@ -254,7 +254,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
           >
             {isEn ? 'Pricing' : 'Tarifs'}
           </a>
-          <span className="text-[#878A85]">/</span>
+          <span className="text-[#5F635B]">/</span>
           <span className="text-[#171916] font-semibold">
             {isEn ? 'Book a Consultation' : 'Réserver une Consultation'}
           </span>
@@ -356,17 +356,17 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                                     : 'bg-[#FAFAF8] border-[#E8EAE5] hover:border-[#92CC64]/60'
                                 }`}
                               >
-                                <div className="flex items-center gap-3.5">
-                                  <div
+                                <span className="flex items-center gap-3.5">
+                                  <span
                                     className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                                       isSelected
                                         ? 'border-[#276A3C] bg-[#276A3C] text-white'
                                         : 'border-[#878A85] bg-white'
                                     }`}
                                   >
-                                    {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
-                                  </div>
-                                  <div>
+                                    {isSelected && <span className="block w-2 h-2 rounded-full bg-white" />}
+                                  </span>
+                                  <span className="block">
                                     <span
                                       className={`text-xs sm:text-sm ${
                                         isSelected
@@ -376,8 +376,8 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                                     >
                                       {isEn ? opt.label.en : opt.label.fr}
                                     </span>
-                                  </div>
-                                </div>
+                                  </span>
+                                </span>
 
                                 {opt.badge && (
                                   <span className="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full bg-white border border-[#E8EAE5] text-[#525650] font-semibold">
@@ -452,12 +452,12 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                           >
                             <CalendarIcon
                               className={`w-4 h-4 mx-auto mb-1 ${
-                                isDaySelected ? 'text-[#92CC64]' : 'text-[#878A85]'
+                                isDaySelected ? 'text-[#92CC64]' : 'text-[#5F635B]'
                               }`}
                             />
-                            <div className="text-[11px] font-bold leading-tight">
+                            <span className="block text-[11px] font-bold leading-tight">
                               {isEn ? day.dayNameEn : day.dayNameFr}
-                            </div>
+                            </span>
                           </button>
                         );
                       })}
@@ -480,7 +480,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                               return (
                                 <div
                                   key={slot.time}
-                                  className="p-3 rounded-xl border border-[#E8EAE5] bg-[#F1F2EE] text-[#878A85] text-center text-xs font-medium cursor-not-allowed line-through"
+                                  className="p-3 rounded-xl border border-[#E8EAE5] bg-[#F1F2EE] text-[#5F635B] text-center text-xs font-medium cursor-not-allowed line-through"
                                 >
                                   {slot.time}
                                 </div>
@@ -531,7 +531,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                         {isEn ? 'Full Name *' : 'Nom & Prénom *'}
                       </label>
                       <div className="relative">
-                        <User className="w-4 h-4 text-[#878A85] absolute left-3.5 top-3" />
+                        <User className="w-4 h-4 text-[#5F635B] absolute left-3.5 top-3" />
                         <input
                           type="text"
                           required
@@ -555,7 +555,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                         {isEn ? 'Professional Email *' : 'Email Professionnel *'}
                       </label>
                       <div className="relative">
-                        <Mail className="w-4 h-4 text-[#878A85] absolute left-3.5 top-3" />
+                        <Mail className="w-4 h-4 text-[#5F635B] absolute left-3.5 top-3" />
                         <input
                           type="email"
                           required
@@ -579,7 +579,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                         {isEn ? 'Phone / WhatsApp' : 'Téléphone / WhatsApp'}
                       </label>
                       <div className="relative">
-                        <Phone className="w-4 h-4 text-[#878A85] absolute left-3.5 top-3" />
+                        <Phone className="w-4 h-4 text-[#5F635B] absolute left-3.5 top-3" />
                         <input
                           type="tel"
                           value={clientData.phone}
@@ -597,7 +597,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                         {isEn ? 'Company / Organization' : 'Entreprise / Organisation'}
                       </label>
                       <div className="relative">
-                        <Building className="w-4 h-4 text-[#878A85] absolute left-3.5 top-3" />
+                        <Building className="w-4 h-4 text-[#5F635B] absolute left-3.5 top-3" />
                         <input
                           type="text"
                           value={clientData.company}
@@ -616,7 +616,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                       {isEn ? 'Website URL to Inspect (Optional)' : 'URL du Site Internet à Auditer (Optionnel)'}
                     </label>
                     <div className="relative">
-                      <LinkIcon className="w-4 h-4 text-[#878A85] absolute left-3.5 top-3" />
+                      <LinkIcon className="w-4 h-4 text-[#5F635B] absolute left-3.5 top-3" />
                       <input
                         type="text"
                         inputMode="url"
@@ -822,7 +822,7 @@ export const BookCallPage: React.FC<BookCallPageProps> = ({ lang, onNavigate }) 
                 </Button>
               </div>
 
-              <p className="text-[11px] text-[#878A85]">
+              <p className="text-[11px] text-[#5F635B]">
                 {isEn
                   ? 'Feel free to gather your Google Search Console telemetry or questions before the call.'
                   : 'N’hésitez pas à préparer vos accès Google Search Console ou vos questions clés pour maximiser notre échange.'}

@@ -69,9 +69,9 @@ export const BLOCK_LABEL = (node: TiptapNode): string => {
 const INPUT_GHOST =
   'w-full bg-transparent rounded-md px-0 py-0 text-[#171916] placeholder:text-[#B5B9B0] focus:outline-none';
 const FIELD =
-  'w-full h-9 px-2.5 bg-white border border-[#E8EAE5] rounded-lg text-sm text-[#171916] placeholder:text-[#9CA39B] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25';
+  'w-full h-9 px-2.5 bg-white border border-[#E8EAE5] rounded-lg text-sm text-[#171916] placeholder:text-[#6E736B] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25';
 const TOOL_BTN =
-  'inline-flex items-center justify-center w-7 h-7 rounded-md text-[#72776E] hover:text-[#171916] hover:bg-[#EEF0EB] disabled:opacity-30 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]';
+  'inline-flex items-center justify-center w-7 h-7 rounded-md text-[#60655C] hover:text-[#171916] hover:bg-[#EEF0EB] disabled:opacity-30 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]';
 const SUB_BTN =
   'inline-flex items-center gap-1 h-8 px-2 rounded-md text-xs font-medium text-[#276A3C] hover:bg-[#EBF6E4] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]';
 
@@ -95,7 +95,7 @@ const ListEditor: React.FC<{
     <div className="space-y-1">
       {items.map((li, liIdx) => (
         <div key={liIdx} className="group/item flex items-start gap-2.5">
-          <span className="w-5 shrink-0 pt-[3px] text-right text-sm text-[#72776E] tabular-nums select-none">
+          <span className="w-5 shrink-0 pt-[3px] text-right text-sm text-[#60655C] tabular-nums select-none">
             {ordered ? `${liIdx + 1}.` : '•'}
           </span>
           <AutoTextarea
@@ -296,7 +296,7 @@ export const EditorBlock: React.FC<EditorBlockProps> = ({
               value={String(node.attrs?.language || '')}
               onChange={(e) => setAttr('language', e.target.value.replace(/[^a-z0-9+#-]/gi, '').toLowerCase())}
               placeholder="langage (html, js, json…)"
-              className="w-40 bg-transparent text-xs text-[#9CA39B] placeholder:text-[#525650] focus:outline-none font-mono"
+              className="w-40 bg-transparent text-xs text-[#6E736B] placeholder:text-[#525650] focus:outline-none font-mono"
             />
             <AutoTextarea
               value={text}
@@ -431,7 +431,7 @@ export const EditorBlock: React.FC<EditorBlockProps> = ({
             >
               {isUploadingImage ? <Loader2 className="w-5 h-5 animate-spin text-[#276A3C]" /> : <UploadCloud className="w-5 h-5 text-[#276A3C]" />}
               <span className="font-medium text-[#171916]">{isUploadingImage ? 'Optimisation WebP/AVIF…' : 'Importer une image'}</span>
-              <span className="text-xs text-[#72776E]">Glisser-déposer ou cliquer · PNG, JPEG, WebP, AVIF, SVG · 10 Mo</span>
+              <span className="text-xs text-[#60655C]">Glisser-déposer ou cliquer · PNG, JPEG, WebP, AVIF, SVG · 10 Mo</span>
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml"
@@ -453,7 +453,7 @@ export const EditorBlock: React.FC<EditorBlockProps> = ({
             >
               <Images className="w-5 h-5 text-[#276A3C]" aria-hidden="true" />
               <span className="font-medium text-[#171916]">Choisir dans la bibliothèque</span>
-              <span className="text-xs text-[#72776E]">Images déjà importées, avec recherche</span>
+              <span className="text-xs text-[#60655C]">Images déjà importées, avec recherche</span>
             </button>
           </div>
         );
@@ -518,7 +518,7 @@ export const EditorBlock: React.FC<EditorBlockProps> = ({
         );
       }
       default:
-        return <p className="text-sm text-[#72776E]">Bloc non pris en charge ({node.type}).</p>;
+        return <p className="text-sm text-[#60655C]">Bloc non pris en charge ({node.type}).</p>;
     }
   };
 
@@ -568,7 +568,7 @@ export const EditorBlock: React.FC<EditorBlockProps> = ({
             <GripVertical className="h-3.5 w-3.5" />
           </span>
         )}
-        <span className="text-[11px] font-medium text-[#72776E] pr-1.5">{BLOCK_LABEL(node)}</span>
+        <span className="text-[11px] font-medium text-[#60655C] pr-1.5">{BLOCK_LABEL(node)}</span>
         {node.type === 'heading' && (
           <div className="flex items-center mr-1 border-l border-[#E8EAE5] pl-1">
             {[2, 3, 4].map((lvl) => (
@@ -579,7 +579,7 @@ export const EditorBlock: React.FC<EditorBlockProps> = ({
                 aria-pressed={Number(node.attrs?.level || 2) === lvl}
                 onClick={() => setAttr('level', lvl)}
                 className={`h-6 px-1.5 rounded text-[11px] font-semibold cursor-pointer ${
-                  Number(node.attrs?.level || 2) === lvl ? 'bg-[#EBF6E4] text-[#276A3C]' : 'text-[#72776E] hover:text-[#171916]'
+                  Number(node.attrs?.level || 2) === lvl ? 'bg-[#EBF6E4] text-[#276A3C]' : 'text-[#60655C] hover:text-[#171916]'
                 }`}
               >
                 H{lvl}

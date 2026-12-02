@@ -13,6 +13,8 @@ export interface PublicArticleItem {
   featuredImageAlt: string | null;
   featuredImageWidth?: number | null;
   featuredImageHeight?: number | null;
+  /** Responsive WebP candidates (only when the media pipeline made width variants). */
+  featuredImageSrcSet?: string | null;
   language: string;
   readingTimeMinutes: number;
   publishedAt: string | null;
@@ -219,7 +221,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
     <div className="min-h-screen bg-[#FAFAF8] text-[#171916]">
       {/* Masthead */}
       <header className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
-        <nav aria-label={isEn ? 'Breadcrumb' : "Fil d'Ariane"} className="flex items-center gap-1.5 text-[13px] text-[#72776E]">
+        <nav aria-label={isEn ? 'Breadcrumb' : "Fil d'Ariane"} className="flex items-center gap-1.5 text-[13px] text-[#60655C]">
           <a href={isEn ? '/en/' : '/'} onClick={linkHandler(isEn ? '/en/' : '/', onNavigate)} className={`rounded hover:text-[#276A3C] transition-colors ${FOCUS}`}>
             {isEn ? 'Home' : 'Accueil'}
           </a>
@@ -279,7 +281,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
                       />
                     )}
                     <span>{tab.label}</span>
-                    <span className="tabular-nums text-[11px] text-[#72776E]">{tab.count}</span>
+                    <span className="tabular-nums text-[11px] text-[#60655C]">{tab.count}</span>
                   </button>
                 );
               })}
@@ -291,7 +293,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
             <div role="group" aria-label={isEn ? 'Filter by category' : 'Filtrer par catégorie'} className="-mx-1 px-1 flex items-center gap-1 overflow-x-auto scrollbar-none min-w-0">
               <button type="button" aria-pressed={selectedCategory === 'ALL'} onClick={() => setSelectedCategory('ALL')} className={chip(selectedCategory === 'ALL')}>
                 {isEn ? 'All topics' : 'Tous'}
-                <span className={`tabular-nums text-xs ${selectedCategory === 'ALL' ? 'text-white/60' : 'text-[#9CA39B]'}`}>{langScopedArticles.length}</span>
+                <span className={`tabular-nums text-xs ${selectedCategory === 'ALL' ? 'text-white/60' : 'text-[#6E736B]'}`}>{langScopedArticles.length}</span>
               </button>
               {categories.map((c) => (
                 <button
@@ -309,20 +311,20 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
 
           <label className="relative block w-full lg:w-72 shrink-0">
             <span className="sr-only">{isEn ? 'Search articles' : 'Rechercher un article'}</span>
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA39B] pointer-events-none" aria-hidden="true" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E736B] pointer-events-none" aria-hidden="true" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={isEn ? 'Search articles...' : 'Rechercher un guide...'}
-              className="w-full h-10 pl-10 pr-9 bg-white border border-[#E8EAE5] rounded-full text-sm text-[#171916] placeholder:text-[#9CA39B] hover:border-[#D5D8D0] focus:outline-none focus:border-[#276A3C] focus:ring-2 focus:ring-[#92CC64]/30 [&::-webkit-search-cancel-button]:hidden"
+              className="w-full h-10 pl-10 pr-9 bg-white border border-[#E8EAE5] rounded-full text-sm text-[#171916] placeholder:text-[#6E736B] hover:border-[#D5D8D0] focus:outline-none focus:border-[#276A3C] focus:ring-2 focus:ring-[#92CC64]/30 [&::-webkit-search-cancel-button]:hidden"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label={isEn ? 'Clear search' : 'Effacer la recherche'}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 grid place-items-center w-7 h-7 rounded-full text-[#72776E] hover:bg-[#F1F2EE] cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 grid place-items-center w-7 h-7 rounded-full text-[#60655C] hover:bg-[#F1F2EE] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -331,9 +333,9 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-20">
         {isLoading ? (
-          <div aria-busy="true" aria-label={isEn ? 'Loading articles' : 'Chargement des articles'}>
+          <div role="status" aria-busy="true" aria-label={isEn ? 'Loading articles' : 'Chargement des articles'}>
             <div className="grid gap-8 lg:grid-cols-12 animate-pulse">
               <div className="lg:col-span-7 aspect-[40/21] rounded-2xl bg-[#EEF0EB]" />
               <div className="lg:col-span-5 space-y-4 lg:pt-6">
@@ -377,6 +379,8 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
                   {lead.featuredImage ? (
                     <img
                       src={lead.featuredImage}
+                      srcSet={lead.featuredImageSrcSet || undefined}
+                      sizes={lead.featuredImageSrcSet ? '(min-width: 1024px) 680px, 100vw' : undefined}
                       alt={lead.featuredImageAlt || lead.title}
                       width={lead.featuredImageWidth || 1600}
                       height={lead.featuredImageHeight || 840}
@@ -388,7 +392,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
                   )}
                 </div>
                 <div className="lg:col-span-5">
-                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[13px] text-[#72776E]">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[13px] text-[#60655C]">
                     <LanguageBadge articleLang={lead.language} uiIsEn={isEn} />
                     {lead.category && <span className="font-semibold text-[#276A3C]">{lead.category.name}</span>}
                     {lead.category && <span aria-hidden="true">·</span>}
@@ -426,6 +430,8 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
                         {article.featuredImage ? (
                           <img
                             src={article.featuredImage}
+                            srcSet={article.featuredImageSrcSet || undefined}
+                            sizes={article.featuredImageSrcSet ? '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw' : undefined}
                             alt={article.featuredImageAlt || article.title}
                             width={article.featuredImageWidth || 1600}
                             height={article.featuredImageHeight || 840}
@@ -437,7 +443,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
                           <TypographicCover category={article.category?.name} size="sm" />
                         )}
                       </div>
-                      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-[#72776E]">
+                      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-[#60655C]">
                         <LanguageBadge articleLang={article.language} uiIsEn={isEn} />
                         {article.category && <span className="font-semibold text-[#276A3C]">{article.category.name}</span>}
                         {article.category && <span aria-hidden="true">·</span>}
@@ -546,7 +552,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ lang, onNavigate }) =>
             </a>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 };

@@ -156,7 +156,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     href="tel:+212681345765"
                     className="text-xs font-semibold text-[#525650] hover:text-[#171916] transition-colors underline"
                   >
-                    +212 681 345 765
+                    +212&nbsp;681&nbsp;345&nbsp;765
                   </a>
                 </div>
               </div>

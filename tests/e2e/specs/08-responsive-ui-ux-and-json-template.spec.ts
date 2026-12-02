@@ -5,7 +5,7 @@ import { ArticleEditorPage } from '../pages/ArticleEditorPage';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 const ARTIFACTS_DIR =
-  'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9';
+  process.env.E2E_ARTIFACTS_DIR || 'test-results/screenshots';
 
 test.describe('Quality Gate 8: Responsive Multi-Device UI/UX & Master Article JSON Template System', () => {
   test('Validates multi-device responsiveness (1440px, 1366px, 768px, 390px, 360px), zero overflow, collapsible panes, Zen mode, and full JSON template roundtrip', async ({

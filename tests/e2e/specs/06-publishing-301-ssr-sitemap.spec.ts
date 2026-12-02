@@ -2,6 +2,13 @@ import { test, expect } from '@playwright/test';
 import { ArticlesCmsPage } from '../pages/ArticlesCmsPage';
 import { PublicBlogPage } from '../pages/PublicBlogPage';
 
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
+const API_BASE = (process.env.E2E_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+const BASE_URL = (process.env.E2E_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+const ARTIFACTS_DIR =
+  process.env.E2E_ARTIFACTS_DIR || 'test-results/screenshots';
+
 test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR & Sitemap', () => {
   const ts = Date.now();
   const testArticleTitle = `Guide Prerender & SEO Casablanca ${ts}`;
@@ -11,17 +18,17 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
   test.afterEach(async ({ request }) => {
     if (createdArticleId) {
       try {
-        const loginRes = await request.post('http://localhost:4000/api/v1/auth/login', {
-          data: { email: 'admin@yassinechouraichi.com', password: 'AdminSecure2026!' }
+        const loginRes = await request.post(`${API_BASE}/api/v1/auth/login`, {
+          data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD }
         });
         const cookies = loginRes.headers()['set-cookie'] || '';
         const tokenMatch = cookies.match(/session_token=[^;]+/);
         const cookieHeader = tokenMatch ? tokenMatch[0] : '';
 
-        await request.delete(`http://localhost:4000/api/v1/admin/articles/${createdArticleId}`, {
+        await request.delete(`${API_BASE}/api/v1/admin/articles/${createdArticleId}`, {
           headers: { Cookie: cookieHeader }
         });
-        await request.delete(`http://localhost:4000/api/v1/admin/articles/${createdArticleId}/purge`, {
+        await request.delete(`${API_BASE}/api/v1/admin/articles/${createdArticleId}/purge`, {
           headers: { Cookie: cookieHeader }
         });
       } catch (err) {
@@ -35,15 +42,15 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
     request
   }) => {
     // 1. Create and Publish article via API
-    const loginRes = await request.post('http://localhost:4000/api/v1/auth/login', {
-      data: { email: 'admin@yassinechouraichi.com', password: 'AdminSecure2026!' }
+    const loginRes = await request.post(`${API_BASE}/api/v1/auth/login`, {
+      data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD }
     });
     expect(loginRes.status()).toBe(200);
     const cookies = loginRes.headers()['set-cookie'] || '';
     const tokenMatch = cookies.match(/session_token=[^;]+/);
     const cookieHeader = tokenMatch ? tokenMatch[0] : '';
 
-    const createRes = await request.post('http://localhost:4000/api/v1/admin/articles', {
+    const createRes = await request.post(`${API_BASE}/api/v1/admin/articles`, {
       headers: { Cookie: cookieHeader, 'Content-Type': 'application/json' },
       data: {
         title: testArticleTitle,
@@ -64,7 +71,7 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
 
     // 2. Admin Login & Navigate to Templates & Redirections View
     const cmsPage = new ArticlesCmsPage(page);
-    await cmsPage.gotoAdminAndLogin('admin@yassinechouraichi.com', 'AdminSecure2026!');
+    await cmsPage.gotoAdminAndLogin(ADMIN_EMAIL, ADMIN_PASSWORD);
 
     await page.click('[data-testid="nav-cms-templates"]');
     await expect(page.locator('[data-testid="cta-section"]')).toBeVisible({ timeout: 8000 });
@@ -75,7 +82,7 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
 
     // Capture screenshot of Admin Redirects & Templates
     await page.screenshot({
-      path: 'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9/phase6_admin_redirects_templates.png',
+      path: `${ARTIFACTS_DIR}/phase6_admin_redirects_templates.png`,
       fullPage: true
     });
 
@@ -83,11 +90,11 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
     await page.click('[data-testid="templates-tab-sitemap"]');
     await expect(page.locator('[data-testid="sitemap-index-url"]')).toHaveText('https://www.yassinechouraichi.com/sitemap.xml', { timeout: 20000 });
     // Main sitemap is an index that references the articles sitemap
-    const indexRes = await request.get('http://localhost:3000/sitemap.xml');
+    const indexRes = await request.get(`${BASE_URL}/sitemap.xml`);
     expect(await indexRes.text()).toContain('/sitemap-articles.xml');
 
     // Check dynamic XML sitemap
-    const sitemapRes = await request.get('http://localhost:4000/sitemap-articles.xml');
+    const sitemapRes = await request.get(`${API_BASE}/sitemap-articles.xml`);
     expect(sitemapRes.status()).toBe(200);
     const xml = await sitemapRes.text();
     expect(xml).toContain('<urlset');
@@ -100,7 +107,7 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
 
     // Capture screenshot of Public Blog Hub
     await page.screenshot({
-      path: 'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9/phase6_public_blog_hub.png',
+      path: `${ARTIFACTS_DIR}/phase6_public_blog_hub.png`,
       fullPage: true
     });
 
@@ -115,20 +122,20 @@ test.describe('Phase 6 Quality Gate: Publishing, 301 Redirects, Public Blog SSR 
 
     // Capture screenshot of Public Blog Article
     await page.screenshot({
-      path: 'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9/phase6_public_blog_article.png',
+      path: `${ARTIFACTS_DIR}/phase6_public_blog_article.png`,
       fullPage: true
     });
 
     // 7. Test 301 Redirect: Rename slug and verify browser redirection
     const newSlug = `guide-prerender-seo-nouveau-slug-${ts}`;
-    const renameRes = await request.put(`http://localhost:4000/api/v1/admin/articles/${createdArticleId}`, {
+    const renameRes = await request.put(`${API_BASE}/api/v1/admin/articles/${createdArticleId}`, {
       headers: { Cookie: cookieHeader, 'Content-Type': 'application/json' },
       data: { slug: newSlug }
     });
     expect(renameRes.status()).toBe(200);
 
     // Visit the old slug path
-    await page.goto(`http://localhost:3000/blog/${testSlug}/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/blog/${testSlug}/`, { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(new RegExp(newSlug));
     await expect(page.locator('h1')).toContainText(testArticleTitle);
   });

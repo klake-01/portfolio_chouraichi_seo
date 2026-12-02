@@ -330,9 +330,9 @@ export const InlineLinkTool: React.FC<InlineLinkToolProps> = ({
           <span className="flex items-start justify-between gap-3">
             <span className="min-w-0">
               <span className="block truncate text-sm font-medium text-[#171916]">{t.title}</span>
-              <span className="block truncate font-mono text-[11px] text-[#72776E]">{t.urlPath}</span>
+              <span className="block truncate font-mono text-[11px] text-[#60655C]">{t.urlPath}</span>
             </span>
-            <span className="shrink-0 text-[11px] text-[#72776E]">{PAGE_TYPE_LABEL[t.pageType] || t.pageType}</span>
+            <span className="shrink-0 text-[11px] text-[#60655C]">{PAGE_TYPE_LABEL[t.pageType] || t.pageType}</span>
           </span>
           {(already || (t.reasons && t.reasons.length > 0)) && (
             <span className="mt-1 flex flex-wrap gap-1">
@@ -427,12 +427,12 @@ export const InlineLinkTool: React.FC<InlineLinkToolProps> = ({
           <div className="space-y-2 border-b border-[#E8EAE5] p-3">
             <div className="flex items-center justify-between">
               <p className="text-sm font-semibold text-[#171916]">{sel.link ? 'Modifier le lien' : 'Lier vers une page'}</p>
-              <button type="button" onClick={() => closePicker()} aria-label="Fermer" className="rounded-md p-1 text-[#72776E] hover:bg-[#F1F2EE]">
+              <button type="button" onClick={() => closePicker()} aria-label="Fermer" className="rounded-md p-1 text-[#60655C] hover:bg-[#F1F2EE]">
                 <X className="h-4 w-4" />
               </button>
             </div>
             <label className="block">
-              <span className="text-[11px] font-medium text-[#72776E]">Texte d’ancre</span>
+              <span className="text-[11px] font-medium text-[#60655C]">Texte d’ancre</span>
               <input
                 value={anchor}
                 onChange={(e) => setAnchor(e.target.value)}
@@ -458,7 +458,7 @@ export const InlineLinkTool: React.FC<InlineLinkToolProps> = ({
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
             {loading && !targets ? (
-              <p className="flex items-center gap-2 px-3 py-4 text-sm text-[#72776E]">
+              <p className="flex items-center gap-2 px-3 py-4 text-sm text-[#60655C]">
                 <Loader2 className="h-4 w-4 animate-spin" /> Chargement des pages…
               </p>
             ) : isExternal ? (
@@ -472,19 +472,19 @@ export const InlineLinkTool: React.FC<InlineLinkToolProps> = ({
                 <span className="min-w-0 truncate">Lien externe : {query.trim()}</span>
               </button>
             ) : flat.length === 0 ? (
-              <p className="px-3 py-4 text-sm text-[#72776E]">Aucune page publiée ne correspond.</p>
+              <p className="px-3 py-4 text-sm text-[#60655C]">Aucune page publiée ne correspond.</p>
             ) : (
               <ul role="listbox" aria-label="Pages du site">
-                {suggested.length > 0 && <li className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#72776E]">Suggérées pour cet article</li>}
+                {suggested.length > 0 && <li className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#60655C]">Suggérées pour cet article</li>}
                 {suggested.map((t, i) => row(t, i))}
                 {suggested.length > 0 && rest.length > 0 && (
-                  <li className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-[#72776E]">Toutes les pages</li>
+                  <li className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-[#60655C]">Toutes les pages</li>
                 )}
                 {rest.map((t, i) => row(t, i + suggested.length))}
               </ul>
             )}
           </div>
-          <p className="border-t border-[#E8EAE5] px-3 py-2 text-[11px] text-[#72776E]">
+          <p className="border-t border-[#E8EAE5] px-3 py-2 text-[11px] text-[#60655C]">
             Seules les pages publiées dans la langue de l’article sont proposées. ↑↓ pour naviguer, Entrée pour lier.
           </p>
         </div>

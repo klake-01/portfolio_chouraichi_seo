@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './specs',
+  // Removes the articles the suite creates (spec 08 JSON import, spec 09 publish) after every run.
+  globalTeardown: './global-teardown.ts',
   timeout: 60000,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,

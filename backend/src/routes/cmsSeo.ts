@@ -668,7 +668,7 @@ export async function cmsSeoRoutes(server: FastifyInstance): Promise<void> {
 
   // POST /api/v1/admin/site-pages/import - register several pages at once (each line validated)
   server.post('/api/v1/admin/site-pages/import', { preHandler: [requireAdminAuth] }, async (request, reply) => {
-    const parsed = z.object({ pages: z.array(z.record(z.any())).min(1).max(200) }).safeParse(request.body);
+    const parsed = z.object({ pages: z.array(z.record(z.string(), z.any())).min(1).max(200) }).safeParse(request.body);
     if (!parsed.success) {
       return reply.status(400).send({ success: false, error: { code: 'VALIDATION_ERROR', message: '1 à 200 pages attendues.' } });
     }
@@ -792,7 +792,7 @@ export async function cmsSeoRoutes(server: FastifyInstance): Promise<void> {
     const articleId = paramParsed.data.id;
 
     const bodySchema = z.object({
-      customOverrideJsonLd: z.record(z.unknown()).nullable().optional(),
+      customOverrideJsonLd: z.record(z.string(), z.unknown()).nullable().optional(),
       schemaTypes: z.array(z.string()).optional()
     });
 

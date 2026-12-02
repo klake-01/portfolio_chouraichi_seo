@@ -61,9 +61,9 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
 
   const stat = (label: string, value: React.ReactNode, sub?: React.ReactNode) => (
     <div className="bg-[#FAFAF8] px-3 py-2.5 min-w-0">
-      <dt className="text-[11px] text-[#72776E]">{label}</dt>
+      <dt className="text-[11px] text-[#60655C]">{label}</dt>
       <dd className="mt-0.5 font-semibold tabular-nums text-[#171916]">{value}</dd>
-      {sub && <dd className="text-[11px] text-[#72776E]">{sub}</dd>}
+      {sub && <dd className="text-[11px] text-[#60655C]">{sub}</dd>}
     </div>
   );
 
@@ -82,11 +82,11 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
               <h3 className="text-lg font-semibold text-[#171916] font-display leading-snug [overflow-wrap:anywhere]" lang={kw.language}>
                 {kw.keywordText}
               </h3>
-              <p className="mt-1 text-xs text-[#72776E]">
+              <p className="mt-1 text-xs text-[#60655C]">
                 <span className="font-semibold text-[#525650]">{kw.language.toUpperCase()}</span> · {kw.country} · intention {INTENT_LABEL[kw.searchIntent].toLowerCase()} · source {kw.source}
               </p>
             </div>
-            <button ref={closeRef} type="button" onClick={onClose} aria-label="Fermer le profil" className={`-mr-2 -mt-1 inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#72776E] hover:bg-[#F1F2EE] hover:text-[#171916] cursor-pointer ${FOCUS}`}>
+            <button ref={closeRef} type="button" onClick={onClose} aria-label="Fermer le profil" className={`-mr-2 -mt-1 inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#60655C] hover:bg-[#F1F2EE] hover:text-[#171916] cursor-pointer ${FOCUS}`}>
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -107,7 +107,7 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
             <dl className="grid grid-cols-3 gap-px rounded-xl overflow-hidden border border-[#EEF0EB] bg-[#EEF0EB] text-[13px]">
               {stat(
                 'Volume / mois',
-                kw.searchVolume ? fmtInt(kw.searchVolume) : <span className="font-normal text-[#9CA39B]">—</span>,
+                kw.searchVolume ? fmtInt(kw.searchVolume) : <span className="font-normal text-[#6E736B]">—</span>,
                 delta !== 0 ? (
                   <span className={`inline-flex items-center ${delta > 0 ? 'text-[#276A3C]' : 'text-red-700'}`}>
                     {delta > 0 ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
@@ -115,8 +115,8 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
                   </span>
                 ) : undefined
               )}
-              {stat('Difficulté', kw.keywordDifficulty || <span className="font-normal text-[#9CA39B]">—</span>)}
-              {stat('CPC', kw.cpcUsd != null ? `${kw.cpcUsd.toFixed(2)} $` : <span className="font-normal text-[#9CA39B]">—</span>)}
+              {stat('Difficulté', kw.keywordDifficulty || <span className="font-normal text-[#6E736B]">—</span>)}
+              {stat('CPC', kw.cpcUsd != null ? `${kw.cpcUsd.toFixed(2)} $` : <span className="font-normal text-[#6E736B]">—</span>)}
             </dl>
             {!kw.searchVolume && !kw.keywordDifficulty && (
               <p className="mt-2 text-xs text-amber-800">Aucune donnée de volume : importez un export Semrush, Ahrefs ou Keyword Planner pour prioriser ce mot-clé.</p>
@@ -133,7 +133,7 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
                 {stat('Position moy.', gsc.position)}
               </dl>
             ) : (
-              <p className="text-[13px] text-[#72776E]" data-testid="keyword-profile-gsc-empty">
+              <p className="text-[13px] text-[#60655C]" data-testid="keyword-profile-gsc-empty">
                 {insights?.gsc.connected ? 'Aucune impression sur cette requête pour le moment.' : 'Search Console non connectée : clics, impressions et position apparaîtront ici.'}
               </p>
             )}
@@ -150,16 +150,16 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
                     <a href={p.urlPath} target="_blank" rel="noreferrer" className="font-mono text-[11px] text-[#525650] underline decoration-[#C8E5B4] underline-offset-2 [overflow-wrap:anywhere]">
                       {p.urlPath}
                     </a>
-                    <p className="text-[11px] text-[#72776E]">{PAGE_TYPE_LABEL[p.pageType] || p.pageType} · les articles doivent l’utiliser en secondaire et renvoyer vers cette page</p>
+                    <p className="text-[11px] text-[#60655C]">{PAGE_TYPE_LABEL[p.pageType] || p.pageType} · les articles doivent l’utiliser en secondaire et renvoyer vers cette page</p>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 mt-1 text-[#9CA39B] shrink-0" aria-hidden="true" />
+                  <ExternalLink className="w-3.5 h-3.5 mt-1 text-[#6E736B] shrink-0" aria-hidden="true" />
                 </li>
               ))}
               {links.map((l) => (
                 <li key={l.id} className="flex items-center gap-2 px-3 py-2">
                   <button type="button" onClick={() => onOpenArticle(l.articleId)} className={`min-w-0 flex-1 text-left rounded cursor-pointer ${FOCUS}`}>
                     <span className="block text-[13px] text-[#171916] hover:text-[#276A3C] [overflow-wrap:anywhere]">{l.article.title}</span>
-                    <span className="block text-[11px] text-[#72776E]">
+                    <span className="block text-[11px] text-[#60655C]">
                       Article {l.article.language.toUpperCase()} · {l.article.status === 'PUBLISHED' ? 'publié' : l.article.status.toLowerCase()}
                     </span>
                   </button>
@@ -178,13 +178,13 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
                       </option>
                     ))}
                   </select>
-                  <button type="button" onClick={() => onDetach(l.articleId, kw, l.article.title)} disabled={busyKey !== null} aria-label={`Détacher de « ${l.article.title} »`} className={`shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#9CA39B] hover:text-red-700 hover:bg-red-50 cursor-pointer ${FOCUS}`}>
+                  <button type="button" onClick={() => onDetach(l.articleId, kw, l.article.title)} disabled={busyKey !== null} aria-label={`Détacher de « ${l.article.title} »`} className={`shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#6E736B] hover:text-red-700 hover:bg-red-50 cursor-pointer ${FOCUS}`}>
                     <Unlink className="w-3.5 h-3.5" />
                   </button>
                 </li>
               ))}
               {ownerPages.length === 0 && links.length === 0 && (
-                <li className="px-3 py-3 text-[13px] text-[#72776E] flex items-center gap-2">
+                <li className="px-3 py-3 text-[13px] text-[#60655C] flex items-center gap-2">
                   <Link2 className="w-3.5 h-3.5" /> Aucune page ni article ne cible ce mot-clé.
                 </li>
               )}
@@ -218,7 +218,7 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
             <h4 className="text-sm font-semibold text-[#171916] mb-2">Historique des relevés ({history.length})</h4>
             <table className="w-full text-[13px] tabular-nums">
               <thead>
-                <tr className="text-[11px] text-[#72776E] text-left">
+                <tr className="text-[11px] text-[#60655C] text-left">
                   <th className="pb-1.5 font-medium">Date</th>
                   <th className="pb-1.5 font-medium">Volume</th>
                   <th className="pb-1.5 font-medium text-right">KD</th>
@@ -238,7 +238,7 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
                       </span>
                     </td>
                     <td className="py-1.5 text-right text-[#383D36]">{m.keywordDifficulty}</td>
-                    <td className="py-1.5 text-right text-[#72776E] whitespace-nowrap">{m.source}</td>
+                    <td className="py-1.5 text-right text-[#60655C] whitespace-nowrap">{m.source}</td>
                   </tr>
                 ))}
               </tbody>

@@ -5,7 +5,7 @@ import { KeywordManagerPage } from '../pages/KeywordManagerPage';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 const ARTIFACTS_DIR =
-  'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9';
+  process.env.E2E_ARTIFACTS_DIR || 'test-results/screenshots';
 
 test.describe('Phase 3 Quality Gate: Keyword Deduplication, Snapshots & 2-Tier Cannibalization', () => {
   test('Deduplicates GLOBAL keywords, preserves metric snapshots, flags Tier-1 & Tier-2 conflicts, and enforces 409 deletion lock', async ({

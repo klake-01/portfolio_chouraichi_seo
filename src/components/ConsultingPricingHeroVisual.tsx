@@ -105,6 +105,7 @@ export const ConsultingPricingHeroVisual: React.FC<ConsultingPricingHeroVisualPr
         perspective: '1000px',
         transformStyle: 'preserve-3d',
       }}
+      role="group"
       aria-label={isEn ? 'SEO Consulting Retainers and Pricing Visualizer' : 'Visualiseur Forfaits et Tarifs SEO'}
     >
       {/* Ambient background glow */}
@@ -117,11 +118,14 @@ export const ConsultingPricingHeroVisual: React.FC<ConsultingPricingHeroVisualPr
       <picture className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/consulting-pricing/consulting-pricing-abstract-blobs-m.webp"
+          srcSet="/pages_componente/consulting-pricing/consulting-pricing-abstract-blobs-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/consulting-pricing/consulting-pricing-abstract-blobs.webp"
+          srcSet="/pages_componente/consulting-pricing/consulting-pricing-abstract-blobs-768.webp 768w, /pages_componente/consulting-pricing/consulting-pricing-abstract-blobs.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt="Tarification et forfaits de conseil SEO - illustration graphique"
           width={1024}
           height={682}
@@ -147,11 +151,14 @@ export const ConsultingPricingHeroVisual: React.FC<ConsultingPricingHeroVisualPr
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/consulting-pricing/consulting-pricing-dashboard-m.webp"
+          srcSet="/pages_componente/consulting-pricing/consulting-pricing-dashboard-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/consulting-pricing/consulting-pricing-dashboard.webp"
+          srcSet="/pages_componente/consulting-pricing/consulting-pricing-dashboard-768.webp 768w, /pages_componente/consulting-pricing/consulting-pricing-dashboard.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt={isEn ? 'SEO Consulting Pricing Dashboard' : 'Tableau de Bord Tarifs et Rentabilité SEO'}
           width={960}
           height={640}
@@ -180,10 +187,10 @@ export const ConsultingPricingHeroVisual: React.FC<ConsultingPricingHeroVisualPr
         }}
       >
         <div className="w-8 h-8 rounded-xl bg-[#EBF6E4] border border-[#C8E5B4] flex items-center justify-center text-[#276A3C] shrink-0">
-          <Sparkles className="w-4 h-4 text-[#7DB950]" />
+          <Sparkles className="w-4 h-4 text-[#3F7A1F]" />
         </div>
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-wider text-[#7DB950] font-bold">
+          <div className="text-[10px] font-mono uppercase tracking-wider text-[#3F7A1F] font-bold">
             {isEn ? 'TRANSPARENT PLANS' : 'FORFAITS TRANSPARENTS'}
           </div>
           <div className="text-xs font-black text-[#171916]">

@@ -127,15 +127,19 @@ export const ProfileVisual: React.FC<ProfileVisualProps> = ({
             <picture>
               <source
                 media="(max-width: 640px)"
-                srcSet="/layered-mint-green-organic-blobs-m.webp"
+                srcSet="/layered-mint-green-organic-blobs-m.webp 640w"
+                sizes="100vw"
                 type="image/webp"
               />
               <source
-                srcSet="/layered-mint-green-organic-blobs.webp"
+                srcSet="/layered-mint-green-organic-blobs-768.webp 768w, /layered-mint-green-organic-blobs.webp 1024w"
+                sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
                 type="image/webp"
               />
               <img
                 src="/layered-mint-green-organic-blobs.webp"
+                srcSet="/layered-mint-green-organic-blobs-768.webp 768w, /layered-mint-green-organic-blobs.webp 1024w"
+                sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
                 alt="Yassine Chouraichi - Consultant SEO et Architecte Web"
                 aria-hidden="true"
                 width={1024}
@@ -166,15 +170,19 @@ export const ProfileVisual: React.FC<ProfileVisualProps> = ({
             <picture>
               <source
                 media="(max-width: 640px)"
-                srcSet="/own_image_profial-m.webp"
+                srcSet="/own_image_profial-m.webp 640w"
+                sizes="100vw"
                 type="image/webp"
               />
               <source
-                srcSet="/own_image_profial.webp"
+                srcSet="/own_image_profial-768.webp 768w, /own_image_profial.webp 1024w"
+                sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
                 type="image/webp"
               />
               <img
                 src="/own_image_profial.webp"
+                srcSet="/own_image_profial-768.webp 768w, /own_image_profial.webp 1024w"
+                sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
                 alt={
                   lang === 'en' || authorRole.toLowerCase().includes('seo consultant')
                     ? 'Yassine Chouraichi, SEO consultant and web developer.'
@@ -202,7 +210,7 @@ export const ProfileVisual: React.FC<ProfileVisualProps> = ({
             <span className="text-sm font-bold text-[#171916] truncate font-display">
               {authorName}
             </span>
-            <CheckCircle2 className="w-4 h-4 text-[#7DB950] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#3F7A1F] shrink-0" />
           </div>
           <p className="text-xs text-[#525650] truncate">
             {authorRole}
@@ -210,7 +218,7 @@ export const ProfileVisual: React.FC<ProfileVisualProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 bg-[#EBF6E4] text-[#171916] border border-[#C8E5B4] px-2.5 py-1 rounded-xl text-[11px] font-semibold shrink-0">
-          <Zap className="w-3.5 h-3.5 text-[#7DB950]" />
+          <Zap className="w-3.5 h-3.5 text-[#3F7A1F]" />
           <span>{authorBadge}</span>
         </div>
       </div>

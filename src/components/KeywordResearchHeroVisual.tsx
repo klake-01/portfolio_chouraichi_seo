@@ -15,9 +15,9 @@ interface KeywordResearchHeroVisualProps {
  * Premium Keyword Research & Content SEO Hero Visual with Dual-Layer Depth & GPU-Composited Mouse Interaction
  * 
  * 1. Layer 1 (Background): Abstract Green Glassy Blobs
- *    (/pages_componente/page of keyword research content/keyword-research-abstract-blobs.webp)
+ *    (/pages_componente/page-of-keyword-research-content/keyword-research-abstract-blobs.webp)
  * 2. Layer 2 (Foreground): 3D Search Intent & Semantic Cluster Dashboard
- *    (/pages_componente/page of keyword research content/keyword-research-dashboard.webp)
+ *    (/pages_componente/page-of-keyword-research-content/keyword-research-dashboard.webp)
  * 3. Floating telemetry badges (+240% Audience d'Achat, Cocons Sémantiques).
  * 4. 3:2 aspect ratio preserved for zero Cumulative Layout Shift (CLS).
  * 5. Touch and reduced motion aware for 60 FPS smooth rendering on mobile devices.
@@ -121,11 +121,14 @@ export const KeywordResearchHeroVisual: React.FC<KeywordResearchHeroVisualProps>
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 scale-105">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/keyword-research/keyword-research-abstract-blobs-m.webp"
+          srcSet="/pages_componente/keyword-research/keyword-research-abstract-blobs-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/keyword-research/keyword-research-abstract-blobs.webp"
+          srcSet="/pages_componente/keyword-research/keyword-research-abstract-blobs-768.webp 768w, /pages_componente/keyword-research/keyword-research-abstract-blobs.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt="Recherche de mots-clés et cartographie des intentions d'achat"
           width={1024}
           height={682}
@@ -151,11 +154,14 @@ export const KeywordResearchHeroVisual: React.FC<KeywordResearchHeroVisualProps>
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/keyword-research/keyword-research-dashboard-m.webp"
+          srcSet="/pages_componente/keyword-research/keyword-research-dashboard-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/keyword-research/keyword-research-dashboard.webp"
+          srcSet="/pages_componente/keyword-research/keyword-research-dashboard-768.webp 768w, /pages_componente/keyword-research/keyword-research-dashboard.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt={
             isEn
               ? 'High-intent keyword cluster matrix and topical authority graph'
@@ -209,7 +215,7 @@ export const KeywordResearchHeroVisual: React.FC<KeywordResearchHeroVisualProps>
           transform: isHovered ? 'translateY(4px) scale(1.05)' : 'translateY(0px)',
         }}
       >
-        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#7DB950]">
+        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#3F7A1F]">
           <Layers className="w-3.5 h-3.5" />
         </div>
         <div className="text-left">

@@ -314,7 +314,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
         <ol className="flex items-center gap-2 flex-wrap">
           {breadcrumbs.map((crumb, idx) => (
             <li key={idx} className="flex items-center gap-2">
-              {idx > 0 && <span className="text-[#A0A59C]" aria-hidden="true">/</span>}
+              {idx > 0 && <span className="text-[#6E736B]" aria-hidden="true">/</span>}
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]" aria-current="page">
                   {crumb.label}
@@ -481,7 +481,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
       </section>
 
       {/* 3. Stats Strip: Measurable Impact */}
-      <section ref={statsRef} className="bg-white py-12 border-y border-[#E8EAE5]">
+      <div ref={statsRef} className="bg-white py-12 border-y border-[#E8EAE5]">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {content.stats.map((stat, idx) => (
@@ -499,7 +499,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 4. Section 2: Challenges & Moroccan Market Realities */}
       <section ref={bottlenecksRef} className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8">
@@ -562,7 +562,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                 className="bg-[#FAFAF8] p-6 sm:p-7 rounded-3xl border border-[#E8EAE5] flex flex-col justify-between hover:border-[#92CC64] transition-all duration-300"
               >
                 <div>
-                  <div className="text-xs font-mono font-bold text-[#7DB950] tracking-wider mb-4">
+                  <div className="text-xs font-mono font-bold text-[#3F7A1F] tracking-wider mb-4">
                     PHASE {phase.number}
                   </div>
                   <h3 className="text-base font-bold text-[#171916] mb-3">
@@ -847,7 +847,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                     <span className="text-sm sm:text-base font-bold text-[#171916]">
                       {faq.q}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-[#7DB950] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#3F7A1F] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
                     <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">

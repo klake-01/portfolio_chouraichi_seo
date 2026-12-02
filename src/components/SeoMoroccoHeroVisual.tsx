@@ -147,11 +147,14 @@ export const SeoMoroccoHeroVisual: React.FC<SeoMoroccoHeroVisualProps> = ({ lang
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/seo-maroc/seo-morocco-storefront-performance-m.webp"
+          srcSet="/pages_componente/seo-maroc/seo-morocco-storefront-performance-m.webp 768w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/seo-maroc/seo-morocco-storefront-performance.webp"
+          srcSet="/pages_componente/seo-maroc/seo-morocco-storefront-performance-768.webp 768w, /pages_componente/seo-maroc/seo-morocco-storefront-performance.webp 1536w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt={isEn ? 'Morocco SEO Storefront & Growth Performance' : 'Tableau de Bord Performance SEO & Acquisition Maroc'}
           width={1536}
           height={1024}

@@ -120,6 +120,12 @@ async function main() {
       }
       pageBody = withInclude;
     }
+    // React's static renderer keeps a few attribute names in camelCase (srcSet, imageSrcSet…).
+    // HTML is case-insensitive, but validators and some parsers expect the canonical lowercase form.
+    pageBody = pageBody.replace(
+      / (srcSet|imageSrcSet|imageSizes|fetchPriority|crossOrigin|referrerPolicy|hrefLang|dateTime|tabIndex)="/g,
+      (_m, name: string) => ` ${name.toLowerCase()}="`
+    );
     const rootAttrs = `data-prerendered="${marker}"${blogHubLang ? ' data-render="client"' : ''}`;
     let next = html.replace(/<div id="root">[\s\S]*?<\/noscript>/, () => `<div id="root" ${rootAttrs}>${pageBody}</div>`);
     if (next === html) {

@@ -57,19 +57,19 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
     <div className="grid gap-4 md:grid-cols-3 text-[13px] py-4">
       <dl className="space-y-1.5 min-w-0">
         <div>
-          <dt className="text-[11px] text-[#72776E]">Titre</dt>
+          <dt className="text-[11px] text-[#60655C]">Titre</dt>
           <dd className="text-[#171916] [overflow-wrap:anywhere]">{p.title}</dd>
         </div>
         <div>
-          <dt className="text-[11px] text-[#72776E]">H1</dt>
-          <dd className="text-[#171916] [overflow-wrap:anywhere]">{p.h1 || <span className="text-[#9CA39B]">Non renseigné</span>}</dd>
+          <dt className="text-[11px] text-[#60655C]">H1</dt>
+          <dd className="text-[#171916] [overflow-wrap:anywhere]">{p.h1 || <span className="text-[#6E736B]">Non renseigné</span>}</dd>
         </div>
         <div>
-          <dt className="text-[11px] text-[#72776E]">Canonique</dt>
+          <dt className="text-[11px] text-[#60655C]">Canonique</dt>
           <dd className="font-mono text-[11px] text-[#525650] [overflow-wrap:anywhere]">{p.canonicalUrl}</dd>
         </div>
         <div>
-          <dt className="text-[11px] text-[#72776E]">Origine · HTTP</dt>
+          <dt className="text-[11px] text-[#60655C]">Origine · HTTP</dt>
           <dd className="text-[#525650]">
             {p.origin === 'CMS' ? 'CMS' : 'Inventaire importé'} · {p.httpStatus}
             {p.lastCrawledAt ? ` · exploré le ${new Date(p.lastCrawledAt).toLocaleDateString('fr-FR')}` : ''}
@@ -77,46 +77,46 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
         </div>
       </dl>
       <div className="min-w-0">
-        <p className="text-[11px] text-[#72776E] mb-1">Mots-clés ciblés</p>
+        <p className="text-[11px] text-[#60655C] mb-1">Mots-clés ciblés</p>
         {p.keywords.length ? (
           <ul className="space-y-0.5">
             {p.keywords.map((k) => (
               <li key={k.keywordId} className="flex gap-2">
-                <span className={`shrink-0 w-20 text-[11px] ${k.targetType === 'PRIMARY' ? 'text-[#276A3C] font-semibold' : 'text-[#9CA39B]'}`}>{ROLE_LABEL[k.targetType]}</span>
+                <span className={`shrink-0 w-20 text-[11px] ${k.targetType === 'PRIMARY' ? 'text-[#276A3C] font-semibold' : 'text-[#6E736B]'}`}>{ROLE_LABEL[k.targetType]}</span>
                 <span className="text-[#171916] [overflow-wrap:anywhere]">{k.keywordText}</span>
               </li>
             ))}
           </ul>
         ) : p.primaryKeyword ? (
           <p className="text-[#171916]">
-            {p.primaryKeyword} <span className="text-[#72776E]">{p.trackedKeyword ? '· suivi dans le coffre' : '· non suivi'}</span>
+            {p.primaryKeyword} <span className="text-[#60655C]">{p.trackedKeyword ? '· suivi dans le coffre' : '· non suivi'}</span>
           </p>
         ) : (
-          <p className="text-[#9CA39B]">Aucun</p>
+          <p className="text-[#6E736B]">Aucun</p>
         )}
       </div>
       <div className="min-w-0 space-y-3">
         <div>
-          <p className="text-[11px] text-[#72776E] mb-1">Liens entrants depuis le blog ({p.incoming.length})</p>
+          <p className="text-[11px] text-[#60655C] mb-1">Liens entrants depuis le blog ({p.incoming.length})</p>
           {p.incoming.length ? (
             <ul className="space-y-0.5">
               {p.incoming.map((l, i) => (
                 <li key={i} className="[overflow-wrap:anywhere]">
-                  <span className="font-mono text-[11px] text-[#525650]">{l.fromPath}</span> <span className="text-[#72776E]">« {l.anchorText} »</span>
+                  <span className="font-mono text-[11px] text-[#525650]">{l.fromPath}</span> <span className="text-[#60655C]">« {l.anchorText} »</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-[#9CA39B]">Aucun</p>
+            <p className="text-[#6E736B]">Aucun</p>
           )}
         </div>
         {p.outgoing.length > 0 && (
           <div>
-            <p className="text-[11px] text-[#72776E] mb-1">Liens sortants ({p.outgoing.length})</p>
+            <p className="text-[11px] text-[#60655C] mb-1">Liens sortants ({p.outgoing.length})</p>
             <ul className="space-y-0.5">
               {p.outgoing.map((l, i) => (
                 <li key={i} className="[overflow-wrap:anywhere]">
-                  <span className="font-mono text-[11px] text-[#525650]">{l.toPath}</span> <span className="text-[#72776E]">« {l.anchorText} »</span>
+                  <span className="font-mono text-[11px] text-[#525650]">{l.toPath}</span> <span className="text-[#60655C]">« {l.anchorText} »</span>
                 </li>
               ))}
             </ul>
@@ -151,7 +151,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
               }`}
             >
               {t === 'ALL' ? 'Toutes' : PAGE_TYPE_LABEL[t] || t}
-              <span className={`tabular-nums text-xs ${type === t ? 'text-white/70' : 'text-[#9CA39B]'}`}>
+              <span className={`tabular-nums text-xs ${type === t ? 'text-white/70' : 'text-[#6E736B]'}`}>
                 {t === 'ALL' ? Object.values(typeCounts).reduce((a, b) => a + b, 0) : typeCounts[t]}
               </span>
             </button>
@@ -159,7 +159,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
         </div>
         <div className="flex gap-2 lg:ml-auto">
           <div className="relative flex-1 lg:w-64 min-w-0">
-            <Search className="w-4 h-4 text-[#9CA39B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#6E736B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={q}
@@ -167,7 +167,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
               placeholder="URL, titre, mot-clé"
               aria-label="Rechercher une page"
               data-testid="inventory-search-input"
-              className="w-full h-10 pl-9 pr-3 bg-white border border-[#E8EAE5] rounded-xl text-sm placeholder:text-[#9CA39B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25"
+              className="w-full h-10 pl-9 pr-3 bg-white border border-[#E8EAE5] rounded-xl text-sm placeholder:text-[#6E736B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25"
             />
           </div>
           <select value={lang} onChange={(e) => setLang(e.target.value as 'ALL' | 'fr' | 'en')} aria-label="Langue" className="h-10 pl-3 pr-8 bg-white border border-[#E8EAE5] rounded-xl text-sm cursor-pointer focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25">
@@ -185,7 +185,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
       <div className="rounded-2xl border border-[#E8EAE5] bg-white overflow-hidden">
         <table className="w-full table-fixed text-sm" data-testid="inventory-table">
           <thead className="hidden md:table-header-group">
-            <tr className="border-b border-[#E8EAE5] text-xs text-[#72776E] text-left">
+            <tr className="border-b border-[#E8EAE5] text-xs text-[#60655C] text-left">
               <th className="py-3 pl-4 pr-3 font-medium">Page</th>
               <th className="w-32 py-3 px-3 font-medium hidden xl:table-cell">Type · silo</th>
               <th className="w-[28%] py-3 px-3 font-medium">Mot-clé principal</th>
@@ -213,10 +213,10 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
                         }}
                         className={`flex items-start gap-1.5 text-left w-full rounded cursor-pointer ${FOCUS}`}
                       >
-                        <ChevronDown className={`w-3.5 h-3.5 mt-1 shrink-0 text-[#9CA39B] transition-transform ${isOpen ? '' : '-rotate-90'}`} />
+                        <ChevronDown className={`w-3.5 h-3.5 mt-1 shrink-0 text-[#6E736B] transition-transform ${isOpen ? '' : '-rotate-90'}`} />
                         <span className="min-w-0">
                           <span className="block font-mono text-[12px] text-[#171916] [overflow-wrap:anywhere]">{p.urlPath}</span>
-                          <span className="block text-xs text-[#72776E] truncate">{p.title}</span>
+                          <span className="block text-xs text-[#60655C] truncate">{p.title}</span>
                           <span className="md:hidden block mt-1 text-xs text-[#525650] [overflow-wrap:anywhere]">
                             {PAGE_TYPE_LABEL[p.pageType] || p.pageType}
                             {p.primaryKeyword ? ` · ${p.primaryKeyword}` : ''}
@@ -227,13 +227,13 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
                     </td>
                     <td className="py-3 px-3 hidden xl:table-cell text-xs">
                       <span className="block text-[#383D36]">{PAGE_TYPE_LABEL[p.pageType] || p.pageType}</span>
-                      <span className="block text-[#72776E] truncate">{p.topicCluster || '—'}</span>
+                      <span className="block text-[#60655C] truncate">{p.topicCluster || '—'}</span>
                     </td>
                     <td className="py-3 px-3 hidden md:table-cell min-w-0">
                       {p.primaryKeyword ? (
                         <>
                           <span className="block text-[13px] text-[#171916] [overflow-wrap:anywhere]">{p.primaryKeyword}</span>
-                          <span className="block text-[11px] text-[#72776E] tabular-nums">
+                          <span className="block text-[11px] text-[#60655C] tabular-nums">
                             {p.trackedKeyword
                               ? p.trackedKeyword.searchVolume
                                 ? `${fmtInt(p.trackedKeyword.searchVolume)} / mois · KD ${p.trackedKeyword.keywordDifficulty}`
@@ -242,24 +242,24 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
                           </span>
                         </>
                       ) : (
-                        <span className="text-xs text-[#9CA39B]">—</span>
+                        <span className="text-xs text-[#6E736B]">—</span>
                       )}
                     </td>
                     <td className="py-3 px-3 hidden md:table-cell text-right tabular-nums text-[13px] text-[#383D36]">
                       {p.incoming.length}
-                      <span className="text-[#9CA39B]"> / {p.outgoing.length}</span>
+                      <span className="text-[#6E736B]"> / {p.outgoing.length}</span>
                     </td>
                     <td className="py-3 px-3 hidden md:table-cell text-center">
                       {p.isIndexable ? (
                         <Check className="w-4 h-4 inline text-[#276A3C]" aria-label="Indexable" />
                       ) : (
-                        <span className="text-[11px] font-medium text-[#72776E]">noindex</span>
+                        <span className="text-[11px] font-medium text-[#60655C]">noindex</span>
                       )}
                     </td>
                     <td className="py-3 pl-3 pr-4 hidden lg:table-cell text-right tabular-nums text-[13px]">
                       {g ? (
                         <span className="text-[#171916]">
-                          {g.clicks} <span className="text-[#9CA39B]">· {g.position}</span>
+                          {g.clicks} <span className="text-[#6E736B]">· {g.position}</span>
                         </span>
                       ) : (
                         <Minus className="w-3.5 h-3.5 inline text-[#C4C8C0]" aria-label="Pas de données Search Console" />
@@ -278,7 +278,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
             })}
             {visible.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-sm text-[#72776E]">
+                <td colSpan={6} className="px-5 py-10 text-center text-sm text-[#60655C]">
                   Aucune page dans ce filtre.
                 </td>
               </tr>
@@ -286,7 +286,7 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-[#72776E]">
+      <p className="text-xs text-[#60655C]">
         Les liens comptés sont ceux enregistrés par le CMS (articles et blocs). La navigation du site n’y figure pas.
       </p>
     </div>

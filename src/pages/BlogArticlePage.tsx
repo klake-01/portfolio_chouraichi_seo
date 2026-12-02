@@ -283,7 +283,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
               onClick={jumpTo(item.id)}
               aria-current={active ? 'location' : undefined}
               className={`relative block rounded-md py-1.5 pr-2 text-[13px] leading-snug transition-colors ${item.level === 3 ? 'pl-6' : 'pl-3'} ${
-                active ? 'text-[#171916] font-semibold' : 'text-[#72776E] hover:text-[#171916]'
+                active ? 'text-[#171916] font-semibold' : 'text-[#60655C] hover:text-[#171916]'
               } ${FOCUS}`}
             >
               <span
@@ -308,7 +308,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
       <article>
         {/* Header */}
         <header className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
-          <nav aria-label={isEn ? 'Breadcrumb' : "Fil d'Ariane"} className="flex items-center gap-1.5 text-[13px] text-[#72776E] min-w-0">
+          <nav aria-label={isEn ? 'Breadcrumb' : "Fil d'Ariane"} className="flex items-center gap-1.5 text-[13px] text-[#60655C] min-w-0">
             <a href={isEn ? '/en/' : '/'} onClick={linkHandler(isEn ? '/en/' : '/', onNavigate)} className={`shrink-0 rounded hover:text-[#276A3C] transition-colors ${FOCUS}`}>
               {isEn ? 'Home' : 'Accueil'}
             </a>
@@ -350,7 +350,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
               <img src={authorAvatar} alt="" width={40} height={40} className="w-10 h-10 rounded-full border border-[#E8EAE5] bg-white object-cover" />
               <div className="min-w-0 text-[13px] leading-tight">
                 <p className="font-semibold text-[#171916]">{authorName}</p>
-                <p className="mt-1 text-[#72776E]">
+                <p className="mt-1 text-[#60655C]">
                   {formattedDate && <time dateTime={article.publishedAt}>{formattedDate}</time>}
                   {formattedDate && ' · '}
                   {article.readingTimeMinutes} min {isEn ? 'read' : 'de lecture'}
@@ -400,7 +400,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
               <details className="lg:hidden mb-10 rounded-2xl border border-[#E8EAE5] bg-white group">
                 <summary className={`flex items-center justify-between gap-3 px-5 h-12 cursor-pointer list-none text-sm font-semibold rounded-2xl ${FOCUS}`}>
                   {isEn ? 'In this article' : 'Sommaire de l’Article'}
-                  <ChevronRight className="w-4 h-4 text-[#72776E] transition-transform group-open:rotate-90" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4 text-[#60655C] transition-transform group-open:rotate-90" aria-hidden="true" />
                 </summary>
                 <nav aria-label={isEn ? 'Table of contents' : 'Sommaire'} className="px-3 pb-4">
                   {tocList}
@@ -452,7 +452,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
             )}
 
             {/* Updated + share footer */}
-            <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8EAE5] pt-5 text-[13px] text-[#72776E]">
+            <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8EAE5] pt-5 text-[13px] text-[#60655C]">
               <span>{formattedUpdated ? `${isEn ? 'Updated' : 'Mis à jour le'} ${formattedUpdated}` : formattedDate ? `${isEn ? 'Published' : 'Publié le'} ${formattedDate}` : ''}</span>
               <button type="button" onClick={handleShare} className={`inline-flex items-center gap-1.5 font-medium text-[#171916] hover:text-[#276A3C] rounded cursor-pointer ${FOCUS}`}>
                 <Link2 className="w-3.5 h-3.5" />
@@ -464,7 +464,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
             <section aria-label={isEn ? 'About the author' : 'À propos de l’auteur'} className="mt-8 flex items-start gap-4 sm:gap-5">
               <img src={authorAvatar} alt="" width={56} height={56} className="w-14 h-14 shrink-0 rounded-full border border-[#E8EAE5] bg-white object-cover" />
               <div className="min-w-0">
-                <p className="text-[13px] text-[#72776E]">{isEn ? 'Written by' : 'Écrit par'}</p>
+                <p className="text-[13px] text-[#60655C]">{isEn ? 'Written by' : 'Écrit par'}</p>
                 <h3 className="font-display text-lg font-bold tracking-[-0.02em]">{authorName}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#525650]">
                   {isEn
@@ -538,7 +538,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
                       </span>
                     )}
                   </div>
-                  <p className="mt-4 text-xs text-[#72776E]">
+                  <p className="mt-4 text-xs text-[#60655C]">
                     {r.category?.name && <span className="font-semibold text-[#276A3C]">{r.category.name} · </span>}
                     {r.readingTimeMinutes} min {isEn ? 'read' : 'de lecture'}
                   </p>

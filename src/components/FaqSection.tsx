@@ -40,7 +40,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ t }) => {
                 key={index}
                 className="bg-white rounded-2xl border border-[#E8EAE5] transition-all duration-200 overflow-hidden shadow-xs hover:border-[#171916]/30"
               >
-                <button
+                <button type="button"
                   onClick={() => toggleIndex(index)}
                   className="w-full py-5 px-6 sm:px-7 text-left flex items-center justify-between gap-4 cursor-pointer"
                   aria-expanded={isOpen}
@@ -48,9 +48,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ t }) => {
                   <span className="text-base font-bold text-[#171916] pr-2">
                     {item.question}
                   </span>
-                  <div className="w-8 h-8 rounded-full bg-[#FAFAF8] border border-[#E8EAE5] flex items-center justify-center text-[#171916] shrink-0 transition-transform">
+                  <span className="w-8 h-8 rounded-full bg-[#FAFAF8] border border-[#E8EAE5] flex items-center justify-center text-[#171916] shrink-0 transition-transform">
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </div>
+                  </span>
                 </button>
 
                 {isOpen && (

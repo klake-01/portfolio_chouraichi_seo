@@ -65,7 +65,7 @@ const pct = (v: number) => `${v.toLocaleString('fr-FR')} %`;
 const pageName = (path: string, title?: string | null) => (
   <span className="block min-w-0">
     {title && <span className="block max-w-[22rem] truncate text-[13px] font-medium text-[#171916]">{title}</span>}
-    <span className="block max-w-[22rem] truncate font-mono text-[11px] text-[#72776E]">{path}</span>
+    <span className="block max-w-[22rem] truncate font-mono text-[11px] text-[#60655C]">{path}</span>
   </span>
 );
 
@@ -163,7 +163,7 @@ const OverviewView: React.FC<{ filters: Filters; openPage: (path: string) => voi
               <section className={`${CARD} p-5`}>
                 <SectionTitle title="Conversions et intentions" hint="Confirmées par le serveur vs simples clics de contact" />
                 {data.conversions.length === 0 ? (
-                  <p className="mt-3 text-[13px] text-[#72776E]">Aucune sur la période.</p>
+                  <p className="mt-3 text-[13px] text-[#60655C]">Aucune sur la période.</p>
                 ) : (
                   <ul className="mt-3 divide-y divide-[#F1F2EE]">
                     {data.conversions.map((x) => (
@@ -301,9 +301,9 @@ const PagesView: React.FC<{ filters: Filters; openPage: (path: string) => void }
               ))}
             </tbody>
           </table>
-          {rows.length === 0 && <p className="p-6 text-center text-sm text-[#72776E]">Aucune page ne correspond.</p>}
+          {rows.length === 0 && <p className="p-6 text-center text-sm text-[#60655C]">Aucune page ne correspond.</p>}
           {!data.gscConnected && (
-            <p className="border-t border-[#EEF0EB] px-4 py-2.5 text-[11px] text-[#72776E]">
+            <p className="border-t border-[#EEF0EB] px-4 py-2.5 text-[11px] text-[#60655C]">
               Impressions, positions et requêtes Google viennent de Search Console, pas d’OpenReplay : aucune donnée Search Console n’est importée pour l’instant (table gsc_performance vide).
             </p>
           )}
@@ -345,7 +345,7 @@ const PageDetail: React.FC<{ filters: Filters; path: string; onClose: () => void
               ['Conversions', data.stats?.conversions ?? 0]
             ].map(([k, v]) => (
               <div key={k as string} className="rounded-xl bg-[#FAFAF8] px-3 py-2">
-                <p className="text-[11px] text-[#72776E]">{k}</p>
+                <p className="text-[11px] text-[#60655C]">{k}</p>
                 <p className="font-display text-lg font-semibold tabular-nums">{v}</p>
               </div>
             ))}
@@ -373,7 +373,7 @@ const ScrollBars: React.FC<{ scroll: PageDetailData['scroll'] }> = ({ scroll }) 
   <section>
     <p className="mb-2 text-xs font-semibold text-[#171916]">Profondeur de défilement</p>
     {scroll.views === 0 ? (
-      <p className="text-[13px] text-[#72776E]">Aucune vue sur la période.</p>
+      <p className="text-[13px] text-[#60655C]">Aucune vue sur la période.</p>
     ) : (
       <ul className="space-y-2">
         {scroll.steps.map((s) => (
@@ -392,7 +392,7 @@ const MiniList: React.FC<{ title: string; items: Array<{ label: string; count: n
   <section>
     <p className="mb-1.5 text-xs font-semibold text-[#171916]">{title}</p>
     {items.length === 0 ? (
-      <p className="text-[13px] text-[#72776E]">{empty || 'Aucune donnée.'}</p>
+      <p className="text-[13px] text-[#60655C]">{empty || 'Aucune donnée.'}</p>
     ) : (
       <ul className="divide-y divide-[#F1F2EE] rounded-xl border border-[#EEF0EB]">
         {items.map((i) => (
@@ -486,7 +486,7 @@ const SessionsView: React.FC<{ filters: Filters; openSession: (id: string) => vo
           />
           Sessions avec conversion uniquement
         </label>
-        <span className="text-xs text-[#72776E]">{data ? `${fmtNumber(data.total)} session(s)` : ''}</span>
+        <span className="text-xs text-[#60655C]">{data ? `${fmtNumber(data.total)} session(s)` : ''}</span>
         <span className="ml-auto">
           <OpenReplayButton base={openreplayUrl} label="Ouvrir OpenReplay" hint="Toutes les sessions enregistrées, filtres avancés" />
         </span>
@@ -497,7 +497,7 @@ const SessionsView: React.FC<{ filters: Filters; openSession: (id: string) => vo
           <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="h-8 rounded-lg border border-[#E8EAE5] bg-white px-3 disabled:opacity-40">
             Précédent
           </button>
-          <span className="tabular-nums text-[#72776E]">
+          <span className="tabular-nums text-[#60655C]">
             {page} / {Math.ceil(data.total / data.pageSize)}
           </span>
           <button type="button" disabled={page * data.pageSize >= data.total} onClick={() => setPage((p) => p + 1)} className="h-8 rounded-lg border border-[#E8EAE5] bg-white px-3 disabled:opacity-40">
@@ -529,7 +529,7 @@ const SessionDetail: React.FC<{ id: string; onClose: () => void }> = ({ id, onCl
             <ReplayLink url={data.replayUrl} />
             {data.lead && <span className="rounded-lg bg-[#EEF5E8] px-2 py-1 text-xs font-semibold text-[#276A3C]">Lead : {data.lead.fullName} · {data.lead.serviceInterest}</span>}
             {data.audit && <span className="rounded-lg bg-[#EEF5E8] px-2 py-1 text-xs font-semibold text-[#276A3C]">Audit demandé : {data.audit.targetUrl}</span>}
-            <span className="ml-auto text-xs tabular-nums text-[#72776E]">
+            <span className="ml-auto text-xs tabular-nums text-[#60655C]">
               {fmtDuration(data.durationSec)} · {data.pageViews} page(s) · {data.events} événement(s)
             </span>
           </div>
@@ -542,10 +542,10 @@ const SessionDetail: React.FC<{ id: string; onClose: () => void }> = ({ id, onCl
                   <span className={`absolute -left-[21px] top-3 h-2.5 w-2.5 rounded-full border-2 border-white ${conv ? 'bg-[#276A3C]' : t.name === 'page_view' ? 'bg-[#92CC64]' : 'bg-[#D5D8D0]'}`} aria-hidden="true" />
                   <p className="text-[13px]">
                     <span className={t.name === 'page_view' ? 'font-semibold text-[#171916]' : conv ? 'font-semibold text-[#276A3C]' : 'text-[#2A2D29]'}>{EVENT_LABEL[t.name] || t.name}</span>
-                    {prop !== undefined && prop !== null && <span className="text-[#72776E]"> · {String(prop)}</span>}
+                    {prop !== undefined && prop !== null && <span className="text-[#60655C]"> · {String(prop)}</span>}
                     <span className="float-right tabular-nums text-[11px] text-[#9A9E96]">{new Date(t.at).toLocaleTimeString('fr-FR')}</span>
                   </p>
-                  <p className="font-mono text-[11px] text-[#72776E]">{t.path}</p>
+                  <p className="font-mono text-[11px] text-[#60655C]">{t.path}</p>
                 </li>
               );
             })}
@@ -621,12 +621,12 @@ const HeatmapsView: React.FC<{ filters: Filters }> = ({ filters }) => {
         <div className="grid gap-4 xl:grid-cols-2">
           <section className={`${CARD} p-5`}>
             <ScrollBars scroll={data.scroll} />
-            <p className="mt-3 text-[11px] text-[#72776E]">Lecture : part des vues ayant atteint chaque palier. Une chute brutale signale une section qui décroche les lecteurs.</p>
+            <p className="mt-3 text-[11px] text-[#60655C]">Lecture : part des vues ayant atteint chaque palier. Une chute brutale signale une section qui décroche les lecteurs.</p>
           </section>
           <section className={`${CARD} p-5`}>
             <p className="mb-2 text-xs font-semibold text-[#171916]">Clics par élément</p>
             {(data.clickTargets || []).length === 0 ? (
-              <p className="text-[13px] text-[#72776E]">Aucun clic suivi sur cette page : les CTA sont peut-être ignorés.</p>
+              <p className="text-[13px] text-[#60655C]">Aucun clic suivi sur cette page : les CTA sont peut-être ignorés.</p>
             ) : (
               <ul className="space-y-2">
                 {data.clickTargets!.map((c) => (
@@ -647,7 +647,7 @@ const HeatmapsView: React.FC<{ filters: Filters }> = ({ filters }) => {
           <section className={`${CARD} p-5 xl:col-span-2`}>
             <p className="mb-2 text-xs font-semibold text-[#171916]">Sections vues (≥ 50 % visibles)</p>
             {(data.sectionsSeen || []).length === 0 ? (
-              <p className="text-[13px] text-[#72776E]">Aucune section identifiée (attribut id ou data-track-section) n’a été vue.</p>
+              <p className="text-[13px] text-[#60655C]">Aucune section identifiée (attribut id ou data-track-section) n’a été vue.</p>
             ) : (
               <ul className="grid gap-2 sm:grid-cols-2">
                 {data.sectionsSeen!.map((s) => (
@@ -742,7 +742,7 @@ const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
         </ul>
         {(list.data?.templates || []).length > 0 && (
           <div className="mt-3 border-t border-[#EEF0EB] pt-3">
-            <p className="px-1 text-[11px] font-medium text-[#72776E]">Partir d’un modèle</p>
+            <p className="px-1 text-[11px] font-medium text-[#60655C]">Partir d’un modèle</p>
             {list.data!.templates.map((t) => (
               <button key={t.name} type="button" onClick={() => setEditing({ ...t })} className="mt-1 block w-full truncate rounded-lg px-2.5 py-1.5 text-left text-xs text-[#525650] hover:bg-[#FAFAF8] hover:text-[#171916]">
                 + {t.name}
@@ -760,7 +760,7 @@ const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
             <ol className="space-y-2">
               {editing.steps.map((s, i) => (
                 <li key={i} className="flex flex-wrap items-center gap-2 rounded-xl bg-[#FAFAF8] p-2">
-                  <span className="w-6 text-center text-xs font-semibold tabular-nums text-[#72776E]">{i + 1}</span>
+                  <span className="w-6 text-center text-xs font-semibold tabular-nums text-[#60655C]">{i + 1}</span>
                   <select value={s.type} onChange={(e) => setEditing({ ...editing, steps: editing.steps.map((x, j) => (j === i ? { ...x, type: e.target.value as 'page' | 'event', value: e.target.value === 'page' ? '/' : 'page_view' } : x)) })} className="h-9 rounded-lg border border-[#E8EAE5] bg-white px-2 text-[13px]" aria-label="Type d’étape">
                     <option value="event">Événement</option>
                     <option value="page">Page vue</option>
@@ -784,7 +784,7 @@ const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
                   )}
                   <input value={s.label || ''} onChange={(e) => setEditing({ ...editing, steps: editing.steps.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })} placeholder="Libellé (optionnel)" className="h-9 w-40 rounded-lg border border-[#E8EAE5] bg-white px-2 text-[13px]" />
                   {editing.steps.length > 2 && (
-                    <button type="button" aria-label="Retirer l’étape" onClick={() => setEditing({ ...editing, steps: editing.steps.filter((_, j) => j !== i) })} className="rounded-md p-1.5 text-[#72776E] hover:bg-white">
+                    <button type="button" aria-label="Retirer l’étape" onClick={() => setEditing({ ...editing, steps: editing.steps.filter((_, j) => j !== i) })} className="rounded-md p-1.5 text-[#60655C] hover:bg-white">
                       <X className="h-4 w-4" />
                     </button>
                   )}
@@ -850,7 +850,7 @@ const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
               {evaluation.data.steps.map((s, i) => (
                 <li key={i}>
                   {i > 0 && (
-                    <p className="mb-1.5 flex items-center gap-2 pl-1 text-[11px] text-[#72776E]">
+                    <p className="mb-1.5 flex items-center gap-2 pl-1 text-[11px] text-[#60655C]">
                       <ArrowRight className="h-3 w-3 rotate-90" aria-hidden="true" />
                       <span className="tabular-nums">{pct(s.fromPrevious)} continuent</span>
                       {s.dropOff > 0 && <span className="tabular-nums text-[#B42318]">· {s.dropOff} abandon(s)</span>}
@@ -1059,7 +1059,7 @@ const ConversionsView: React.FC<{ filters: Filters; openSession: (id: string) =>
           <SectionTitle title="Leads enregistrés" hint={`${data.leads.length} demande(s) de rendez-vous · ${data.auditRequests} audit(s) express. Les leads sans consentement analytique n’ont pas de parcours.`} />
         </div>
         {data.leads.length === 0 ? (
-          <p className="px-5 pb-5 text-[13px] text-[#72776E]">Aucun lead sur la période.</p>
+          <p className="px-5 pb-5 text-[13px] text-[#60655C]">Aucun lead sur la période.</p>
         ) : (
           <table className="w-full min-w-[760px]">
             <thead className="border-y border-[#EEF0EB] bg-[#FAFAF8]">
@@ -1163,7 +1163,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
         <div className={ROW}>
           <div>
             <p className="text-sm font-semibold text-[#171916]">OpenReplay</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-[#72776E]">Replays de sessions et cartes de clics, auto-hébergés.</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-[#60655C]">Replays de sessions et cartes de clics, auto-hébergés.</p>
           </div>
           <div className="space-y-3">
             <ul className="space-y-1.5">
@@ -1176,7 +1176,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
               <span className="text-xs font-medium text-[#525650]">Adresse du tableau de bord</span>
               <input value={form.openreplayUrl} onChange={(e) => setForm({ ...form, openreplayUrl: e.target.value })} placeholder="https://replay.yassinechouraichi.com" inputMode="url" className={`${FIELD} mt-1 font-mono text-[13px]`} data-testid="settings-openreplay-url" />
             </label>
-            <p className="text-xs leading-relaxed text-[#72776E]">
+            <p className="text-xs leading-relaxed text-[#60655C]">
               Le traceur du site s’active au build avec <code className="rounded bg-[#F4F5F1] px-1 font-mono">VITE_OPENREPLAY_PROJECT_KEY</code> et{' '}
               <code className="rounded bg-[#F4F5F1] px-1 font-mono">VITE_OPENREPLAY_INGEST_POINT</code>. Procédure complète : <code className="rounded bg-[#F4F5F1] px-1 font-mono">deploy/openreplay/README.md</code>.
             </p>
@@ -1186,7 +1186,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
         <div className={ROW}>
           <div>
             <p className="text-sm font-semibold text-[#171916]">Mesure</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-[#72776E]">Durée minimale pour qu’une session compte comme engagée.</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-[#60655C]">Durée minimale pour qu’une session compte comme engagée.</p>
           </div>
           <label className="block max-w-[12rem]">
             <span className="text-xs font-medium text-[#525650]">Session engagée à partir de</span>
@@ -1200,7 +1200,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
         <div className={ROW}>
           <div>
             <p className="text-sm font-semibold text-[#171916]">Données et confidentialité</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-[#72776E]">Les événements plus anciens sont supprimés chaque nuit.</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-[#60655C]">Les événements plus anciens sont supprimés chaque nuit.</p>
           </div>
           <div className="space-y-3">
             <label className="block max-w-[12rem]">
@@ -1216,7 +1216,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
               <li>Adresses IP jamais stockées (empreinte HMAC).</li>
               <li>Replays OpenReplay supprimés après 180 jours (politique par défaut d’OpenReplay).</li>
             </ul>
-            <p className="text-xs tabular-nums text-[#72776E]">
+            <p className="text-xs tabular-nums text-[#60655C]">
               {fmtNumber(data.trackedEvents)} événement(s) suivis · {fmtNumber(data.consentLogs)} consentement(s) journalisé(s)
               {data.oldestEvent ? ` · plus ancien : ${new Date(data.oldestEvent).toLocaleDateString('fr-FR')}` : ''}
             </p>
@@ -1253,9 +1253,9 @@ const Drawer: React.FC<{ title: string; subtitle?: string; onClose: () => void; 
         <div className="flex items-start justify-between gap-3 border-b border-[#E8EAE5] px-5 py-4">
           <div className="min-w-0">
             <RadixDialog.Title className="truncate font-display text-base font-semibold text-[#171916]">{title}</RadixDialog.Title>
-            {subtitle && <p className="mt-0.5 truncate font-mono text-xs text-[#72776E]">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 truncate font-mono text-xs text-[#60655C]">{subtitle}</p>}
           </div>
-          <RadixDialog.Close aria-label="Fermer" className="rounded-md p-1.5 text-[#72776E] hover:bg-[#F1F2EE]">
+          <RadixDialog.Close aria-label="Fermer" className="rounded-md p-1.5 text-[#60655C] hover:bg-[#F1F2EE]">
             <X className="h-4 w-4" />
           </RadixDialog.Close>
         </div>
@@ -1280,7 +1280,7 @@ export const BehaviorSection: React.FC<{ view: BehaviorView }> = ({ view }) => {
     <div className="space-y-4" data-testid="behavior-section">
       <div>
         <h2 className="font-display text-xl font-semibold tracking-tight text-[#171916]">{current?.label}</h2>
-        <p className="mt-0.5 text-sm text-[#72776E]">Analytics & Behavior · données propriétaires collectées avec consentement, replays et cartes de clics dans OpenReplay</p>
+        <p className="mt-0.5 text-sm text-[#60655C]">Analytics & Behavior · données propriétaires collectées avec consentement, replays et cartes de clics dans OpenReplay</p>
       </div>
       <FilterBar filters={filters} onChange={setFilters} showCompare={view === 'overview'} />
       {view === 'overview' && <OverviewView filters={filters} openPage={setPagePath} />}

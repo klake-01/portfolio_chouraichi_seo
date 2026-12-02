@@ -71,8 +71,8 @@ const STATUS_LABEL: Record<string, string> = {
 const SEVERITY: Record<string, { label: string; rank: number; icon: typeof CircleAlert; tone: string }> = {
   CRITICAL: { label: 'Critique', rank: 0, icon: CircleAlert, tone: 'text-[#B42318]' },
   WARNING: { label: 'Important', rank: 1, icon: AlertTriangle, tone: 'text-[#B45309]' },
-  NOTICE: { label: 'Conseil', rank: 2, icon: Info, tone: 'text-[#72776E]' },
-  ADVISORY: { label: 'Conseil', rank: 2, icon: Info, tone: 'text-[#72776E]' }
+  NOTICE: { label: 'Conseil', rank: 2, icon: Info, tone: 'text-[#60655C]' },
+  ADVISORY: { label: 'Conseil', rank: 2, icon: Info, tone: 'text-[#60655C]' }
 };
 
 /** Where each rule is fixed, and whether the editor's AI audit fix can handle it. */
@@ -370,11 +370,11 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
       </div>
       <ul className="min-h-0 flex-1 overflow-y-auto px-2 pb-2" aria-label="Articles">
         {rowsLoading ? (
-          <li className="flex items-center gap-2 px-3 py-6 text-sm text-[#72776E]">
+          <li className="flex items-center gap-2 px-3 py-6 text-sm text-[#60655C]">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Chargement…
           </li>
         ) : visibleRows.length === 0 ? (
-          <li className="px-3 py-6 text-sm text-[#72776E]">Aucun article dans ce filtre.</li>
+          <li className="px-3 py-6 text-sm text-[#60655C]">Aucun article dans ce filtre.</li>
         ) : (
           visibleRows.map((r) => {
             const active = r.id === selectedId;
@@ -396,7 +396,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                     <span className={`line-clamp-2 text-sm ${active ? 'font-semibold text-[#171916]' : 'font-medium text-[#2A2D29]'}`}>{r.title}</span>
                     {r.audit ? <ScorePill score={r.audit.overallScore} /> : <span className="shrink-0 text-xs text-[#9A9E96]">—</span>}
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#72776E]">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#60655C]">
                     <span className="font-medium uppercase">{r.language}</span>
                     <span aria-hidden="true">·</span>
                     <span>{STATUS_LABEL[r.status] || r.status}</span>
@@ -421,7 +421,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
     const tone = scoreTone(value);
     return (
       <div className="min-w-0 p-4 sm:p-5" data-testid={testId}>
-        <p className="text-xs font-medium text-[#72776E]">{label}</p>
+        <p className="text-xs font-medium text-[#60655C]">{label}</p>
         <p className="mt-1 flex items-baseline gap-1">
           <span className={`font-display text-3xl font-bold tabular-nums ${tone.text}`}>{value}</span>
           <span className="text-sm text-[#9A9E96]">/100</span>
@@ -429,7 +429,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
         <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#EDEEEA]">
           <div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${value}%` }} />
         </div>
-        <p className="mt-2 text-xs text-[#72776E]">{hint}</p>
+        <p className="mt-2 text-xs text-[#60655C]">{hint}</p>
       </div>
     );
   };
@@ -487,12 +487,12 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
             data-testid="article-audit-select"
           >
             <span className="min-w-0">
-              <span className="block text-xs text-[#72776E]">Article audité</span>
+              <span className="block text-xs text-[#60655C]">Article audité</span>
               <span className="block truncate text-sm font-semibold text-[#171916]">{selectedRow?.title || 'Choisir un article'}</span>
             </span>
             <span className="flex shrink-0 items-center gap-3">
               {selectedRow?.audit && <ScorePill score={selectedRow.audit.overallScore} />}
-              <ChevronDown className={`h-4 w-4 text-[#72776E] transition-transform ${pickerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+              <ChevronDown className={`h-4 w-4 text-[#60655C] transition-transform ${pickerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
             </span>
           </button>
           {pickerOpen && (
@@ -503,7 +503,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
         {/* Detail */}
         <section className="min-w-0 overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white" aria-label="Résultat de l’audit">
           {!selectedRow ? (
-            <div className="p-10 text-center text-sm text-[#72776E]">{rowsLoading ? 'Chargement…' : 'Aucun article à auditer.'}</div>
+            <div className="p-10 text-center text-sm text-[#60655C]">{rowsLoading ? 'Chargement…' : 'Aucun article à auditer.'}</div>
           ) : (
             <>
               {/* Article header */}
@@ -512,11 +512,11 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                   <h2 className="font-display text-lg font-semibold leading-snug text-[#171916] break-words" data-testid="audit-article-title">
                     {selectedRow.title}
                   </h2>
-                  <p className="mt-1 text-sm text-[#72776E]">
+                  <p className="mt-1 text-sm text-[#60655C]">
                     <span className="uppercase">{selectedRow.language}</span> · {STATUS_LABEL[selectedRow.status] || selectedRow.status} · /{selectedRow.slug}
                   </p>
                   {audit && (
-                    <p className={`mt-1 text-xs ${isStale ? 'text-[#9A5B00]' : 'text-[#72776E]'}`} data-testid="audit-freshness">
+                    <p className={`mt-1 text-xs ${isStale ? 'text-[#9A5B00]' : 'text-[#60655C]'}`} data-testid="audit-freshness">
                       {isStale ? `Modifié après l’audit du ${new Date(audit.createdAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} : relancez pour des résultats à jour.` : `Audité ${relativeTime(audit.createdAt)}`}
                     </p>
                   )}
@@ -547,13 +547,13 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
               </div>
 
               {auditLoading && !audit ? (
-                <div className="flex items-center gap-2 p-10 text-sm text-[#72776E]">
+                <div className="flex items-center gap-2 p-10 text-sm text-[#60655C]">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Chargement de l’audit…
                 </div>
               ) : !audit ? (
                 <div className="p-10 text-center" data-testid="audit-empty">
                   <p className="text-sm font-medium text-[#171916]">Cet article n’a jamais été audité.</p>
-                  <p className="mt-1 text-sm text-[#72776E]">Lancez l’audit pour obtenir les scores et la liste des corrections.</p>
+                  <p className="mt-1 text-sm text-[#60655C]">Lancez l’audit pour obtenir les scores et la liste des corrections.</p>
                 </div>
               ) : (
                 <>
@@ -563,12 +563,12 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                     {scoreCell('score-a-card', 'Technique', 'Méta, URL, Hn, liens, images, schéma', audit.technicalScore)}
                     {scoreCell('score-b-card', 'Éditorial', 'Profondeur, lisibilité, mots-clés', audit.editorialScore ?? 100)}
                     <div className="min-w-0 p-4 sm:p-5" data-testid="rules-count-card">
-                      <p className="text-xs font-medium text-[#72776E]">Règles conformes</p>
+                      <p className="text-xs font-medium text-[#60655C]">Règles conformes</p>
                       <p className="mt-1 flex items-baseline gap-1">
                         <span className="font-display text-3xl font-bold tabular-nums text-[#171916]">{passed.length}</span>
                         <span className="text-sm text-[#9A9E96]">/{results.length}</span>
                       </p>
-                      <p className="mt-3 text-xs text-[#72776E]">
+                      <p className="mt-3 text-xs text-[#60655C]">
                         {criticalFailing > 0 ? <span className="font-medium text-[#B42318]">{criticalFailing} critique(s)</span> : 'Aucune règle critique en échec'}
                         {aiFixable.length > 0 && <> · {aiFixable.length} corrigeable(s) par l’IA</>}
                       </p>
@@ -578,7 +578,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                   {/* Category breakdown */}
                   {categories.length > 0 && (
                     <div className="border-b border-[#E8EAE5] p-4 sm:p-6" data-testid="audit-categories">
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[#72776E]">Par catégorie</h3>
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[#60655C]">Par catégorie</h3>
                       <ul className="mt-3 grid gap-x-8 gap-y-1 md:grid-cols-2">
                         {categories.map(([cat, val]) => {
                           const tone = scoreTone(val.percentage);
@@ -601,7 +601,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                                 <span className="h-1.5 overflow-hidden rounded-full bg-[#EDEEEA]">
                                   <span className={`block h-full rounded-full ${tone.bar}`} style={{ width: `${val.percentage}%` }} />
                                 </span>
-                                <span className="text-right text-xs tabular-nums text-[#72776E]">
+                                <span className="text-right text-xs tabular-nums text-[#60655C]">
                                   {val.passedCount}/{val.totalCount}
                                 </span>
                               </button>
@@ -687,7 +687,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                   {/* Rules */}
                   <div className="border-t border-[#E8EAE5]" data-testid="rules-list">
                     {shownRules.length === 0 ? (
-                      <div className="p-10 text-center text-sm text-[#72776E]">
+                      <div className="p-10 text-center text-sm text-[#60655C]">
                         {ruleView === 'failing' && failing.length === 0 ? 'Toutes les règles sont conformes.' : 'Aucune règle ne correspond à ces filtres.'}
                       </div>
                     ) : (
@@ -717,12 +717,12 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                               <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                                   <p className="text-sm font-semibold text-[#171916]">{r.rule?.name || r.ruleId}</p>
-                                  <span className="text-xs tabular-nums text-[#72776E]">
+                                  <span className="text-xs tabular-nums text-[#60655C]">
                                     {r.scoreEarned}/{r.maxScore} pts
                                     {!r.passed && lostPoints(r) > 0 && <span className="text-[#B42318]"> · −{lostPoints(r)}</span>}
                                   </span>
                                 </div>
-                                <p className="mt-0.5 text-xs text-[#72776E]">
+                                <p className="mt-0.5 text-xs text-[#60655C]">
                                   {!r.passed && <span className={`font-medium ${sev.tone}`}>{sev.label} · </span>}
                                   {CATEGORY_LABEL[r.rule?.category || ''] || r.rule?.category}
                                 </p>
@@ -731,7 +731,7 @@ export const SeoAuditsView: React.FC<SeoAuditsViewProps> = ({ onOpenArticleEdito
                                   <>
                                     {r.recommendation && <p className="mt-1 text-sm text-[#525650]">{r.recommendation}</p>}
                                     {fix && (
-                                      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#72776E]">
+                                      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#60655C]">
                                         <span>Où corriger : {fix.where}</span>
                                         {fix.ai && (
                                           <span className="inline-flex items-center gap-1 rounded-md bg-[#EEF5E8] px-1.5 py-0.5 font-medium text-[#276A3C]">

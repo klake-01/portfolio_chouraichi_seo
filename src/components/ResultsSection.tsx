@@ -39,7 +39,7 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ t }) => {
         {/* Category Filters */}
         <div className="flex items-center gap-1.5 p-1 bg-[#F1F2EE] rounded-xl w-fit mb-10 overflow-x-auto max-w-full">
           {t.categories.map((cat) => (
-            <button
+            <button type="button"
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap ${
@@ -148,7 +148,7 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ t }) => {
                   {/* Actions & Verification Note */}
                   <div className="pt-4 border-t border-[#E8EAE5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <span className="text-[#525650] text-[11px] flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#7DB950]" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7A1F]" />
                       {study.methodologyNotes}
                     </span>
 
@@ -175,7 +175,7 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ t }) => {
       {activeModalCase && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#E8EAE5] shadow-2xl p-6 sm:p-8 relative">
-            <button
+            <button type="button"
               onClick={() => setActiveModalCase(null)}
               className="absolute top-5 right-5 p-2 rounded-lg text-[#525650] hover:text-[#171916] hover:bg-[#F1F2EE] transition-colors"
               aria-label="Fermer"
@@ -230,7 +230,7 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ t }) => {
               </p>
             </div>
 
-            <button
+            <button type="button"
               onClick={() => setActiveModalCase(null)}
               className="w-full py-2.5 bg-[#171916] text-[#FAFAF8] text-xs font-semibold rounded-lg hover:bg-black transition-colors"
             >

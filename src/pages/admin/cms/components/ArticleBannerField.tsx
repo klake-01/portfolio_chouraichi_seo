@@ -156,7 +156,7 @@ export const ArticleBannerField: React.FC<ArticleBannerFieldProps> = ({ asset, a
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-medium text-[#171916]">{busy ? 'Optimisation WebP / AVIF…' : 'Bannière de l’article'}</span>
-              <span className="block text-xs text-[#72776E]">
+              <span className="block text-xs text-[#60655C]">
                 Glissez une image ou importez-la · {BANNER_RECOMMENDED.width}×{BANNER_RECOMMENDED.height} px conseillé
               </span>
             </span>
@@ -241,9 +241,9 @@ export const ArticleBannerField: React.FC<ArticleBannerFieldProps> = ({ asset, a
           onKeyDown={(e) => e.key === 'Enter' && (e.currentTarget as HTMLInputElement).blur()}
           placeholder="Décrivez l’image pour les lecteurs d’écran et Google Images"
           data-testid="banner-alt-input"
-          className="min-w-0 flex-1 h-8 px-2.5 bg-white border border-[#E8EAE5] rounded-lg text-xs text-[#171916] placeholder:text-[#9CA39B] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25"
+          className="min-w-0 flex-1 h-8 px-2.5 bg-white border border-[#E8EAE5] rounded-lg text-xs text-[#171916] placeholder:text-[#6E736B] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25"
         />
-        <span className="w-14 shrink-0 text-[11px] text-[#72776E]" aria-live="polite">
+        <span className="w-14 shrink-0 text-[11px] text-[#60655C]" aria-live="polite">
           {altState === 'saving' ? 'Envoi…' : altState === 'saved' ? 'Enregistré' : ''}
         </span>
       </div>
@@ -310,12 +310,12 @@ const MediaLibraryPicker: React.FC<{ selectedId?: string; onClose: () => void; o
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto p-4">
           {assets === null ? (
-            <p className="py-10 text-center text-sm text-[#72776E]">
+            <p className="py-10 text-center text-sm text-[#60655C]">
               <Loader2 className="inline w-4 h-4 mr-2 animate-spin" />
               Chargement de la médiathèque…
             </p>
           ) : visible.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#72776E]">{assets.length ? 'Aucune image ne correspond.' : 'La médiathèque est vide : importez une image.'}</p>
+            <p className="py-10 text-center text-sm text-[#60655C]">{assets.length ? 'Aucune image ne correspond.' : 'La médiathèque est vide : importez une image.'}</p>
           ) : (
             <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {visible.map((a) => (
@@ -336,7 +336,7 @@ const MediaLibraryPicker: React.FC<{ selectedId?: string; onClose: () => void; o
                       )}
                     </span>
                     <span className="block mt-1.5 px-0.5 text-xs text-[#171916] truncate">{a.seoFilename}</span>
-                    <span className="block px-0.5 text-[11px] text-[#72776E] tabular-nums">
+                    <span className="block px-0.5 text-[11px] text-[#60655C] tabular-nums">
                       {a.width && a.height ? `${a.width}×${a.height}` : 'Dimensions inconnues'}
                     </span>
                   </button>

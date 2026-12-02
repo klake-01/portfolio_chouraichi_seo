@@ -41,8 +41,11 @@ ENV VITE_OPENREPLAY_PROJECT_KEY=$VITE_OPENREPLAY_PROJECT_KEY \
 # Run production build and static prerendering
 RUN npm run build
 
-# Stage 2: Serve with lightweight Nginx web server
-FROM nginx:1.27-alpine AS runner
+# Stage 2: Serve with lightweight Nginx web server (stable branch; patched OpenSSL/curl/brotli)
+FROM nginx:1.30-alpine AS runner
+
+# Pull the latest Alpine security fixes on top of the base image.
+RUN apk upgrade --no-cache
 
 # Remove default nginx static assets
 RUN rm -rf /usr/share/nginx/html/*
@@ -50,8 +53,16 @@ RUN rm -rf /usr/share/nginx/html/*
 # Copy built static files and assets from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Copy custom Nginx configuration
+# Copy custom Nginx configuration + shared security headers
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
+
+# Run as the unprivileged "nginx" user. Docker containers allow unprivileged binding of port 80
+# (net.ipv4.ip_unprivileged_port_start=0), so the port and every healthcheck stay unchanged.
+RUN sed -i -e '/^user /d' -e 's#^pid .*#pid /tmp/nginx.pid;#' /etc/nginx/nginx.conf \
+  && chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d /usr/share/nginx/html \
+  && touch /tmp/nginx.pid && chown nginx:nginx /tmp/nginx.pid
+USER nginx
 
 # Expose HTTP port
 EXPOSE 80

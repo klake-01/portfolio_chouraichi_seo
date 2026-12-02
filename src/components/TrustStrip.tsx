@@ -20,9 +20,11 @@ const pillarBadges = [
 
 interface TrustStripProps {
   t: LocaleContent['trustStrip'];
+  lang?: 'fr' | 'en';
 }
 
-export const TrustStrip: React.FC<TrustStripProps> = ({ t }) => {
+export const TrustStrip: React.FC<TrustStripProps> = ({ t, lang = 'fr' }) => {
+  const isEn = lang === 'en';
   const { ref, isVisible } = useScrollReveal();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -87,7 +89,7 @@ export const TrustStrip: React.FC<TrustStripProps> = ({ t }) => {
           }`}
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-[11px] font-semibold tracking-wider uppercase mb-3 shadow-2xs font-mono">
-            <Sparkles className="w-3 h-3 text-[#7DB950]" />
+            <Sparkles className="w-3 h-3 text-[#3F7A1F]" />
             <span>{t.label}</span>
           </div>
 
@@ -134,9 +136,10 @@ export const TrustStrip: React.FC<TrustStripProps> = ({ t }) => {
                     : isRight
                     ? 'translate3d(52%, 0, -80px) scale(0.86) rotateY(-18deg)'
                     : 'translate3d(0, 0, -180px) scale(0.7) rotateY(0deg)',
-                  opacity: isActive ? 1 : isBehind ? 0 : 0.55,
+                  opacity: isActive ? 1 : isBehind ? 0 : 0.85, // side cards stay legible (WCAG 1.4.3)
                   zIndex: isActive ? 30 : isBehind ? 5 : 20,
                   pointerEvents: isBehind ? 'none' : 'auto',
+                  visibility: isBehind ? 'hidden' : 'visible',
                 }}
                 aria-hidden={!isActive}
               >
@@ -146,7 +149,7 @@ export const TrustStrip: React.FC<TrustStripProps> = ({ t }) => {
                     <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-[#FAFAF8] border border-[#E8EAE5] text-[#171916]">
                       0{idx + 1}
                     </span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-[#276A3C] bg-[#EBF6E4] px-2 py-0.5 rounded-full border border-[#C8E5B4]/60">
+                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-[#1E5530] bg-[#EBF6E4] px-2 py-0.5 rounded-full border border-[#C8E5B4]/60">
                       {badge}
                     </span>
                   </div>
@@ -197,7 +200,7 @@ export const TrustStrip: React.FC<TrustStripProps> = ({ t }) => {
               type="button"
               onClick={prevCard}
               className="w-10 h-10 rounded-full bg-white border border-[#E8EAE5] text-[#171916] flex items-center justify-center hover:bg-[#EBF6E4] hover:border-[#C8E5B4] hover:text-[#276A3C] transition-all duration-200 shadow-xs cursor-pointer active:scale-95"
-              aria-label="Pilier précédent"
+              aria-label={isEn ? 'Previous pillar' : 'Pilier précédent'}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -214,7 +217,8 @@ export const TrustStrip: React.FC<TrustStripProps> = ({ t }) => {
                       ? 'bg-[#92CC64] text-[#171916] shadow-2xs'
                       : 'text-[#525650] hover:text-[#171916] hover:bg-[#F1F2EE]'
                   }`}
-                  aria-label={`Aller au pilier ${i + 1}`}
+                  aria-label={`0${i + 1} — ${isEn ? 'go to pillar' : 'aller au pilier'} ${i + 1}`}
+                  aria-current={activeIndex === i ? 'true' : undefined}
                 >
                   0{i + 1}
                 </button>
@@ -225,7 +229,7 @@ export const TrustStrip: React.FC<TrustStripProps> = ({ t }) => {
               type="button"
               onClick={nextCard}
               className="w-10 h-10 rounded-full bg-white border border-[#E8EAE5] text-[#171916] flex items-center justify-center hover:bg-[#EBF6E4] hover:border-[#C8E5B4] hover:text-[#276A3C] transition-all duration-200 shadow-xs cursor-pointer active:scale-95"
-              aria-label="Pilier suivant"
+              aria-label={isEn ? 'Next pillar' : 'Pilier suivant'}
             >
               <ChevronRight className="w-4 h-4" />
             </button>

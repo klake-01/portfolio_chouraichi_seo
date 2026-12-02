@@ -170,7 +170,7 @@ export const ArticleCta: React.FC<ArticleCtaProps> = ({ cta, lang = 'fr', onNavi
         </div>
         <div className="cta-action">
           {preview ? (
-            // Previews can sit inside a picker <button>: no nested interactive element.
+            // Previews can sit inside a picker <button type="button">: no nested interactive element.
             <span className="cta-button">
               <span className="cta-button-label">{cta.buttonText}</span>
               <ButtonIcon type={type} />

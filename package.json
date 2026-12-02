@@ -10,7 +10,13 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test:e2e": "playwright test --config=docs/codebase-quality-system/playwright/playwright.config.ts"
+    "test:unit": "vitest run tests/unit tests/components --maxWorkers=2",
+    "test:integration": "vitest run tests/integration --maxWorkers=1",
+    "test:e2e": "playwright test --config=tests/e2e/playwright.config.ts",
+    "ci:seo": "node scripts/ci/verify-seo-prerender.cjs",
+    "ci:nginx": "node scripts/ci/verify-nginx-contracts.mjs",
+    "ci:security": "node scripts/ci/verify-security-hardening.cjs",
+    "ci:html": "html-validate --config scripts/audit/htmlvalidate.audit.json \"dist/**/*.html\""
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -31,6 +37,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/dom": "^10.4.2",
@@ -44,12 +52,15 @@
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/coverage-v8": "^5.1.1",
     "autoprefixer": "^10.4.21",
+    "html-validate": "^11.24.0",
     "jsdom": "^31.0.1",
+    "lighthouse": "^13.6.0",
+    "pa11y-ci": "^5.0.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.1.1",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

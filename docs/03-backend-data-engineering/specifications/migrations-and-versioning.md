@@ -9,7 +9,7 @@ All PostgreSQL schema modifications are executed via **Prisma Migrate**:
 - Migration naming convention: `YYYYMMDDHHMMSS_<slug>` (e.g. `20261115120000_init_articles_and_leads`).
 - Execution in Docker:
   - Development: `npx prisma migrate dev --name <migration_name>`
-  - Production (Docker entrypoint): `npx prisma migrate deploy`
+  - Production (Docker entrypoint, `migrate` job): `./node_modules/.bin/prisma db push --skip-generate`, run as the `node` user (npm/npx are removed from the runtime image)
 
 ## 2. Zero-Downtime Deployment & Safety Rules
 1. **Never Drop or Rename in a Single Step (Expand/Contract Pattern):**

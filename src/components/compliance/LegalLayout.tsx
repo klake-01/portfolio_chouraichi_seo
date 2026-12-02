@@ -163,7 +163,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
                     onClick={() => setMobileTocOpen(false)}
                     className="block text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors"
                   >
-                    <span className="font-semibold text-slate-400 mr-2">{idx + 1}.</span>
+                    <span className="font-semibold text-slate-500 mr-2">{idx + 1}.</span>
                     {item.label}
                   </a>
                 ))}
@@ -176,7 +176,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Desktop Sticky Sidebar TOC */}
           {toc.length > 0 && (
-            <aside className="hidden lg:block lg:col-span-4 sticky top-28 print:hidden">
+            <aside aria-label={isEn ? 'Table of contents' : 'Sommaire'} className="hidden lg:block lg:col-span-4 sticky top-28 print:hidden">
               <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
                 <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
                   <div className="w-2 h-2 rounded-full bg-[#92CC64]" />
@@ -191,7 +191,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
                       href={`#${item.id}`}
                       className="block text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-50 py-2 px-3 rounded-xl transition-all font-medium border-l-2 border-transparent hover:border-[#92CC64]"
                     >
-                      <span className="font-bold text-slate-400 mr-2">{idx + 1}.</span>
+                      <span className="font-bold text-slate-500 mr-2">{idx + 1}.</span>
                       {item.label}
                     </a>
                   ))}
@@ -220,11 +220,11 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
           )}
 
           {/* Article Content */}
-          <main className={toc.length > 0 ? 'lg:col-span-8' : 'lg:col-span-12'}>
-            <article className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm space-y-8 leading-relaxed text-slate-700">
+          <div className={toc.length > 0 ? 'lg:col-span-8' : 'lg:col-span-12'}>
+            <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm space-y-8 leading-relaxed text-slate-700">
               {children}
-            </article>
-          </main>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -180,7 +180,7 @@ const ProviderRow: React.FC<{
               <span className="rounded-md border border-[#E8EAE5] px-1.5 py-0.5 text-[11px] font-medium text-[#525650]">Par défaut</span>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-[#72776E]">{meta.hint}</p>
+          <p className="mt-0.5 text-sm text-[#60655C]">{meta.hint}</p>
         </div>
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${status.tone}`}
@@ -224,7 +224,7 @@ const ProviderRow: React.FC<{
               type="button"
               onClick={() => setReveal((v) => !v)}
               aria-label={reveal ? 'Masquer la clé' : 'Afficher la clé'}
-              className="absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-[#72776E] hover:bg-[#F1F2EE] hover:text-[#171916] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
+              className="absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-[#60655C] hover:bg-[#F1F2EE] hover:text-[#171916] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
             >
               {reveal ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -291,8 +291,8 @@ const ProviderRow: React.FC<{
             {result.ok ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />}
             <span>
               {result.message}
-              {result.mode === 'LIVE' && result.latencyMs > 0 && <span className="text-[#72776E]"> · {result.latencyMs} ms</span>}
-              {trimmedKey && result.ok && <span className="text-[#72776E]"> · pensez à enregistrer.</span>}
+              {result.mode === 'LIVE' && result.latencyMs > 0 && <span className="text-[#60655C]"> · {result.latencyMs} ms</span>}
+              {trimmedKey && result.ok && <span className="text-[#60655C]"> · pensez à enregistrer.</span>}
             </span>
           </p>
         )}
@@ -351,14 +351,14 @@ export const AiProvidersSettings: React.FC<{ embedded?: boolean }> = ({ embedded
           <h3 id="settings-ai-title" className="font-display text-lg font-bold text-[#171916]">
             Intelligence artificielle
           </h3>
-          <p className="mt-1 text-sm text-[#72776E]">
+          <p className="mt-1 text-sm text-[#60655C]">
             Clés utilisées par l’assistant IA de l’éditeur d’articles. Uniquement des modèles gratuits ; les clés sont chiffrées et jamais
             réaffichées.
           </p>
         </div>
       )}
       {loading ? (
-        <div className="flex items-center gap-2 py-6 text-sm text-[#72776E]">
+        <div className="flex items-center gap-2 py-6 text-sm text-[#60655C]">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Chargement…
         </div>
       ) : loadError ? (

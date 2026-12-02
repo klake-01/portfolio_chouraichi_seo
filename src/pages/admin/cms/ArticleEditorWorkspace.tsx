@@ -1371,10 +1371,10 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
     { id: 'ai', label: 'IA', icon: Sparkles, testId: 'dock-tab-ai' }
   ];
 
-  const FIELD = 'w-full h-9 px-3 bg-white border border-[#E8EAE5] rounded-lg text-sm text-[#171916] placeholder:text-[#9CA39B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25';
+  const FIELD = 'w-full h-9 px-3 bg-white border border-[#E8EAE5] rounded-lg text-sm text-[#171916] placeholder:text-[#6E736B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25';
   const LABEL = 'block text-xs font-medium text-[#525650] mb-1.5';
   const lengthTone = (len: number, min: number, max: number) =>
-    len === 0 ? 'text-[#9CA39B]' : len >= min && len <= max ? 'text-[#276A3C]' : 'text-amber-700';
+    len === 0 ? 'text-[#6E736B]' : len >= min && len <= max ? 'text-[#276A3C]' : 'text-amber-700';
 
   const dockPanel = (
     <div className="flex flex-col h-full min-h-0">
@@ -1391,13 +1391,13 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
               data-testid={t.testId}
               onClick={() => setDockTab(t.id)}
               className={`relative flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 h-10 px-1.5 text-[13px] whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64] rounded-t-md ${
-                active ? 'text-[#171916] font-semibold' : 'text-[#72776E] font-medium hover:text-[#171916]'
+                active ? 'text-[#171916] font-semibold' : 'text-[#60655C] font-medium hover:text-[#171916]'
               }`}
             >
               {/* Icons only when the dock itself is wide enough (not the viewport). */}
               <Icon className="w-3.5 h-3.5 shrink-0 hidden @[24rem]:block" />
               <span className="truncate">{t.label}</span>
-              {t.id === 'revisions' && <span className="text-[11px] text-[#9CA39B] tabular-nums">{versions.length}</span>}
+              {t.id === 'revisions' && <span className="text-[11px] text-[#6E736B] tabular-nums">{versions.length}</span>}
               {active && <span className="absolute left-2 right-2 -bottom-px h-0.5 rounded-full bg-[#276A3C]" />}
             </button>
           );
@@ -1422,7 +1422,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                   {isAuditingSeo ? 'Audit…' : 'Lancer l’audit'}
                 </button>
               </div>
-              <p className="-mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[11px] text-[#72776E]" data-testid="editor-audit-status">
+              <p className="-mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[11px] text-[#60655C]" data-testid="editor-audit-status">
                 <span>
                   Scores en direct.{' '}
                   {editorAudit?.createdAt
@@ -1444,17 +1444,17 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
               </p>
               <div className="grid grid-cols-2 gap-px rounded-lg overflow-hidden border border-[#E8EAE5] bg-[#E8EAE5]">
                 <div className="bg-white px-3 py-2.5">
-                  <p className="text-[11px] text-[#72776E]">Technique</p>
+                  <p className="text-[11px] text-[#60655C]">Technique</p>
                   <p className="text-xl font-semibold tabular-nums text-[#171916]" data-testid="live-seo-score-a">
                     {scoreA}
-                    <span className="text-xs font-normal text-[#9CA39B]"> / 100</span>
+                    <span className="text-xs font-normal text-[#6E736B]"> / 100</span>
                   </p>
                 </div>
                 <div className="bg-white px-3 py-2.5">
-                  <p className="text-[11px] text-[#72776E]">Éditorial</p>
+                  <p className="text-[11px] text-[#60655C]">Éditorial</p>
                   <p className="text-xl font-semibold tabular-nums text-[#171916]" data-testid="live-seo-score-b">
                     {scoreB}
-                    <span className="text-xs font-normal text-[#9CA39B]"> / 100</span>
+                    <span className="text-xs font-normal text-[#6E736B]"> / 100</span>
                   </p>
                 </div>
               </div>
@@ -1476,11 +1476,11 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                         {res.passed ? (
                           <CheckCircle2 className="w-3.5 h-3.5 mt-px shrink-0 text-[#276A3C]" />
                         ) : (
-                          <AlertTriangle className={`w-3.5 h-3.5 mt-px shrink-0 ${res.isAdvisory ? 'text-[#9CA39B]' : 'text-amber-600'}`} />
+                          <AlertTriangle className={`w-3.5 h-3.5 mt-px shrink-0 ${res.isAdvisory ? 'text-[#6E736B]' : 'text-amber-600'}`} />
                         )}
                         <span className="min-w-0">
                           <span className={res.passed ? 'text-[#525650]' : 'text-[#171916]'}>{res.findingDetails}</span>
-                          {!res.passed && res.recommendation && <span className="block text-[11px] text-[#72776E] mt-0.5">{res.recommendation}</span>}
+                          {!res.passed && res.recommendation && <span className="block text-[11px] text-[#60655C] mt-0.5">{res.recommendation}</span>}
                         </span>
                       </li>
                     ))}
@@ -1517,7 +1517,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                     return (
                       <li key={`${l.url}-${i}`} className="px-3 py-2 text-xs" data-testid="article-link-row">
                         <p className="truncate font-medium text-[#171916]">« {l.label} »</p>
-                        <p className="mt-0.5 flex items-center gap-1.5 text-[#72776E]">
+                        <p className="mt-0.5 flex items-center gap-1.5 text-[#60655C]">
                           <span className="truncate font-mono">{l.url}</span>
                           {!l.path ? (
                             <span className="shrink-0 rounded bg-[#F4F5F1] px-1.5 py-0.5 text-[10px]">Externe</span>
@@ -1537,7 +1537,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
             </section>
 
             <section className="space-y-1 rounded-lg border border-[#E8EAE5] px-3 py-2.5">
-              <p className="text-[11px] text-[#72776E]">Aperçu Google</p>
+              <p className="text-[11px] text-[#60655C]">Aperçu Google</p>
               <p className="text-[15px] leading-snug text-[#1a0dab] line-clamp-2">{seoTitle.trim() || title || 'Titre SEO'}</p>
               <p className="text-xs text-[#276A3C] truncate">{canonicalPreview}</p>
               <p className="text-xs text-[#525650] line-clamp-2">{metaDescription.trim() || excerpt || 'Meta description…'}</p>
@@ -1592,7 +1592,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                   }}
                   className={`${FIELD} font-mono text-[13px]`}
                 />
-                {status === 'PUBLISHED' && <p className="mt-1 text-[11px] text-[#72776E]">Article publié : un changement de slug crée une redirection 301.</p>}
+                {status === 'PUBLISHED' && <p className="mt-1 text-[11px] text-[#60655C]">Article publié : un changement de slug crée une redirection 301.</p>}
               </div>
               <div>
                 <label htmlFor="ed-robots" className={LABEL}>Indexation</label>
@@ -1663,7 +1663,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                 <span className="flex items-center gap-1.5">
                   <Code className="w-3.5 h-3.5 text-[#525650]" /> Données structurées
                 </span>
-                <span className="text-xs text-[#72776E]">{showSchemaPreview ? 'Masquer' : 'Afficher'}</span>
+                <span className="text-xs text-[#60655C]">{showSchemaPreview ? 'Masquer' : 'Afficher'}</span>
               </button>
               {showSchemaPreview && (
                 <div className="mt-2 rounded-lg bg-[#171916] p-3">
@@ -1698,14 +1698,14 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
               {article.keywords?.length || 0} mot(s)-clé(s) ciblé(s). Le coffre complet et les conflits se gèrent dans Mots-clés &amp; Clusters.
             </p>
             {!article.keywords || article.keywords.length === 0 ? (
-              <p className="rounded-lg bg-[#F4F5F1] px-3 py-4 text-center text-xs text-[#72776E]">Aucun mot-clé assigné.</p>
+              <p className="rounded-lg bg-[#F4F5F1] px-3 py-4 text-center text-xs text-[#60655C]">Aucun mot-clé assigné.</p>
             ) : (
               <ul className="divide-y divide-[#EEF0EB]">
                 {article.keywords.map((ak) => (
                   <li key={ak.keyword.id} className="py-2 flex items-center justify-between gap-2">
                     <span className="min-w-0">
                       <span className="block text-[13px] font-medium text-[#171916] truncate">{ak.keyword.keywordText}</span>
-                      <span className="block text-[11px] text-[#72776E]">
+                      <span className="block text-[11px] text-[#60655C]">
                         {ak.keyword.language.toUpperCase()} · {ak.keyword.country}
                         {typeof ak.keyword.searchVolume === 'number' ? ` · ${ak.keyword.searchVolume} rech./mois` : ''}
                       </span>
@@ -1749,7 +1749,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
               Les 5 dernières versions sont conservées. Restaurer crée d’abord une sauvegarde de l’état actuel.
             </p>
             {versions.length === 0 ? (
-              <p className="rounded-lg bg-[#F4F5F1] px-3 py-4 text-center text-xs text-[#72776E]">Aucune version enregistrée.</p>
+              <p className="rounded-lg bg-[#F4F5F1] px-3 py-4 text-center text-xs text-[#60655C]">Aucune version enregistrée.</p>
             ) : (
               <ul className="divide-y divide-[#EEF0EB]">
                 {versions.map((v) => {
@@ -1761,7 +1761,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                           v{v.versionNumber}
                           {isCurrent && <span className="ml-1.5 text-[11px] font-normal text-[#276A3C]">actuelle</span>}
                         </span>
-                        <span className="text-[11px] text-[#72776E] tabular-nums">
+                        <span className="text-[11px] text-[#60655C] tabular-nums">
                           {new Date(v.createdAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
@@ -1873,7 +1873,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                 </button>
               </div>
               {historySuggestions.length === 0 ? (
-                <p className="text-xs text-[#72776E]">Aucune suggestion pour le moment.</p>
+                <p className="text-xs text-[#60655C]">Aucune suggestion pour le moment.</p>
               ) : (
                 historySuggestions.map((sug) => (
                   <div key={sug.id} data-testid="ai-suggestion-card" className="rounded-lg border border-[#E8EAE5] p-3 space-y-2">
@@ -1885,13 +1885,13 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                             ? 'bg-amber-50 text-amber-800'
                             : sug.status === 'ACCEPTED'
                             ? 'bg-[#EBF6E4] text-[#276A3C]'
-                            : 'bg-[#F1F2EE] text-[#72776E]'
+                            : 'bg-[#F1F2EE] text-[#60655C]'
                         }`}
                       >
                         {sug.status === 'PENDING' ? 'En attente' : sug.status === 'ACCEPTED' ? 'Approuvé' : 'Rejeté'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#72776E]">Champ : {AI_FIELD_LABEL[sug.targetField] || sug.targetField}</p>
+                    <p className="text-[11px] text-[#60655C]">Champ : {AI_FIELD_LABEL[sug.targetField] || sug.targetField}</p>
                     <div className="max-h-36 overflow-y-auto rounded-md bg-[#FAFAF8] p-2 text-xs text-[#383D36] whitespace-pre-wrap">{sug.proposedValue}</div>
                     {sug.status === 'PENDING' && (
                       <div className="flex justify-end gap-1.5">
@@ -1979,7 +1979,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
                 {oppositeSibling.language.toUpperCase()}
               </button>
             )}
-            <span className="hidden @[26rem]:block min-w-0 truncate text-[13px] text-[#72776E] font-mono" title={publicPath}>
+            <span className="hidden @[26rem]:block min-w-0 truncate text-[13px] text-[#60655C] font-mono" title={publicPath}>
               {publicPath}
             </span>
           </span>
@@ -2323,7 +2323,7 @@ export const ArticleEditorWorkspace: React.FC<ArticleEditorWorkspaceProps> = ({
               )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-1 text-[13px] text-[#72776E]">
+            <div className="mt-6 flex flex-wrap items-center gap-1 text-[13px] text-[#60655C]">
               <span className="mr-1">Ajouter :</span>
               {(
                 [

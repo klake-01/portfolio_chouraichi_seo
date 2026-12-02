@@ -1,0 +1,69 @@
+TOTAL messages: 2367 { info: 2106, error: 215, 'info/warning': 46 }
+Files with messages: 104
+
+[2106x in 61 files] info | Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+    e.g. file:/dist/404.html:4  head> <meta charset="UTF-8" /> <
+[64x in 16 files] error | The element “h3” must not appear as a descendant of an element with the attribute “role=button”.
+    e.g. file:/dist/en/web-development/custom-development/index.html:155  svg></div><h3 class="text-lg font-bold text-[#171916] mb-2 group-hover:text-[#276A3C] transition-colors font-display">React
+[32x in 32 files] info/warning | Section lacks heading. Consider using “…”-“…” elements to add identifying headings to all sections, or else use a “…” element instead for any cases where no heading is needed.
+    e.g. file:/dist/en/seo/consulting-pricing/index.html:190  </section><section class="bg-white py-12 border-y border-[#E8EAE5]"><div c
+[24x in 4 files] error | Element “div” not allowed as child of element “button” in this context. (Suppressing further errors from this subtree.)
+    e.g. file:/dist/book-a-call/index.html:106  CC64]/60"><div class="flex items-center gap-3.5"><div c
+[16x in 16 files] error | The “main” element must not appear as a descendant of the “main” element.
+    e.g. file:/dist/accessibility/index.html:106  v></aside><main class="lg:col-span-8"><artic
+[16x in 16 files] error | A document must not include more than one visible “main” element.
+    e.g. file:/dist/accessibility/index.html:106  v></aside><main class="lg:col-span-8"><artic
+[16x in 8 files] error | Bad value “…” for attribute “href” on element “link”: Illegal character in path segment. Space is not allowed.
+    e.g. file:/dist/en/seo/index.html:75  r --> <link rel="preload" as="image" href="/pages_componente/page of seo/seo-performance-dashboard.webp" type="i
+[16x in 8 files] error | Bad value “…” for attribute “srcset” on element “source”: Expected number followed by “w” or “x” but found “of” at “…onente/page of ”.
+    e.g. file:/dist/en/seo/index.html:173  cale-105"><source media="(max-width: 640px)" srcSet="/pages_componente/page of seo/seo-mint-organic-blobs-m.webp" type="image/webp"/><img s
+[16x in 8 files] error | Bad value “…” for attribute “src” on element “img”: Illegal character in path segment. Space is not allowed.
+    e.g. file:/dist/en/seo/index.html:176  ge/webp"/><img src="/pages_componente/page of seo/seo-mint-organic-blobs.webp" alt="Stratégie de référencement naturel et croissance de traf
+[14x in 14 files] info/warning | Article lacks heading. Consider using “…”-“…” elements to add identifying headings to all articles.
+    e.g. file:/dist/accessibility/index.html:106  l-span-8"><article class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm space-y-8 leading-relaxed text-slate-700"><d
+[4x in 4 files] error | The “aria-label” attribute must not be specified on any “div” element unless the element has a “role” value other than “caption”, “code”, “deletion”, “emphasis”, “generic”, “insertion”, “paragraph”, “presentation”, “stro
+    e.g. file:/dist/blog/index.html:112  12 pb-20"><div aria-busy="true" aria-label="Chargement des articles"><div c
+[4x in 4 files] error | Bad value “…” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/web-development/custom-development/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/web-development/custom-development/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/audit-seo/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/audit-seo/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/audit-seo/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/tarifs-consultant-seo/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/consulting-pricing/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/tarifs-consultant-seo/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/seo-ecommerce/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/ecommerce-seo/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/seo-ecommerce/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/geo-recherche-ia/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/geo-ai-search/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/geo-recherche-ia/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/seo-international/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/international-seo/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/seo-international/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/recherche-mots-cles-contenu/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/keyword-research-content/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/recherche-mots-cles-contenu/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/referencement-local/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/local-seo/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/referencement-local/"> <li
+[3x in 3 files] error | Bad value “0;url=/seo/referencement-technique/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/referencement-technique/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/referencement-technique/"> <li
+[2x in 2 files] error | Bad value “0;url=/web-development/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/creation-site-web/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/web-development/"> <li
+[2x in 2 files] error | Bad value “0;url=/pricing/#web” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/web-development/pricing/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/pricing/#web"> <li
+[1x in 1 files] error | Bad value “0;url=/en/seo/seo-morocco/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/en/seo/seo-maroc/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/en/seo/seo-morocco/"> <li
+[1x in 1 files] error | Bad value “0;url=/en/pricing/#web” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/en/web-development/pricing/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/en/pricing/#web"> <li
+[1x in 1 files] error | Bad value “0;url=/book-a-call/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/book-a-call/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/book-a-call/"> <li
+[1x in 1 files] error | Bad value “0;url=/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/"> <li
+[1x in 1 files] error | Bad value “0;url=/pricing/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/pricing/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/pricing/"> <li
+[1x in 1 files] error | Bad value “0;url=/seo/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/"> <li
+[1x in 1 files] error | Bad value “0;url=/seo/seo-maroc/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/seo/seo-maroc/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/seo/seo-maroc/"> <li
+[1x in 1 files] error | Bad value “0;url=/web-development/ecommerce/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/web-development/ecommerce/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/web-development/ecommerce/"> <li
+[1x in 1 files] error | Bad value “0;url=/web-development/mobile-apps/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/web-development/mobile-apps/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/web-development/mobile-apps/"> <li
+[1x in 1 files] error | Bad value “0;url=/web-development/ux-ui-design/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/web-development/ux-ui-design/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/web-development/ux-ui-design/"> <li
+[1x in 1 files] error | Bad value “0;url=/web-development/wordpress/” for attribute “content” on element “meta”: Expected a space character, but saw “u” instead.
+    e.g. file:/dist/fr/web-development/wordpress/index.html:5  UTF-8"> <meta http-equiv="refresh" content="0;url=/web-development/wordpress/"> <li

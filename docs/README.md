@@ -26,6 +26,9 @@ Status of each layer: [LAYER_REGISTRY.md](LAYER_REGISTRY.md).
 ## Other folders
 - `history/` — CHANGELOG, plans, validation runs, ecosystem reports (never deleted).
 - `playbooks/` — reusable recipes extracted from approved tasks.
+- `tooling/` — testing & audit toolchain: tool selection, environment setup, phase-by-phase runbook.
+- `audits/` — one dated folder per audit; each holds the inspection log (raw findings + evidence pointers), then later the analysis/reports built on it. Raw tool output lives in git-ignored `reports/audit-raw/`.
+  - [2026-12-full-audit/INSPECTION_LOG.md](audits/2026-12-full-audit/INSPECTION_LOG.md)
 
 ## Map
 [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) · [DEPENDENCY_MAP.md](DEPENDENCY_MAP.md) · [DOCUMENTATION_AUTHORITY.md](DOCUMENTATION_AUTHORITY.md) · [CHANGE_MANAGEMENT.md](CHANGE_MANAGEMENT.md)

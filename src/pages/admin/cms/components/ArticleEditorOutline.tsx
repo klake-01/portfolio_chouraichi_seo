@@ -116,7 +116,7 @@ export const ArticleEditorOutline: React.FC<ArticleEditorOutlineProps> = ({
           <h3 id="outline-heading" className="text-sm font-semibold text-[#171916]">
             Plan
           </h3>
-          <span className="text-xs text-[#72776E] tabular-nums">
+          <span className="text-xs text-[#60655C] tabular-nums">
             {wordCount} mots · ~{readingTimeMinutes} min
           </span>
         </div>
@@ -126,7 +126,7 @@ export const ArticleEditorOutline: React.FC<ArticleEditorOutlineProps> = ({
             {articleTitle || 'Titre de l’article'}
           </p>
           {outline.length === 0 ? (
-            <p className="px-2 py-1.5 text-xs text-[#72776E]">Ajoutez une section H2 pour structurer l’article.</p>
+            <p className="px-2 py-1.5 text-xs text-[#60655C]">Ajoutez une section H2 pour structurer l’article.</p>
           ) : (
             outline.map((item) => {
               const hasIssue = hierarchyIssues.some((issue) => issue.blockIndex === item.blockIndex);
@@ -161,7 +161,7 @@ export const ArticleEditorOutline: React.FC<ArticleEditorOutlineProps> = ({
                       hasIssue ? 'text-amber-800 bg-amber-50' : 'text-[#525650] hover:bg-[#F4F5F1] hover:text-[#171916]'
                     }`}
                   >
-                    <span className="shrink-0 w-6 text-[10px] font-semibold text-[#9CA39B]">H{item.level}</span>
+                    <span className="shrink-0 w-6 text-[10px] font-semibold text-[#6E736B]">H{item.level}</span>
                     <span className="truncate flex-1">{item.text || '(sans titre)'}</span>
                     {onDragStartSection && <GripVertical aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#B5B9B0] opacity-0 group-hover/ol:opacity-100" />}
                   </button>
@@ -195,14 +195,14 @@ export const ArticleEditorOutline: React.FC<ArticleEditorOutlineProps> = ({
         <h3 id="palette-heading" className="text-sm font-semibold text-[#171916]">
           Ajouter un bloc
         </h3>
-        <p className="text-xs text-[#72776E] mt-0.5 mb-3 truncate" data-testid="insertion-hint">
+        <p className="text-xs text-[#60655C] mt-0.5 mb-3 truncate" data-testid="insertion-hint">
           {insertionHint ? `Clic : après ${insertionHint} · ou glissez dans l’article` : 'Clic : à la fin · ou glissez dans l’article'}
         </p>
 
         <div className="space-y-4">
           {PALETTE.map((group) => (
             <div key={group.group}>
-              <p className="text-[11px] font-medium text-[#9CA39B] mb-1">{group.group}</p>
+              <p className="text-[11px] font-medium text-[#6E736B] mb-1">{group.group}</p>
               <div className="grid grid-cols-2 gap-1">
                 {group.items.map((item) => {
                   const Icon = item.icon;

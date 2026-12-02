@@ -1,0 +1,77 @@
+url | perf a11y bp seo | FCP LCP TBT CLS SI TTFB(ms) | KB | LCP element
+/ | 38 96 100 100 | 1715 8161 3211 0 7599 444 | 570 | 
+/ | 37 96 100 100 | 1898 6511 10030 0.014 9255 480 | 570 | 
+/ | 34 96 100 100 | 3954 6768 1774 0 7806 396 | 570 | 
+/blog/ | 43 96 100 100 | 1414 6765 2984 0 5114 394 | 783 | 
+/blog/ | 44 96 100 100 | 1465 7142 2872 0.013 4679 373 | 783 | 
+/blog/ | 46 96 100 100 | 1218 5737 3668 0 4765 419 | 783 | 
+/blog/balise-canonical/ | 58 96 100 100 | 2228 3754 1633 0.013 4357 487 | 617 | 
+/blog/balise-canonical/ | 53 96 100 100 | 1065 5405 1400 0.013 4154 355 | 617 | 
+/blog/balise-canonical/ | 53 96 100 100 | 1054 6258 1116 0.013 3936 338 | 616 | 
+/book-a-call/ | 68 96 100 100 | 1385 1385 3140 0 4302 339 | 481 | 
+/book-a-call/ | 67 96 100 100 | 1463 1463 3686 0 4409 340 | 481 | 
+/book-a-call/ | 67 96 100 100 | 1036 1036 3585 0 4589 317 | 481 | 
+/en/ | 62 96 100 100 | 1171 1171 8464 0 8103 507 | 569 | 
+/en/ | 58 96 100 100 | 1558 1558 5011 0.157 5833 427 | 569 | 
+/en/ | 58 96 100 100 | 1163 1163 5409 0.157 6020 452 | 570 | 
+/pricing/ | 45 96 100 100 | 1200 6463 3536 0 4510 395 | 491 | 
+/pricing/ | 45 96 100 100 | 1183 6676 3165 0 4576 441 | 491 | 
+/pricing/ | 44 96 100 100 | 1185 6867 3057 0.02 4518 374 | 491 | 
+/seo/ | 42 96 100 100 | 1184 6447 4860 0.001 5722 434 | 732 | 
+/seo/ | 44 96 100 100 | 1539 5717 4776 0.001 5284 481 | 732 | 
+/seo/ | 44 96 100 100 | 1666 5892 5591 0.001 5118 367 | 732 | 
+/seo/referencement-technique/ | 42 96 100 100 | 1526 7190 4408 0 5060 363 | 775 | 
+/seo/referencement-technique/ | 41 96 100 100 | 1635 7277 4407 0 5764 426 | 775 | 
+/seo/referencement-technique/ | 41 96 100 100 | 1209 7490 5083 0 5680 424 | 769 | 
+/web-development/ | 64 96 100 100 | 1667 1667 4455 0 5665 484 | 494 | 
+/web-development/ | 64 96 100 100 | 1800 1800 5195 0 5443 390 | 494 | 
+/web-development/ | 66 96 100 100 | 1610 1610 4293 0 5155 455 | 488 | 
+/web-development/custom-development/ | 65 96 100 100 | 1640 1640 3648 0 5130 427 | 493 | 
+/web-development/custom-development/ | 65 96 100 100 | 1631 1631 4144 0 5343 384 | 493 | 
+/web-development/custom-development/ | 65 96 100 100 | 1677 1677 4220 0 5150 419 | 493 | 
+
+AUDITS SCORING < 0.9 (category | audit — title : pages [display values])
+30/30  performance | total-blocking-time — Total Blocking Time  [3,210 ms ; 10,030 ms ; 1,770 ms]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | speed-index — Speed Index  [7.6 s ; 9.3 s ; 7.8 s]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | cache-insight — Use efficient cache lifetimes  [Est savings of 4 KiB]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | forced-reflow-insight — Forced reflow  []
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | legacy-javascript-insight — Legacy JavaScript  [Est savings of 10 KiB]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | network-dependency-tree-insight — Network dependency tree  []
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | render-blocking-insight — Render-blocking requests  [Est savings of 90 ms ; Est savings of 70 ms ; Est savings of 100 ms]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | interactive — Time to Interactive  [8.2 s ; 12.8 s ; 6.8 s]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | max-potential-fid — Max Potential First Input Delay  [840 ms ; 7,070 ms ; 600 ms]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | unused-javascript — Reduce unused JavaScript  [Est savings of 143 KiB ; Est savings of 148 KiB ; Est savings of 146 KiB]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | bootup-time — Reduce JavaScript execution time  [3.4 s ; 3.9 s ; 2.1 s]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  performance | mainthread-work-breakdown — Minimize main-thread work  [8.2 s ; 17.6 s ; 8.7 s]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+30/30  accessibility | color-contrast — Background and foreground colors do not have a sufficient contrast ratio.  []
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /book-a-call/ /book-a-call/ /book-a-call/ /en/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/ /web-development/ /web-development/ /web-development/custom-development/ /web-development/custom-development/ /web-development/custom-development/
+19/30  performance | lcp-breakdown-insight — LCP breakdown  []
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /en/ /en/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/ /web-development/
+18/30  performance | largest-contentful-paint — Largest Contentful Paint  [8.2 s ; 6.5 s ; 6.8 s]
+      / / / /blog/ /blog/ /blog/ /blog/balise-canonical/ /blog/balise-canonical/ /blog/balise-canonical/ /pricing/ /pricing/ /pricing/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/
+9/30  performance | image-delivery-insight — Improve image delivery  [Est savings of 251 KiB ; Est savings of 118 KiB ; Est savings of 142 KiB]
+      /blog/ /blog/ /blog/ /seo/ /seo/ /seo/ /seo/referencement-technique/ /seo/referencement-technique/ /seo/referencement-technique/
+6/30  accessibility | label-content-name-mismatch — Elements with visible text labels do not have matching accessible names.  []
+      / / / /en/ /en/ /en/
+3/30  performance | first-contentful-paint — First Contentful Paint  [1.9 s ; 4.0 s ; 2.2 s]
+      / / /blog/balise-canonical/
+3/30  performance | lcp-discovery-insight — LCP request discovery  []
+      /blog/ /blog/ /blog/
+2/30  performance | cumulative-layout-shift — Cumulative Layout Shift  [0.157]
+      /en/ /en/
+2/30  performance | cls-culprits-insight — Layout shift culprits  []
+      /en/ /en/
+2/30  performance | layout-shifts — Avoid large layout shifts  [1 layout shift found]
+      /en/ /en/

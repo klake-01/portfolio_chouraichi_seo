@@ -4,7 +4,7 @@ import { ArticlesCmsPage } from '../pages/ArticlesCmsPage';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 const ARTIFACTS_DIR =
-  'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9';
+  process.env.E2E_ARTIFACTS_DIR || 'test-results/screenshots';
 
 test.describe('Phase 1 Quality Gate: CMS Foundation Navigation, Articles CRUD & Bilingual Pairing', () => {
   test('Navigates ARTICLES & CONTENU, verifies 62 seeded site_pages, creates paired FR/EN articles, duplicates, restores & purges cleanly', async ({

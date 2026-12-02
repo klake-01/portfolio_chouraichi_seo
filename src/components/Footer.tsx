@@ -122,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({
                     className="hover:text-white transition-colors font-medium"
                     title={isEn ? 'Direct WhatsApp line' : 'Ligne WhatsApp directe'}
                   >
-                    +212 681 345 765 (WhatsApp)
+                    +212&nbsp;681&nbsp;345&nbsp;765 (WhatsApp)
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">

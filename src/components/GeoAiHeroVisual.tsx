@@ -15,9 +15,9 @@ interface GeoAiHeroVisualProps {
  * Premium GEO & AI Search Hero Visual with Dual-Layer Depth & GPU-Composited Mouse Interaction
  * 
  * 1. Layer 1 (Background): Abstract Green Glassy Blobs
- *    (/pages_componente/page of geo ai search/geo-ai-abstract-blobs.webp)
+ *    (/pages_componente/page-of-geo-ai-search/geo-ai-abstract-blobs.webp)
  * 2. Layer 2 (Foreground): 3D Generative Engine Optimization & Citation Dashboard
- *    (/pages_componente/page of geo ai search/geo-ai-dashboard.webp)
+ *    (/pages_componente/page-of-geo-ai-search/geo-ai-dashboard.webp)
  * 3. Floating telemetry badges (+310% AI Engine Citations, Verified Entity).
  * 4. 3:2 aspect ratio preserved for zero Cumulative Layout Shift (CLS).
  * 5. Touch and reduced motion aware for 60 FPS smooth rendering on mobile devices.
@@ -121,11 +121,14 @@ export const GeoAiHeroVisual: React.FC<GeoAiHeroVisualProps> = ({ lang = 'fr' })
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 scale-105">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/geo-ai-search/geo-ai-abstract-blobs-m.webp"
+          srcSet="/pages_componente/geo-ai-search/geo-ai-abstract-blobs-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/geo-ai-search/geo-ai-abstract-blobs.webp"
+          srcSet="/pages_componente/geo-ai-search/geo-ai-abstract-blobs-768.webp 768w, /pages_componente/geo-ai-search/geo-ai-abstract-blobs.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt="Référencement IA générative et moteurs de réponse"
           width={1024}
           height={682}
@@ -151,11 +154,14 @@ export const GeoAiHeroVisual: React.FC<GeoAiHeroVisualProps> = ({ lang = 'fr' })
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/geo-ai-search/geo-ai-dashboard-m.webp"
+          srcSet="/pages_componente/geo-ai-search/geo-ai-dashboard-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/geo-ai-search/geo-ai-dashboard.webp"
+          srcSet="/pages_componente/geo-ai-search/geo-ai-dashboard-768.webp 768w, /pages_componente/geo-ai-search/geo-ai-dashboard.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt={
             isEn
               ? 'Generative Engine Optimization and AI citation analytics dashboard'
@@ -209,7 +215,7 @@ export const GeoAiHeroVisual: React.FC<GeoAiHeroVisualProps> = ({ lang = 'fr' })
           transform: isHovered ? 'translateY(4px) scale(1.05)' : 'translateY(0px)',
         }}
       >
-        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#7DB950]">
+        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#3F7A1F]">
           <Bot className="w-3.5 h-3.5" />
         </div>
         <div className="text-left">

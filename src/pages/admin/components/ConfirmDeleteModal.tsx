@@ -62,7 +62,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
             onClick={onCancel}
             disabled={isProcessing}
             aria-label="Fermer la confirmation"
-            className="p-1.5 rounded-lg text-[#72776E] hover:text-[#171916] hover:bg-[#F1F2EE] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#60655C] hover:text-[#171916] hover:bg-[#F1F2EE] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

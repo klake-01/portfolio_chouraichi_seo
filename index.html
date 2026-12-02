@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
@@ -26,11 +26,26 @@
         w.__ycConsentDefaults = true;
         if (!/(^|\.)yassinechouraichi\.com$/.test(w.location.hostname)) return;
         if (w.location.pathname.indexOf('/my-admin-portfolio-dashboard') === 0) return;
-        w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var s = d.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
-        d.head.appendChild(s);
+        // GTM is the heaviest script on the page (~1.8 s of main-thread work on mobile): load it on
+        // the first interaction, or 6 s after the page finished loading, so it never delays the
+        // first render or the first input. Consent defaults above are already queued in dataLayer.
+        var loaded = false;
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function loadGtm() {
+          if (loaded) return;
+          loaded = true;
+          events.forEach(function (e) { w.removeEventListener(e, loadGtm, { passive: true }); });
+          w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var s = d.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+          d.head.appendChild(s);
+        }
+        w.__ycLoadGtm = loadGtm;
+        events.forEach(function (e) { w.addEventListener(e, loadGtm, { passive: true, once: true }); });
+        function scheduleFallback() { setTimeout(loadGtm, 6000); }
+        if (d.readyState === 'complete') scheduleFallback();
+        else w.addEventListener('load', scheduleFallback, { once: true });
       })(window, document, 'GTM-KB4MC5RK');
     </script>
     <title>Consultant SEO au Maroc | Yassine Chouraichi</title>
@@ -91,26 +106,9 @@
       media="(max-width: 640px)"
     />
 
-    <!-- Google Fonts: Non-blocking asynchronous loading with font-display: swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      />
-    </noscript>
+    <!-- Self-hosted fonts (src/index.css @font-face): preloaded so they are ready at first paint -->
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json">

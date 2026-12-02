@@ -1,0 +1,56 @@
+Records: 360 (routes x projects)
+
+=== AXE VIOLATIONS (by rule) ===
+[critical] label — Form elements must have labels | nodes=432 routes=144 states=cookie preferences modal open
+    /accessibility/ :: .hover\:border-slate-300.space-y-2.rounded-2xl:nth-child(3) > .justify-between.flex.items-center > label > .sr-only
+    /accessibility/ :: .hover\:border-slate-300.space-y-2.rounded-2xl:nth-child(4) > .justify-between.flex.items-center > label > .sr-only
+    /blog/ :: .hover\:border-slate-300.border-slate-200.space-y-2:nth-child(3) > .justify-between.flex.items-center > label > .sr-only[type="checkbox"]
+    /blog/ :: .hover\:border-slate-300.border-slate-200.space-y-2:nth-child(4) > .justify-between.flex.items-center > label > .sr-only[type="checkbox"]
+[serious] color-contrast — Elements must meet minimum color contrast ratio thresholds | nodes=1596 routes=144 states=initial (cookie banner visible) / cookie preferences modal open / mobile menu open
+    /accessibility/ :: a[href$="#engagement"] > .text-slate-400.mr-2.font-bold
+    /accessibility/ :: a[href$="#conformite"] > .text-slate-400.mr-2.font-bold
+    /accessibility/ :: a[href$="#engagement"] > .mr-2.text-slate-400.font-bold
+    /accessibility/ :: a[href$="#conformite"] > .mr-2.text-slate-400.font-bold
+[serious] label-content-name-mismatch — Elements must have their visible text as part of their accessible name | nodes=184 routes=74 states=initial (cookie banner visible) / cookie preferences modal open / mobile menu open
+    /accessibility/ :: .sm\:justify-start
+    /accessibility/ :: .sm\:justify-start
+    /blog/ :: .sm\:justify-start
+    /blog/ :: .sm\:justify-start
+[moderate] landmark-main-is-top-level — Main landmark should not be contained in another landmark | nodes=80 routes=32 states=initial (cookie banner visible) / cookie preferences modal open / mobile menu open
+    /accessibility/ :: .lg\:col-span-8
+    /accessibility/ :: .lg\:col-span-8
+    /blog/ :: .pt-10
+    /blog/ :: .pt-10
+[moderate] landmark-no-duplicate-main — Document should not have more than one main landmark | nodes=80 routes=32 states=initial (cookie banner visible) / cookie preferences modal open / mobile menu open
+    /accessibility/ :: .sm\:pt-20
+    /accessibility/ :: .sm\:pt-20
+    /blog/ :: .sm\:pt-20
+    /blog/ :: .sm\:pt-20
+[moderate] landmark-unique — Landmarks should have a unique role or role/label/title (i.e. accessible name) combination | nodes=80 routes=32 states=initial (cookie banner visible) / cookie preferences modal open / mobile menu open
+    /accessibility/ :: .sm\:pt-20
+    /accessibility/ :: .sm\:pt-20
+    /blog/ :: .sm\:pt-20
+    /blog/ :: .sm\:pt-20
+[moderate] region — All page content should be contained by landmarks | nodes=72 routes=72 states=mobile menu open
+    /accessibility/ :: .text-\[\#525650\].justify-between.text-xs
+    /blog/ :: .justify-between.text-\[\#525650\].text-xs
+    /book-a-call/ :: .mt-6 > .justify-between.text-\[\#525650\].text-xs
+    /cookie-policy/ :: .text-\[\#525650\].justify-between.flex
+
+=== UNCAUGHT PAGE ERRORS ===
+
+=== CONSOLE ERRORS / WARNINGS ===
+31x  warning: [JavaScript Warning: "Preload of <url> was ignored due to unknown “as” or “type” values, or non-matching “media” attribute." {file: "<url> line: 0}]
+    e.g. /en/ [firefox-desktop], /en/seo/ [firefox-desktop], /en/seo/consulting-pricing/ [firefox-desktop]
+11x  warning: Failed parsing 'srcset' attribute value since it has an unknown descriptor.
+    e.g. /en/seo/ [chromium-mobile], /en/seo/local-seo/ [chromium-mobile], /en/seo/seo-audit/ [chromium-mobile]
+11x  warning: Dropped srcset candidate "/pages_componente/page"
+    e.g. /en/seo/ [chromium-mobile], /en/seo/local-seo/ [chromium-mobile], /en/seo/seo-audit/ [chromium-mobile]
+11x  warning: The resource <url> was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is prel
+    e.g. /en/seo/ [chromium-mobile], /en/seo/local-seo/ [chromium-mobile], /en/seo/seo-audit/ [chromium-mobile]
+
+=== FAILED / 4xx-5xx SUB-REQUESTS ===
+
+=== HORIZONTAL OVERFLOW (scrollWidth > clientWidth) ===
+
+=== NON-200 NAVIGATIONS ===

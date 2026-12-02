@@ -5,7 +5,7 @@ import { SeoAuditsPage } from '../pages/SeoAuditsPage';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
 const ARTIFACTS_DIR =
-  'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9';
+  process.env.E2E_ARTIFACTS_DIR || 'test-results/screenshots';
 
 test.describe('Phase 5 Quality Gate: SEO Intelligence, Deterministic Scorer, Link Graph & Schema.org', () => {
   test('Evaluates 27 deterministic rules, executes Score A & B calculation, visualizes site_pages link graph, and validates JSON-LD Schema in Editor', async ({

@@ -1,0 +1,7 @@
+# AUDIT ONLY: used with docker-compose.yml + docker-compose.local.yml when host port 5432 is
+# taken by another local project. Tests never connect to Postgres from the host.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.local.yml -f scripts/audit/docker-compose.audit.yml up -d --no-build
+services:
+  postgres:
+    ports: !override
+      - "127.0.0.1:5433:5432"

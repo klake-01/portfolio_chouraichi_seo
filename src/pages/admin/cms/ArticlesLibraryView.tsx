@@ -36,7 +36,7 @@ import {
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64] focus-visible:ring-offset-1';
 const CONTROL =
-  'w-full h-11 sm:h-10 px-3 bg-white border border-[#E8EAE5] rounded-xl text-sm text-[#171916] placeholder:text-[#9CA39B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30 transition-colors';
+  'w-full h-11 sm:h-10 px-3 bg-white border border-[#E8EAE5] rounded-xl text-sm text-[#171916] placeholder:text-[#6E736B] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30 transition-colors';
 const CHECKBOX = 'w-4 h-4 rounded border-[#C9CDC4] accent-[#276A3C] cursor-pointer';
 const ROW_BTN = `inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none ${FOCUS_RING}`;
 const ROW_ICON_BTN = `inline-flex items-center justify-center w-9 h-9 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:pointer-events-none ${FOCUS_RING}`;
@@ -529,7 +529,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
           aria-label={`Mettre « ${article.title} » à la corbeille`}
           title="Mettre à la corbeille"
           data-testid="article-delete-btn"
-          className={`${ROW_ICON_BTN} text-[#72776E] hover:text-red-700 hover:bg-red-50`}
+          className={`${ROW_ICON_BTN} text-[#60655C] hover:text-red-700 hover:bg-red-50`}
         >
           <Trash2 className="w-4 h-4" />
         </button>
@@ -687,7 +687,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
                 : 'text-[#525650] font-medium hover:text-[#171916]'
             }`}
           >
-            Actifs <span className="tabular-nums text-[#72776E] font-normal">{activeArticles.length}</span>
+            Actifs <span className="tabular-nums text-[#60655C] font-normal">{activeArticles.length}</span>
           </button>
           <button
             type="button"
@@ -704,12 +704,12 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
                 : 'text-[#525650] font-medium hover:text-[#171916]'
             }`}
           >
-            Corbeille <span className="tabular-nums text-[#72776E] font-normal">{trashedArticles.length}</span>
+            Corbeille <span className="tabular-nums text-[#60655C] font-normal">{trashedArticles.length}</span>
           </button>
         </div>
 
         <div className="relative flex-1 min-w-0">
-          <Search className="w-4 h-4 text-[#72776E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#60655C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             data-testid="articles-search-input"
@@ -765,7 +765,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
         {/* Desktop / tablet table — fixed layout, always fits the viewport */}
         <table className="hidden md:table w-full table-fixed text-sm">
           <thead>
-            <tr className="border-b border-[#E8EAE5] text-left text-xs font-medium text-[#72776E]">
+            <tr className="border-b border-[#E8EAE5] text-left text-xs font-medium text-[#60655C]">
               <th scope="col" className="w-12 py-3 pl-4 pr-2">
                 <input
                   type="checkbox"
@@ -839,16 +839,16 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="pl-9 mt-0.5 flex items-center gap-2 min-w-0 text-xs text-[#72776E]">
+                      <div className="pl-9 mt-0.5 flex items-center gap-2 min-w-0 text-xs text-[#60655C]">
                         <span className="font-mono truncate">{articlePath(article)}</span>
                         {renderTranslationMark(article)}
                       </div>
                     </td>
                     <td className="hidden lg:table-cell py-3 px-3 min-w-0">
                       <span className="block truncate text-[#171916]">
-                        {article.category?.name || <span className="text-[#9CA39B]">Sans catégorie</span>}
+                        {article.category?.name || <span className="text-[#6E736B]">Sans catégorie</span>}
                       </span>
-                      <span className="block truncate text-xs text-[#72776E] mt-0.5">
+                      <span className="block truncate text-xs text-[#60655C] mt-0.5">
                         {INTENT_LABEL[article.searchIntent] || article.searchIntent}
                       </span>
                     </td>
@@ -860,7 +860,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
                         {statusInfo.label}
                       </span>
                     </td>
-                    <td className="hidden 2xl:table-cell py-3 px-3 text-xs text-[#72776E] whitespace-nowrap">
+                    <td className="hidden 2xl:table-cell py-3 px-3 text-xs text-[#60655C] whitespace-nowrap">
                       {formatUpdated(article.updatedAt)}
                     </td>
                     <td className="py-3 pl-3 pr-4">
@@ -906,7 +906,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
                     >
                       {article.title}
                     </button>
-                    <p className="mt-1 text-xs text-[#72776E] truncate">
+                    <p className="mt-1 text-xs text-[#60655C] truncate">
                       <span className="font-semibold uppercase text-[#525650]">{article.language}</span>
                       {' · '}
                       {article.category?.name || 'Sans catégorie'}
@@ -946,7 +946,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsArticleModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#72776E] hover:text-[#171916] hover:bg-[#F1F2EE] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#60655C] hover:text-[#171916] hover:bg-[#F1F2EE] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1121,7 +1121,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setTranslationSource(null)}
-                className="p-1.5 rounded-lg text-[#72776E] hover:text-[#171916] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#60655C] hover:text-[#171916] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1199,7 +1199,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCategoryModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#72776E] hover:text-[#171916] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#60655C] hover:text-[#171916] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1254,7 +1254,7 @@ export const ArticlesLibraryView: React.FC<ArticlesLibraryViewProps> = ({
                         </span>
                         <span className="font-bold text-[#171916]">{cat.name}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-[#72776E]">
+                      <span className="text-[10px] font-mono text-[#60655C]">
                         slug: {cat.slug} {cat.siloPath ? `· silo: ${cat.siloPath}` : ''}
                       </span>
                     </div>

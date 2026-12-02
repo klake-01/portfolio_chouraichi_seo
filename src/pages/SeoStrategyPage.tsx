@@ -352,9 +352,9 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
               {isEn ? 'Home' : 'Accueil'}
             </a>
           </li>
-          <li aria-hidden="true" className="text-[#9CA39B]">/</li>
+          <li aria-hidden="true" className="text-[#6E736B]">/</li>
           <li>
-            <span className="text-[#92CC64] font-semibold">
+            <span className="text-[#276A3C] font-semibold">
               {isEn ? 'Services SEO' : 'Expertise SEO & Stratégie'}
             </span>
           </li>
@@ -673,7 +673,7 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                 <div className="pt-3.5 border-t border-[#E8EAE5] space-y-1.5">
                   {item.bullets.map((b, bIdx) => (
                     <div key={bIdx} className="flex items-center gap-2 text-xs text-[#171916] font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#7DB950] shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7A1F] shrink-0" />
                       <span>{b}</span>
                     </div>
                   ))}

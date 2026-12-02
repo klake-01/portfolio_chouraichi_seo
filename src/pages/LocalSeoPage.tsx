@@ -356,7 +356,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
               {isEn ? 'Home' : 'Accueil'}
             </a>
           </li>
-          <li aria-hidden="true" className="text-[#9CA39B]">/</li>
+          <li aria-hidden="true" className="text-[#6E736B]">/</li>
           <li>
             <a 
               href={isEn ? '/en/seo/' : '/seo/'} 
@@ -366,9 +366,9 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
               {isEn ? 'SEO Services' : 'Services SEO'}
             </a>
           </li>
-          <li aria-hidden="true" className="text-[#9CA39B]">/</li>
+          <li aria-hidden="true" className="text-[#6E736B]">/</li>
           <li>
-            <span className="text-[#92CC64] font-semibold">
+            <span className="text-[#276A3C] font-semibold">
               {isEn ? 'Local SEO Services' : 'SEO Local au Maroc'}
             </span>
           </li>
@@ -670,7 +670,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                 <div className="pt-3.5 border-t border-[#E8EAE5] space-y-1.5">
                   {item.bullets.map((b, bIdx) => (
                     <div key={bIdx} className="flex items-center gap-2 text-xs text-[#171916] font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#7DB950] shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7A1F] shrink-0" />
                       <span>{b}</span>
                     </div>
                   ))}
@@ -708,7 +708,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
               {content.methodTitle}
             </h2>
-            <p className="text-sm sm:text-base text-[#A0A59C] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#9CA39B] leading-relaxed">
               {content.methodSubtitle}
             </p>
           </div>
@@ -726,14 +726,14 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                     <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#92CC64] font-mono text-xs font-semibold">
                       Phase {phase.num}
                     </span>
-                    <span className="text-[11px] font-mono text-white/40">0{idx + 1}/04</span>
+                    <span className="text-[11px] font-mono text-white/65">0{idx + 1}/04</span>
                   </div>
 
                   <h3 className="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#92CC64] transition-colors leading-snug">
                     {phase.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#A0A59C] leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-[#9CA39B] leading-relaxed mb-6">
                     {phase.desc}
                   </p>
                 </div>
@@ -947,7 +947,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                   key={idx}
                   className="rounded-2xl border border-[#E8EAE5] overflow-hidden transition-all duration-200 hover:border-[#92CC64]/60"
                 >
-                  <button
+                  <button type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full flex items-center justify-between p-5 sm:p-6 text-left bg-[#FAFAF8] hover:bg-[#F5F6F2] transition-colors cursor-pointer"
                     aria-expanded={isOpen}
@@ -955,7 +955,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                     <span className="font-bold text-sm sm:text-base text-[#171916] pr-4">
                       {faq.q}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-[#525650] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#7DB950]' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#525650] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#3F7A1F]' : ''}`} />
                   </button>
                   {isOpen && (
                     <div className="p-5 sm:p-6 bg-white border-t border-[#E8EAE5] text-xs sm:text-sm text-[#525650] leading-relaxed animate-in fade-in duration-150">

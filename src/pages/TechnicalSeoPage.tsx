@@ -354,7 +354,7 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
         <ol className="flex items-center gap-2 flex-wrap">
           {breadcrumbs.map((crumb, idx) => (
             <li key={idx} className="flex items-center gap-2">
-              {idx > 0 && <span className="text-[#A0A59C]" aria-hidden="true">/</span>}
+              {idx > 0 && <span className="text-[#6E736B]" aria-hidden="true">/</span>}
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]" aria-current="page">
                   {crumb.label}
@@ -656,7 +656,7 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                 <div className="pt-3.5 border-t border-[#E8EAE5] space-y-1.5">
                   {item.bullets.map((b, bIdx) => (
                     <div key={bIdx} className="flex items-center gap-2 text-xs text-[#171916] font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#7DB950] shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7A1F] shrink-0" />
                       <span>{b}</span>
                     </div>
                   ))}
@@ -694,7 +694,7 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
               {content.methodTitle}
             </h2>
-            <p className="text-sm sm:text-base text-[#A0A59C] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#9CA39B] leading-relaxed">
               {content.methodSubtitle}
             </p>
           </div>
@@ -712,14 +712,14 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                     <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#92CC64] font-mono text-xs font-semibold">
                       Phase {phase.num}
                     </span>
-                    <span className="text-[11px] font-mono text-white/40">0{idx + 1}/04</span>
+                    <span className="text-[11px] font-mono text-white/65">0{idx + 1}/04</span>
                   </div>
 
                   <h3 className="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#92CC64] transition-colors leading-snug">
                     {phase.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#A0A59C] leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-[#9CA39B] leading-relaxed mb-6">
                     {phase.desc}
                   </p>
                 </div>

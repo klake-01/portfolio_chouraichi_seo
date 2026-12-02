@@ -61,6 +61,20 @@ COPY --from=builder /app/dist ./dist
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh
 
+# Runtime hardening:
+# - latest Alpine security fixes; su-exec lets the entrypoint drop root after preparing volumes
+# - npm/npx/corepack are not needed at runtime (Prisma CLI is called from node_modules/.bin) and
+#   ship their own vulnerable dependencies, so they are removed from the final image
+RUN apk upgrade --no-cache && apk add --no-cache su-exec \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+            /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+  && mkdir -p /app/uploads && chown -R node:node /app/uploads
+
 EXPOSE 4000
 
+HEALTHCHECK --interval=10s --timeout=5s --start-period=20s --retries=6 \
+  CMD wget --quiet --tries=1 --spider http://127.0.0.1:4000/api/v1/health || exit 1
+
+# Starts as root only to fix the ownership of the uploads volume (older volumes were written by
+# root), then execs the server as the unprivileged "node" user (see docker-entrypoint.sh).
 CMD ["./docker-entrypoint.sh"]

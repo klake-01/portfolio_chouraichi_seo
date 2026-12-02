@@ -9,7 +9,11 @@ import { Hero } from './components/Hero';
 import { TrustStrip } from './components/TrustStrip';
 import { Footer } from './components/Footer';
 import { PageLoader } from './components/PageLoader';
-import { WhatsAppWidget } from './components/whatsapp/WhatsAppWidget';
+// WhatsApp widget (GSAP + Radix Tooltip + icon set) is loaded after the page is idle: it is not
+// part of the first render, so it no longer weighs on the main bundle and the hydration work.
+const WhatsAppWidget = React.lazy(() =>
+  import('./components/whatsapp/WhatsAppWidget').then((m) => ({ default: m.WhatsAppWidget }))
+);
 
 import { Language, CONTENT } from './data/portfolioData';
 
@@ -166,12 +170,41 @@ export default function App() {
   const [preselectedService, setPreselectedService] = useState<string>('');
   const [isAuditModalOpen, setIsAuditModalOpen] = useState<boolean>(false);
   const [isCookiePreferencesOpen, setIsCookiePreferencesOpen] = useState<boolean>(false);
+  // false on the server and on the first client render (no hydration mismatch), true once idle.
+  const [showDeferredWidgets, setShowDeferredWidgets] = useState<boolean>(false);
 
   const lang = routeInfo.lang;
   const currentRoute = routeInfo.route;
   const currentSlug = routeInfo.slug;
 
   // Initialize visitor attribution session on initial mount
+  useEffect(() => {
+    // Mounted on the first interaction, or ~4 s after load when idle: the widget (GSAP + Radix) is
+    // never needed for the first render, and loading it early competed with hydration on mobile.
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const show = () => {
+      setShowDeferredWidgets(true);
+      events.forEach((e) => window.removeEventListener(e, show));
+      if (timer) clearTimeout(timer);
+    };
+    events.forEach((e) => window.addEventListener(e, show, { passive: true, once: true }));
+    const start = () => {
+      timer = setTimeout(() => {
+        if (w.requestIdleCallback) w.requestIdleCallback(show, { timeout: 2000 });
+        else show();
+      }, 4000);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, show));
+      window.removeEventListener('load', start);
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
   useEffect(() => {
     initVisitorSession();
     // Consent-gated: nothing is tracked or recorded until the visitor accepts analytics cookies.
@@ -571,7 +604,7 @@ export default function App() {
             />
 
             {/* Section 2: Trust Strip */}
-            <TrustStrip t={t.trustStrip} />
+            <TrustStrip t={t.trustStrip} lang={lang} />
 
             {/* Section 3: Client Problems & Thesis Banner */}
             <React.Suspense fallback={null}>
@@ -633,8 +666,12 @@ export default function App() {
       {/* Floating Quick Health Audit Button, Footer & Compliance Modals (Excluded on Admin Portal) */}
       {currentRoute !== 'admin-dashboard' && (
         <>
-          {/* Floating WhatsApp Contact Widget (Available on all public pages) */}
-          <WhatsAppWidget lang={lang} />
+          {/* Floating WhatsApp Contact Widget (Available on all public pages, mounted once idle) */}
+          {showDeferredWidgets && (
+            <React.Suspense fallback={null}>
+              <WhatsAppWidget lang={lang} />
+            </React.Suspense>
+          )}
 
           {/* Quick Audit Interactive Modal (Deferred & Lazy Loaded) */}
           {isAuditModalOpen && (

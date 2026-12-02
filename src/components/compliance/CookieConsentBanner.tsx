@@ -22,13 +22,9 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
   useEffect(() => {
     // Check if consent has already been set
     const consent = getStoredConsent();
-    if (!consent) {
-      // Delay slightly for smooth entrance
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 700);
-      return () => clearTimeout(timer);
-    }
+    // Shown as soon as the app mounts (the slide-up animation handles the entrance): a delayed,
+    // late-painting banner became the mobile LCP element.
+    if (!consent) setIsVisible(true);
   }, []);
 
   useEffect(() => {
@@ -74,23 +70,23 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
             <p className="text-xs text-slate-600 leading-relaxed">
               {isEn ? (
                 <>
-                  We use cookies and similar technologies to ensure reliable site operation, remember preferences, and analyze audience reach under GDPR, UK GDPR, CCPA/CPRA, UAE Federal Decree Law 45/2021, and Moroccan Law 09-08. You may accept all, refuse non-essential cookies, or fine tune your choices. For detailed information, consult our{' '}
-                  <a href="/en/cookie-policy/" className="text-slate-900 font-semibold underline hover:text-[#92CC64] transition-colors">
+                  Essential cookies run the site; with your consent we also measure audience (GDPR, CNDP 09-08). Details in our{' '}
+                  <a href="/en/cookie-policy/" className="text-slate-900 font-semibold underline hover:text-[#276A3C] transition-colors">
                     Cookie Policy
                   </a>{' '}
                   and{' '}
-                  <a href="/en/privacy-policy/" className="text-slate-900 font-semibold underline hover:text-[#92CC64] transition-colors">
+                  <a href="/en/privacy-policy/" className="text-slate-900 font-semibold underline hover:text-[#276A3C] transition-colors">
                     Privacy Policy
                   </a>.
                 </>
               ) : (
                 <>
-                  Ce site utilise des cookies techniques nécessaires à son bon fonctionnement et, sous réserve de votre consentement, des cookies de mesure d’audience pour perfectionner votre expérience de navigation, dans le respect du RGPD, du droit britannique, du CCPA américain, de la réglementation des Émirats arabes unis et de la loi marocaine 09-08 (CNDP). Pour en savoir plus, consultez notre{' '}
-                  <a href="/cookie-policy/" className="text-slate-900 font-semibold underline hover:text-[#92CC64] transition-colors">
-                    politique relative aux cookies
+                  Cookies nécessaires au site et, avec votre accord, mesure d’audience (RGPD, loi 09-08). Détails dans notre{' '}
+                  <a href="/cookie-policy/" className="text-slate-900 font-semibold underline hover:text-[#276A3C] transition-colors">
+                    politique cookies
                   </a>{' '}
                   et notre{' '}
-                  <a href="/privacy-policy/" className="text-slate-900 font-semibold underline hover:text-[#92CC64] transition-colors">
+                  <a href="/privacy-policy/" className="text-slate-900 font-semibold underline hover:text-[#276A3C] transition-colors">
                     politique de confidentialité
                   </a>.
                 </>
@@ -124,7 +120,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="px-5 py-2.5 text-xs font-bold text-white bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all text-center focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
+              className="px-5 py-2.5 text-xs font-bold text-[#171916] bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all text-center focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
             >
               {isEn ? 'Accept All' : 'Tout accepter'}
             </button>

@@ -6,7 +6,7 @@ import { CTA_STYLES, CTA_TYPE_LABEL, CtaPreview } from './CtaPreview';
 
 const FIELDS = ['ctaType', 'title', 'description', 'buttonText', 'destinationUrl', 'visualStyle'] as const;
 const INPUT =
-  'w-full h-9 px-2.5 bg-white border border-[#E8EAE5] rounded-lg text-sm text-[#171916] placeholder:text-[#9CA39B] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25';
+  'w-full h-9 px-2.5 bg-white border border-[#E8EAE5] rounded-lg text-sm text-[#171916] placeholder:text-[#6E736B] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25';
 
 interface Props {
   node: TiptapNode;
@@ -54,7 +54,7 @@ export const CtaBlockEditor: React.FC<Props> = ({ node, index, onUpdate, ctaTemp
           className="inline-flex h-8 max-w-full items-center gap-1.5 rounded-lg border border-[#E8EAE5] bg-white px-2.5 text-xs font-medium text-[#171916] hover:border-[#D5D8D0] cursor-pointer"
           data-testid={`cta-template-picker-btn-${index}`}
         >
-          <span className="text-[#72776E]">Modèle :</span>
+          <span className="text-[#60655C]">Modèle :</span>
           <span className="truncate">{template ? template.name : attrs.ctaTemplateId ? 'Modèle archivé' : 'Personnalisé'}</span>
           {attrs.customized && template && <span className="text-[#9A5B00]">· personnalisé</span>}
           <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${pickerOpen ? 'rotate-180' : ''}`} />
@@ -102,7 +102,7 @@ export const CtaBlockEditor: React.FC<Props> = ({ node, index, onUpdate, ctaTemp
       {pickerOpen && (
         <div className="rounded-xl border border-[#E8EAE5] bg-[#FAFAF8] p-2" data-testid={`cta-template-picker-${index}`}>
           {sorted.length === 0 ? (
-            <p className="px-2 py-3 text-xs text-[#72776E]">Aucun modèle actif : créez-en dans Templates & Redirections.</p>
+            <p className="px-2 py-3 text-xs text-[#60655C]">Aucun modèle actif : créez-en dans Templates & Redirections.</p>
           ) : (
             <ul className="grid gap-2 @lg:grid-cols-2">
               {sorted.map((t) => {
@@ -150,11 +150,11 @@ export const CtaBlockEditor: React.FC<Props> = ({ node, index, onUpdate, ctaTemp
 
       {editing && (
         <div className="grid gap-2 rounded-xl border border-[#E8EAE5] bg-white p-3 @lg:grid-cols-2" data-testid={`cta-fields-${index}`}>
-          <label className="block text-[11px] font-medium text-[#72776E] @lg:col-span-2">
+          <label className="block text-[11px] font-medium text-[#60655C] @lg:col-span-2">
             Titre
             <input value={String(attrs.title || '')} onChange={(e) => setField('title', e.target.value)} className={`${INPUT} mt-1`} data-testid={`cta-title-${index}`} />
           </label>
-          <label className="block text-[11px] font-medium text-[#72776E] @lg:col-span-2">
+          <label className="block text-[11px] font-medium text-[#60655C] @lg:col-span-2">
             Description
             <textarea
               value={String(attrs.description || '')}
@@ -163,11 +163,11 @@ export const CtaBlockEditor: React.FC<Props> = ({ node, index, onUpdate, ctaTemp
               className="mt-1 w-full rounded-lg border border-[#E8EAE5] bg-white px-2.5 py-2 text-sm text-[#171916] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/25"
             />
           </label>
-          <label className="block text-[11px] font-medium text-[#72776E]">
+          <label className="block text-[11px] font-medium text-[#60655C]">
             Bouton
             <input value={String(attrs.buttonText || '')} onChange={(e) => setField('buttonText', e.target.value)} className={`${INPUT} mt-1`} />
           </label>
-          <label className="block text-[11px] font-medium text-[#72776E]">
+          <label className="block text-[11px] font-medium text-[#60655C]">
             Destination
             <input
               value={url}
@@ -190,7 +190,7 @@ export const CtaBlockEditor: React.FC<Props> = ({ node, index, onUpdate, ctaTemp
             )}
           </label>
           <div className="@lg:col-span-2">
-            <p className="text-[11px] font-medium text-[#72776E]">Style</p>
+            <p className="text-[11px] font-medium text-[#60655C]">Style</p>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {CTA_STYLES.map((st) => (
                 <button

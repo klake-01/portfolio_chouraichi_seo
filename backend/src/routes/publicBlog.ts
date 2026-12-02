@@ -119,15 +119,7 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
           readingTimeMinutes: true,
           publishedAt: true,
           updatedAt: true,
-          featuredImage: {
-            select: {
-              publicUrl: true,
-              webpUrl: true,
-              altText: true,
-              width: true,
-              height: true
-            }
-          },
+          featuredImage: { select: ARTICLE_MEDIA_SELECT },
           category: {
             select: {
               id: true,
@@ -169,6 +161,12 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
       featuredImageAlt: a.featuredImage?.altText || a.title,
       featuredImageWidth: a.featuredImage?.width || null,
       featuredImageHeight: a.featuredImage?.height || null,
+      // Responsive WebP candidates, only when the media pipeline produced width variants
+      // (a lone full-size candidate would add nothing over src).
+      featuredImageSrcSet: (() => {
+        const set = bannerSources(a.featuredImage)?.webpSrcSet || null;
+        return set && set.includes(',') ? set : null;
+      })(),
       language: a.language,
       readingTimeMinutes: a.readingTimeMinutes,
       publishedAt: a.publishedAt,
@@ -574,6 +572,8 @@ ${urlEntries.join('\n')}
     let hreflangTags = '';
     if (frUrl) hreflangTags += `\n  <link rel="alternate" hreflang="fr" href="${frUrl}">\n  <link rel="alternate" hreflang="x-default" href="${frUrl}">`;
     if (enUrl) hreflangTags += `\n  <link rel="alternate" hreflang="en" href="${enUrl}">`;
+    // English-only article: x-default must still be declared (it points to the only version).
+    if (!frUrl && enUrl) hreflangTags += `\n  <link rel="alternate" hreflang="x-default" href="${enUrl}">`;
 
     const ssrBodyMedia = await loadBodyMedia(prisma, article.contentHtml);
     const generatedSchema = generateArticleJsonLd({
@@ -703,10 +703,10 @@ ${urlEntries.join('\n')}
   <script type="application/ld+json">
 ${JSON.stringify(generatedSchema.jsonLd, null, 2)}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 600 800; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); }
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #FAFAF8; color: #171916; margin: 0; line-height: 1.6; }
     h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
     .blog-article-prose { max-width: 100%; color: #2E332D; font-size: 1.0625rem; line-height: 1.8; }

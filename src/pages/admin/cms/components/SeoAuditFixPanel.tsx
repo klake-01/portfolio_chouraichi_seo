@@ -164,11 +164,11 @@ export const SeoAuditFixPanel: React.FC<SeoAuditFixPanelProps> = ({
           <ul className="mt-1.5 space-y-0.5" data-testid="ai-audit-failing-rules">
             {failingRules.slice(0, 5).map((r) => (
               <li key={r.ruleId} className="flex items-start gap-1.5 text-xs text-[#525650]">
-                <AlertTriangle className={`mt-0.5 h-3 w-3 shrink-0 ${r.isAdvisory ? 'text-[#9CA39B]' : 'text-amber-600'}`} />
+                <AlertTriangle className={`mt-0.5 h-3 w-3 shrink-0 ${r.isAdvisory ? 'text-[#6E736B]' : 'text-amber-600'}`} />
                 <span className="line-clamp-1">{r.findingDetails}</span>
               </li>
             ))}
-            {failingRules.length > 5 && <li className="pl-[18px] text-xs text-[#72776E]">et {failingRules.length - 5} autre(s)</li>}
+            {failingRules.length > 5 && <li className="pl-[18px] text-xs text-[#60655C]">et {failingRules.length - 5} autre(s)</li>}
           </ul>
         )}
       </div>
@@ -254,13 +254,13 @@ export const SeoAuditFixPanel: React.FC<SeoAuditFixPanelProps> = ({
                         <span className="flex items-center justify-between gap-2">
                           <span className="text-xs font-semibold text-[#171916]">
                             {fix.label}
-                            {typeof fix.block === 'number' && fix.op !== 'insertBlocks' && <span className="font-normal text-[#9CA39B]"> · bloc {fix.block}</span>}
+                            {typeof fix.block === 'number' && fix.op !== 'insertBlocks' && <span className="font-normal text-[#6E736B]"> · bloc {fix.block}</span>}
                           </span>
-                          <span className="truncate font-mono text-[10px] text-[#9CA39B]">{fix.ruleId}</span>
+                          <span className="truncate font-mono text-[10px] text-[#6E736B]">{fix.ruleId}</span>
                         </span>
                         {fix.op === 'insertBlocks' ? (
                           <>
-                            <span className="mt-1 block text-[11px] text-[#72776E]">Insertion {fix.was}</span>
+                            <span className="mt-1 block text-[11px] text-[#60655C]">Insertion {fix.was}</span>
                             <span className="mt-0.5 block break-words text-xs leading-relaxed text-[#1F5A31]">{fix.now}</span>
                           </>
                         ) : (
@@ -280,8 +280,8 @@ export const SeoAuditFixPanel: React.FC<SeoAuditFixPanelProps> = ({
                             </span>
                           </span>
                         )}
-                        {fix.op === 'setField' && fix.value && <span className="mt-0.5 block text-[10px] tabular-nums text-[#72776E]">{fix.value.length} caractères</span>}
-                        {fix.rationale && <span className="mt-1 block text-[11px] text-[#72776E]">{fix.rationale}</span>}
+                        {fix.op === 'setField' && fix.value && <span className="mt-0.5 block text-[10px] tabular-nums text-[#60655C]">{fix.value.length} caractères</span>}
+                        {fix.rationale && <span className="mt-1 block text-[11px] text-[#60655C]">{fix.rationale}</span>}
                       </span>
                     </label>
                   </li>
@@ -317,10 +317,10 @@ export const SeoAuditFixPanel: React.FC<SeoAuditFixPanelProps> = ({
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showRejected ? 'rotate-180' : ''}`} />
               </button>
               {showRejected && (
-                <ul className="space-y-1 border-t border-[#EEF0EB] px-3 py-2 text-[11px] text-[#72776E]" data-testid="ai-audit-rejected-list">
+                <ul className="space-y-1 border-t border-[#EEF0EB] px-3 py-2 text-[11px] text-[#60655C]" data-testid="ai-audit-rejected-list">
                   {checked.rejected.map((r) => (
                     <li key={r.fix.id}>
-                      <span className="font-mono text-[10px] text-[#9CA39B]">{r.fix.ruleId}</span> {r.reason}
+                      <span className="font-mono text-[10px] text-[#6E736B]">{r.fix.ruleId}</span> {r.reason}
                     </li>
                   ))}
                 </ul>

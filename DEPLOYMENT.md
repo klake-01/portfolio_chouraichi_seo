@@ -63,6 +63,15 @@ Production values are kept outside git in `.env.production` (generate secrets wi
    Configuration → Purge Everything.
 6. **Search Console**: Domain property `yassinechouraichi.com`, submit `https://www.yassinechouraichi.com/sitemap.xml`
    only after `/sitemap-pages.xml` lists URLs (admin → "Mettre à jour le sitemap").
+7. **Cloudflare TLS** (SSL/TLS → Edge Certificates): Minimum TLS Version **TLS 1.2**, TLS 1.3 **On**, Always Use HTTPS
+   **On**. TLS 1.0/1.1 currently cap the SSL Labs/testssl grade at B (audit P8-05); this is a zone setting, not code.
+8. **Responsive variants for older CMS images** (once, after deploying the media pipeline): run the backfill inside the
+   backend container — npm is not shipped in the runtime image, so call node directly:
+   `docker exec portfolio_backend node dist/scripts/backfillMediaMetadata.js`. Blog cards and article banners then
+   get `srcset` candidates instead of the 1 600–1 700 px originals (audit P4-06).
+9. **Extra CORS origins** (optional): the API only answers browsers from `https://www.yassinechouraichi.com`,
+   `https://yassinechouraichi.com` and local hosts. A preview domain must be listed in the backend variable
+   `CORS_ORIGINS` (comma-separated, full origins).
 
 ### Checks
 
@@ -72,6 +81,10 @@ Production values are kept outside git in `.env.production` (generate secrets wi
   `/sitemap.xml` falls back to the build-time list (`X-Sitemap-Source: static-fallback` header).
 - Page source of `/seo/audit-seo/` contains `data-prerendered` and the full page text (static prerender).
 - Accept cookies, browse: Admin → Analytics & Behavior shows the visit; GA4 Realtime shows it; OpenReplay → Sessions.
+  GTM loads on the first interaction (or 6 s after load), so Tag Assistant needs a click/scroll first.
+- Security: `curl -sI https://www.yassinechouraichi.com/` shows `content-security-policy`, `x-content-type-options`
+  and no nginx version; `curl -sI -H 'Origin: https://evil.example' https://www.yassinechouraichi.com/api/v1/health`
+  has **no** `access-control-allow-origin` (CI Stage 4 checks both after each deploy).
 
 ### Moving existing content
 

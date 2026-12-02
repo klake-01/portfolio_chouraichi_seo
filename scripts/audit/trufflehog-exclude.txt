@@ -1,0 +1,6 @@
+/src/node_modules/
+/src/backend/node_modules/
+/src/tools/
+/src/dist/
+/src/backend/dist/
+/src/reports/

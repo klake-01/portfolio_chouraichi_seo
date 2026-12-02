@@ -372,7 +372,7 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
         <ol className="flex items-center gap-2 flex-wrap">
           {breadcrumbs.map((crumb, idx) => (
             <li key={idx} className="flex items-center gap-2">
-              {idx > 0 && <span className="text-[#A0A59C]" aria-hidden="true">/</span>}
+              {idx > 0 && <span className="text-[#6E736B]" aria-hidden="true">/</span>}
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]" aria-current="page">
                   {crumb.label}
@@ -538,7 +538,7 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
       </section>
 
       {/* 3. Stats Strip: Measurable Impact */}
-      <section ref={statsRef} className="bg-white py-12 border-y border-[#E8EAE5]">
+      <div ref={statsRef} className="bg-white py-12 border-y border-[#E8EAE5]">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {content.stats.map((stat, idx) => (
@@ -556,7 +556,7 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 4. Section 2: Challenges & Market Opacity */}
       <section ref={bottlenecksRef} className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8">
@@ -959,7 +959,7 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                     <span className="text-sm sm:text-base font-bold text-[#171916]">
                       {faq.q}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-[#7DB950] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#3F7A1F] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
                     <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">

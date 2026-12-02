@@ -43,9 +43,11 @@ export const WhatsAppTrigger = React.forwardRef<HTMLButtonElement, WhatsAppTrigg
               {/* Desktop Text Hierarchy */}
               <span className="hidden sm:flex flex-col items-start text-left min-w-0">
                 <span className="text-[13px] font-semibold text-[#202820] leading-tight truncate">
-                  {mainText}
+                  {/* Trailing space = word boundary in the visible text ("Me contacter WhatsApp"),
+                      which the aria-label must contain (WCAG 2.5.3 Label in Name). */}
+                  {mainText}{' '}
                 </span>
-                <span className="mt-0.5 flex items-center gap-1.5 text-[11px] font-normal text-[#727B70] leading-none">
+                <span className="mt-0.5 flex items-center gap-1.5 text-[11px] font-normal text-[#5A6358] leading-none">
                   <span
                     aria-hidden="true"
                     className="inline-block w-2 h-2 rounded-full bg-[#9AD76B]"

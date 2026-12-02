@@ -227,7 +227,7 @@ export const DockMediaPanel: React.FC<Props> = ({ articleId, usedInContent, feat
                     </span>
                     <span className="block border-t border-[#EEF0EB] bg-white px-2 py-1.5">
                       <span className="block truncate text-[11px] font-medium text-[#171916]">{a.title || a.seoFilename}</span>
-                      <span className="block truncate text-[10px] tabular-nums text-[#72776E]">
+                      <span className="block truncate text-[10px] tabular-nums text-[#60655C]">
                         {a.width && a.height ? `${a.width}×${a.height}` : a.mimeType.replace('image/', '').toUpperCase()} · {formatBytes(a.fileSizeBytes)}
                       </span>
                     </span>
@@ -368,19 +368,19 @@ export const MediaDetail: React.FC<{
 
       <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-[#E8EAE5] bg-[#E8EAE5] text-[11px] [&>div]:bg-[#FAFAF8] [&>div]:px-2.5 [&>div]:py-1.5">
         <div>
-          <dt className="text-[#72776E]">Dimensions</dt>
+          <dt className="text-[#60655C]">Dimensions</dt>
           <dd className="font-medium tabular-nums text-[#171916]">{asset.width && asset.height ? `${asset.width}×${asset.height}` : '—'}</dd>
         </div>
         <div>
-          <dt className="text-[#72776E]">Poids</dt>
+          <dt className="text-[#60655C]">Poids</dt>
           <dd className="font-medium tabular-nums text-[#171916]">{formatBytes(asset.fileSizeBytes)}</dd>
         </div>
         <div>
-          <dt className="text-[#72776E]">Formats</dt>
+          <dt className="text-[#60655C]">Formats</dt>
           <dd className="font-medium text-[#171916]">{formats.length ? formats.join(' + ') : asset.mimeType.replace('image/', '').toUpperCase()}</dd>
         </div>
       </dl>
-      <p className="truncate font-mono text-[11px] text-[#72776E]" title={asset.seoFilename}>
+      <p className="truncate font-mono text-[11px] text-[#60655C]" title={asset.seoFilename}>
         {asset.seoFilename}
       </p>
 
@@ -403,7 +403,7 @@ export const MediaDetail: React.FC<{
           <Star className="h-4 w-4" /> {isFeatured ? 'Bannière de l’article' : 'Utiliser en bannière'}
         </button>
         ) : (
-          <span className="truncate self-center font-mono text-[11px] text-[#72776E]">{asset.webpUrl || asset.publicUrl}</span>
+          <span className="truncate self-center font-mono text-[11px] text-[#60655C]">{asset.webpUrl || asset.publicUrl}</span>
         )}
         <button
           type="button"
@@ -528,7 +528,7 @@ export const MediaDetail: React.FC<{
 
       {usage.length > 0 && (
         <div>
-          <p className="text-[11px] font-medium text-[#72776E]">Utilisée dans {usage.length} article(s)</p>
+          <p className="text-[11px] font-medium text-[#60655C]">Utilisée dans {usage.length} article(s)</p>
           <ul className="mt-1 space-y-0.5">
             {usage.slice(0, 5).map((u, i) => (
               <li key={`${u.articleId}-${u.usageRole}-${i}`} className="truncate text-xs text-[#525650]">

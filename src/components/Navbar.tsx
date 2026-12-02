@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             {/* Zone 2: Navigation with Rich Mega Menus (Desktop) */}
-            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#525650]">
+            <nav aria-label={isEn ? 'Main navigation' : 'Navigation principale'} className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#525650]">
               {/* Mega Menu 1: Services SEO */}
               <div
                 className="relative"
@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span>{isEn ? 'Services SEO' : 'Services SEO'}</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      openDropdown === 'seo' ? 'rotate-180 text-[#7DB950]' : 'text-[#525650]'
+                      openDropdown === 'seo' ? 'rotate-180 text-[#3F7A1F]' : 'text-[#525650]'
                     }`}
                   />
                 </button>
@@ -181,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span>{isEn ? 'Développement Web' : 'Développement Web'}</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      openDropdown === 'web' ? 'rotate-180 text-[#7DB950]' : 'text-[#525650]'
+                      openDropdown === 'web' ? 'rotate-180 text-[#3F7A1F]' : 'text-[#525650]'
                     }`}
                   />
                 </button>
@@ -281,7 +281,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#171916] hover:bg-[#F1F2EE] rounded-lg transition-colors cursor-pointer"
-                aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+                aria-label={mobileMenuOpen ? (isEn ? 'Close menu' : 'Fermer le menu') : (isEn ? 'Open menu' : 'Ouvrir le menu')}
+                aria-controls="mobile-menu"
                 aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -299,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Header info */}
               <div className="pb-4 mb-5 border-b border-[#E8EAE5] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#7DB950]">
+                  <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#3F7A1F]">
                     {isEn ? 'STRATEGIC SEARCH ACQUISITION' : 'ACQUISITION ORGANIQUE STRATÉGIQUE'}
                   </span>
                   <h4 className="text-sm font-bold text-[#171916]">
@@ -311,7 +312,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   href={seoPath}
                   onClick={(e) => handleLinkClick(e, seoPath)}
-                  className="text-xs font-semibold text-[#7DB950] hover:text-[#276A3C] transition-colors flex items-center gap-1 group/hub"
+                  className="text-xs font-semibold text-[#3F7A1F] hover:text-[#276A3C] transition-colors flex items-center gap-1 group/hub"
                 >
                   <span>{isEn ? 'SEO Mother Hub' : 'Hub Stratégie SEO'}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/hub:translate-x-0.5" />
@@ -570,7 +571,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   href={seoPath}
                   onClick={(e) => handleLinkClick(e, seoPath)}
-                  className="font-bold text-[#171916] hover:text-[#7DB950] transition-colors flex items-center gap-1"
+                  className="font-bold text-[#171916] hover:text-[#3F7A1F] transition-colors flex items-center gap-1"
                 >
                   <span>{isEn ? 'Explore comprehensive SEO services' : 'Explorer l’ensemble des prestations SEO'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -588,7 +589,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Header info */}
               <div className="pb-4 mb-5 border-b border-[#E8EAE5] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#7DB950]">
+                  <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#3F7A1F]">
                     {isEn ? 'HIGH PERFORMANCE WEB ENGINEERING' : 'INGÉNIERIE WEB HAUTE PERFORMANCE'}
                   </span>
                   <h4 className="text-sm font-bold text-[#171916]">
@@ -600,7 +601,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   href={webDevPath}
                   onClick={(e) => handleLinkClick(e, webDevPath)}
-                  className="text-xs font-semibold text-[#7DB950] hover:text-[#276A3C] transition-colors flex items-center gap-1 group/hub"
+                  className="text-xs font-semibold text-[#3F7A1F] hover:text-[#276A3C] transition-colors flex items-center gap-1 group/hub"
                 >
                   <span>{isEn ? 'Explore Stack & Hub' : 'Hub & Technologies'}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/hub:translate-x-0.5" />
@@ -621,7 +622,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="group block p-2 rounded-xl hover:bg-[#F1F2EE]/60 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 mb-1">
-                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#7DB950]">
+                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#3F7A1F]">
                           <Code2 className="w-4 h-4" />
                         </div>
                         <span className="text-xs font-bold text-[#171916] group-hover:text-[#276A3C] transition-colors">
@@ -639,7 +640,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="group block p-2 rounded-xl hover:bg-[#F1F2EE]/60 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 mb-1">
-                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#7DB950]">
+                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#3F7A1F]">
                           <ShoppingBag className="w-4 h-4" />
                         </div>
                         <span className="text-xs font-bold text-[#171916] group-hover:text-[#276A3C] transition-colors">
@@ -657,7 +658,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="group block p-2 rounded-xl hover:bg-[#F1F2EE]/60 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 mb-1">
-                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#7DB950]">
+                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#3F7A1F]">
                           <Layout className="w-4 h-4" />
                         </div>
                         <span className="text-xs font-bold text-[#171916] group-hover:text-[#276A3C] transition-colors">
@@ -683,7 +684,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="group block p-2 rounded-xl hover:bg-[#F1F2EE]/60 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 mb-1">
-                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#7DB950]">
+                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#3F7A1F]">
                           <Layers className="w-4 h-4" />
                         </div>
                         <span className="text-xs font-bold text-[#171916] group-hover:text-[#276A3C] transition-colors">
@@ -701,7 +702,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="group block p-2 rounded-xl hover:bg-[#F1F2EE]/60 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 mb-1">
-                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#7DB950]">
+                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#3F7A1F]">
                           <Layout className="w-4 h-4" />
                         </div>
                         <span className="text-xs font-bold text-[#171916] group-hover:text-[#276A3C] transition-colors">
@@ -719,7 +720,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="group block p-2 rounded-xl hover:bg-[#F1F2EE]/60 transition-colors"
                     >
                       <div className="flex items-center gap-2.5 mb-1">
-                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#7DB950]">
+                        <div className="w-8 h-8 rounded-xl bg-[#EBF6E4]/70 border border-[#C8E5B4]/60 p-1 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-[#3F7A1F]">
                           <Gauge className="w-4 h-4" />
                         </div>
                         <span className="text-xs font-bold text-[#171916] group-hover:text-[#276A3C] transition-colors">
@@ -752,7 +753,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             {isEn ? 'Transparent Pricing & Estimator' : 'Grille Tarifaire & Forfaits'}
                           </span>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#7DB950] group-hover:translate-x-0.5 transition-transform" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#3F7A1F] group-hover:translate-x-0.5 transition-transform" />
                       </div>
                       <p className="text-[11px] text-[#525650] leading-relaxed mb-2">
                         {isEn
@@ -806,7 +807,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href={mobileAppsPath}
                     onClick={(e) => handleLinkClick(e, mobileAppsPath)}
-                    className="font-semibold text-[#171916] hover:text-[#7DB950] transition-colors"
+                    className="font-semibold text-[#171916] hover:text-[#3F7A1F] transition-colors"
                   >
                     {isEn ? 'Mobile Apps (iOS & Android)' : 'Applications Mobiles'}
                   </a>
@@ -814,7 +815,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href={uxUiDesignPath}
                     onClick={(e) => handleLinkClick(e, uxUiDesignPath)}
-                    className="font-semibold text-[#171916] hover:text-[#7DB950] transition-colors"
+                    className="font-semibold text-[#171916] hover:text-[#3F7A1F] transition-colors"
                   >
                     {isEn ? 'UX/UI Product Design' : 'Conception UX/UI'}
                   </a>
@@ -822,7 +823,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   href={webDevPath}
                   onClick={(e) => handleLinkClick(e, webDevPath)}
-                  className="font-bold text-[#171916] hover:text-[#7DB950] transition-colors flex items-center gap-1"
+                  className="font-bold text-[#171916] hover:text-[#3F7A1F] transition-colors flex items-center gap-1"
                 >
                   <span>{isEn ? 'Explore web development hub' : 'Explorer le hub création de site web'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -835,8 +836,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Accessible Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#FAFAF8] pt-20 px-4 sm:px-6 pb-8 flex flex-col justify-between lg:hidden overflow-y-auto animate-in fade-in duration-200">
-          <nav className="flex flex-col gap-2 pt-4">
+        <nav id="mobile-menu" aria-label={isEn ? 'Mobile navigation' : 'Navigation mobile'} className="fixed inset-0 z-40 bg-[#FAFAF8] pt-20 px-4 sm:px-6 pb-8 flex flex-col justify-between lg:hidden overflow-y-auto animate-in fade-in duration-200">
+          <div className="flex flex-col gap-2 pt-4">
             {/* Mobile Accordion: Services SEO */}
             <div className="border-b border-[#E8EAE5] py-2">
               <button
@@ -847,7 +848,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{isEn ? 'Services SEO' : 'Services SEO'}</span>
                 <ChevronDown
                   className={`w-5 h-5 transition-transform duration-200 ${
-                    mobileAccordion === 'seo' ? 'rotate-180 text-[#7DB950]' : 'text-[#525650]'
+                    mobileAccordion === 'seo' ? 'rotate-180 text-[#3F7A1F]' : 'text-[#525650]'
                   }`}
                 />
               </button>
@@ -993,7 +994,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{isEn ? 'Développement Web' : 'Développement Web'}</span>
                 <ChevronDown
                   className={`w-5 h-5 transition-transform duration-200 ${
-                    mobileAccordion === 'web' ? 'rotate-180 text-[#7DB950]' : 'text-[#525650]'
+                    mobileAccordion === 'web' ? 'rotate-180 text-[#3F7A1F]' : 'text-[#525650]'
                   }`}
                 />
               </button>
@@ -1002,7 +1003,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href={webDevPath}
                     onClick={(e) => handleLinkClick(e, webDevPath)}
-                    className="block text-[#171916] font-semibold hover:text-[#7DB950] py-1"
+                    className="block text-[#171916] font-semibold hover:text-[#3F7A1F] py-1"
                   >
                     {isEn ? 'Web Development Hub' : 'Hub Création de Site Web'}
                   </a>
@@ -1051,7 +1052,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href={pricingPath + '#web'}
                     onClick={(e) => handleLinkClick(e, pricingPath + '#web')}
-                    className="block text-[#276A3C] font-semibold hover:text-[#7DB950] py-1 pt-1.5 border-t border-[#E8EAE5]"
+                    className="block text-[#276A3C] font-semibold hover:text-[#3F7A1F] py-1 pt-1.5 border-t border-[#E8EAE5]"
                   >
                     {isEn ? 'Pricing & Cost Estimator' : 'Tarifs & Simulateur Web'}
                   </a>
@@ -1063,7 +1064,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href={pricingPath}
               onClick={(e) => handleLinkClick(e, pricingPath)}
-              className="text-lg font-bold text-[#171916] hover:text-[#7DB950] transition-colors py-3 border-b border-[#E8EAE5]"
+              className="text-lg font-bold text-[#171916] hover:text-[#3F7A1F] transition-colors py-3 border-b border-[#E8EAE5]"
             >
               {isEn ? 'Pricing & Packages' : 'Tarifs & Forfaits'}
             </a>
@@ -1071,7 +1072,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href={homePath + '#results'}
               onClick={(e) => handleLinkClick(e, homePath + '#results')}
-              className="text-lg font-bold text-[#171916] hover:text-[#7DB950] transition-colors py-3 border-b border-[#E8EAE5]"
+              className="text-lg font-bold text-[#171916] hover:text-[#3F7A1F] transition-colors py-3 border-b border-[#E8EAE5]"
             >
               {t.results}
             </a>
@@ -1079,11 +1080,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href={blogPath}
               onClick={(e) => handleLinkClick(e, blogPath)}
-              className="text-lg font-bold text-[#171916] hover:text-[#7DB950] transition-colors py-3 border-b border-[#E8EAE5] flex items-center justify-between"
+              className="text-lg font-bold text-[#171916] hover:text-[#3F7A1F] transition-colors py-3 border-b border-[#E8EAE5] flex items-center justify-between"
             >
               <span>{isEn ? 'Blog & Technical Articles' : 'Blog & Analyses Stratégiques'}</span>
             </a>
-          </nav>
+          </div>
 
           {/* Bottom Actions */}
           <div className="flex flex-col gap-4 pt-6 border-t border-[#E8EAE5] mt-6">
@@ -1140,7 +1141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {t.ctaButton}
             </Button>
           </div>
-        </div>
+        </nav>
       )}
     </>
   );

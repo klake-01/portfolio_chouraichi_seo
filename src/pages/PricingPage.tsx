@@ -215,7 +215,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
           >
             {isEn ? 'Home' : 'Accueil'}
           </a>
-          <span className="text-[#878A85]">/</span>
+          <span className="text-[#5F635B]">/</span>
           <span className="text-[#171916] font-semibold">
             {isEn ? 'Pricing & Packages' : 'Tarifs & Forfaits'}
           </span>
@@ -254,8 +254,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
             <div className="inline-flex items-center p-1.5 rounded-2xl bg-white border border-[#E8EAE5] shadow-xs">
               <button
                 type="button"
+                id="seo"
+                aria-pressed={activeCategory === 'seo'}
                 onClick={() => setActiveCategory('seo')}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                className={`scroll-mt-28 flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                   activeCategory === 'seo'
                     ? 'bg-[#171916] text-white shadow-xs'
                     : 'text-[#525650] hover:text-[#171916]'
@@ -267,8 +269,10 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
 
               <button
                 type="button"
+                id="web"
+                aria-pressed={activeCategory === 'web'}
                 onClick={() => setActiveCategory('web')}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                className={`scroll-mt-28 flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                   activeCategory === 'web'
                     ? 'bg-[#171916] text-white shadow-xs'
                     : 'text-[#525650] hover:text-[#171916]'
@@ -389,7 +393,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
                           <Check className="w-3 h-3" strokeWidth={3} />
                         </div>
                       ) : (
-                        <div className="w-4 h-4 rounded-full bg-[#F1F2EE] text-[#878A85] flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-4 h-4 rounded-full bg-[#F1F2EE] text-[#5F635B] flex items-center justify-center shrink-0 mt-0.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#878A85]" />
                         </div>
                       )}
@@ -399,7 +403,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
                             ? feat.highlight
                               ? 'font-bold text-[#171916]'
                               : 'text-[#171916]'
-                            : 'text-[#878A85] line-through'
+                            : 'text-[#5F635B] line-through'
                         }
                       >
                         {isEn ? feat.text.en : feat.text.fr}
@@ -457,16 +461,16 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
                   </div>
                   <span>{isEn ? '1. Your Needs' : '1. Vos besoins'}</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 text-[#878A85]" />
-                <div className="flex items-center gap-1.5 text-[#878A85]">
-                  <div className="w-7 h-7 rounded-full bg-[#F1F2EE] border border-[#E8EAE5] text-[#878A85] flex items-center justify-center">
+                <ChevronRight className="w-3.5 h-3.5 text-[#5F635B]" />
+                <div className="flex items-center gap-1.5 text-[#5F635B]">
+                  <div className="w-7 h-7 rounded-full bg-[#F1F2EE] border border-[#E8EAE5] text-[#5F635B] flex items-center justify-center">
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                   </div>
                   <span>{isEn ? '2. Estimation' : '2. Estimation'}</span>
                 </div>
-                <ChevronRight className="w-3.5 h-3.5 text-[#878A85]" />
-                <div className="flex items-center gap-1.5 text-[#878A85]">
-                  <div className="w-7 h-7 rounded-full bg-[#F1F2EE] border border-[#E8EAE5] text-[#878A85] flex items-center justify-center">
+                <ChevronRight className="w-3.5 h-3.5 text-[#5F635B]" />
+                <div className="flex items-center gap-1.5 text-[#5F635B]">
+                  <div className="w-7 h-7 rounded-full bg-[#F1F2EE] border border-[#E8EAE5] text-[#5F635B] flex items-center justify-center">
                     <Calendar className="w-3.5 h-3.5" />
                   </div>
                   <span>{isEn ? '3. Consultation' : '3. Consultation'}</span>
@@ -718,7 +722,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#7DB950]/16 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#92CC64] text-xs font-semibold tracking-wide uppercase mb-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#A9DC80] text-xs font-semibold tracking-wide uppercase mb-6">
               <span className="w-2 h-2 rounded-full bg-[#92CC64] animate-pulse" />
               <span>{isEn ? 'Free 30-Min Consultation · Google Meet' : 'Consultation Gratuite (30 min) · Google Meet'}</span>
             </div>

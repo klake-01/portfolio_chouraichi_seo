@@ -222,7 +222,7 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenCookiePreferences}
-                  className="px-5 py-3 text-xs font-bold text-white bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
+                  className="px-5 py-3 text-xs font-bold text-[#171916] bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
                 >
                   Open Cookie Preference Center
                 </button>
@@ -428,7 +428,7 @@ export const CookiePolicyPage: React.FC<CookiePolicyPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenCookiePreferences}
-                  className="px-5 py-3 text-xs font-bold text-white bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
+                  className="px-5 py-3 text-xs font-bold text-[#171916] bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
                 >
                   Ouvrir le centre de préférences cookies
                 </button>

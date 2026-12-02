@@ -33,9 +33,9 @@ export const BTN_GHOST = `inline-flex whitespace-nowrap items-center justify-cen
 export const BTN_ICON = `inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-xl text-[#525650] transition-colors duration-150 hover:bg-[#F1F2EE] hover:text-[#171916] cursor-pointer ${FOCUS}`;
 
 const FIELD =
-  'w-full h-11 sm:h-10 px-3 bg-white border border-[#E8EAE5] rounded-xl text-sm text-[#171916] placeholder:text-[#9CA39B] transition-colors hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30';
+  'w-full h-11 sm:h-10 px-3 bg-white border border-[#E8EAE5] rounded-xl text-sm text-[#171916] placeholder:text-[#6E736B] transition-colors hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30';
 const LABEL = 'block text-[13px] font-medium text-[#171916] mb-1.5';
-const HINT = 'mt-1.5 text-xs text-[#72776E]';
+const HINT = 'mt-1.5 text-xs text-[#60655C]';
 
 const INTENT_LABELS: Record<SearchIntent, string> = {
   INFORMATIONAL: 'Informationnelle',
@@ -63,7 +63,7 @@ function lengthTone(len: number, min: number, max: number): LengthTone {
   return 'ok';
 }
 const TONE_CLASS: Record<LengthTone, string> = {
-  empty: 'text-[#72776E]',
+  empty: 'text-[#60655C]',
   short: 'text-amber-700',
   ok: 'text-[#276A3C]',
   long: 'text-amber-700'
@@ -473,7 +473,7 @@ export const ArticleCreationDialog: React.FC<ArticleCreationDialogProps> = ({
                     <span className="text-sm font-medium text-[#171916]">
                       Déposez votre fichier .json ou <span className="text-[#276A3C] underline underline-offset-2">parcourez</span>
                     </span>
-                    <span className="text-xs text-[#72776E]">
+                    <span className="text-xs text-[#60655C]">
                       Le titre, le SEO, les mots-clés et le contenu seront pré-remplis.
                     </span>
                     <input
@@ -715,7 +715,7 @@ export const ArticleCreationDialog: React.FC<ArticleCreationDialogProps> = ({
 
               <div>
                 <label htmlFor="ac-keyword" className={LABEL}>
-                  Mot-clé principal <span className="font-normal text-[#72776E]">(optionnel)</span>
+                  Mot-clé principal <span className="font-normal text-[#60655C]">(optionnel)</span>
                 </label>
                 <input
                   id="ac-keyword"
@@ -771,7 +771,7 @@ export const ArticleCreationDialog: React.FC<ArticleCreationDialogProps> = ({
 
               <div>
                 <label htmlFor="ac-excerpt" className={LABEL}>
-                  Chapô <span className="font-normal text-[#72776E]">(optionnel)</span>
+                  Chapô <span className="font-normal text-[#60655C]">(optionnel)</span>
                 </label>
                 <textarea
                   id="ac-excerpt"
@@ -785,7 +785,7 @@ export const ArticleCreationDialog: React.FC<ArticleCreationDialogProps> = ({
 
               <div>
                 <span className={LABEL}>
-                  Bannière <span className="font-normal text-[#72776E]">(optionnel, modifiable ensuite)</span>
+                  Bannière <span className="font-normal text-[#60655C]">(optionnel, modifiable ensuite)</span>
                 </span>
                 <ArticleBannerField variant="compact" asset={banner} onChange={setBanner} onError={setSubmitError} />
               </div>

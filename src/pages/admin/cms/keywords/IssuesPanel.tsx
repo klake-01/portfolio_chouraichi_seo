@@ -70,7 +70,7 @@ export const IssuesPanel: React.FC<IssuesPanelProps> = ({ issues, busyKey, onFix
       <div data-testid="cannibalization-alerts-panel" className="rounded-2xl border border-[#E8EAE5] bg-white px-6 py-14 text-center">
         <CheckCircle2 className="w-6 h-6 mx-auto text-[#276A3C]" />
         <p className="mt-2 font-medium text-[#171916]">Aucun problème détecté</p>
-        <p className="mt-1 text-sm text-[#72776E]">Ciblage, cannibalisation, maillage et inventaire sont cohérents.</p>
+        <p className="mt-1 text-sm text-[#60655C]">Ciblage, cannibalisation, maillage et inventaire sont cohérents.</p>
       </div>
     );
   }
@@ -90,7 +90,7 @@ export const IssuesPanel: React.FC<IssuesPanelProps> = ({ issues, busyKey, onFix
               }`}
             >
               {c === 'ALL' ? 'Tout' : CATEGORY_LABEL[c]}
-              <span className={`tabular-nums text-xs ${cat === c ? 'text-white/70' : 'text-[#9CA39B]'}`}>{counts[c]}</span>
+              <span className={`tabular-nums text-xs ${cat === c ? 'text-white/70' : 'text-[#6E736B]'}`}>{counts[c]}</span>
             </button>
           ))}
         </div>
@@ -120,7 +120,7 @@ export const IssuesPanel: React.FC<IssuesPanelProps> = ({ issues, busyKey, onFix
                   className={`min-w-0 flex-1 text-left rounded-md cursor-pointer ${FOCUS}`}
                 >
                   <span className="block text-sm font-medium text-[#171916] [overflow-wrap:anywhere]">{issue.title}</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-xs text-[#72776E]">
+                  <span className="mt-0.5 flex items-center gap-1.5 text-xs text-[#60655C]">
                     <span className={issue.severity === 'CRITICAL' ? 'text-red-700 font-medium' : issue.severity === 'WARNING' ? 'text-amber-800 font-medium' : ''}>
                       {SEVERITY_LABEL[issue.severity]}
                     </span>
@@ -149,7 +149,7 @@ export const IssuesPanel: React.FC<IssuesPanelProps> = ({ issues, busyKey, onFix
                     <dl className="mt-3 grid grid-cols-1 sm:grid-cols-[minmax(0,200px)_1fr] gap-x-6 gap-y-1.5 rounded-xl bg-[#FAFAF8] border border-[#EEF0EB] px-4 py-3 text-[13px]">
                       {issue.evidence.map((e, i) => (
                         <React.Fragment key={i}>
-                          <dt className="text-[#72776E] [overflow-wrap:anywhere]">{e.label}</dt>
+                          <dt className="text-[#60655C] [overflow-wrap:anywhere]">{e.label}</dt>
                           <dd
                             className={`[overflow-wrap:anywhere] mb-1 sm:mb-0 ${
                               e.tone === 'bad' ? 'text-red-800' : e.tone === 'good' ? 'text-[#276A3C]' : 'text-[#171916]'
@@ -194,7 +194,7 @@ export const IssuesPanel: React.FC<IssuesPanelProps> = ({ issues, busyKey, onFix
             </li>
           );
         })}
-        {visible.length === 0 && <li className="px-5 py-10 text-center text-sm text-[#72776E]">Aucun problème dans ce filtre.</li>}
+        {visible.length === 0 && <li className="px-5 py-10 text-center text-sm text-[#60655C]">Aucun problème dans ce filtre.</li>}
       </ul>
     </section>
   );

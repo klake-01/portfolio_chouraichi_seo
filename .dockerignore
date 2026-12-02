@@ -23,3 +23,7 @@ docs
 tests
 __pycache__
 *.pyc
+docker-compose.ci.yml
+tools
+.lighthouseci
+.claude

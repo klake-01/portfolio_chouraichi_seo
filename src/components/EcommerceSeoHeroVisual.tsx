@@ -123,11 +123,14 @@ export const EcommerceSeoHeroVisual: React.FC<EcommerceSeoHeroVisualProps> = ({ 
       <picture className="absolute inset-0 w-full h-full pointer-events-none z-0 scale-105">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs-m.webp"
+          srcSet="/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs.webp"
+          srcSet="/pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs-768.webp 768w, /pages_componente/ecommerce-seo/ecommerce-seo-abstract-blobs.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt="Optimisation SEO e-commerce et architecture marchande"
           width={1024}
           height={682}
@@ -153,11 +156,14 @@ export const EcommerceSeoHeroVisual: React.FC<EcommerceSeoHeroVisualProps> = ({ 
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
         <source
           media="(max-width: 640px)"
-          srcSet="/pages_componente/ecommerce-seo/ecommerce-seo-dashboard-m.webp"
+          srcSet="/pages_componente/ecommerce-seo/ecommerce-seo-dashboard-m.webp 640w"
+          sizes="100vw"
           type="image/webp"
         />
         <img
           src="/pages_componente/ecommerce-seo/ecommerce-seo-dashboard.webp"
+          srcSet="/pages_componente/ecommerce-seo/ecommerce-seo-dashboard-768.webp 768w, /pages_componente/ecommerce-seo/ecommerce-seo-dashboard.webp 1024w"
+          sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
           alt={
             isEn
               ? 'Ecommerce SEO dashboard displaying category rankings, faceted crawl controls, and organic revenue'
@@ -211,7 +217,7 @@ export const EcommerceSeoHeroVisual: React.FC<EcommerceSeoHeroVisualProps> = ({ 
           transform: isHovered ? 'translateY(4px) scale(1.05)' : 'translateY(0px)',
         }}
       >
-        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#7DB950]">
+        <div className="w-5 h-5 rounded-lg bg-[#EBF6E4] flex items-center justify-center text-[#3F7A1F]">
           <ShoppingCart className="w-3.5 h-3.5 text-[#276A3C]" />
         </div>
         <div className="text-left">

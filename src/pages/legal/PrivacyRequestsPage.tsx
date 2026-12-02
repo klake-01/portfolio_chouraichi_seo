@@ -229,7 +229,7 @@ export const PrivacyRequestsPage: React.FC<PrivacyRequestsPageProps> = ({
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 text-xs font-bold text-white bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
+                  className="px-6 py-2.5 text-xs font-bold text-[#171916] bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
                 >
                   Submit Privacy Request
                 </button>
@@ -423,7 +423,7 @@ export const PrivacyRequestsPage: React.FC<PrivacyRequestsPageProps> = ({
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 text-xs font-bold text-white bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
+                  className="px-6 py-2.5 text-xs font-bold text-[#171916] bg-[#92CC64] hover:bg-[#83b859] rounded-xl shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#92CC64]"
                 >
                   Transmettre ma demande
                 </button>

@@ -1,0 +1,11 @@
+services:
+  backend:
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      MOCK_AI_RESPONSES: "true"
+      SITEMAP_CRAWL: "on"
+
+  frontend:
+    ports:
+      - "127.0.0.1:3000:80"

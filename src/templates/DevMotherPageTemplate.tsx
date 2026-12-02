@@ -249,7 +249,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
               </li>
               {data.breadcrumb.parent && (
                 <>
-                  <li aria-hidden="true" className="text-[#9CA39B]">/</li>
+                  <li aria-hidden="true" className="text-[#6E736B]">/</li>
                   <li>
                     <button
                       type="button"
@@ -261,7 +261,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                   </li>
                 </>
               )}
-              <li aria-hidden="true" className="text-[#9CA39B]">/</li>
+              <li aria-hidden="true" className="text-[#6E736B]">/</li>
               <li className="text-[#276A3C] font-semibold">
                 {data.breadcrumb.current}
               </li>
@@ -350,7 +350,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
       {/* =========================================================================
           SECTION 2: STATS STRIP (Canvas B: #FFFFFF + border-y)
           ========================================================================= */}
-      <section 
+      <div 
         ref={statsRef}
         className={`bg-white py-12 border-y border-[#E8EAE5] transition-all duration-700 ease-out ${
           statsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 sm:translate-y-8'
@@ -379,7 +379,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* =========================================================================
           SECTION 3: VALUE DIFFERENTIATION MATRIX (Canvas A: #FAFAF8)
@@ -408,7 +408,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
               <thead>
                 <tr className="border-b border-[#E8EAE5] bg-[#F7F8F5]">
                   <th className="p-4 sm:p-5 font-bold text-[#171916] w-1/3">Critère Technique</th>
-                  <th className="p-4 sm:p-5 font-bold text-[#71766F] w-1/3">{data.differentiation.colStandard}</th>
+                  <th className="p-4 sm:p-5 font-bold text-[#5F635B] w-1/3">{data.differentiation.colStandard}</th>
                   <th className="p-4 sm:p-5 font-bold text-[#276A3C] w-1/3 bg-[#92CC64]/10">{data.differentiation.colBespoke}</th>
                 </tr>
               </thead>
@@ -463,7 +463,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                   </div>
                   <div className="text-right">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#276A3C] block">{pillar.metric}</span>
-                    <span className="text-[10px] text-[#71766F]">{pillar.metricLabel}</span>
+                    <span className="text-[10px] text-[#5F635B]">{pillar.metricLabel}</span>
                   </div>
                 </div>
                 <h3 className="text-lg font-bold text-[#171916] mb-2">{pillar.title}</h3>
@@ -561,7 +561,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-white border border-[#E8EAE5] text-[#276A3C]">{cs.sector}</span>
-                    <span className="text-[10px] font-semibold text-[#71766F]">{cs.city}</span>
+                    <span className="text-[10px] font-semibold text-[#5F635B]">{cs.city}</span>
                   </div>
                   <h3 className="text-base font-bold text-[#171916] mb-3 leading-snug">{cs.title}</h3>
                   <p className="text-xs text-[#525650] leading-relaxed mb-4">
@@ -621,7 +621,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                     <span className="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#92CC64]/20 text-[#276A3C] font-display tabular-nums">
                       {phase.step}
                     </span>
-                    <span className="text-[10px] font-semibold text-[#71766F] font-mono">{phase.duration}</span>
+                    <span className="text-[10px] font-semibold text-[#5F635B] font-mono">{phase.duration}</span>
                   </div>
                   <h3 className="text-sm font-bold text-[#171916] mb-2 font-display">{phase.title}</h3>
                   <p className="text-xs text-[#525650] leading-relaxed font-sans">{phase.desc}</p>
@@ -658,17 +658,15 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {data.siblings.items.map((sib, idx) => (
-                <div
+                <a
                   key={idx}
+                  href={sib.url}
                   style={{ transitionDelay: `${idx * 90}ms` }}
-                  onClick={() => onNavigate(sib.url)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onNavigate(sib.url);
-                    }
+                  onClick={(e) => {
+                    // Keep native behaviour for new-tab / modified clicks; SPA-navigate otherwise.
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate(sib.url);
                   }}
                   className={`bg-white p-7 sm:p-8 rounded-3xl border border-[#E8EAE5] hover:border-[#92CC64] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden text-left ${
                     siblingsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -700,7 +698,7 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                     <span>{isEn ? 'Explore this service' : 'Consulter cette prestation'}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>

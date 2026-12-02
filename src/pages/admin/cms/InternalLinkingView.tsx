@@ -408,7 +408,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
         <h3 className="text-sm font-semibold text-[#171916]">
           {title} <span className="ml-1 tabular-nums text-[#9A9E96]">{count}</span>
         </h3>
-        <p className="text-xs text-[#72776E]">{hint}</p>
+        <p className="text-xs text-[#60655C]">{hint}</p>
       </div>
       {children}
     </section>
@@ -457,36 +457,36 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
       {/* KPIs */}
       <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#E8EAE5] bg-[#E8EAE5] lg:grid-cols-4 [&>*]:bg-white">
         <div className="p-4 sm:p-5" data-testid="total-links-card">
-          <p className="text-xs font-medium text-[#72776E]">Score de maillage</p>
+          <p className="text-xs font-medium text-[#60655C]">Score de maillage</p>
           <p className={`mt-1 font-display text-3xl font-bold tabular-nums ${!s ? 'text-[#171916]' : s.linkScore >= 85 ? 'text-[#276A3C]' : s.linkScore >= 60 ? 'text-[#9A5B00]' : 'text-[#B42318]'}`} data-testid="link-score">
             {s ? s.linkScore : '–'}
             <span className="ml-1 text-sm font-normal text-[#9A9E96]">/100</span>
           </p>
-          <p className="mt-1 text-xs text-[#72776E]">
+          <p className="mt-1 text-xs text-[#60655C]">
             {s ? `${s.contextualLinks} lien(s) contextuel(s) · ${s.avgOutgoingPerArticle} par article` : '…'}
           </p>
         </div>
         <div className="p-4 sm:p-5" data-testid="total-pages-card">
-          <p className="text-xs font-medium text-[#72776E]">Articles sous-maillés</p>
+          <p className="text-xs font-medium text-[#60655C]">Articles sous-maillés</p>
           <p className={`mt-1 font-display text-3xl font-bold tabular-nums ${s && s.articlesUnderLinked > 0 ? 'text-[#9A5B00]' : 'text-[#171916]'}`}>
             {s?.articlesUnderLinked ?? '–'}
             <span className="ml-1 text-sm font-normal text-[#9A9E96]">/{s?.liveArticles ?? 0}</span>
           </p>
-          <p className="mt-1 text-xs text-[#72776E]">Moins de 2 pages internes liées</p>
+          <p className="mt-1 text-xs text-[#60655C]">Moins de 2 pages internes liées</p>
         </div>
         <div className="p-4 sm:p-5" data-testid="orphan-pages-card">
-          <p className="text-xs font-medium text-[#72776E]">Pages business sans lien du blog</p>
+          <p className="text-xs font-medium text-[#60655C]">Pages business sans lien du blog</p>
           <p className="mt-1 font-display text-3xl font-bold tabular-nums text-[#171916]" data-testid="orphan-count">
             {s?.moneyPagesWithoutLinks ?? '–'}
           </p>
-          <p className="mt-1 text-xs text-[#72776E]">Services, piliers et conversion</p>
+          <p className="mt-1 text-xs text-[#60655C]">Services, piliers et conversion</p>
         </div>
         <div className="p-4 sm:p-5" data-testid="broken-links-card">
-          <p className="text-xs font-medium text-[#72776E]">Liens à corriger</p>
+          <p className="text-xs font-medium text-[#60655C]">Liens à corriger</p>
           <p className={`mt-1 font-display text-3xl font-bold tabular-nums ${s && s.brokenLinks > 0 ? 'text-[#B42318]' : 'text-[#171916]'}`}>
             {s ? s.brokenLinks + s.redirectedLinks : '–'}
           </p>
-          <p className="mt-1 text-xs text-[#72776E]">{s ? `${s.brokenLinks} introuvable(s) · ${s.redirectedLinks} via redirection` : '…'}</p>
+          <p className="mt-1 text-xs text-[#60655C]">{s ? `${s.brokenLinks} introuvable(s) · ${s.redirectedLinks} via redirection` : '…'}</p>
         </div>
       </div>
 
@@ -509,7 +509,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
 
       <div className="overflow-hidden rounded-2xl border border-[#E8EAE5] bg-white">
         {loading && !data ? (
-          <p className="flex items-center gap-2 p-10 text-sm text-[#72776E]">
+          <p className="flex items-center gap-2 p-10 text-sm text-[#60655C]">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Calcul du maillage…
           </p>
         ) : !data ? null : tab === 'todo' ? (
@@ -526,7 +526,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                     <li key={`${b.articleId}-${b.href}-${i}`} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6" data-testid="broken-link-row">
                       <div className="min-w-0 text-sm">
                         <p className="truncate font-medium text-[#171916]">« {b.anchorText} »</p>
-                        <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-[#72776E]">
+                        <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-[#60655C]">
                           <span className="truncate">dans {b.articleTitle}</span>
                           <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                           <span className="font-mono">{b.href}</span>
@@ -558,7 +558,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                     <li key={a.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6" data-testid="underlinked-row">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-[#171916]">{a.title}</p>
-                        <p className="mt-0.5 text-xs text-[#72776E]">
+                        <p className="mt-0.5 text-xs text-[#60655C]">
                           <span className="font-mono">{a.urlPath}</span> · {a.outgoing} page(s) liée(s) · {a.incoming} lien(s) entrant(s)
                         </p>
                       </div>
@@ -583,7 +583,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                     <li key={p.id} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6" data-testid="money-page-row">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-[#171916]">{p.title}</p>
-                        <p className="mt-0.5 text-xs text-[#72776E]">
+                        <p className="mt-0.5 text-xs text-[#60655C]">
                           <span className="font-mono">{p.urlPath}</span> · {PAGE_TYPE_LABEL[p.pageType] || p.pageType}
                         </p>
                       </div>
@@ -623,18 +623,18 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                 'todo-anchors'
               )}
             {noIncomingArticles.length > 0 && (
-              <p className="border-t border-[#E8EAE5] px-4 py-3 text-xs text-[#72776E] sm:px-6">
+              <p className="border-t border-[#E8EAE5] px-4 py-3 text-xs text-[#60655C] sm:px-6">
                 {noIncomingArticles.length} article(s) ne reçoivent encore aucun lien d’un autre article (ils restent accessibles depuis le blog et le sitemap).
               </p>
             )}
           </div>
         ) : tab === 'articles' ? (
           <div data-testid="linking-articles">
-            <p className="border-b border-[#E8EAE5] px-4 py-3 text-xs text-[#72776E] sm:px-6">
+            <p className="border-b border-[#E8EAE5] px-4 py-3 text-xs text-[#60655C] sm:px-6">
               Score sur 100 : 2 pages liées ou plus (40), une page business liée (25), au moins un lien entrant (20), aucun lien à corriger ni ancre générique (15).
             </p>
             {(data.articleScores || []).length === 0 ? (
-              <p className="p-10 text-center text-sm text-[#72776E]">Aucun article publié.</p>
+              <p className="p-10 text-center text-sm text-[#60655C]">Aucun article publié.</p>
             ) : (
               <ul className="divide-y divide-[#EEF0EB]">
                 {[...data.articleScores]
@@ -645,7 +645,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                       <li key={a.articleId} className="grid gap-3 px-4 py-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)_auto] lg:items-center" data-testid="linking-article-row">
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium text-[#171916]">{a.title}</p>
-                          <p className="truncate font-mono text-xs text-[#72776E]">{a.urlPath}</p>
+                          <p className="truncate font-mono text-xs text-[#60655C]">{a.urlPath}</p>
                           <div className="mt-2 flex items-center gap-2">
                             <span className="h-1.5 w-28 overflow-hidden rounded-full bg-[#EDEEEA]">
                               <span className={`block h-full rounded-full ${tone}`} style={{ width: `${a.score}%` }} />
@@ -653,7 +653,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                             <span className="text-xs font-semibold tabular-nums text-[#171916]">{a.score}</span>
                           </div>
                         </div>
-                        <dl className="grid grid-cols-4 gap-2 text-center text-[11px] text-[#72776E]">
+                        <dl className="grid grid-cols-4 gap-2 text-center text-[11px] text-[#60655C]">
                           <div>
                             <dd className={`text-base font-semibold tabular-nums ${a.linkedPages >= 2 ? 'text-[#171916]' : 'text-[#9A5B00]'}`}>{a.linkedPages}</dd>
                             <dt>pages liées</dt>
@@ -722,7 +722,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
             <div className="hidden md:block">
               <table className="w-full table-fixed text-sm">
                 <thead>
-                  <tr className="border-b border-[#E8EAE5] text-left text-xs font-medium text-[#72776E]">
+                  <tr className="border-b border-[#E8EAE5] text-left text-xs font-medium text-[#60655C]">
                     <th className="px-6 py-3 font-medium">Page</th>
                     <th className="w-28 py-3 font-medium">Type</th>
                     <th className="w-24 py-3 text-right font-medium">Entrants</th>
@@ -737,7 +737,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                     <tr key={p.id} data-testid={`linking-page-row-${p.id}`}>
                       <td className="px-6 py-3">
                         <p className="truncate font-medium text-[#171916]">{p.title}</p>
-                        <p className="truncate font-mono text-xs text-[#72776E]">{p.urlPath}</p>
+                        <p className="truncate font-mono text-xs text-[#60655C]">{p.urlPath}</p>
                       </td>
                       <td className="py-3 text-xs text-[#525650]">{PAGE_TYPE_LABEL[p.pageType] || p.pageType}</td>
                       <td className="py-3 text-right tabular-nums">
@@ -766,7 +766,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
               {filteredPages.map((p) => (
                 <li key={p.id} className="px-4 py-3">
                   <p className="text-sm font-medium text-[#171916]">{p.title}</p>
-                  <p className="truncate font-mono text-xs text-[#72776E]">{p.urlPath}</p>
+                  <p className="truncate font-mono text-xs text-[#60655C]">{p.urlPath}</p>
                   <p className="mt-1 text-xs text-[#525650]">
                     {PAGE_TYPE_LABEL[p.pageType] || p.pageType} · {p.incoming} entrant(s){p.articleId ? ` · ${p.outgoing} sortant(s)` : ''}
                   </p>
@@ -777,7 +777,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                 </li>
               ))}
             </ul>
-            {filteredPages.length === 0 && <p className="p-10 text-center text-sm text-[#72776E]">Aucune page ne correspond.</p>}
+            {filteredPages.length === 0 && <p className="p-10 text-center text-sm text-[#60655C]">Aucune page ne correspond.</p>}
           </div>
         ) : tab === 'links' ? (
           <div data-testid="linking-links">
@@ -798,7 +798,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
               <div className="p-10 text-center">
                 <p className="text-sm font-medium text-[#171916]">{links.length === 0 ? 'Aucun lien interne dans les articles publiés.' : 'Aucun lien ne correspond.'}</p>
                 {links.length === 0 && (
-                  <p className="mt-1 text-sm text-[#72776E]">Ouvrez un article, sélectionnez un passage puis « Lier » (Ctrl K) pour créer le premier.</p>
+                  <p className="mt-1 text-sm text-[#60655C]">Ouvrez un article, sélectionnez un passage puis « Lier » (Ctrl K) pour créer le premier.</p>
                 )}
               </div>
             ) : (
@@ -806,7 +806,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                 {filteredLinks.map((l) => (
                   <li key={l.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-start sm:justify-between sm:px-6" data-testid="linking-link-row">
                     <div className="min-w-0 text-sm">
-                      <p className="truncate text-xs text-[#72776E]">{l.sourceTitle}</p>
+                      <p className="truncate text-xs text-[#60655C]">{l.sourceTitle}</p>
                       <p className="mt-0.5 flex min-w-0 items-center gap-1.5">
                         <CornerDownRight className="h-3.5 w-3.5 shrink-0 text-[#9A9E96]" aria-hidden="true" />
                         <span className="truncate font-medium text-[#171916]">« {l.anchorText} »</span>
@@ -837,9 +837,9 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                 <li key={g.silo || 'none'} className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[#171916]">{g.silo ? g.pillar?.title || g.silo : 'Hors silo'}</p>
-                    <p className="mt-0.5 font-mono text-xs text-[#72776E]">{g.silo || 'Articles et pages sans silo défini'}</p>
+                    <p className="mt-0.5 font-mono text-xs text-[#60655C]">{g.silo || 'Articles et pages sans silo défini'}</p>
                   </div>
-                  <div className="grid grid-cols-4 gap-4 text-right text-xs text-[#72776E] sm:w-[22rem]">
+                  <div className="grid grid-cols-4 gap-4 text-right text-xs text-[#60655C] sm:w-[22rem]">
                     <span><span className="block text-base font-semibold tabular-nums text-[#171916]">{g.pages.length}</span>pages</span>
                     <span><span className="block text-base font-semibold tabular-nums text-[#171916]">{g.articles}</span>articles</span>
                     <span><span className="block text-base font-semibold tabular-nums text-[#171916]">{g.incoming}</span>liens reçus</span>
@@ -875,9 +875,9 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
             <div className="flex items-start justify-between gap-3 border-b border-[#E8EAE5] p-5">
               <div>
                 <h2 className="font-display text-base font-semibold text-[#171916]">Ajouter des URLs à l’inventaire</h2>
-                <p className="mt-1 text-sm text-[#72776E]">Pages statiques du site (services, piliers, conversion). Les articles s’ajoutent seuls à leur publication.</p>
+                <p className="mt-1 text-sm text-[#60655C]">Pages statiques du site (services, piliers, conversion). Les articles s’ajoutent seuls à leur publication.</p>
               </div>
-              <button type="button" onClick={() => setAddOpen(false)} aria-label="Fermer" className="rounded-md p-1.5 text-[#72776E] hover:bg-[#F1F2EE]">
+              <button type="button" onClick={() => setAddOpen(false)} aria-label="Fermer" className="rounded-md p-1.5 text-[#60655C] hover:bg-[#F1F2EE]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -924,7 +924,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                       <li key={`${r.urlPath}-${i}`} className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
                         <span className="min-w-0">
                           <span className="block truncate font-mono text-[#171916]">{r.urlPath || '(vide)'}</span>
-                          <span className="block truncate text-[#72776E]">
+                          <span className="block truncate text-[#60655C]">
                             {r.title || '—'} · {PAGE_TYPE_LABEL[r.pageType] || r.pageType}
                           </span>
                         </span>
@@ -942,7 +942,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
               )}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-[#E8EAE5] p-4">
-              <p className="text-xs text-[#72776E]">{parsedAdd.filter((r) => !r.error).length} prête(s) sur {parsedAdd.length}</p>
+              <p className="text-xs text-[#60655C]">{parsedAdd.filter((r) => !r.error).length} prête(s) sur {parsedAdd.length}</p>
               <div className="flex gap-2">
                 <button type="button" onClick={() => setAddOpen(false)} className={BTN_GHOST}>
                   Annuler
@@ -961,7 +961,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
           <div role="dialog" aria-modal="true" aria-label="Modifier la page" className="w-full max-w-md rounded-2xl bg-white shadow-xl" data-testid="edit-page-dialog">
             <div className="border-b border-[#E8EAE5] p-5">
               <h2 className="font-display text-base font-semibold text-[#171916]">Modifier la page</h2>
-              <p className="mt-1 font-mono text-xs text-[#72776E]">{editPage.urlPath}</p>
+              <p className="mt-1 font-mono text-xs text-[#60655C]">{editPage.urlPath}</p>
             </div>
             <div className="space-y-3 p-5">
               <label className="block text-xs font-medium text-[#525650]">
@@ -1007,17 +1007,17 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
             <div className="flex items-start justify-between gap-3 border-b border-[#E8EAE5] p-5">
               <div className="min-w-0">
                 <h2 className="font-display text-base font-semibold text-[#171916]">Lier depuis quel article ?</h2>
-                <p className="mt-1 truncate text-sm text-[#72776E]">
+                <p className="mt-1 truncate text-sm text-[#60655C]">
                   Cible : {chooserFor.title} <span className="font-mono text-xs">{chooserFor.urlPath}</span>
                 </p>
               </div>
-              <button type="button" onClick={() => setChooserFor(null)} aria-label="Fermer" className="rounded-md p-1.5 text-[#72776E] hover:bg-[#F1F2EE]">
+              <button type="button" onClick={() => setChooserFor(null)} aria-label="Fermer" className="rounded-md p-1.5 text-[#60655C] hover:bg-[#F1F2EE]">
                 <X className="h-4 w-4" />
               </button>
             </div>
             <ul className="min-h-0 flex-1 divide-y divide-[#EEF0EB] overflow-y-auto">
               {chooserArticles.length === 0 ? (
-                <li className="p-6 text-sm text-[#72776E]">Aucun article publié dans cette langue ({chooserFor.language.toUpperCase()}).</li>
+                <li className="p-6 text-sm text-[#60655C]">Aucun article publié dans cette langue ({chooserFor.language.toUpperCase()}).</li>
               ) : (
                 chooserArticles.map((a) => (
                   <li key={a.id}>
@@ -1033,7 +1033,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                     >
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-medium text-[#171916]">{a.title}</span>
-                        <span className="block text-xs text-[#72776E]">
+                        <span className="block text-xs text-[#60655C]">
                           {a.alreadyLinks ? 'Lie déjà cette page' : `${a.outgoing} page(s) liée(s)${a.sameSilo ? ' · même silo' : ''}`}
                         </span>
                       </span>
@@ -1043,7 +1043,7 @@ export const InternalLinkingView: React.FC<InternalLinkingViewProps> = ({ onOpen
                 ))
               )}
             </ul>
-            <p className="border-t border-[#E8EAE5] px-5 py-3 text-xs text-[#72776E]">
+            <p className="border-t border-[#E8EAE5] px-5 py-3 text-xs text-[#60655C]">
               L’éditeur s’ouvre : sélectionnez le passage qui servira d’ancre, puis « Lier vers… ».
             </p>
           </div>

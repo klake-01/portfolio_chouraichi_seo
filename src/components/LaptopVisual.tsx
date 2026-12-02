@@ -125,15 +125,19 @@ export const LaptopVisual: React.FC<LaptopVisualProps> = ({ lang = 'fr' }) => {
           <picture>
             <source
               media="(max-width: 640px)"
-              srcSet="/layered-mint-green-organic-blobs-m.webp"
+              srcSet="/layered-mint-green-organic-blobs-m.webp 640w"
+              sizes="100vw"
               type="image/webp"
             />
             <source
-              srcSet="/layered-mint-green-organic-blobs.webp"
+              srcSet="/layered-mint-green-organic-blobs-768.webp 768w, /layered-mint-green-organic-blobs.webp 1024w"
+              sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
               type="image/webp"
             />
             <img
               src="/layered-mint-green-organic-blobs.webp"
+              srcSet="/layered-mint-green-organic-blobs-768.webp 768w, /layered-mint-green-organic-blobs.webp 1024w"
+              sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
               alt="Console d'audit et métriques de performance web"
               aria-hidden="true"
               width={1024}
@@ -164,15 +168,19 @@ export const LaptopVisual: React.FC<LaptopVisualProps> = ({ lang = 'fr' }) => {
           <picture>
             <source
               media="(max-width: 640px)"
-              srcSet="/silver-laptop-showing-search-console-dashboard-m.webp"
+              srcSet="/silver-laptop-showing-search-console-dashboard-m.webp 640w"
+              sizes="100vw"
               type="image/webp"
             />
             <source
-              srcSet="/silver-laptop-showing-search-console-dashboard.webp"
+              srcSet="/silver-laptop-showing-search-console-dashboard-768.webp 768w, /silver-laptop-showing-search-console-dashboard.webp 1024w"
+              sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
               type="image/webp"
             />
             <img
               src="/silver-laptop-showing-search-console-dashboard.webp"
+              srcSet="/silver-laptop-showing-search-console-dashboard-768.webp 768w, /silver-laptop-showing-search-console-dashboard.webp 1024w"
+              sizes="(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw"
               alt={
                 lang === 'fr'
                   ? 'Ordinateur portable présentant un tableau de bord de performance SEO et de trafic organique.'

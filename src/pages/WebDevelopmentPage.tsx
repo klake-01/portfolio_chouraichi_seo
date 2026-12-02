@@ -52,7 +52,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
   const pricingPath = isEn ? '/en/pricing/#web' : '/pricing/#web';
 
   // Scroll Reveal triggers for choreographed entrance motion
-  const { ref: statsRef, isVisible: statsVisible } = useScrollReveal<HTMLElement>({ threshold: 0.05, rootMargin: '40px 0px 0px 0px' });
+  const { ref: statsRef, isVisible: statsVisible } = useScrollReveal<HTMLDivElement>({ threshold: 0.05, rootMargin: '40px 0px 0px 0px' });
   const { ref: challengesRef, isVisible: challengesVisible } = useScrollReveal<HTMLElement>({ threshold: 0.05, rootMargin: '40px 0px 0px 0px' });
   const { ref: solutionsRef, isVisible: solutionsVisible } = useScrollReveal<HTMLElement>({ threshold: 0.05, rootMargin: '40px 0px 0px 0px' });
   const { ref: methodologyRef, isVisible: methodologyVisible } = useScrollReveal<HTMLElement>({ threshold: 0.05, rootMargin: '40px 0px 0px 0px' });
@@ -342,7 +342,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
         <ol className="flex items-center gap-2 flex-wrap">
           {breadcrumbs.map((crumb, idx) => (
             <li key={idx} className="flex items-center gap-2">
-              {idx > 0 && <span className="text-[#A0A59C]" aria-hidden="true">/</span>}
+              {idx > 0 && <span className="text-[#6E736B]" aria-hidden="true">/</span>}
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]" aria-current="page">
                   {crumb.label}
@@ -511,7 +511,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                     <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
                     <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
                     <span className="w-3 h-3 rounded-full bg-[#10B981]" />
-                    <span className="text-xs font-mono text-[#72776E] ml-2">architecture-spec.ts</span>
+                    <span className="text-xs font-mono text-[#60655C] ml-2">architecture-spec.ts</span>
                   </div>
                   <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] border border-[#BBF7D0]">
                     PageSpeed: 99/100
@@ -530,11 +530,11 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                   <div className="grid grid-cols-2 gap-2.5 pt-1 text-center">
                     <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
                       <p className="text-[10px] text-[#64748B] uppercase font-bold tracking-wider">{isEn ? 'First Paint (FCP)' : 'Premier Rendu (FCP)'}</p>
-                      <p className="text-lg font-black text-[#10B981] mt-0.5">0.4s</p>
+                      <p className="text-lg font-black text-[#047857] mt-0.5">0.4s</p>
                     </div>
                     <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
                       <p className="text-[10px] text-[#64748B] uppercase font-bold tracking-wider">{isEn ? 'Layout Shift (CLS)' : 'Stabilité (CLS)'}</p>
-                      <p className="text-lg font-black text-[#10B981] mt-0.5">0.00</p>
+                      <p className="text-lg font-black text-[#047857] mt-0.5">0.00</p>
                     </div>
                   </div>
                 </div>
@@ -544,7 +544,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{isEn ? '100% CNDP Compliant' : 'Conforme CNDP Maroc'}</span>
                   </span>
-                  <span className="font-mono text-[#72776E]">Casablanca, MA</span>
+                  <span className="font-mono text-[#60655C]">Casablanca, MA</span>
                 </div>
               </div>
             </div>
@@ -554,7 +554,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
       </section>
 
       {/* 3. Stats Strip: Measurable Impact (Bento Cards with Tabular Numerals) */}
-      <section ref={statsRef} className="bg-white py-12 border-y border-[#E8EAE5]">
+      <div ref={statsRef} className="bg-white py-12 border-y border-[#E8EAE5]">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {content.stats.map((stat, idx) => {
@@ -600,7 +600,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
             })}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 4. Section 3: Market Friction / Challenges (Diagnostic Bento Cards) */}
       <section ref={challengesRef} className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8">
@@ -707,7 +707,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                     <ul className="space-y-2.5 text-xs text-[#171916] mb-6 pt-4 border-t border-[#E8EAE5]">
                       {sol.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#7DB950] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[#3F7A1F] shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -760,7 +760,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-xs font-mono font-bold text-[#7DB950] tracking-wider px-2.5 py-1 rounded-lg bg-[#EBF6E4] border border-[#C8E5B4] group-hover:bg-[#92CC64] group-hover:text-[#171916] transition-colors">
+                  <span className="text-xs font-mono font-bold text-[#3F7A1F] tracking-wider px-2.5 py-1 rounded-lg bg-[#EBF6E4] border border-[#C8E5B4] group-hover:bg-[#92CC64] group-hover:text-[#171916] transition-colors">
                     PHASE {step.number}
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#E8EAE5] group-hover:bg-[#92CC64] transition-colors" />
@@ -1035,7 +1035,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                     <span className="text-sm sm:text-base font-bold text-[#171916] pr-4">
                       {faq.q}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-[#7DB950] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#3F7A1F] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
                     <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">

@@ -2,6 +2,12 @@ import { test, expect } from '@playwright/test';
 import { ArticlesCmsPage } from '../pages/ArticlesCmsPage';
 import { ArticleEditorPage } from '../pages/ArticleEditorPage';
 
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@yassinechouraichi.com';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminSecure2026!';
+const API_BASE = (process.env.E2E_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+const ARTIFACTS_DIR =
+  process.env.E2E_ARTIFACTS_DIR || 'test-results/screenshots';
+
 test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO Scoring & Blog Rich Typography', () => {
   let createdArticleId: string | null = null;
   const ts = Date.now();
@@ -10,10 +16,10 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
 
   test.beforeAll(async ({ request }) => {
     // 1. Authenticate as Admin via API
-    const loginRes = await request.post('http://localhost:4000/api/v1/auth/login', {
+    const loginRes = await request.post(`${API_BASE}/api/v1/auth/login`, {
       data: {
-        email: 'admin@yassinechouraichi.com',
-        password: 'AdminSecure2026!'
+        email: ADMIN_EMAIL,
+        password: ADMIN_PASSWORD
       }
     });
     expect(loginRes.ok()).toBeTruthy();
@@ -92,7 +98,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
       ]
     };
 
-    const createRes = await request.post('http://localhost:4000/api/v1/admin/articles', {
+    const createRes = await request.post(`${API_BASE}/api/v1/admin/articles`, {
       data: {
         title: testTitle,
         slug: testSlug,
@@ -114,8 +120,12 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
 
   test.afterAll(async ({ request }) => {
     if (createdArticleId) {
-      await request.delete(`http://localhost:4000/api/v1/admin/articles/${createdArticleId}`);
-      await request.delete(`http://localhost:4000/api/v1/admin/articles/${createdArticleId}/purge`);
+      // afterAll gets its own request context: authenticate again, otherwise both calls are 401
+      // and the published test article stays on /blog/ and in the sitemap.
+      await request.post(`${API_BASE}/api/v1/auth/login`, { data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD } });
+      await request.delete(`${API_BASE}/api/v1/admin/articles/${createdArticleId}`);
+      const purge = await request.delete(`${API_BASE}/api/v1/admin/articles/${createdArticleId}/purge`);
+      expect(purge.ok(), `purge of test article ${createdArticleId}`).toBeTruthy();
     }
   });
 
@@ -127,7 +137,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
     const editor = new ArticleEditorPage(page);
 
     // Login & navigate to articles library
-    await cms.gotoAdminAndLogin('admin@yassinechouraichi.com', 'AdminSecure2026!');
+    await cms.gotoAdminAndLogin(ADMIN_EMAIL, ADMIN_PASSWORD);
     await cms.openArticlesLibrary();
 
     // Search to ensure row is immediately focused and filtered
@@ -166,7 +176,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
 
     // Capture screenshot of full-frame editor
     await page.screenshot({
-      path: 'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9/phase9_fullframe_editor_desktop.png',
+      path: `${ARTIFACTS_DIR}/phase9_fullframe_editor_desktop.png`,
       fullPage: false
     });
   });
@@ -179,7 +189,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
     const editor = new ArticleEditorPage(page);
 
     // Login & navigate to articles library
-    await cms.gotoAdminAndLogin('admin@yassinechouraichi.com', 'AdminSecure2026!');
+    await cms.gotoAdminAndLogin(ADMIN_EMAIL, ADMIN_PASSWORD);
     await cms.openArticlesLibrary();
 
     // Search to ensure row is immediately focused and filtered
@@ -205,7 +215,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
 
     // Capture screenshot of published editor state
     await page.screenshot({
-      path: 'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9/phase9_editor_published_state.png',
+      path: `${ARTIFACTS_DIR}/phase9_editor_published_state.png`,
       fullPage: false
     });
 
@@ -237,7 +247,7 @@ test.describe('Spec 09: CMS Full-Frame Workspace, Publish Workflow, Instant SEO 
 
     // Capture screenshot of public blog article with rich typography & tables
     await page.screenshot({
-      path: 'C:/Users/HP/.gemini/antigravity/brain/c0285f0e-bf73-4555-ba8f-00d2394d41b9/phase9_public_blog_rich_typography.png',
+      path: `${ARTIFACTS_DIR}/phase9_public_blog_rich_typography.png`,
       fullPage: true
     });
   });

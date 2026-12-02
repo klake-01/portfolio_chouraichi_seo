@@ -21,6 +21,17 @@ interface PageSeoMeta {
   jsonLd: Record<string, unknown>;
 }
 
+// 768 px variants of the desktop hero images (scripts/optimize-hero-images.cjs): the preload must
+// announce the same candidates as the <img srcset>, or the browser downloads both files.
+const HERO_IMAGE_SIZES = '(min-width: 1280px) 560px, (min-width: 641px) 45vw, 100vw';
+const HERO_IMAGE_VARIANTS: Record<string, { variant: string; width: number }> = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts', 'hero-image-variants.json'), 'utf8'));
+  } catch {
+    return {};
+  }
+})();
+
 const HERO_PRELOAD_MAP: Record<string, { desktop: string; mobile: string }> = {
   'home-fr': {
     desktop: '/silver-laptop-showing-search-console-dashboard.webp',
@@ -31,36 +42,36 @@ const HERO_PRELOAD_MAP: Record<string, { desktop: string; mobile: string }> = {
     mobile: '/silver-laptop-showing-search-console-dashboard-m.webp',
   },
   'seo-fr': {
-    desktop: '/pages_componente/page of seo/seo-performance-dashboard.webp',
-    mobile: '/pages_componente/page of seo/seo-performance-dashboard-m.webp',
+    desktop: '/pages_componente/page-of-seo/seo-performance-dashboard.webp',
+    mobile: '/pages_componente/page-of-seo/seo-performance-dashboard-m.webp',
   },
   'seo-en': {
-    desktop: '/pages_componente/page of seo/seo-performance-dashboard.webp',
-    mobile: '/pages_componente/page of seo/seo-performance-dashboard-m.webp',
+    desktop: '/pages_componente/page-of-seo/seo-performance-dashboard.webp',
+    mobile: '/pages_componente/page-of-seo/seo-performance-dashboard-m.webp',
   },
   'local-seo-fr': {
-    desktop: '/pages_componente/page of local seo/local-seo-maps-dashboard.webp',
-    mobile: '/pages_componente/page of local seo/local-seo-maps-dashboard-m.webp',
+    desktop: '/pages_componente/page-of-local-seo/local-seo-maps-dashboard.webp',
+    mobile: '/pages_componente/page-of-local-seo/local-seo-maps-dashboard-m.webp',
   },
   'local-seo-en': {
-    desktop: '/pages_componente/page of local seo/local-seo-maps-dashboard.webp',
-    mobile: '/pages_componente/page of local seo/local-seo-maps-dashboard-m.webp',
+    desktop: '/pages_componente/page-of-local-seo/local-seo-maps-dashboard.webp',
+    mobile: '/pages_componente/page-of-local-seo/local-seo-maps-dashboard-m.webp',
   },
   'technical-seo-fr': {
-    desktop: '/pages_componente/page of technical seo/technical-seo-performance-audit.webp',
-    mobile: '/pages_componente/page of technical seo/technical-seo-performance-audit-m.webp',
+    desktop: '/pages_componente/page-of-technical-seo/technical-seo-performance-audit.webp',
+    mobile: '/pages_componente/page-of-technical-seo/technical-seo-performance-audit-m.webp',
   },
   'technical-seo-en': {
-    desktop: '/pages_componente/page of technical seo/technical-seo-performance-audit.webp',
-    mobile: '/pages_componente/page of technical seo/technical-seo-performance-audit-m.webp',
+    desktop: '/pages_componente/page-of-technical-seo/technical-seo-performance-audit.webp',
+    mobile: '/pages_componente/page-of-technical-seo/technical-seo-performance-audit-m.webp',
   },
   'seo-audit-fr': {
-    desktop: '/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard.webp',
-    mobile: '/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard-m.webp',
+    desktop: '/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard.webp',
+    mobile: '/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard-m.webp',
   },
   'seo-audit-en': {
-    desktop: '/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard.webp',
-    mobile: '/pages_componente/page of seo audit/seo-audit-diagnostic-dashboard-m.webp',
+    desktop: '/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard.webp',
+    mobile: '/pages_componente/page-of-seo-audit/seo-audit-diagnostic-dashboard-m.webp',
   },
   'ecommerce-seo-fr': {
     desktop: '/pages_componente/ecommerce-seo/ecommerce-seo-dashboard.webp',
@@ -3226,6 +3237,15 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
 };
 
+/** Escapes a value for an HTML attribute or text node (keeps existing entities intact). */
+export function escapeHtml(value: string): string {
+  return String(value)
+    .replace(/&(?!(?:amp|lt|gt|quot|apos|nbsp|#\d+|#x[0-9a-f]+);)/gi, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 export function transformHtmlForPage(html: string, pageKey: string, customCanonical?: string): string {
   const meta = PAGES_META[pageKey] || PAGES_META['home-fr'];
   const canonicalUrl = customCanonical || meta.canonical;
@@ -3236,12 +3256,12 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
   transformed = transformed.replace(/<html\s+lang="[^"]*"/, `<html lang="${meta.lang}"`);
 
   // 2. title
-  transformed = transformed.replace(/<title>[\s\S]*?<\/title>/, `<title>${meta.title}</title>`);
+  transformed = transformed.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
 
   // 3. meta description
   transformed = transformed.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
-    `<meta name="description" content="${meta.description}" />`
+    `<meta name="description" content="${escapeHtml(meta.description)}" />`
   );
 
   // 3b. Robots Meta Tag for noindex pages
@@ -3301,7 +3321,13 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
     <link
       rel="preload"
       as="image"
-      href="${preloadHero.desktop}"
+      href="${preloadHero.desktop}"${
+        HERO_IMAGE_VARIANTS[preloadHero.desktop]
+          ? `
+      imagesrcset="${HERO_IMAGE_VARIANTS[preloadHero.desktop].variant} 768w, ${preloadHero.desktop} ${HERO_IMAGE_VARIANTS[preloadHero.desktop].width}w"
+      imagesizes="${HERO_IMAGE_SIZES}"`
+          : ''
+      }
       type="image/webp"
       fetchpriority="high"
       media="(min-width: 641px)"
@@ -3325,11 +3351,11 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
   // 5. OpenGraph
   transformed = transformed.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
-    `<meta property="og:title" content="${meta.title}" />`
+    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`
   );
   transformed = transformed.replace(
     /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
-    `<meta property="og:description" content="${meta.description}" />`
+    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`
   );
   transformed = transformed.replace(
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
@@ -3343,11 +3369,11 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
   // 6. Twitter
   transformed = transformed.replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
-    `<meta name="twitter:title" content="${meta.title}" />`
+    `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`
   );
   transformed = transformed.replace(
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
-    `<meta name="twitter:description" content="${meta.description}" />`
+    `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`
   );
 
   // 7. Schema.org JSON-LD
@@ -3375,8 +3401,8 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
       <nav aria-label="${meta.lang === 'en' ? 'Breadcrumb' : "Fil d'ariane"}" class="mb-6 text-xs text-[#525650]">
         <ol class="flex items-center gap-2 flex-wrap">
           <li><a href="${navHomeUrl}" class="hover:text-[#171916] transition-colors">${meta.lang === 'en' ? 'Home' : 'Accueil'}</a></li>
-          <li aria-hidden="true" class="text-[#9CA39B]">/</li>
-          <li class="text-[#92CC64] font-semibold">${meta.lang === 'en' ? 'Web Development Services' : 'Création de Site Web Maroc'}</li>
+          <li aria-hidden="true" class="text-[#6E736B]">/</li>
+          <li class="text-[#276A3C] font-semibold">${meta.lang === 'en' ? 'Web Development Services' : 'Création de Site Web Maroc'}</li>
         </ol>
       </nav>`;
     } else if (pageKey.startsWith('web-dev-')) {
@@ -3386,10 +3412,10 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
       <nav aria-label="${meta.lang === 'en' ? 'Breadcrumb' : "Fil d'ariane"}" class="mb-6 text-xs text-[#525650]">
         <ol class="flex items-center gap-2 flex-wrap">
           <li><a href="${navHomeUrl}" class="hover:text-[#171916] transition-colors">${meta.lang === 'en' ? 'Home' : 'Accueil'}</a></li>
-          <li aria-hidden="true" class="text-[#9CA39B]">/</li>
+          <li aria-hidden="true" class="text-[#6E736B]">/</li>
           <li><a href="${hubUrl}" class="hover:text-[#171916] transition-colors">${hubName}</a></li>
-          <li aria-hidden="true" class="text-[#9CA39B]">/</li>
-          <li class="text-[#92CC64] font-semibold">${cleanH1}</li>
+          <li aria-hidden="true" class="text-[#6E736B]">/</li>
+          <li class="text-[#276A3C] font-semibold">${escapeHtml(cleanH1)}</li>
         </ol>
       </nav>`;
     } else {
@@ -3397,10 +3423,10 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
       <nav aria-label="${meta.lang === 'en' ? 'Breadcrumb' : "Fil d'ariane"}" class="mb-6 text-xs text-[#525650]">
         <ol class="flex items-center gap-2 flex-wrap">
           <li><a href="${navHomeUrl}" class="hover:text-[#171916] transition-colors">${meta.lang === 'en' ? 'Home' : 'Accueil'}</a></li>
-          <li aria-hidden="true" class="text-[#9CA39B]">/</li>
+          <li aria-hidden="true" class="text-[#6E736B]">/</li>
           <li><a href="${meta.lang === 'en' ? '/en/seo/' : '/seo/'}" class="hover:text-[#171916] transition-colors">${meta.lang === 'en' ? 'SEO Services' : 'Services SEO'}</a></li>
-          <li aria-hidden="true" class="text-[#9CA39B]">/</li>
-          <li class="text-[#92CC64] font-semibold">${cleanH1.split(':')[0].trim()}</li>
+          <li aria-hidden="true" class="text-[#6E736B]">/</li>
+          <li class="text-[#276A3C] font-semibold">${escapeHtml(cleanH1.split(":")[0].trim())}</li>
         </ol>
       </nav>`;
     }
@@ -3454,16 +3480,16 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
     { title: 'Avertissement Légal', url: '/disclaimer/' }
   ];
 
-  const serviceLinksHtml = footerServices.map(s => `<li><a href="${s.url}" class="hover:text-[#171916] transition-colors">${s.title}</a></li>`).join('');
-  const legalLinksHtml = footerLegal.map(s => `<li><a href="${s.url}" class="hover:text-[#171916] transition-colors">${s.title}</a></li>`).join('');
+  const serviceLinksHtml = footerServices.map(s => `<li><a href="${s.url}" class="hover:text-[#171916] transition-colors">${escapeHtml(s.title)}</a></li>`).join('');
+  const legalLinksHtml = footerLegal.map(s => `<li><a href="${s.url}" class="hover:text-[#171916] transition-colors">${escapeHtml(s.title)}</a></li>`).join('');
 
-  const staticFooterHtml = `<footer class="w-full border-t border-[#E8EAE5] bg-white py-12 text-sm text-[#525650]"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><div><p class="font-bold text-base text-[#171916] mb-3">Yassine CHOURAICHI</p><p class="text-xs leading-relaxed max-w-sm mb-4">${meta.heroDesc}</p><p class="text-xs text-[#9CA39B]">© ${new Date().getFullYear()} Yassine Chouraichi. ${meta.lang === 'en' ? 'All rights reserved.' : 'Tous droits réservés.'}</p></div><div><p class="font-semibold text-xs uppercase tracking-wider text-[#171916] mb-3">${meta.lang === 'en' ? 'Expertise & SEO Solutions' : 'Expertise & Solutions SEO'}</p><ul class="space-y-2 text-xs">${serviceLinksHtml}</ul></div><div><p class="font-semibold text-xs uppercase tracking-wider text-[#171916] mb-3">${meta.lang === 'en' ? 'Navigation & Compliance' : 'Navigation & Conformité'}</p><ul class="space-y-2 text-xs">${legalLinksHtml}</ul></div></div></footer>`;
+  const staticFooterHtml = `<footer class="w-full border-t border-[#E8EAE5] bg-white py-12 text-sm text-[#525650]"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><div><p class="font-bold text-base text-[#171916] mb-3">Yassine CHOURAICHI</p><p class="text-xs leading-relaxed max-w-sm mb-4">${escapeHtml(meta.heroDesc)}</p><p class="text-xs text-[#6E736B]">© ${new Date().getFullYear()} Yassine Chouraichi. ${meta.lang === 'en' ? 'All rights reserved.' : 'Tous droits réservés.'}</p></div><div><p class="font-semibold text-xs uppercase tracking-wider text-[#171916] mb-3">${meta.lang === 'en' ? 'Expertise &amp; SEO Solutions' : 'Expertise &amp; Solutions SEO'}</p><ul class="space-y-2 text-xs">${serviceLinksHtml}</ul></div><div><p class="font-semibold text-xs uppercase tracking-wider text-[#171916] mb-3">${meta.lang === 'en' ? 'Navigation &amp; Compliance' : 'Navigation &amp; Conformité'}</p><ul class="space-y-2 text-xs">${legalLinksHtml}</ul></div></div></footer>`;
 
-  const cleanRootWithNoscript = `<div id="root"><div class="min-h-screen bg-[#FAFAF8] text-[#171916] flex flex-col font-sans"><header class="w-full border-b border-[#E8EAE5] bg-white/80 backdrop-blur-md sticky top-0 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between"><a href="${navHomeUrl}" class="flex items-center gap-2"><span class="font-bold text-lg sm:text-xl tracking-tight text-[#171916]">Y.CHOURAICHI</span><span class="text-xs px-2 py-0.5 rounded-full bg-[#F0F2ED] text-[#525650] font-medium hidden sm:inline-block">SEO Specialist</span></a><div class="flex items-center gap-3"><a href="${navBookUrl}" class="inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg bg-[#92CC64] text-[#171916] hover:bg-[#82BC54] transition-colors">${meta.lang === 'en' ? 'Book a Call' : 'Réserver un Appel'}</a></div></div></header><main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20 w-full">${breadcrumbHtml}<div class="max-w-3xl"><div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0F2ED] text-[#3D403A] text-xs font-semibold mb-6"><span class="w-2 h-2 rounded-full bg-[#92CC64]"></span><span>${badgeText}</span></div><h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#171916] tracking-tight leading-[1.1] mb-6">${cleanH1}</h1><p class="text-base sm:text-lg text-[#525650] leading-relaxed mb-8 max-w-2xl">${meta.heroDesc}</p><div class="flex flex-wrap items-center gap-4"><a href="${navBookUrl}" class="inline-flex items-center px-6 py-3 rounded-lg bg-[#171916] text-white text-sm font-semibold shadow-sm hover:bg-[#2A2E28] transition-colors">${ctaPrimary}</a><a href="${navPricingUrl}" class="inline-flex items-center px-6 py-3 rounded-lg border border-[#D5D8D0] bg-white text-[#171916] text-sm font-semibold hover:bg-[#F7F8F5] transition-colors">${ctaSecondary}</a></div></div></main>${staticFooterHtml}</div></div>
+  const cleanRootWithNoscript = `<div id="root"><div class="min-h-screen bg-[#FAFAF8] text-[#171916] flex flex-col font-sans"><header class="w-full border-b border-[#E8EAE5] bg-white/80 backdrop-blur-md sticky top-0 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between"><a href="${navHomeUrl}" class="flex items-center gap-2"><span class="font-bold text-lg sm:text-xl tracking-tight text-[#171916]">Y.CHOURAICHI</span><span class="text-xs px-2 py-0.5 rounded-full bg-[#F0F2ED] text-[#525650] font-medium hidden sm:inline-block">SEO Specialist</span></a><div class="flex items-center gap-3"><a href="${navBookUrl}" class="inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg bg-[#92CC64] text-[#171916] hover:bg-[#82BC54] transition-colors">${meta.lang === 'en' ? 'Book a Call' : 'Réserver un Appel'}</a></div></div></header><main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20 w-full">${breadcrumbHtml}<div class="max-w-3xl"><div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0F2ED] text-[#3D403A] text-xs font-semibold mb-6"><span class="w-2 h-2 rounded-full bg-[#92CC64]"></span><span>${badgeText}</span></div><h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#171916] tracking-tight leading-[1.1] mb-6">${escapeHtml(cleanH1)}</h1><p class="text-base sm:text-lg text-[#525650] leading-relaxed mb-8 max-w-2xl">${escapeHtml(meta.heroDesc)}</p><div class="flex flex-wrap items-center gap-4"><a href="${navBookUrl}" class="inline-flex items-center px-6 py-3 rounded-lg bg-[#171916] text-white text-sm font-semibold shadow-sm hover:bg-[#2A2E28] transition-colors">${ctaPrimary}</a><a href="${navPricingUrl}" class="inline-flex items-center px-6 py-3 rounded-lg border border-[#D5D8D0] bg-white text-[#171916] text-sm font-semibold hover:bg-[#F7F8F5] transition-colors">${ctaSecondary}</a></div></div></main>${staticFooterHtml}</div></div>
     <noscript>
       <div style="padding: 20px; max-width: 1200px; margin: 0 auto; color: #525650;">
         <p style="font-weight: bold; font-size: 1.125rem; margin-bottom: 8px;">Yassine CHOURAICHI — SEO Specialist</p>
-        <p>${meta.heroDesc}</p>
+        <p>${escapeHtml(meta.heroDesc)}</p>
       </div>
     </noscript>`;
 
@@ -3646,7 +3672,7 @@ export function seoPrerenderPlugin(): Plugin {
           Location: target + query,
           'Content-Type': 'text/html; charset=utf-8',
         });
-        res.end(`<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0;url=${target}"><title>301 Moved Permanently</title></head><body>Moved to <a href="${target}">${target}</a></body></html>`);
+        res.end(`<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=${target}"><title>301 Moved Permanently</title></head><body>Moved to <a href="${target}">${target}</a></body></html>`);
         return;
       }
     }
@@ -3839,7 +3865,7 @@ export function seoPrerenderPlugin(): Plugin {
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0;url=${targetUrl}">
+  <meta http-equiv="refresh" content="0; url=${targetUrl}">
   <link rel="canonical" href="https://www.yassinechouraichi.com${targetUrl}">
   <title>301 Moved Permanently</title>
 </head>

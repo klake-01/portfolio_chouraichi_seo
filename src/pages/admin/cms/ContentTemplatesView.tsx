@@ -153,9 +153,9 @@ const Dialog: React.FC<{ title: string; subtitle?: string; onClose: () => void; 
           <div className="flex items-start justify-between gap-3 border-b border-[#E8EAE5] p-5">
             <div className="min-w-0">
               <RadixDialog.Title className="font-display text-base font-semibold text-[#171916]">{title}</RadixDialog.Title>
-              {subtitle && <RadixDialog.Description className="mt-1 text-sm text-[#72776E]">{subtitle}</RadixDialog.Description>}
+              {subtitle && <RadixDialog.Description className="mt-1 text-sm text-[#60655C]">{subtitle}</RadixDialog.Description>}
             </div>
-            <RadixDialog.Close aria-label="Fermer" className="rounded-md p-1.5 text-[#72776E] hover:bg-[#F1F2EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]">
+            <RadixDialog.Close aria-label="Fermer" className="rounded-md p-1.5 text-[#60655C] hover:bg-[#F1F2EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]">
               <X className="h-4 w-4" />
             </RadixDialog.Close>
           </div>
@@ -592,13 +592,13 @@ export const ContentTemplatesView: React.FC = () => {
           </div>
 
           {!templates ? (
-            <p className="flex items-center gap-2 py-10 text-sm text-[#72776E]">
+            <p className="flex items-center gap-2 py-10 text-sm text-[#60655C]">
               <Loader2 className="h-4 w-4 animate-spin" /> Chargement…
             </p>
           ) : visibleTemplates.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#D5D8D0] bg-white p-10 text-center">
               <p className="text-sm font-medium text-[#171916]">{showArchived ? 'Aucun modèle archivé.' : 'Aucun modèle ne correspond.'}</p>
-              {!showArchived && <p className="mt-1 text-sm text-[#72776E]">Créez un CTA ou importez-en depuis un fichier JSON.</p>}
+              {!showArchived && <p className="mt-1 text-sm text-[#60655C]">Créez un CTA ou importez-en depuis un fichier JSON.</p>}
             </div>
           ) : (
             <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
@@ -607,32 +607,32 @@ export const ContentTemplatesView: React.FC = () => {
                   <div className="flex items-start justify-between gap-3 px-5 pt-5">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-[#171916]">{t.name}</p>
-                      <p className="mt-0.5 text-xs text-[#72776E]">
+                      <p className="mt-0.5 text-xs text-[#60655C]">
                         {CTA_TYPE_LABEL[t.ctaType] || t.ctaType} · <span className="uppercase">{t.language}</span>
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-md bg-[#F4F5F1] px-1.5 py-0.5 font-mono text-[10px] text-[#72776E]" title="Identifiant de suivi des clics">
+                    <span className="shrink-0 rounded-md bg-[#F4F5F1] px-1.5 py-0.5 font-mono text-[10px] text-[#60655C]" title="Identifiant de suivi des clics">
                       {t.trackingId}
                     </span>
                   </div>
                   <div className="px-5 pt-4">
                     <CtaPreview cta={{ ...t, ctaTrackingId: t.trackingId }} />
                   </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 px-5 text-xs text-[#72776E]">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 px-5 text-xs text-[#60655C]">
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span className="min-w-0 truncate font-mono">{t.destinationUrl}</span>
                     <DestinationChip d={t.destination} />
                   </div>
                   <dl className="mx-5 mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#E8EAE5] bg-[#E8EAE5] text-xs [&>*]:bg-[#FAFAF8]">
                     <div className="px-3 py-2">
-                      <dt className="text-[#72776E]">Articles</dt>
+                      <dt className="text-[#60655C]">Articles</dt>
                       <dd className="mt-0.5 font-semibold tabular-nums text-[#171916]" data-testid={`cta-usage-${t.trackingId}`}>
                         {t.usage?.articles ?? 0}
                         {(t.usage?.outdated ?? 0) > 0 && <span className="ml-1 font-medium text-[#9A5B00]">· {t.usage?.outdated} à mettre à jour</span>}
                       </dd>
                     </div>
                     <div className="px-3 py-2">
-                      <dt className="text-[#72776E]">Clics</dt>
+                      <dt className="text-[#60655C]">Clics</dt>
                       <dd className="mt-0.5 font-semibold tabular-nums text-[#171916]">
                         {t.clickCount} <span className="font-normal text-[#9A9E96]">· {relative(t.lastClickAt)}</span>
                       </dd>
@@ -723,18 +723,18 @@ export const ContentTemplatesView: React.FC = () => {
                   {redirectError}
                 </p>
               )}
-              <p className="text-xs text-[#72776E] lg:col-span-4">Les chaînes sont aplaties automatiquement (A → B → C devient A → C). Les changements de slug créent leur redirection seuls.</p>
+              <p className="text-xs text-[#60655C] lg:col-span-4">Les chaînes sont aplaties automatiquement (A → B → C devient A → C). Les changements de slug créent leur redirection seuls.</p>
             </form>
           )}
 
           {!redirects ? (
-            <p className="flex items-center gap-2 p-10 text-sm text-[#72776E]">
+            <p className="flex items-center gap-2 p-10 text-sm text-[#60655C]">
               <Loader2 className="h-4 w-4 animate-spin" /> Chargement…
             </p>
           ) : visibleRedirects.length === 0 ? (
             <div className="p-10 text-center">
               <p className="text-sm font-medium text-[#171916]">Aucune redirection.</p>
-              <p className="mt-1 text-sm text-[#72776E]">Ajoutez une 301 quand une page change d’adresse ou disparaît, pour conserver son trafic et ses liens.</p>
+              <p className="mt-1 text-sm text-[#60655C]">Ajoutez une 301 quand une page change d’adresse ou disparaît, pour conserver son trafic et ses liens.</p>
             </div>
           ) : (
             <ul className="divide-y divide-[#EEF0EB]" data-testid="redirects-table">
@@ -746,13 +746,13 @@ export const ContentTemplatesView: React.FC = () => {
                       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#9A9E96]" aria-hidden="true" />
                       <span className="truncate text-[#276A3C]">{r.targetPath}</span>
                     </p>
-                    <p className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-[#72776E]">
+                    <p className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-[#60655C]">
                       <span>{r.origin === 'SLUG_CHANGE' ? `Slug modifié${r.article ? ` · ${r.article.title}` : ''}` : 'Manuelle'}</span>
                       <span>· {r.statusCode}</span>
                       {r.targetStatus !== 'OK' && <span className="font-medium text-[#B42318]">· destination {r.targetStatus === 'CHAIN' ? 'elle-même redirigée' : 'introuvable'}</span>}
                     </p>
                   </div>
-                  <p className="text-xs text-[#72776E] lg:text-right">
+                  <p className="text-xs text-[#60655C] lg:text-right">
                     <span className="font-semibold tabular-nums text-[#171916]">{r.hitCount}</span> visite(s) · {relative(r.lastHitAt)}
                   </p>
                   <div className="flex items-center gap-1 lg:justify-end">
@@ -793,14 +793,14 @@ export const ContentTemplatesView: React.FC = () => {
       {tab === 'sitemap' && (
         <section className="space-y-4" data-testid="sitemap-section">
           {!sitemap ? (
-            <p className="flex items-center gap-2 py-10 text-sm text-[#72776E]">
+            <p className="flex items-center gap-2 py-10 text-sm text-[#60655C]">
               <Loader2 className="h-4 w-4 animate-spin" /> Vérification des sitemaps…
             </p>
           ) : (
             <>
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="rounded-2xl border border-[#E8EAE5] bg-white p-5">
-                  <p className="text-xs font-medium text-[#72776E]">Sitemap principal (à déclarer dans Google Search Console)</p>
+                  <p className="text-xs font-medium text-[#60655C]">Sitemap principal (à déclarer dans Google Search Console)</p>
                   <div className="mt-2 flex items-center gap-2">
                     <code className="min-w-0 flex-1 truncate rounded-lg bg-[#F4F5F1] px-3 py-2 text-sm text-[#171916]" data-testid="sitemap-index-url">
                       {sitemap.index}
@@ -828,11 +828,11 @@ export const ContentTemplatesView: React.FC = () => {
                             {c.url.replace('https://www.yassinechouraichi.com', '')}
                           </a>
                         </span>
-                        <span className="shrink-0 text-xs tabular-nums text-[#72776E]">{c.count} URL</span>
+                        <span className="shrink-0 text-xs tabular-nums text-[#60655C]">{c.count} URL</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-xs text-[#72776E]">
+                  <p className="mt-3 text-xs text-[#60655C]">
                     Articles : un article publié entre dans le sitemap immédiatement ; il en sort s’il est dépublié, passé en noindex ou mis à la corbeille.
                     Pages du site : vérifiées automatiquement au démarrage puis toutes les 6 h (statut 200, indexable, canonique propre) ; les nouvelles pages liées depuis le site sont détectées.
                   </p>
@@ -840,7 +840,7 @@ export const ContentTemplatesView: React.FC = () => {
                     <button type="button" onClick={refreshSitemap} disabled={sitemapRefreshing} className={BTN_PRIMARY} data-testid="sitemap-refresh-btn">
                       <RefreshCw className={`h-4 w-4 ${sitemapRefreshing ? 'animate-spin' : ''}`} /> {sitemapRefreshing ? 'Vérification des pages…' : 'Mettre à jour le sitemap'}
                     </button>
-                    <span className="text-xs text-[#72776E]" data-testid="sitemap-last-crawl">
+                    <span className="text-xs text-[#60655C]" data-testid="sitemap-last-crawl">
                       {sitemap.lastCrawl ? `Dernière vérification : ${new Date(sitemap.lastCrawl).toLocaleString('fr-FR')}` : 'Pages jamais vérifiées'}
                       {sitemap.lastCrawlSummary?.discovered?.length ? ` · détectées : ${sitemap.lastCrawlSummary.discovered.join(', ')}` : ''}
                     </span>
@@ -898,7 +898,7 @@ export const ContentTemplatesView: React.FC = () => {
                       <li key={a.id} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6" data-testid="sitemap-article-row">
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium text-[#171916]">{a.title}</p>
-                          <p className="truncate font-mono text-xs text-[#72776E]">{a.url.replace('https://www.yassinechouraichi.com', '')}</p>
+                          <p className="truncate font-mono text-xs text-[#60655C]">{a.url.replace('https://www.yassinechouraichi.com', '')}</p>
                         </div>
                         <span className="flex shrink-0 items-center gap-2 text-xs">
                           {a.lastmod && <span className="text-[#9A9E96]">{new Date(a.lastmod).toLocaleDateString('fr-FR')}</span>}
@@ -967,10 +967,10 @@ export const ContentTemplatesView: React.FC = () => {
                       <LayoutTemplate className="h-4 w-4 shrink-0 text-[#276A3C]" aria-hidden="true" />
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold text-[#171916]">Partir d’un modèle éprouvé</span>
-                        <span className="block truncate text-xs text-[#72776E]">{CTA_STARTERS.length} structures de conversion, en {form.language === 'en' ? 'anglais' : 'français'}, liées à de vraies pages</span>
+                        <span className="block truncate text-xs text-[#60655C]">{CTA_STARTERS.length} structures de conversion, en {form.language === 'en' ? 'anglais' : 'français'}, liées à de vraies pages</span>
                       </span>
                     </span>
-                    <ChevronDown className={`h-4 w-4 shrink-0 text-[#72776E] transition-transform duration-300 ${startersOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <ChevronDown className={`h-4 w-4 shrink-0 text-[#60655C] transition-transform duration-300 ${startersOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                   {startersOpen && (
                     <ul className="grid gap-2 border-t border-[#E8EAE5] p-2 sm:grid-cols-2">
@@ -990,7 +990,7 @@ export const ContentTemplatesView: React.FC = () => {
                                 <span className={`h-3.5 w-3.5 shrink-0 rounded border ${style?.swatch || ''}`} title={style?.label} aria-hidden="true" />
                               </span>
                               <span className="line-clamp-2 text-xs leading-snug text-[#525650]">« {copy.title} »</span>
-                              <span className="mt-auto text-[11px] text-[#72776E]">{s.intent}</span>
+                              <span className="mt-auto text-[11px] text-[#60655C]">{s.intent}</span>
                             </button>
                           </li>
                         );
@@ -1043,7 +1043,7 @@ export const ContentTemplatesView: React.FC = () => {
                         </button>
                       ))}
                     </div>
-                    <p className="mt-1.5 text-xs text-[#72776E]">{CTA_STYLES.find((st) => st.id === form.visualStyle)?.hint}</p>
+                    <p className="mt-1.5 text-xs text-[#60655C]">{CTA_STYLES.find((st) => st.id === form.visualStyle)?.hint}</p>
                   </div>
                   <label className={`${LABEL} sm:col-span-2`}>
                     <span className="flex justify-between">
@@ -1083,7 +1083,7 @@ export const ContentTemplatesView: React.FC = () => {
               {formMode === 'json' && (
                 <div className="space-y-2">
                   <textarea value={jsonText} onChange={(e) => applyJson(e.target.value)} rows={16} spellCheck={false} className="w-full rounded-xl border border-[#E8EAE5] bg-[#FAFAF8] px-3 py-2 font-mono text-[13px] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/40" data-testid="cta-json" />
-                  {jsonError ? <p className="text-xs text-[#B42318]">{jsonError}</p> : <p className="text-xs text-[#72776E]">Chaque modification valide met à jour l’aperçu.</p>}
+                  {jsonError ? <p className="text-xs text-[#B42318]">{jsonError}</p> : <p className="text-xs text-[#60655C]">Chaque modification valide met à jour l’aperçu.</p>}
                 </div>
               )}
               {formMode === 'html' && (
@@ -1097,7 +1097,7 @@ export const ContentTemplatesView: React.FC = () => {
                     className="w-full rounded-xl border border-[#E8EAE5] bg-[#FAFAF8] px-3 py-2 font-mono text-[13px] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/40"
                     data-testid="cta-html"
                   />
-                  <p className="text-xs text-[#72776E]">Le titre, le premier paragraphe et le premier lien sont repris dans le modèle. Le HTML lui-même n’est jamais publié (aucun script, aucun style).</p>
+                  <p className="text-xs text-[#60655C]">Le titre, le premier paragraphe et le premier lien sont repris dans le modèle. Le HTML lui-même n’est jamais publié (aucun script, aucun style).</p>
                   <button type="button" onClick={extractHtml} disabled={!htmlText.trim()} className={BTN_SECONDARY} data-testid="cta-html-extract">
                     Extraire les champs
                   </button>
@@ -1106,7 +1106,7 @@ export const ContentTemplatesView: React.FC = () => {
             </div>
             <div className="space-y-4 bg-[#FAFAF8] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-medium text-[#72776E]">Aperçu dans un article</p>
+                <p className="text-xs font-medium text-[#60655C]">Aperçu dans un article</p>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -1163,7 +1163,7 @@ export const ContentTemplatesView: React.FC = () => {
                       )}
                       <span className="min-w-0">
                         <span className={`block text-[13px] ${c.ok ? 'text-[#525650]' : 'font-medium text-[#171916]'}`}>{c.label}</span>
-                        {!c.ok && <span className="mt-0.5 block text-xs text-[#72776E]">{c.tip}</span>}
+                        {!c.ok && <span className="mt-0.5 block text-xs text-[#60655C]">{c.tip}</span>}
                       </span>
                     </li>
                   ))}
@@ -1172,8 +1172,8 @@ export const ContentTemplatesView: React.FC = () => {
 
               {/* Code export: the JSON accepted by the import, the HTML published in articles. */}
               <div className="flex flex-wrap items-center gap-2">
-                <Code2 className="h-4 w-4 text-[#72776E]" aria-hidden="true" />
-                <span className="mr-auto text-xs font-medium text-[#72776E]">Code du CTA</span>
+                <Code2 className="h-4 w-4 text-[#60655C]" aria-hidden="true" />
+                <span className="mr-auto text-xs font-medium text-[#60655C]">Code du CTA</span>
                 <button type="button" onClick={() => copyCode('json')} className={BTN_SECONDARY} data-testid="cta-copy-json">
                   {copiedCode === 'json' ? <Check className="h-4 w-4 text-[#276A3C]" /> : <Copy className="h-4 w-4" />} {copiedCode === 'json' ? 'JSON copié' : 'Copier le JSON'}
                 </button>

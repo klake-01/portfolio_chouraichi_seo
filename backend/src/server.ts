@@ -19,6 +19,7 @@ import { cmsSeoRoutes } from './routes/cmsSeo.js';
 import { publicBlogRoutes } from './routes/publicBlog.js';
 import { cmsCtaRoutes } from './routes/cmsCta.js';
 import { scheduleSitemapCrawl } from './utils/sitemapCrawler.js';
+import { TRUSTED_PROXIES, isAllowedOrigin } from './utils/origins.js';
 import { behaviorRoutes, scheduleAnalyticsRetention } from './routes/behavior.js';
 
 const PORT = parseInt(process.env.PORT || '4000', 10);
@@ -37,7 +38,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_jwt_key_yc_portfolio_
 const COOKIE_SECRET = process.env.COOKIE_SECRET || 'super_secret_cookie_key_yc_portfolio_2026_secure';
 
 const server = Fastify({
-  trustProxy: true,
+  trustProxy: TRUSTED_PROXIES,
   logger: process.env.NODE_ENV === 'development' ? {
     transport: {
       target: 'pino-pretty',
@@ -49,17 +50,15 @@ const server = Fastify({
 async function bootstrap() {
   // 1. Security & CORS
   await server.register(helmet, {
-    contentSecurityPolicy: false // Delegated to Nginx in production
+    // Page CSP is set by nginx (deploy/nginx/security-headers.conf) for every HTML response.
+    contentSecurityPolicy: false
   });
 
   await server.register(cors, {
     origin: (origin, cb) => {
-      // Allow localhost, internal Docker frontend, or direct requests
-      if (!origin || origin.includes('localhost') || origin.includes('127.0.0.1') || origin.includes('yassinechouraichi.com')) {
-        cb(null, true);
-        return;
-      }
-      cb(null, true); // Dev-permissive
+      // No Origin header = same-origin navigation, server-to-server or curl: no CORS headers needed.
+      // Unknown origins get no Access-Control-Allow-* headers, so browsers block the response.
+      cb(null, !origin || isAllowedOrigin(origin));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']

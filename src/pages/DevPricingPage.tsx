@@ -130,7 +130,7 @@ export const DevPricingPage: React.FC<DevPricingPageProps> = ({
                   {isEn ? 'Home' : 'Accueil'}
                 </button>
               </li>
-              <li aria-hidden="true" className="text-[#9CA39B]">/</li>
+              <li aria-hidden="true" className="text-[#6E736B]">/</li>
               <li>
                 <button
                   type="button"
@@ -140,7 +140,7 @@ export const DevPricingPage: React.FC<DevPricingPageProps> = ({
                   {isEn ? 'Web Development Services' : 'Création de Site Web Maroc'}
                 </button>
               </li>
-              <li aria-hidden="true" className="text-[#9CA39B]">/</li>
+              <li aria-hidden="true" className="text-[#6E736B]">/</li>
               <li className="text-[#276A3C] font-semibold">
                 {isEn ? 'Pricing & Estimates' : 'Tarifs & Devis'}
               </li>

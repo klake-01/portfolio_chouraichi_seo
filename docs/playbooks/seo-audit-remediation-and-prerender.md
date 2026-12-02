@@ -57,7 +57,7 @@ Run the following test matrix to guarantee 100% compliance:
 
 ```bash
 # 1. Run full backend unit and integration tests
-docker exec portfolio_backend npm test
+docker exec portfolio_backend sh -c "node --test dist/tests/*.test.js"   # npm is not shipped in the runtime image
 
 # 2. Run full Vitest test suite
 npx vitest run --no-file-parallelism

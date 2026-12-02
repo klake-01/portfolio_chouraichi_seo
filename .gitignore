@@ -41,3 +41,8 @@ Thumbs.db
 # SEO Reference Data & Crawl Exports (Never commit raw competitor exports to source control)
 docs/**/reference/
 docs/seo_implementation/reference/
+
+# Audit tooling (venv + raw tool outputs; curated evidence lives in docs/audits/)
+tools/.venv-audit/
+reports/audit-raw/
+.lighthouseci/

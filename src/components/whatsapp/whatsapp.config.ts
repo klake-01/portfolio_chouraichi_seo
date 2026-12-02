@@ -35,8 +35,8 @@ export const WHATSAPP_CONFIG: WhatsAppConfig = {
     en: "Let's discuss your project",
   },
   triggerAriaLabel: {
-    fr: 'Ouvrir le widget de contact WhatsApp',
-    en: 'Open WhatsApp contact widget',
+    fr: 'Me contacter WhatsApp (ouvrir le widget de contact)',
+    en: 'Contact me WhatsApp (open the contact widget)',
   },
   closeTooltip: {
     fr: 'Fermer',

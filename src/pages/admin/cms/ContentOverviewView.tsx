@@ -211,9 +211,9 @@ export const ContentOverviewView: React.FC<ContentOverviewViewProps> = ({
               >
                 {k.value}
               </span>
-              {k.suffix && <span className="text-sm text-[#72776E] tabular-nums">{k.suffix}</span>}
+              {k.suffix && <span className="text-sm text-[#60655C] tabular-nums">{k.suffix}</span>}
             </p>
-            <p className="mt-1.5 text-xs text-[#72776E] leading-snug">{k.detail}</p>
+            <p className="mt-1.5 text-xs text-[#60655C] leading-snug">{k.detail}</p>
           </div>
         ))}
       </section>
@@ -265,7 +265,7 @@ export const ContentOverviewView: React.FC<ContentOverviewViewProps> = ({
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-medium text-[#171916] truncate">{art.title}</span>
-                        <span className="block text-xs text-[#72776E] truncate mt-0.5">
+                        <span className="block text-xs text-[#60655C] truncate mt-0.5">
                           {relativeTime(art.updatedAt)} · {art.wordCount} mots
                           {art.category ? ` · ${art.category.name}` : ''}
                         </span>
@@ -276,7 +276,7 @@ export const ContentOverviewView: React.FC<ContentOverviewViewProps> = ({
                       <span className={`shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-full ${st.badgeClass}`}>
                         {st.label}
                       </span>
-                      <PenLine className="w-4 h-4 shrink-0 text-[#9CA39B] group-hover:text-[#276A3C] transition-colors" aria-hidden="true" />
+                      <PenLine className="w-4 h-4 shrink-0 text-[#6E736B] group-hover:text-[#276A3C] transition-colors" aria-hidden="true" />
                     </button>
                   </li>
                 );
@@ -319,7 +319,7 @@ export const ContentOverviewView: React.FC<ContentOverviewViewProps> = ({
                   <dt className="flex items-center gap-2 min-w-0 text-[#525650]">
                     <span className={`w-2 h-2 rounded-full shrink-0 ${b.dot}`} />
                     <span className="truncate">{b.label}</span>
-                    <span className="text-xs text-[#9CA39B] tabular-nums">{b.range}</span>
+                    <span className="text-xs text-[#6E736B] tabular-nums">{b.range}</span>
                   </dt>
                   <dd className="font-semibold text-[#171916] tabular-nums">{b.count}</dd>
                 </div>
@@ -334,7 +334,7 @@ export const ContentOverviewView: React.FC<ContentOverviewViewProps> = ({
                 <dt className="text-[#525650]">Paires FR / EN complètes</dt>
                 <dd className="font-semibold text-[#171916] tabular-nums">
                   {m.fullyPairedBilingualGroups} / {m.totalTranslationGroups}
-                  <span className="ml-1.5 text-xs font-normal text-[#72776E]">{pairedPct} %</span>
+                  <span className="ml-1.5 text-xs font-normal text-[#60655C]">{pairedPct} %</span>
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
