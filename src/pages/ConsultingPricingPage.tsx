@@ -178,7 +178,7 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
       {
         id: 'sme-growth',
         name: isEn ? 'SME Growth Retainer' : 'Accompagnement Croissance PME',
-        basePriceMad: 3500,
+        basePriceMad: 4500,
         period: isEn ? 'per month' : 'par mois',
         desc: isEn 
           ? 'Continuous technical optimization, topical keyword expansion, and local dominance for growing businesses.' 
@@ -213,7 +213,7 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
       {
         id: 'enterprise-ecommerce',
         name: isEn ? 'Enterprise & Ecommerce' : 'Grand Compte & E-commerce Envergure',
-        basePriceMad: 12000,
+        basePriceMad: 9500,
         period: isEn ? 'per month' : 'par mois',
         desc: isEn 
           ? 'Full scale catalog faceted management, international hreflang routing, and custom engineering support.' 
@@ -311,6 +311,12 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
     faqTag: isEn ? 'FREQUENT PRICING QUESTIONS' : 'QUESTIONS FRÉQUENTES SUR LES TARIFS',
     faqTitle: isEn ? 'Everything You Need to Know About SEO Costs & Billing' : 'Tout Ce Que Vous Devez Savoir sur la Facturation et les Forfaits',
     faqs: [
+      {
+        q: isEn ? 'How much does SEO cost in Morocco?' : 'Combien coûte le SEO au Maroc ?',
+        a: isEn
+          ? `It depends on where your site starts from, how competitive your sector is and the area you target. A one-off diagnostic starts at ${currencyInfo.format(1500)}, a monthly SEO retainer starts at ${currencyInfo.format(4500)}, and e-commerce or multi-country programmes start at ${currencyInfo.format(9500)} per month, with no long-term contract.`
+          : `Le prix du SEO au Maroc dépend de l’état de départ de votre site, de la concurrence dans votre secteur et de la zone visée. Un diagnostic ponctuel commence à ${currencyInfo.format(1500)}, un accompagnement SEO mensuel démarre à ${currencyInfo.format(4500)}, et les projets e-commerce ou multi-pays débutent à ${currencyInfo.format(9500)} par mois, sans engagement de durée.`
+      },
       {
         q: isEn ? 'Are your SEO consulting packages subject to long term contracts?' : 'Les forfaits d’accompagnement imposent-ils un engagement de durée ?',
         a: isEn
@@ -506,7 +512,7 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                     {isEn ? 'Predictable Retainers' : 'Forfaits Sans Frais Cachés'}
                   </div>
                   <div className="text-[11px] text-[#525650]">
-                    {isEn ? `From ${currencyInfo.format(1500)}` : `Dès ${currencyInfo.format(1500)} / mois`}
+                    {isEn ? `From ${currencyInfo.format(1500)}` : `Dès ${currencyInfo.format(1500)}`}
                   </div>
                 </div>
                 <div>
@@ -961,11 +967,9 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                     </span>
                     <ChevronDown className={`w-4 h-4 text-[#3F7A1F] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">
+                    <div hidden={!isOpen} className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">
                       {faq.a}
                     </div>
-                  )}
                 </div>
               );
             })}

@@ -653,11 +653,9 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                     </span>
                     <ChevronDown className={`w-5 h-5 text-[#276A3C] transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-2 text-sm sm:text-base text-[#525650] leading-relaxed border-t border-[#F0F2ED]">
+                    <div hidden={!isOpen} className="px-6 pb-6 pt-2 text-sm sm:text-base text-[#525650] leading-relaxed border-t border-[#F0F2ED]">
                       {faq.a}
                     </div>
-                  )}
                 </div>
               );
             })}

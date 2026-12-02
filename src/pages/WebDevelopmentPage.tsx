@@ -1037,11 +1037,9 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                     </span>
                     <ChevronDown className={`w-4 h-4 text-[#3F7A1F] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">
+                    <div hidden={!isOpen} className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">
                       {faq.a}
                     </div>
-                  )}
                 </div>
               );
             })}

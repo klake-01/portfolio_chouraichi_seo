@@ -801,11 +801,9 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 pt-4 animate-in fade-in duration-150">
+                  <div hidden={!isOpen} className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 pt-4 animate-in fade-in duration-150">
                     {faq.a}
                   </div>
-                )}
               </div>
             );
           })}

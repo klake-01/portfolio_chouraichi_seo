@@ -1726,7 +1726,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/local-seo/',
     h1: 'SEO Local au Maroc : Dominez Google Maps & le Pack Local de Proximité',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’optimise votre profil Google Business, sécurise votre position dans le Pack Local Google Maps et bâtis votre visibilité géographique au Maroc.',
+      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’optimise votre fiche Google My Business (aujourd’hui Google Business Profile), sécurise votre position dans le Pack Local Google Maps et bâtis votre visibilité géographique au Maroc.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -1746,7 +1746,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@id': 'https://www.yassinechouraichi.com/seo/referencement-local/#localbusiness',
           name: 'Yassine Chouraichi - Consultant SEO & Développement Web',
           url: 'https://www.yassinechouraichi.com/seo/referencement-local/',
-          telephone: '+212600000000',
+          telephone: '+212681345765',
           priceRange: '$$$',
           address: {
             '@type': 'PostalAddress',
@@ -1828,7 +1828,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@id': 'https://www.yassinechouraichi.com/en/seo/local-seo/#localbusiness',
           name: 'Yassine Chouraichi - SEO & Web Engineering',
           url: 'https://www.yassinechouraichi.com/en/seo/local-seo/',
-          telephone: '+212600000000',
+          telephone: '+212681345765',
           priceRange: '$$$',
           address: {
             '@type': 'PostalAddress',
@@ -2686,7 +2686,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
     lang: 'fr',
     title: 'Tarifs SEO Maroc | Forfaits & Prix Audit · Y.CHOURAICHI',
     description:
-      'Tarifs SEO transparents au Maroc dès 3 500 DH par mois. Accompagnement technique sur-mesure, audits avancés et modèle de retour sur investissement validé.',
+      'Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.',
     canonical: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/',
@@ -2721,8 +2721,8 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           offers: {
             '@type': 'AggregateOffer',
             priceCurrency: 'MAD',
-            lowPrice: '3500',
-            highPrice: '15000',
+            lowPrice: '1500',
+            highPrice: '9500',
             offerCount: '4',
           },
           areaServed: [
@@ -2739,7 +2739,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           url: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/',
           name: 'Tarifs SEO Maroc | Forfaits & Conseil Stratégique · Y.CHOURAICHI',
           description:
-            'Tarifs SEO transparents au Maroc dès 3 500 DH par mois. Accompagnement technique sur-mesure, audits avancés et modèle de retour sur investissement validé.',
+            'Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
@@ -2789,8 +2789,8 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           offers: {
             '@type': 'AggregateOffer',
             priceCurrency: 'USD',
-            lowPrice: '350',
-            highPrice: '1500',
+            lowPrice: '150',
+            highPrice: '950',
             offerCount: '4',
           },
           areaServed: [

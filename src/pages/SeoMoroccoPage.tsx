@@ -254,10 +254,10 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
     faqTitle: isEn ? 'Everything You Need to Know About SEO in Morocco' : 'Tout Ce Que Vous Devez Savoir sur le Référencement au Maroc',
     faqs: [
       {
-        q: isEn ? 'How much does professional SEO consulting cost in Morocco?' : 'Combien coûte un accompagnement SEO professionnel au Maroc ?',
+        q: isEn ? 'How do we get started with SEO in Morocco?' : 'Comment démarrer un accompagnement en référencement naturel au Maroc ?',
         a: isEn
-          ? 'Our structured interventions begin from 1,500 DH (~$150 / 140€) for an initial diagnostic. Ongoing monthly consulting retainers range from 3,500 DH to 12,000 DH depending on market competitiveness, website size, and technical complexity. You can explore transparent packages on our dedicated pricing page.'
-          : 'Mes prestations débutent dès 1 500 DH pour un cadrage diagnostique initial. Les forfaits mensuels d’accompagnement varient généralement entre 3 500 DH et 12 000 DH selon la compétitivité de votre secteur, le volume de pages et les défis techniques. Vous pouvez consulter l’ensemble de nos forfaits transparents sur notre page tarifs.'
+          ? 'We start with a one-off diagnostic (from 1,500 DH, ~$150) that measures your site’s technical health, its current Google visibility and the queries worth targeting. If ongoing work makes sense, the monthly retainer starts at 4,500 DH with no long-term contract. Package details and price factors are on the SEO pricing page.'
+          : 'On commence par un diagnostic ponctuel (dès 1 500 DH) qui mesure l’état technique de votre site, sa visibilité actuelle sur Google et les requêtes à viser. Si un suivi mensuel est pertinent, il démarre à 4 500 DH, sans engagement de durée. Le détail des forfaits et des facteurs de prix figure sur la page tarifs SEO.'
       },
       {
         q: isEn ? 'How long before seeing tangible Google ranking results in Morocco?' : 'Quel est le délai pour observer des résultats concrets sur Google ?',
@@ -849,11 +849,9 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                     </span>
                     <ChevronDown className={`w-4 h-4 text-[#3F7A1F] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">
+                    <div hidden={!isOpen} className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-white">
                       {faq.a}
                     </div>
-                  )}
                 </div>
               );
             })}

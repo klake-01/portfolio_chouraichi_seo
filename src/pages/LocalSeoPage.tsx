@@ -67,10 +67,10 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
   const content = {
     h1: isEn 
       ? 'Dominate local search results and connect with high-intent nearby customers.'
-      : 'Captez les clients de votre région grâce à un référencement local performant sur Google.',
+      : 'Captez les clients de votre ville grâce au SEO local au Maroc sur Google Maps.',
     heroSubtitle: isEn
       ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web developer. I engineer prominent Google Maps rankings, optimize Google Business Profiles, and build regional authority for businesses looking to convert nearby searchers into loyal clients.'
-      : 'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’optimise votre profil Google Business, sécurise votre position dans le Pack Local Google Maps et bâtis votre visibilité géographique à Casablanca, Rabat, Marrakech et sur l’ensemble du territoire marocain pour capter un flux continu de clients prêts à commander.',
+      : 'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’optimise votre fiche Google My Business (aujourd’hui Google Business Profile), sécurise votre position dans le Pack Local Google Maps et bâtis votre visibilité géographique à Casablanca, Rabat, Marrakech et sur l’ensemble du territoire marocain pour capter un flux continu de clients prêts à commander.',
     ctaPrimary: isEn ? 'Request a Local SEO Audit' : 'Demander un audit local gratuit',
     ctaSecondary: isEn ? 'Explore Our 4-Phase Method' : 'Découvrir notre méthode 4 phases',
     
@@ -327,7 +327,18 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
         a: isEn
           ? 'Absolutely. Your website acts as the primary authority anchor validating your Google Business Profile. Code-level LocalBusiness Schema markup and localized landing pages directly reinforce your map rankings and capture searches beyond maps.'
           : 'Absolument. Votre site internet sert d’ancre d’autorité principale pour valider votre fiche Google Maps. Le balisage LocalBusiness dans le code et les pages de services thématiques renforcent directement vos positions sur carte tout en captant les recherches web traditionnelles.'
-      }
+      },
+      // French-only answers to the Moroccan queries seen in Search Console (GSC, Dec 2026).
+      ...(isEn ? [] : [
+        {
+          q: 'Comment optimiser sa fiche Google My Business au Maroc ?',
+          a: 'Google My Business s’appelle désormais Google Business Profile, mais le travail reste le même. On choisit la catégorie principale la plus précise, on complète les catégories secondaires, la description, les horaires, les zones desservies et les services, puis on ajoute des photos réelles de l’entreprise. Le nom, l’adresse et le téléphone doivent être strictement identiques sur la fiche, le site et les annuaires marocains. Enfin, on sollicite des avis clients et on y répond, en français ou en arabe selon votre clientèle.'
+        },
+        {
+          q: 'Intervenez-vous en SEO local à Casablanca, Rabat, Marrakech ou Tanger ?',
+          a: 'Oui. J’accompagne des entreprises dans tout le Maroc, à distance et depuis Casablanca. La méthode est la même partout, mais les recherches changent d’une ville à l’autre : à Marrakech, le tourisme, la restauration et l’hébergement pèsent lourd ; à Casablanca et Rabat, les services professionnels et le B2B dominent ; à Tanger, la logistique et l’industrie. L’audit local part donc des requêtes réelles de votre ville et de votre secteur.'
+        }
+      ])
     ],
 
     // Final CTA
@@ -417,9 +428,9 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                 </>
               ) : (
                 <>
-                  Captez les clients de votre région grâce à un{' '}
+                  Captez les clients de votre ville grâce au{' '}
                   <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                    référencement local performant
+                    SEO local au Maroc
                   </span>{' '}
                   <span className="relative inline-block sm:whitespace-nowrap">
                     <span className="relative z-10 text-[#171916]">sur Google Maps.</span>
@@ -957,11 +968,9 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                     </span>
                     <ChevronDown className={`w-4 h-4 text-[#525650] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#3F7A1F]' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="p-5 sm:p-6 bg-white border-t border-[#E8EAE5] text-xs sm:text-sm text-[#525650] leading-relaxed animate-in fade-in duration-150">
+                    <div hidden={!isOpen} className="p-5 sm:p-6 bg-white border-t border-[#E8EAE5] text-xs sm:text-sm text-[#525650] leading-relaxed animate-in fade-in duration-150">
                       {faq.a}
                     </div>
-                  )}
                 </div>
               );
             })}

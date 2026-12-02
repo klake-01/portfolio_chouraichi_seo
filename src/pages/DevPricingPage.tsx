@@ -504,11 +504,9 @@ export const DevPricingPage: React.FC<DevPricingPageProps> = ({
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5] pt-4">
+                    <div hidden={!isOpen} className="px-6 pb-6 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5] pt-4">
                       {faq.a}
                     </div>
-                  )}
                 </div>
               );
             })}

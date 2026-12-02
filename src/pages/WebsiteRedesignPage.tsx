@@ -48,7 +48,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
         },
     heroDescription: isEn
       ? 'Strategic website redesign combining modern full-stack UI, sub-second speeds, and rigorous 1-to-1 301 redirect architecture ensuring 100% preservation of your historical Google rankings.'
-      : 'Modernisation graphique et technique sans risque pour votre référencement naturel : plan de redirection 301 exhaustif, refonte UX/UI moderne, vitesse décuplée et maintien garanti de vos positions Google.',
+      : 'Refonte de site web au Maroc sans risque pour votre référencement naturel : plan de redirection 301 exhaustif, refonte UX/UI moderne, vitesse décuplée et maintien garanti de vos positions Google.',
     heroCta: {
       primaryText: isEn ? 'Plan Your Risk-Free Redesign' : 'Planifier votre Refonte SEO',
       secondaryText: isEn ? 'Explore Redesign Rates' : 'Consulter les Tarifs Refonte',

@@ -13,7 +13,6 @@
       "indexable": true,
       "primary_keyword": "consultant SEO Maroc",
       "secondary_keywords": [
-        "expert SEO Maroc",
         "consultant référencement naturel"
       ],
       "cluster_id": "CL-001",
@@ -39,8 +38,8 @@
       "keyword_data_provenance": "proxy",
       "priority": "P0",
       "owner": "Lead SEO",
-      "last_updated": "2026-11-14",
-      "notes": "French Morocco Root Homepage"
+      "last_updated": "2026-12-02",
+      "notes": "French Morocco Root Homepage | 2026-12-02: 'expert SEO Maroc' removed from secondaries - primary keyword of P003 (/seo/)."
     },
     {
       "id": "P002",
@@ -174,14 +173,16 @@
       "primary_keyword": "SEO local Maroc",
       "secondary_keywords": [
         "Google Business Profile Maroc",
-        "référencement local Casablanca"
+        "référencement local Casablanca",
+        "fiche Google My Business Maroc",
+        "SEO local Marrakech"
       ],
       "cluster_id": "CL-003",
       "search_intent": "local",
       "conversion_goal": "Devis SEO Local",
       "title": "SEO Local au Maroc | Google Business Profile · Y.CHOURAICHI",
       "meta_description": "Optimisez votre visibilité locale au Maroc sur Google Maps et dans les recherches de proximité. Attirez des clients qualifiés dans votre zone de chalandise.",
-      "h1": "Captez les clients de votre région grâce à un référencement local performant sur Google.",
+      "h1": "Captez les clients de votre ville grâce au SEO local au Maroc sur Google Maps.",
       "canonical": "https://www.yassinechouraichi.com/seo/referencement-local",
       "hreflang_group": "local-seo",
       "schema_types": [
@@ -200,8 +201,8 @@
       "keyword_data_provenance": "proxy",
       "priority": "P1",
       "owner": "Lead SEO",
-      "last_updated": "2026-11-14",
-      "notes": "Local SEO Service (FR)"
+      "last_updated": "2026-12-02",
+      "notes": "Local SEO Service (FR) | GSC 2026-12: 'seo local marrakech', 'seo local maroc', 'fiche google my business maroc' land here. H1 now says 'SEO local au Maroc'; hero names Google My Business; 2 FR FAQs added (GMB optimisation, cities). LocalBusiness phone fixed (+212681345765)."
     },
     {
       "id": "P006",
@@ -397,7 +398,7 @@
       "priority": "P1",
       "owner": "Lead SEO",
       "last_updated": "2026-11-14",
-      "notes": "SEO Audit Service (EN)"
+      "notes": "SEO Audit Service (EN) | GSC 2026-12: 'san antonio seo audit' (1 impression) is loose matching, page has no US reference. No change."
     },
     {
       "id": "P011",
@@ -631,7 +632,7 @@
       "priority": "P1",
       "owner": "Lead SEO",
       "last_updated": "2026-11-14",
-      "notes": "Keyword Research Service (EN)"
+      "notes": "Keyword Research Service (EN) | GSC 2026-12: 'keyword site analysis' (pos 13) - relevant, covered by title. No change yet."
     },
     {
       "id": "P017",
@@ -747,8 +748,8 @@
       "keyword_data_provenance": "proxy",
       "priority": "P1",
       "owner": "Lead SEO",
-      "last_updated": "2026-11-14",
-      "notes": "Morocco Market SEO Service (FR)"
+      "last_updated": "2026-12-02",
+      "notes": "Morocco Market SEO Service (FR) | GSC 2026-12: 'référencement naturel maroc' (pos 98) - on-page OK, needs authority. Cost FAQ re-angled to 'comment démarrer' so the cost intent stays with P021; old 3 500-12 000 DH prices corrected."
     },
     {
       "id": "P020",
@@ -800,13 +801,14 @@
       "primary_keyword": "tarifs SEO Maroc",
       "secondary_keywords": [
         "prix consultant SEO",
-        "forfaits référencement"
+        "forfaits référencement",
+        "combien coûte le SEO au Maroc"
       ],
       "cluster_id": "CL-010",
       "search_intent": "transactional",
       "conversion_goal": "Demande de devis",
       "title": "Tarifs SEO Maroc | Forfaits & Prix Audit · Y.CHOURAICHI",
-      "meta_description": "Tarifs transparents pour votre référencement naturel au Maroc. Formules d'accompagnement dimensionnées pour votre retour sur investissement.",
+      "meta_description": "Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.",
       "h1": "Des tarifs transparents et dimensionnés pour votre retour sur investissement SEO.",
       "canonical": "https://www.yassinechouraichi.com/seo/tarifs-consultant-seo",
       "hreflang_group": "consulting-pricing",
@@ -825,8 +827,8 @@
       "keyword_data_provenance": "proxy",
       "priority": "P1",
       "owner": "Lead SEO",
-      "last_updated": "2026-11-14",
-      "notes": "SEO Consulting Pricing (FR)"
+      "last_updated": "2026-12-02",
+      "notes": "SEO Consulting Pricing (FR) | GSC 2026-12: 'combien coûte le seo au maroc' (pos 82). Direct-answer FAQ added first. Packages aligned to src/data/pricingConfig.ts: 1 500 one-off / 4 500 / 6 500 / 9 500 DH per month (were 3 500 / 12 000)."
     },
     {
       "id": "P022",
@@ -1840,7 +1842,7 @@
       "priority": "P1",
       "owner": "Lead Web Architect",
       "last_updated": "2026-11-16",
-      "notes": "Child Silo: React Web Application Development (FR)"
+      "notes": "Child Silo: React Web Application Development (FR) | GSC 2026-12: incidental query 'réglementation hébergement souverain données' (pos 3) from the Loi 09-08 row. Not a target keyword; no change."
     },
     {
       "id": "P050",
@@ -2256,7 +2258,8 @@
         "refonte site internet maroc",
         "migration seo site web",
         "modernisation site web maroc",
-        "plan redirection 301 refonte"
+        "plan redirection 301 refonte",
+        "refonte site web maroc"
       ],
       "cluster_id": "CL-WEB-009",
       "search_intent": "commercial",
@@ -2285,8 +2288,8 @@
       "keyword_data_provenance": "verified",
       "priority": "P1",
       "owner": "Lead Web Architect",
-      "last_updated": "2026-11-16",
-      "notes": "Child Silo: Website Redesign Services (FR)"
+      "last_updated": "2026-12-02",
+      "notes": "Child Silo: Website Redesign Services (FR) | GSC 2026-12: 'refonte site web maroc' (pos 38). Hero description now opens with 'Refonte de site web au Maroc'."
     },
     {
       "id": "P060",
@@ -2422,5 +2425,5 @@
       "notes": "Child Silo: Web Development Cost Estimate & Rates (EN)"
     }
   ],
-  "last_updated": "2026-11-16"
+  "last_updated": "2026-12-02"
 }

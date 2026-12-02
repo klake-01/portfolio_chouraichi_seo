@@ -703,11 +703,9 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-[#FAFAF8]">
+                    <div hidden={!isOpen} className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 bg-[#FAFAF8]">
                       {isEn ? faq.a.en : faq.a.fr}
                     </div>
-                  )}
                 </div>
               );
             })}

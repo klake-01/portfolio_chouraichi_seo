@@ -53,11 +53,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ t }) => {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="px-6 sm:px-7 pb-6 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 animate-in fade-in duration-150">
+                  <div hidden={!isOpen} className="px-6 sm:px-7 pb-6 pt-1 text-xs sm:text-sm text-[#525650] leading-relaxed border-t border-[#E8EAE5]/60 animate-in fade-in duration-150">
                     {item.answer}
                   </div>
-                )}
               </div>
             );
           })}

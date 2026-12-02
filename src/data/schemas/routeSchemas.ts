@@ -658,7 +658,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           '@id': `${canonical}#localbusiness`,
           name: 'Yassine Chouraichi - Consultant SEO & Développement Web',
           url: canonical,
-          telephone: '+212600000000',
+          telephone: '+212681345765',
           priceRange: '$$$',
           address: {
             '@type': 'PostalAddress',
@@ -1155,8 +1155,8 @@ export function updateJsonLd(route: RouteType, lang: Language) {
           offers: {
             '@type': 'AggregateOffer',
             priceCurrency: isEn ? 'USD' : 'MAD',
-            lowPrice: isEn ? '350' : '3500',
-            highPrice: isEn ? '1500' : '15000',
+            lowPrice: isEn ? '150' : '1500',
+            highPrice: isEn ? '950' : '9500',
             offerCount: '4'
           },
           areaServed: [
@@ -1176,7 +1176,7 @@ export function updateJsonLd(route: RouteType, lang: Language) {
             : 'Tarifs SEO Maroc | Forfaits & Conseil Stratégique · Y.CHOURAICHI',
           description: isEn
             ? 'Discover transparent SEO consulting fees and monthly retainers in Morocco. Predictable investment with documented ROI for SMEs and international brands.'
-            : 'Tarifs SEO transparents au Maroc dès 3 500 DH par mois. Accompagnement technique sur-mesure, audits avancés et modèle de retour sur investissement validé.',
+            : 'Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.',
           inLanguage: isEn ? 'en' : 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',

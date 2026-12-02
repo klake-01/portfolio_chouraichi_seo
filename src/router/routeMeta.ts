@@ -234,7 +234,7 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       : 'Tarifs SEO Maroc | Forfaits & Prix Audit · Y.CHOURAICHI';
     description = isEn
       ? 'Discover transparent SEO consulting fees and monthly retainers in Morocco. Predictable investment with documented ROI for SMEs and international brands.'
-      : 'Tarifs SEO transparents au Maroc dès 3 500 DH par mois. Accompagnement technique sur-mesure, audits avancés et modèle de retour sur investissement validé.';
+      : 'Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/'
       : 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/';
