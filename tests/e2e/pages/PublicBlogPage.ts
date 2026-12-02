@@ -15,7 +15,9 @@ export class PublicBlogPage {
 
   async verifyHubLoaded() {
     await expect(this.page.locator('h1')).toBeVisible();
-    await expect(this.page.locator('[data-testid="public-blog-articles-grid"]')).toBeVisible({ timeout: 10000 });
+    // The newest article is the featured lead story and the grid only holds the others, so on a fresh
+    // database (CI) with a single published article there is no grid at all. Any article card counts.
+    await expect(this.page.locator('[data-testid^="blog-card-"]').first()).toBeVisible({ timeout: 10000 });
   }
 
   async clickArticleCard(slug: string) {
