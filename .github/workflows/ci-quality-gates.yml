@@ -239,6 +239,11 @@ jobs:
           LHCI_BASE: http://127.0.0.1:3000
           LHCI_RUNS: "1"
         run: |
+          # Audit an article the CI database really serves (the production default slug 404s here); none → skip it.
+          LHCI_ARTICLE_PATH=$(curl -fsS "http://127.0.0.1:4000/api/v1/public/articles?lang=fr&limit=1" \
+            | jq -r '.data.articles[0].urlPath // empty' || true)
+          export LHCI_ARTICLE_PATH="${LHCI_ARTICLE_PATH:-none}"
+          echo "Article page audited: ${LHCI_ARTICLE_PATH} (none = no published article in the CI database)"
           for ff in mobile desktop; do
             rm -rf .lighthouseci
             LHCI_FORM_FACTOR=$ff npx lhci collect --config=scripts/audit/lighthouserc.cjs

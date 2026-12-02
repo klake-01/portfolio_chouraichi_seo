@@ -5,9 +5,13 @@
 //   npx lhci upload --config=scripts/audit/lighthouserc.cjs
 const base = (process.env.LHCI_BASE || 'https://www.yassinechouraichi.com').replace(/\/+$/, '');
 const desktop = process.env.LHCI_FORM_FACTOR === 'desktop';
+// One blog article page is audited too. Articles live in the database, so the default slug only exists on
+// production: CI sets LHCI_ARTICLE_PATH to an article its own database serves, or to "none" to skip it.
+const articlePath = (process.env.LHCI_ARTICLE_PATH || '/blog/balise-canonical/').trim();
 const paths = [
   '/', '/en/', '/seo/', '/seo/referencement-technique/', '/web-development/',
-  '/web-development/custom-development/', '/pricing/', '/book-a-call/', '/blog/', '/blog/balise-canonical/',
+  '/web-development/custom-development/', '/pricing/', '/book-a-call/', '/blog/',
+  ...(articlePath === 'none' ? [] : [articlePath]),
 ];
 
 module.exports = {
