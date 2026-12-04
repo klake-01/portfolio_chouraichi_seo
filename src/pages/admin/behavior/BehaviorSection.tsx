@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
-import { ArrowRight, Check, ChevronRight, Loader2, Plus, Save, Search, Trash2, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Download, Loader2, Plus, Save, Search, Trash2, X } from 'lucide-react';
 import {
   DEVICE_LABEL,
   EVENT_LABEL,
@@ -16,6 +16,7 @@ import {
   type SessionRow
 } from './api';
 import { Bar, CARD, Empty, ErrorBox, FilterBar, Kpi, Loading, OpenReplayButton, ReplayLink, SectionTitle, TD, TH, TrendChart } from './ui';
+import { BehaviorExportModal } from './BehaviorExportModal';
 
 export type BehaviorView = 'overview' | 'pages' | 'sessions' | 'heatmaps' | 'funnels' | 'journeys' | 'events' | 'conversions';
 
@@ -569,8 +570,7 @@ interface HeatmapData {
   devices?: Array<{ key: string; count: number }>;
 }
 
-const HeatmapsView: React.FC<{ filters: Filters }> = ({ filters }) => {
-  const [path, setPath] = useState('');
+const HeatmapsView: React.FC<{ filters: Filters; path: string; onPathChange: (p: string) => void }> = ({ filters, path, onPathChange }) => {
   const qs = query(filters, { path: path || undefined });
   const { data, error, loading } = useData<HeatmapData>(qs, `/heatmaps?${qs}`);
   const [copied, setCopied] = useState(false);
@@ -582,7 +582,7 @@ const HeatmapsView: React.FC<{ filters: Filters }> = ({ filters }) => {
           hint="Les cartes de clics visuelles sont dans OpenReplay ; le défilement et les clics par élément sont calculés ici."
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <select value={path} onChange={(e) => setPath(e.target.value)} className="h-9 min-w-[18rem] rounded-lg border border-[#E8EAE5] bg-white px-2.5 text-[13px]" aria-label="Page à analyser" data-testid="heatmap-page-select">
+          <select value={path} onChange={(e) => onPathChange(e.target.value)} className="h-9 min-w-[18rem] rounded-lg border border-[#E8EAE5] bg-white px-2.5 text-[13px]" aria-label="Page à analyser" data-testid="heatmap-page-select">
             <option value="">Choisir une page…</option>
             {(data?.candidates || []).map((c) => (
               <option key={c.path} value={c.path}>
@@ -681,9 +681,8 @@ interface Funnel {
   filters: { source?: string; pageType?: string } | null;
 }
 
-const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
+const FunnelsView: React.FC<{ filters: Filters; selected: string | null; onSelect: (id: string | null) => void }> = ({ filters, selected, onSelect }) => {
   const list = useData<{ funnels: Funnel[]; templates: Array<Omit<Funnel, 'id'>> }>('funnels', '/funnels');
-  const [selected, setSelected] = useState<string | null>(null);
   const [editing, setEditing] = useState<Omit<Funnel, 'id'> & { id?: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -706,7 +705,7 @@ const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
         : await api<Funnel>('/funnels', { method: 'POST', body });
       setEditing(null);
       await list.reload();
-      setSelected(saved.id);
+      onSelect(saved.id);
     } catch (e: any) {
       setFormError(e.message);
     } finally {
@@ -716,7 +715,7 @@ const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
 
   const remove = async (id: string) => {
     await api(`/funnels/${id}`, { method: 'DELETE' }).catch(() => undefined);
-    setSelected(null);
+    onSelect(null);
     list.reload();
   };
 
@@ -733,7 +732,7 @@ const FunnelsView: React.FC<{ filters: Filters }> = ({ filters }) => {
         <ul className="space-y-1">
           {funnels.map((f) => (
             <li key={f.id}>
-              <button type="button" onClick={() => setSelected(f.id)} className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] ${current === f.id ? 'bg-[#EBF6E4] font-semibold text-[#276A3C]' : 'text-[#2A2D29] hover:bg-[#FAFAF8]'}`}>
+              <button type="button" onClick={() => onSelect(f.id)} className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] ${current === f.id ? 'bg-[#EBF6E4] font-semibold text-[#276A3C]' : 'text-[#2A2D29] hover:bg-[#FAFAF8]'}`}>
                 <span className="truncate">{f.name}</span>
                 <ChevronRight className="h-3.5 w-3.5 shrink-0" />
               </button>
@@ -1149,8 +1148,8 @@ export const AnalyticsSettingsPanel: React.FC = () => {
       setSaving(false);
     }
   };
-  const FIELD = 'h-10 w-full rounded-lg border border-[#E8EAE5] bg-white px-3 text-sm text-[#171916] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30';
-  const ROW = 'grid gap-2 py-5 first:pt-0 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8';
+  const FIELD = 'h-10 w-full rounded-xl border border-[#E8EAE5] bg-white px-3 text-sm text-[#171916] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30';
+  const ROW = 'grid gap-3 py-5 first:pt-0 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8';
   const Status: React.FC<{ ok: boolean; children: React.ReactNode }> = ({ ok, children }) => (
     <li className="flex items-start gap-2 text-[13px] text-[#2A2D29]">
       {ok ? <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#276A3C]" aria-label="OK" /> : <X className="mt-0.5 h-4 w-4 shrink-0 text-[#B54708]" aria-label="À configurer" />}
@@ -1165,7 +1164,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
             <p className="text-sm font-semibold text-[#171916]">OpenReplay</p>
             <p className="mt-1 text-[13px] leading-relaxed text-[#60655C]">Replays de sessions et cartes de clics, auto-hébergés.</p>
           </div>
-          <div className="space-y-3">
+          <div className="max-w-xl space-y-3">
             <ul className="space-y-1.5">
               <Status ok={data.trackerConfigured}>
                 Clé de projet côté serveur {data.trackerConfigured ? 'renseignée' : <>absente (<code className="font-mono text-[12px]">OPENREPLAY_PROJECT_KEY</code>)</>}
@@ -1202,7 +1201,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
             <p className="text-sm font-semibold text-[#171916]">Données et confidentialité</p>
             <p className="mt-1 text-[13px] leading-relaxed text-[#60655C]">Les événements plus anciens sont supprimés chaque nuit.</p>
           </div>
-          <div className="space-y-3">
+          <div className="max-w-xl space-y-3">
             <label className="block max-w-[12rem]">
               <span className="text-xs font-medium text-[#525650]">Conservation des événements</span>
               <span className="relative mt-1 block">
@@ -1211,10 +1210,10 @@ export const AnalyticsSettingsPanel: React.FC = () => {
               </span>
             </label>
             <ul className="space-y-1.5 text-[13px] leading-relaxed text-[#525650]">
-              <li>Aucun suivi ni enregistrement avant acceptation des cookies analytiques ; tout s’arrête au retrait du consentement.</li>
-              <li>Champs de formulaire jamais enregistrés dans les replays ; e-mails et nombres masqués ; Do Not Track respecté.</li>
-              <li>Adresses IP jamais stockées (empreinte HMAC).</li>
-              <li>Replays OpenReplay supprimés après 180 jours (politique par défaut d’OpenReplay).</li>
+              <li className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#276A3C]" aria-hidden="true" /><span>Aucun suivi ni enregistrement avant acceptation des cookies analytiques ; tout s’arrête au retrait du consentement.</span></li>
+              <li className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#276A3C]" aria-hidden="true" /><span>Champs de formulaire jamais enregistrés dans les replays ; e-mails et nombres masqués ; Do Not Track respecté.</span></li>
+              <li className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#276A3C]" aria-hidden="true" /><span>Adresses IP jamais stockées (empreinte HMAC).</span></li>
+              <li className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#276A3C]" aria-hidden="true" /><span>Replays OpenReplay supprimés après 180 jours (politique par défaut d’OpenReplay).</span></li>
             </ul>
             <p className="text-xs tabular-nums text-[#60655C]">
               {fmtNumber(data.trackedEvents)} événement(s) suivis · {fmtNumber(data.consentLogs)} consentement(s) journalisé(s)
@@ -1233,7 +1232,7 @@ export const AnalyticsSettingsPanel: React.FC = () => {
           type="button"
           onClick={save}
           disabled={!dirty || saving}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#92CC64] px-4 text-sm font-semibold text-[#171916] hover:bg-[#7DB950] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#276A3C] focus-visible:ring-offset-2"
+          className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#92CC64] px-4 text-sm font-semibold text-[#171916] hover:bg-[#7DB950] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#276A3C] focus-visible:ring-offset-2 cursor-pointer"
           data-testid="settings-save"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Enregistrer
@@ -1270,6 +1269,9 @@ export const BehaviorSection: React.FC<{ view: BehaviorView }> = ({ view }) => {
   const [pagePath, setPagePath] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [openreplayUrl, setOpenreplayUrl] = useState<string | null>(null);
+  const [selectedHeatmapPath, setSelectedHeatmapPath] = useState<string>('');
+  const [selectedFunnelId, setSelectedFunnelId] = useState<string | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
   useEffect(() => {
     api<SettingsData>('/settings')
       .then((s) => setOpenreplayUrl(s.openreplayUrl))
@@ -1278,21 +1280,41 @@ export const BehaviorSection: React.FC<{ view: BehaviorView }> = ({ view }) => {
   const current = BEHAVIOR_VIEWS.find((v) => v.id === view);
   return (
     <div className="space-y-4" data-testid="behavior-section">
-      <div>
-        <h2 className="font-display text-xl font-semibold tracking-tight text-[#171916]">{current?.label}</h2>
-        <p className="mt-0.5 text-sm text-[#60655C]">Analytics & Behavior · données propriétaires collectées avec consentement, replays et cartes de clics dans OpenReplay</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-display text-xl font-semibold tracking-tight text-[#171916]">{current?.label}</h2>
+          <p className="mt-0.5 text-sm text-[#60655C]">Analytics & Behavior · données propriétaires collectées avec consentement, replays et cartes de clics dans OpenReplay</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setExportOpen(true)}
+          data-testid="behavior-export-open"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#9DE06A] via-[#92CC64] to-[#80BD52] px-4 text-[13px] font-semibold text-[#171916] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition-transform hover:brightness-[0.98] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#276A3C] focus-visible:ring-offset-2 sm:min-h-[40px]"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Exporter le rapport (.zip)
+        </button>
       </div>
       <FilterBar filters={filters} onChange={setFilters} showCompare={view === 'overview'} />
       {view === 'overview' && <OverviewView filters={filters} openPage={setPagePath} />}
       {view === 'pages' && <PagesView filters={filters} openPage={setPagePath} />}
       {view === 'sessions' && <SessionsView filters={filters} openSession={setSessionId} openreplayUrl={openreplayUrl} />}
-      {view === 'heatmaps' && <HeatmapsView filters={filters} />}
-      {view === 'funnels' && <FunnelsView filters={filters} />}
+      {view === 'heatmaps' && <HeatmapsView filters={filters} path={selectedHeatmapPath} onPathChange={setSelectedHeatmapPath} />}
+      {view === 'funnels' && <FunnelsView filters={filters} selected={selectedFunnelId} onSelect={setSelectedFunnelId} />}
       {view === 'journeys' && <JourneysView filters={filters} openSession={setSessionId} />}
       {view === 'events' && <EventsView filters={filters} />}
       {view === 'conversions' && <ConversionsView filters={filters} openSession={setSessionId} />}
       {pagePath && <PageDetail filters={filters} path={pagePath} onClose={() => setPagePath(null)} openSession={(id) => { setPagePath(null); setSessionId(id); }} />}
       {sessionId && <SessionDetail id={sessionId} onClose={() => setSessionId(null)} />}
+      <BehaviorExportModal
+        open={exportOpen}
+        onOpenChange={setExportOpen}
+        filters={filters}
+        currentView={view}
+        currentViewLabel={current?.label || view}
+        selectedHeatmapPath={selectedHeatmapPath || undefined}
+        selectedFunnelId={selectedFunnelId}
+      />
     </div>
   );
 };

@@ -362,8 +362,9 @@ model Keyword {
   createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt         DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  articles ArticleKeyword[]
-  metrics  KeywordMetric[]
+  articles     ArticleKeyword[]
+  pageKeywords PageKeyword[]
+  metrics      KeywordMetric[]
 
   @@unique([normalizedKeyword, language, country])
   @@map("keywords")
@@ -439,6 +440,7 @@ model SitePage {
   incomingLinks   InternalLink[]   @relation("TargetPageLinks")
   linkSuggestions LinkSuggestion[]
   gscPerformance  GscPerformance[]
+  pageKeywords    PageKeyword[]
 
   @@index([pageType, language])
   @@index([siloPath])
@@ -748,8 +750,38 @@ model PublishingLog {
 }
 
 // ============================================================================
-// FUTURE GOOGLE SEARCH CONSOLE INTEGRATION (ISOLATED & DORMANT IN PHASES 1-6)
+// GOOGLE SEARCH CONSOLE INTEGRATION (OAUTH 2.0, PROPERTIES, PERFORMANCE, ASSIGNMENT)
 // ============================================================================
+
+model GscOAuthConfig {
+  id                    String   @id @default("default") @db.VarChar(32)
+  clientId              String   @map("client_id") @db.VarChar(255)
+  encryptedClientSecret String?  @map("encrypted_client_secret") @db.Text
+  projectId             String?  @map("project_id") @db.VarChar(120)
+  redirectUri           String   @map("redirect_uri") @db.VarChar(500)
+  javascriptOrigins     Json?    @map("javascript_origins")
+  source                String   @default("SETTINGS_JSON") @db.VarChar(40)
+  updatedAt             DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("gsc_oauth_configs")
+}
+
+model PageKeyword {
+  id         String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sitePageId String            @map("site_page_id") @db.Uuid
+  keywordId  String            @map("keyword_id") @db.Uuid
+  targetType KeywordTargetType @default(SECONDARY) @map("target_type")
+  source     String            @default("MANUAL") @db.VarChar(40)
+  notes      String?           @db.VarChar(255)
+  createdAt  DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  sitePage SitePage @relation(fields: [sitePageId], references: [id], onDelete: Cascade)
+  keyword  Keyword  @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+
+  @@unique([sitePageId, keywordId])
+  @@index([keywordId, targetType])
+  @@map("page_keywords")
+}
 
 model GscConnection {
   id                    String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -800,6 +832,8 @@ model GscPerformance {
 
   @@index([canonicalUrl, dateStart])
   @@index([sitePageId])
+  @@index([propertyId, queryText, dateEnd])
+  @@index([queryText, propertyId])
   @@map("gsc_performance")
 }
 

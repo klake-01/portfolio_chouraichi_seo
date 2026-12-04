@@ -171,17 +171,15 @@ const ProviderRow: React.FC<{
       : { label: 'Clé enregistrée · non testée', tone: 'bg-[#FFF6E5] text-[#8A5A00]', dot: 'bg-[#D99A1E]' };
 
   return (
-    <form onSubmit={handleSave} className="py-6 first:pt-0 last:pb-0" data-testid={`ai-provider-${slug}`} noValidate>
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-display text-base font-semibold text-[#171916]">{meta.name}</h4>
-            {state?.isDefaultProvider && hasKey && (
-              <span className="rounded-md border border-[#E8EAE5] px-1.5 py-0.5 text-[11px] font-medium text-[#525650]">Par défaut</span>
-            )}
-          </div>
-          <p className="mt-0.5 text-sm text-[#60655C]">{meta.hint}</p>
+    <form onSubmit={handleSave} className="grid gap-3 py-5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8" data-testid={`ai-provider-${slug}`} noValidate>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <h4 className="font-display text-sm font-semibold text-[#171916]">{meta.name}</h4>
+          {state?.isDefaultProvider && hasKey && (
+            <span className="rounded-md border border-[#E8EAE5] bg-[#FAFAF8] px-1.5 py-0.5 text-[11px] font-medium text-[#525650]">Par défaut</span>
+          )}
         </div>
+        <p className="text-[13px] leading-relaxed text-[#60655C]">{meta.hint}</p>
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${status.tone}`}
           data-testid={`ai-status-${slug}`}
@@ -191,117 +189,119 @@ const ProviderRow: React.FC<{
         </span>
       </div>
 
-      <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
-        <div>
-          <label htmlFor={`ai-key-${slug}`} className="mb-1.5 flex items-center justify-between gap-2 text-xs font-medium text-[#525650]">
-            <span>{hasKey ? 'Remplacer la clé API' : 'Clé API'}</span>
-            <a
-              href={meta.keyUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#276A3C] hover:underline focus:outline-none focus-visible:underline"
+      <div className="max-w-xl">
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,13.5rem)]">
+          <div>
+            <label htmlFor={`ai-key-${slug}`} className="mb-1.5 flex items-center justify-between gap-2 text-xs font-medium text-[#525650]">
+              <span className="whitespace-nowrap">{hasKey ? 'Remplacer la clé API' : 'Clé API'}</span>
+              <a
+                href={meta.keyUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[#276A3C] hover:underline focus:outline-none focus-visible:underline whitespace-nowrap"
+              >
+                Obtenir une clé <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </label>
+            <div className="relative">
+              <input
+                id={`ai-key-${slug}`}
+                type={reveal ? 'text' : 'password'}
+                autoComplete="off"
+                spellCheck={false}
+                value={keyInput}
+                onChange={(e) => {
+                  setKeyInput(e.target.value);
+                  setResult(null);
+                  setError(null);
+                }}
+                placeholder={hasKey ? `${state?.keyMask} (enregistrée)` : meta.placeholder}
+                className={`${FIELD} pr-12 font-mono`}
+                data-testid={`ai-key-input-${slug}`}
+              />
+              <button
+                type="button"
+                onClick={() => setReveal((v) => !v)}
+                aria-label={reveal ? 'Masquer la clé' : 'Afficher la clé'}
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#60655C] hover:bg-[#F1F2EE] hover:text-[#171916] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
+              >
+                {reveal ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+          <div>
+            <label htmlFor={`ai-model-${slug}`} className="mb-1.5 block whitespace-nowrap text-xs font-medium text-[#525650]">
+              Modèle gratuit par défaut
+            </label>
+            <select
+              id={`ai-model-${slug}`}
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+              className={`${FIELD} cursor-pointer`}
+              data-testid={`ai-model-select-${slug}`}
             >
-              Obtenir une clé <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </label>
-          <div className="relative">
-            <input
-              id={`ai-key-${slug}`}
-              type={reveal ? 'text' : 'password'}
-              autoComplete="off"
-              spellCheck={false}
-              value={keyInput}
-              onChange={(e) => {
-                setKeyInput(e.target.value);
-                setResult(null);
-                setError(null);
-              }}
-              placeholder={hasKey ? `${state?.keyMask} (enregistrée)` : meta.placeholder}
-              className={`${FIELD} pr-12 font-mono`}
-              data-testid={`ai-key-input-${slug}`}
-            />
-            <button
-              type="button"
-              onClick={() => setReveal((v) => !v)}
-              aria-label={reveal ? 'Masquer la clé' : 'Afficher la clé'}
-              className="absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-lg text-[#60655C] hover:bg-[#F1F2EE] hover:text-[#171916] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64]"
-            >
-              {reveal ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
+              {models.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
-        <div>
-          <label htmlFor={`ai-model-${slug}`} className="mb-1.5 block text-xs font-medium text-[#525650]">
-            Modèle gratuit par défaut
-          </label>
-          <select
-            id={`ai-model-${slug}`}
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
-            className={`${FIELD} cursor-pointer`}
-            data-testid={`ai-model-select-${slug}`}
-          >
-            {models.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button type="submit" disabled={!canSave || busy !== null} className={BTN_PRIMARY} data-testid={`ai-save-btn-${slug}`}>
-          {busy === 'save' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-          Enregistrer
-        </button>
-        <button
-          type="button"
-          onClick={handleTest}
-          disabled={(!hasKey && !trimmedKey) || busy !== null}
-          className={BTN_SECONDARY}
-          data-testid={`ai-test-btn-${slug}`}
-        >
-          {busy === 'test' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <PlugZap className="h-4 w-4" aria-hidden="true" />}
-          {trimmedKey ? 'Tester cette clé' : 'Tester la connexion'}
-        </button>
-        {hasKey && !state?.isDefaultProvider && (
-          <button type="button" onClick={handleMakeDefault} disabled={busy !== null} className={BTN_GHOST} data-testid={`ai-default-btn-${slug}`}>
-            Utiliser par défaut
+        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+          <button type="submit" disabled={!canSave || busy !== null} className={BTN_PRIMARY} data-testid={`ai-save-btn-${slug}`}>
+            {busy === 'save' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            Enregistrer
           </button>
-        )}
-        {hasKey && (
           <button
             type="button"
-            onClick={handleRemove}
-            onBlur={() => setConfirmRemove(false)}
-            disabled={busy !== null}
-            className={`${BTN_GHOST} sm:ml-auto ${confirmRemove ? 'text-[#B42318] hover:text-[#B42318] hover:bg-[#FEF3F2]' : ''}`}
-            data-testid={`ai-remove-key-btn-${slug}`}
+            onClick={handleTest}
+            disabled={(!hasKey && !trimmedKey) || busy !== null}
+            className={BTN_SECONDARY}
+            data-testid={`ai-test-btn-${slug}`}
           >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
-            {confirmRemove ? 'Confirmer la suppression' : 'Supprimer la clé'}
+            {busy === 'test' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <PlugZap className="h-4 w-4" aria-hidden="true" />}
+            {trimmedKey ? 'Tester cette clé' : 'Tester la connexion'}
           </button>
-        )}
-      </div>
+          {hasKey && !state?.isDefaultProvider && (
+            <button type="button" onClick={handleMakeDefault} disabled={busy !== null} className={BTN_GHOST} data-testid={`ai-default-btn-${slug}`}>
+              Utiliser par défaut
+            </button>
+          )}
+          {hasKey && (
+            <button
+              type="button"
+              onClick={handleRemove}
+              onBlur={() => setConfirmRemove(false)}
+              disabled={busy !== null}
+              className={`${BTN_GHOST} sm:ml-auto ${confirmRemove ? 'text-[#B42318] hover:text-[#B42318] hover:bg-[#FEF3F2]' : ''}`}
+              data-testid={`ai-remove-key-btn-${slug}`}
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              {confirmRemove ? 'Confirmer la suppression' : 'Supprimer la clé'}
+            </button>
+          )}
+        </div>
 
-      <div aria-live="polite" className="empty:hidden mt-3" data-testid={`ai-test-result-${slug}`}>
-        {result && (
-          <p className={`flex items-start gap-2 text-sm ${result.ok ? 'text-[#276A3C]' : 'text-[#B42318]'}`}>
-            {result.ok ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />}
-            <span>
-              {result.message}
-              {result.mode === 'LIVE' && result.latencyMs > 0 && <span className="text-[#60655C]"> · {result.latencyMs} ms</span>}
-              {trimmedKey && result.ok && <span className="text-[#60655C]"> · pensez à enregistrer.</span>}
-            </span>
-          </p>
-        )}
-        {error && (
-          <p className="flex items-start gap-2 text-sm text-[#B42318]" role="alert">
-            <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{error}</span>
-          </p>
-        )}
+        <div aria-live="polite" className="empty:hidden mt-3" data-testid={`ai-test-result-${slug}`}>
+          {result && (
+            <p className={`flex items-start gap-2 text-sm ${result.ok ? 'text-[#276A3C]' : 'text-[#B42318]'}`}>
+              {result.ok ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />}
+              <span>
+                {result.message}
+                {result.mode === 'LIVE' && result.latencyMs > 0 && <span className="text-[#60655C]"> · {result.latencyMs} ms</span>}
+                {trimmedKey && result.ok && <span className="text-[#60655C]"> · pensez à enregistrer.</span>}
+              </span>
+            </p>
+          )}
+          {error && (
+            <p className="flex items-start gap-2 text-sm text-[#B42318]" role="alert">
+              <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </p>
+          )}
+        </div>
       </div>
     </form>
   );

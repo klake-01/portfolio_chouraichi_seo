@@ -44,6 +44,12 @@ services:
       # Feature switches with explicit safe defaults.
       MOCK_AI_RESPONSES: ${MOCK_AI_RESPONSES:-false}
       SITEMAP_CRAWL: ${SITEMAP_CRAWL:-on}
+      # Canonical site & Google Search Console OAuth 2.0 (Application Web)
+      SITE_URL: ${SITE_URL:-https://www.yassinechouraichi.com}
+      GSC_CLIENT_ID: ${GSC_CLIENT_ID:-}
+      GSC_CLIENT_SECRET: ${GSC_CLIENT_SECRET:-}
+      GSC_PROJECT_ID: ${GSC_PROJECT_ID:-}
+      GSC_REDIRECT_URI: ${GSC_REDIRECT_URI:-https://www.yassinechouraichi.com/api/auth/google/callback}
       # Analytics & Behavior → OpenReplay links (optional, see deploy/openreplay/README.md)
       OPENREPLAY_DASHBOARD_URL: ${OPENREPLAY_DASHBOARD_URL:-https://replay.yassinechouraichi.com}
       OPENREPLAY_PROJECT_KEY: ${OPENREPLAY_PROJECT_KEY:-}

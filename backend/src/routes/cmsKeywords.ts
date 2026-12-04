@@ -341,12 +341,12 @@ export const cmsKeywordRoutes: FastifyPluginAsync = async (server) => {
 
   // Clusters per article, full URL inventory, diagnostics with executable fixes, and Search Console aggregates.
   server.get('/api/v1/admin/keywords/insights', { preHandler: [requireAdminAuth] }, async (_request, reply) => {
-    const since = new Date(Date.now() - 28 * 24 * 3600 * 1000);
     const [keywords, articles, pages, links, connection, property] = await Promise.all([
       prisma.keyword.findMany({
         include: {
           _count: { select: { metrics: true } },
-          articles: { include: { article: { select: { id: true, language: true, status: true, deletedAt: true } } } }
+          articles: { include: { article: { select: { id: true, language: true, status: true, deletedAt: true } } } },
+          pageKeywords: { select: { sitePageId: true, targetType: true, source: true } }
         }
       }),
       prisma.article.findMany({
@@ -360,15 +360,35 @@ export const cmsKeywordRoutes: FastifyPluginAsync = async (server) => {
       prisma.internalLink.findMany({
         select: { id: true, sourcePageId: true, targetPageId: true, sourceArticleId: true, anchorText: true, isContextual: true }
       }),
-      prisma.gscConnection.findFirst({ orderBy: { updatedAt: 'desc' } }),
-      prisma.gscProperty.findFirst({ where: { isDefault: true } })
+      prisma.gscConnection.findFirst({
+        where: { status: { not: 'DISCONNECTED' } },
+        orderBy: { updatedAt: 'desc' }
+      }),
+      prisma.gscProperty.findFirst({
+        where: { isDefault: true, connection: { status: { not: 'DISCONNECTED' } } }
+      })
     ]);
-    const gscRows = property
-      ? await prisma.gscPerformance.findMany({
-          where: { propertyId: property.id, dateStart: { gte: since } },
+    let gscRows: Array<{
+      sitePageId: string | null;
+      canonicalUrl: string;
+      queryText: string | null;
+      clicks: number;
+      impressions: number;
+      averagePosition: unknown;
+    }> = [];
+    if (property) {
+      const latestSnap = await prisma.gscPerformance.findFirst({
+        where: { propertyId: property.id },
+        orderBy: { dateEnd: 'desc' },
+        select: { dateStart: true, dateEnd: true }
+      });
+      if (latestSnap) {
+        gscRows = await prisma.gscPerformance.findMany({
+          where: { propertyId: property.id, dateStart: latestSnap.dateStart, dateEnd: latestSnap.dateEnd },
           select: { sitePageId: true, canonicalUrl: true, queryText: true, clicks: true, impressions: true, averagePosition: true }
-        })
-      : [];
+        });
+      }
+    }
 
     const insights = buildKeywordInsights({
       keywords: keywords.map((k) => ({
@@ -382,7 +402,8 @@ export const cmsKeywordRoutes: FastifyPluginAsync = async (server) => {
         keywordDifficulty: k.keywordDifficulty,
         source: k.source,
         metricsCount: k._count.metrics,
-        articles: k.articles.map((a) => ({ articleId: a.articleId, targetType: a.targetType, priority: a.priority, article: a.article }))
+        articles: k.articles.map((a) => ({ articleId: a.articleId, targetType: a.targetType, priority: a.priority, article: a.article })),
+        pageKeywords: k.pageKeywords.map((pk) => ({ sitePageId: pk.sitePageId, targetType: pk.targetType, source: pk.source }))
       })),
       articles: articles.map((a) => ({ ...a, categoryName: a.category?.name || null })),
       pages,

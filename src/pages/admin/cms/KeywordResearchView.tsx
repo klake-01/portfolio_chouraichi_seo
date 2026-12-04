@@ -31,6 +31,7 @@ import { IssuesPanel } from './keywords/IssuesPanel';
 import { ClustersPanel } from './keywords/ClustersPanel';
 import { InventoryPanel } from './keywords/InventoryPanel';
 import { KeywordProfileDrawer } from './keywords/KeywordProfileDrawer';
+import { GscPageDetailDrawer } from './components/GscPageDetailDrawer';
 
 export interface KeywordResearchViewProps {
   onKeywordsCountChange?: (count: number) => void;
@@ -177,6 +178,7 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
   const [insights, setInsights] = useState<KeywordInsights | null>(null);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [profileId, setProfileId] = useState<string | null>(null);
+  const [inspectPageId, setInspectPageId] = useState<string | null>(null);
   // Add keyword to a given article (cluster)
   const [addArticleId, setAddArticleId] = useState<string | null>(null);
   const [addKeywordId, setAddKeywordId] = useState<string>('');
@@ -982,12 +984,30 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
         Sources : saisie et imports CSV ({summary.totalSnapshots} relevés datés)
         <span aria-hidden="true">·</span>
         {gsc?.connected ? (
-          <span className="text-[#276A3C]">
-            Search Console{gsc.propertyUri ? ` (${gsc.propertyUri})` : ''} · 28 derniers jours
-            {gsc.lastSyncedAt ? ` · synchronisée le ${new Date(gsc.lastSyncedAt).toLocaleDateString('fr-FR')}` : ''}
+          <span className="inline-flex flex-wrap items-center gap-x-2 text-[#276A3C]">
+            <span>
+              Search Console{gsc.propertyUri ? ` (${gsc.propertyUri})` : ''} · 28 derniers jours
+              {gsc.lastSyncedAt ? ` · synchronisée le ${new Date(gsc.lastSyncedAt).toLocaleDateString('fr-FR')}` : ''}
+            </span>
+            <button
+              type="button"
+              onClick={() => navigateTab('cms-gsc')}
+              className="font-medium underline underline-offset-2 hover:text-[#171916] cursor-pointer"
+            >
+              Ouvrir Search Console
+            </button>
           </span>
         ) : (
-          <span>Search Console non connectée : clics, impressions et positions s’afficheront dans chaque cluster et chaque page dès la première synchronisation.</span>
+          <span className="inline-flex flex-wrap items-center gap-x-2">
+            <span>Search Console non connectée : clics, impressions et positions s’afficheront dans chaque cluster et chaque page dès la première synchronisation.</span>
+            <button
+              type="button"
+              onClick={() => navigateTab('settings-gsc')}
+              className="font-medium text-[#276A3C] underline underline-offset-2 hover:text-[#171916] cursor-pointer"
+            >
+              Configurer GSC
+            </button>
+          </span>
         )}
       </p>
 
@@ -1070,7 +1090,15 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
         />
       )}
 
-      {tab === 'inventory' && insights && <InventoryPanel pages={insights.inventory} gscConnected={!!gsc?.connected} onOpenArticle={openArticle} />}
+      {tab === 'inventory' && insights && (
+        <InventoryPanel
+          pages={insights.inventory}
+          gscConnected={!!gsc?.connected}
+          topQueriesByPage={insights.gsc.byPageTopQueries}
+          onInspectPage={(pageId) => setInspectPageId(pageId)}
+          onOpenArticle={openArticle}
+        />
+      )}
 
       {(tab === 'clusters' || tab === 'inventory') && !insights && !isLoading && (
         <p className="py-10 text-center text-sm text-[#60655C]">L’analyse des clusters et de l’inventaire est indisponible. Rechargez la page dans un instant.</p>
@@ -1650,6 +1678,16 @@ export const KeywordResearchView: React.FC<KeywordResearchViewProps> = ({ onKeyw
           onShowIssues={() => { setProfileId(null); setTab('issues'); }}
         />
       )}
+
+      <GscPageDetailDrawer
+        pageId={inspectPageId}
+        onClose={() => setInspectPageId(null)}
+        onAssignedChanged={() => void loadData()}
+        onOpenArticle={(id) => {
+          setInspectPageId(null);
+          openArticle(id);
+        }}
+      />
     </div>
   );
 };

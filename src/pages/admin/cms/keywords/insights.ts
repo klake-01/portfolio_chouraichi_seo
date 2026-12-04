@@ -116,7 +116,16 @@ export interface KeywordInsights {
     lastSyncedAt: string | null;
     windowDays: number;
     rows: number;
+    byPage?: Record<string, GscMetrics>;
     byQuery: Record<string, GscMetrics>;
+    byPageTopQueries?: Record<
+      string,
+      Array<{ query: string; clicks: number; impressions: number; ctr: number; position: number }>
+    >;
+    byQueryPages?: Record<
+      string,
+      Array<{ sitePageId: string | null; canonicalUrl: string; clicks: number; impressions: number; position: number }>
+    >;
   };
 }
 

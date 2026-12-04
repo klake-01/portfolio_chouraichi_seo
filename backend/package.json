@@ -6,7 +6,7 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc && node -e \"require('fs').cpSync('src/assets', 'dist/assets', { recursive: true })\"",
     "start": "node dist/server.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
@@ -23,15 +23,20 @@
     "@fastify/multipart": "^9.0.2",
     "@fastify/rate-limit": "^10.2.2",
     "@prisma/client": "^6.4.0",
+    "archiver": "^8.0.0",
     "argon2": "^0.41.1",
     "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
     "fastify": "^5.2.1",
     "ioredis": "^5.4.2",
+    "pdfkit": "^0.21.0",
     "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/archiver": "^8.0.0",
     "@types/node": "^22.13.4",
+    "@types/pdfkit": "^0.17.7",
     "prisma": "^6.4.0",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3"

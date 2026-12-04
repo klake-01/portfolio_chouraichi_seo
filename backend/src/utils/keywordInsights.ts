@@ -55,6 +55,12 @@ interface KwLink {
   article: { id: string; language: string; status: string; deletedAt: Date | null };
 }
 
+interface PageKwLink {
+  sitePageId: string;
+  targetType: TargetType;
+  source?: string;
+}
+
 export interface InsightKeyword {
   id: string;
   keywordText: string;
@@ -67,6 +73,7 @@ export interface InsightKeyword {
   source: string;
   metricsCount: number;
   articles: KwLink[];
+  pageKeywords?: PageKwLink[];
 }
 
 export interface InsightArticle {
@@ -189,8 +196,93 @@ export function buildKeywordInsights(input: {
   const vaultKeys = new Set(keywords.map((k) => `${k.language}|${normalizeKeywordAscii(k.keywordText)}`));
 
   // ---------- GSC ----------
-  const gscByPage = aggregateGsc(gsc.rows, (r) => r.sitePageId);
-  const gscByQuery = aggregateGsc(gsc.rows, (r) => (r.queryText ? normalizeKeywordAscii(r.queryText) : null));
+  // Page totals are stored with queryText = null (dimensions: ['page']); page×query rows have queryText != null.
+  // Never sum both together or clicks/impressions double-count.
+  const hasPageTotals = gsc.rows.some((r) => r.queryText === null);
+  const pageTotalRows = hasPageTotals ? gsc.rows.filter((r) => r.queryText === null) : gsc.rows;
+  const queryOnlyRows = gsc.rows.filter((r) => r.queryText !== null && r.queryText.trim().length > 0);
+
+  const gscByPage = aggregateGsc(pageTotalRows, (r) => r.sitePageId);
+  const gscByQuery = aggregateGsc(queryOnlyRows, (r) =>
+    r.queryText ? normalizeKeywordAscii(r.queryText) : null
+  );
+
+  const byPageTopQueries: Record<
+    string,
+    Array<{ query: string; clicks: number; impressions: number; ctr: number; position: number }>
+  > = {};
+  const pageQueryAgg = new Map<
+    string,
+    Map<string, { query: string; clicks: number; impressions: number; posWeighted: number }>
+  >();
+  const queryPagesAgg = new Map<
+    string,
+    Map<string, { sitePageId: string | null; canonicalUrl: string; clicks: number; impressions: number; posWeighted: number }>
+  >();
+
+  for (const r of queryOnlyRows) {
+    const qText = r.queryText!.trim();
+    const qKey = normalizeKeywordAscii(qText);
+    if (r.sitePageId) {
+      let pageMap = pageQueryAgg.get(r.sitePageId);
+      if (!pageMap) {
+        pageMap = new Map();
+        pageQueryAgg.set(r.sitePageId, pageMap);
+      }
+      const cur = pageMap.get(qKey) || { query: qText, clicks: 0, impressions: 0, posWeighted: 0 };
+      cur.clicks += r.clicks;
+      cur.impressions += r.impressions;
+      cur.posWeighted += r.averagePosition * Math.max(1, r.impressions);
+      pageMap.set(qKey, cur);
+    }
+
+    let qpMap = queryPagesAgg.get(qKey);
+    if (!qpMap) {
+      qpMap = new Map();
+      queryPagesAgg.set(qKey, qpMap);
+    }
+    const urlKey = r.sitePageId || r.canonicalUrl;
+    const qpCur = qpMap.get(urlKey) || {
+      sitePageId: r.sitePageId,
+      canonicalUrl: r.canonicalUrl,
+      clicks: 0,
+      impressions: 0,
+      posWeighted: 0
+    };
+    qpCur.clicks += r.clicks;
+    qpCur.impressions += r.impressions;
+    qpCur.posWeighted += r.averagePosition * Math.max(1, r.impressions);
+    qpMap.set(urlKey, qpCur);
+  }
+
+  for (const [pageId, map] of pageQueryAgg.entries()) {
+    byPageTopQueries[pageId] = Array.from(map.values())
+      .map((v) => ({
+        query: v.query,
+        clicks: v.clicks,
+        impressions: v.impressions,
+        ctr: v.impressions ? v.clicks / v.impressions : 0,
+        position: v.impressions ? Math.round((v.posWeighted / Math.max(1, v.impressions)) * 10) / 10 : 0
+      }))
+      .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions)
+      .slice(0, 20);
+  }
+
+  const byQueryPages: Record<
+    string,
+    Array<{ sitePageId: string | null; canonicalUrl: string; clicks: number; impressions: number; position: number }>
+  > = {};
+  for (const [qKey, map] of queryPagesAgg.entries()) {
+    byQueryPages[qKey] = Array.from(map.values())
+      .map((v) => ({
+        sitePageId: v.sitePageId,
+        canonicalUrl: v.canonicalUrl,
+        clicks: v.clicks,
+        impressions: v.impressions,
+        position: v.impressions ? Math.round((v.posWeighted / Math.max(1, v.impressions)) * 10) / 10 : 0
+      }))
+      .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions);
+  }
 
   // ---------- Link indexes ----------
   const incoming = new Map<string, InsightLink[]>();
@@ -304,6 +396,15 @@ export function buildKeywordInsights(input: {
   const keywordsByPage = new Map<string, Array<{ keywordId: string; keywordText: string; targetType: TargetType }>>();
   for (const c of clusters) {
     if (c.sitePageId) keywordsByPage.set(c.sitePageId, c.members.map((m) => ({ keywordId: m.keywordId, keywordText: m.keywordText, targetType: m.targetType })));
+  }
+  for (const kw of keywords) {
+    for (const pk of kw.pageKeywords ?? []) {
+      const existing = keywordsByPage.get(pk.sitePageId) ?? [];
+      if (!existing.some((item) => item.keywordId === kw.id)) {
+        existing.push({ keywordId: kw.id, keywordText: kw.keywordText, targetType: pk.targetType });
+        keywordsByPage.set(pk.sitePageId, existing);
+      }
+    }
   }
   const vaultKwByKey = new Map(keywords.map((k) => [`${k.language}|${normalizeKeywordAscii(k.keywordText)}`, k]));
   const inventory = pages
@@ -745,7 +846,10 @@ export function buildKeywordInsights(input: {
       lastSyncedAt: gsc.lastSyncedAt,
       windowDays: 28,
       rows: gsc.rows.length,
-      byQuery: gscByQuery
+      byPage: gscByPage,
+      byQuery: gscByQuery,
+      byPageTopQueries,
+      byQueryPages
     }
   };
 }

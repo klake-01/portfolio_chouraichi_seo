@@ -11,7 +11,18 @@ import {
 } from './components/ArticleCreationDialog';
 
 export interface ContentOverviewViewProps {
-  onNavigateTab: (tab: 'cms-overview' | 'cms-articles' | 'cms-keywords' | 'cms-seo-audits' | 'cms-internal-links' | 'cms-media' | 'cms-templates') => void;
+  onNavigateTab: (
+    tab:
+      | 'cms-overview'
+      | 'cms-articles'
+      | 'cms-keywords'
+      | 'cms-gsc'
+      | 'cms-seo-audits'
+      | 'cms-internal-links'
+      | 'cms-media'
+      | 'cms-templates'
+      | 'settings'
+  ) => void;
   onOpenNewArticleModal: (source?: CreationSource) => void;
   /** Opens a specific article directly in the editor workspace. */
   onOpenArticle?: (articleId: string) => void;
@@ -352,6 +363,30 @@ export const ContentOverviewView: React.FC<ContentOverviewViewProps> = ({
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-[#525650]">Catégories</dt>
                 <dd className="font-semibold text-[#171916] tabular-nums">{m.categoriesCount}</dd>
+              </div>
+              <div className="pt-2.5 border-t border-[#EEF0EB] flex items-center justify-between gap-3">
+                <dt className="text-[#525650]">
+                  Search Console {overview?.gscSummary?.connected && overview.gscSummary.propertyUri ? `(${overview.gscSummary.propertyUri})` : ''}
+                </dt>
+                <dd>
+                  {overview?.gscSummary?.connected ? (
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab('cms-gsc')}
+                      className="font-semibold text-[#276A3C] tabular-nums hover:underline cursor-pointer"
+                    >
+                      {overview.gscSummary.clicks.toLocaleString('fr-FR')} clics · {overview.gscSummary.impressions.toLocaleString('fr-FR')} imp.
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab('cms-gsc')}
+                      className="text-xs font-medium text-[#276A3C] hover:underline cursor-pointer"
+                    >
+                      Connecter GSC
+                    </button>
+                  )}
+                </dd>
               </div>
             </dl>
           </div>

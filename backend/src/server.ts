@@ -21,6 +21,8 @@ import { cmsCtaRoutes } from './routes/cmsCta.js';
 import { scheduleSitemapCrawl } from './utils/sitemapCrawler.js';
 import { TRUSTED_PROXIES, isAllowedOrigin } from './utils/origins.js';
 import { behaviorRoutes, scheduleAnalyticsRetention } from './routes/behavior.js';
+import { cmsGscRoutes } from './routes/cmsGsc.js';
+import { scheduleGscDailySync } from './services/gscSyncService.js';
 
 const PORT = parseInt(process.env.PORT || '4000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -61,7 +63,8 @@ async function bootstrap() {
       cb(null, !origin || isAllowedOrigin(origin));
     },
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    exposedHeaders: ['Content-Disposition', 'X-Export-Scope']
   });
 
   // 2. Cookie & JWT Session Management
@@ -122,6 +125,7 @@ async function bootstrap() {
   await server.register(publicBlogRoutes);
   await server.register(cmsCtaRoutes);
   await server.register(behaviorRoutes);
+  await server.register(cmsGscRoutes);
 
   // 6. Graceful Shutdown
   const signals: NodeJS.Signals[] = ['SIGINT', 'SIGTERM'];
@@ -143,6 +147,8 @@ async function bootstrap() {
     if (process.env.SITEMAP_CRAWL !== 'off') scheduleSitemapCrawl(prisma, (msg) => console.log(`✓ ${msg}`));
     // Privacy: analytics events older than the configured retention are purged daily.
     scheduleAnalyticsRetention((msg) => console.log(`✓ ${msg}`));
+    // Google Search Console: refresh default verified property metrics daily when connected.
+    scheduleGscDailySync();
   } catch (err) {
     server.log.error(err);
     process.exit(1);

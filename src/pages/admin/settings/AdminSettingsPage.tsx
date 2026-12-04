@@ -1,19 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Activity, AlertCircle, Bot, Check, CheckCircle2, Cpu, Database, Eye, EyeOff, Loader2, Lock, Server, ShieldCheck } from 'lucide-react';
+import { Activity, AlertCircle, Bot, Check, CheckCircle2, Cpu, Database, Eye, EyeOff, Globe, Loader2, Lock, Server, ShieldCheck } from 'lucide-react';
 import { AiProvidersSettings } from './AiProvidersSettings';
 import { AnalyticsSettingsPanel } from '../behavior/BehaviorSection';
+import { GscSettingsPanel } from './GscSettingsPanel';
 
-export type SettingsSectionId = 'security' | 'ai' | 'analytics' | 'infrastructure';
+export type SettingsSectionId = 'security' | 'ai' | 'analytics' | 'gsc' | 'infrastructure';
 
 const SECTIONS: Array<{ id: SettingsSectionId; label: string; description: string; icon: typeof Lock }> = [
   { id: 'security', label: 'Sécurité du compte', description: 'Mot de passe de l’administrateur, haché avec Argon2id.', icon: ShieldCheck },
   { id: 'ai', label: 'Intelligence artificielle', description: 'Clés de l’assistant IA de l’éditeur d’articles. Modèles gratuits uniquement ; clés chiffrées et jamais réaffichées.', icon: Bot },
   { id: 'analytics', label: 'Analytics & Behavior', description: 'Replays OpenReplay, mesure de l’engagement et conservation des données de visite.', icon: Activity },
+  { id: 'gsc', label: 'Google Search Console', description: 'Connexion OAuth Google, sélection de la propriété vérifiée du domaine et synchronisation des pages et requêtes.', icon: Globe },
   { id: 'infrastructure', label: 'Infrastructure', description: 'Services conteneurisés du site.', icon: Server }
 ];
 
 const FIELD =
-  'h-11 w-full rounded-lg border border-[#E8EAE5] bg-white px-3 pr-11 text-sm text-[#171916] placeholder:text-[#9A9E96] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30';
+  'h-10 w-full rounded-xl border border-[#E8EAE5] bg-white px-3 pr-11 text-sm text-[#171916] placeholder:text-[#9A9E96] hover:border-[#D5D8D0] focus:border-[#276A3C] focus:outline-none focus:ring-2 focus:ring-[#92CC64]/30';
 
 const PasswordField: React.FC<{
   id: string;
@@ -27,7 +29,7 @@ const PasswordField: React.FC<{
   const [visible, setVisible] = useState(false);
   return (
     <div>
-      <label htmlFor={id} className="text-xs font-medium text-[#525650]">
+      <label htmlFor={id} className="block whitespace-nowrap text-xs font-medium text-[#525650]">
         {label}
       </label>
       <div className="relative mt-1">
@@ -127,7 +129,7 @@ const SecuritySection: React.FC = () => {
             />
             <PasswordField
               id="settings-confirm-password"
-              label="Confirmer le nouveau mot de passe"
+              label="Confirmer le mot de passe"
               value={confirm}
               onChange={setConfirm}
               autoComplete="new-password"
@@ -151,7 +153,7 @@ const SecuritySection: React.FC = () => {
         <button
           type="submit"
           disabled={!ready || saving}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#92CC64] px-4 text-sm font-semibold text-[#171916] hover:bg-[#7DB950] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#276A3C] focus-visible:ring-offset-2"
+          className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#92CC64] px-4 text-sm font-semibold text-[#171916] hover:bg-[#7DB950] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#276A3C] focus-visible:ring-offset-2 cursor-pointer"
           data-testid="settings-password-submit"
         >
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />} Mettre à jour le mot de passe
@@ -168,15 +170,19 @@ const InfrastructureSection: React.FC<{ serverLatency: number }> = ({ serverLate
     { icon: Cpu, name: 'Redis 7', detail: 'Port 6379 · Limitation de débit', status: 'Actif' }
   ];
   return (
-    <ul className="grid gap-2 xl:grid-cols-3">
+    <ul className="grid gap-3 sm:grid-cols-3">
       {services.map((s) => (
-        <li key={s.name} className="flex items-center gap-3 rounded-xl border border-[#EEF0EB] bg-[#FAFAF8] px-3.5 py-3">
-          <s.icon className="h-4 w-4 shrink-0 text-[#276A3C]" aria-hidden="true" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-semibold text-[#171916]">{s.name}</span>
-            <span className="block font-mono text-[11px] text-[#60655C]">{s.detail}</span>
-          </span>
-          <span className="shrink-0 text-xs font-semibold tabular-nums text-[#276A3C]">{s.status}</span>
+        <li key={s.name} className="rounded-xl border border-[#E8EAE5] bg-[#FAFAF8] px-4 py-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <s.icon className="h-4 w-4 shrink-0 text-[#276A3C]" aria-hidden="true" />
+              <span className="whitespace-nowrap text-[13px] font-semibold text-[#171916]">{s.name}</span>
+            </span>
+            <span className="shrink-0 rounded-full bg-[#EEF7E7] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#276A3C]">
+              {s.status}
+            </span>
+          </div>
+          <p className="mt-1.5 pl-6 font-mono text-[11px] text-[#60655C]">{s.detail}</p>
         </li>
       ))}
     </ul>
@@ -220,7 +226,7 @@ export const AdminSettingsPage: React.FC<{ serverLatency: number; initialSection
   };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]" data-testid="settings-page">
+    <div className="mx-auto max-w-5xl grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[13.5rem_minmax(0,1fr)]" data-testid="settings-page">
       <nav aria-label="Sections des paramètres" className="min-w-0 lg:sticky lg:top-0 lg:self-start">
         <ul className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
           {SECTIONS.map((s) => (
@@ -265,6 +271,7 @@ export const AdminSettingsPage: React.FC<{ serverLatency: number; initialSection
               {s.id === 'security' && <SecuritySection />}
               {s.id === 'ai' && <AiProvidersSettings embedded />}
               {s.id === 'analytics' && <AnalyticsSettingsPanel />}
+              {s.id === 'gsc' && <GscSettingsPanel />}
               {s.id === 'infrastructure' && <InfrastructureSection serverLatency={serverLatency} />}
             </div>
           </section>

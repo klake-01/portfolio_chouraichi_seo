@@ -2,6 +2,7 @@ export type CmsTabId =
   | 'cms-overview'
   | 'cms-articles'
   | 'cms-keywords'
+  | 'cms-gsc'
   | 'cms-seo-audits'
   | 'cms-internal-links'
   | 'cms-media'
@@ -286,6 +287,17 @@ export interface CmsOverviewPayload {
     good: number;
     needsWork: number;
     critical: number;
+  };
+  gscSummary?: {
+    connected: boolean;
+    propertyUri: string | null;
+    googleAccountEmail: string | null;
+    lastSyncedAt: string | null;
+    clicks: number;
+    impressions: number;
+    avgCtr: number;
+    avgPosition: number | null;
+    matchedPagesCount: number;
   };
   upcomingScheduled: Array<{
     id: string;

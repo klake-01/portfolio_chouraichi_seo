@@ -22,142 +22,29 @@ import {
   topBy,
   transitions,
   type EventRow,
-  type FunnelStep,
-  type SessionSummary
+  type FunnelStep
 } from '../utils/behaviorMetrics.js';
-import { buildArticleUrlPath } from '../utils/articleUtils.js';
+import {
+  EVENT_SELECT,
+  getBehaviorSettings,
+  loadBehaviorPeriod,
+  loadGscByUrl,
+  loadPageCatalog,
+  parseBehaviorRange,
+  SITE_ORIGIN,
+  toSessionRow
+} from '../services/behaviorQuery.js';
+import { behaviorExportRequestSchema, buildBehaviorExportSnapshot } from '../services/behaviorExportData.js';
+import { buildBehaviorExportZip } from '../services/behaviorZipExporter.js';
 
-const SITE = 'https://www.yassinechouraichi.com';
-const MAX_ROWS = 250_000;
-
-const rangeSchema = z.object({
-  from: z.string().optional(),
-  to: z.string().optional(),
-  source: z.string().max(20).optional(),
-  pageType: z.string().max(30).optional(),
-  device: z.string().max(10).optional(),
-  compare: z.enum(['0', '1']).optional()
-});
-
-const parseRange = (q: unknown) => {
-  const p = rangeSchema.parse(q || {});
-  const to = p.to ? new Date(`${p.to}T23:59:59.999Z`) : new Date();
-  const from = p.from ? new Date(`${p.from}T00:00:00.000Z`) : new Date(to.getTime() - 27 * 86400000);
-  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime()) || from > to) throw new Error('Période invalide');
-  return { from, to, source: p.source, pageType: p.pageType, device: p.device, compare: p.compare !== '0' };
-};
-
-const SELECT = {
-  eventName: true,
-  sessionId: true,
-  visitorId: true,
-  path: true,
-  pageType: true,
-  source: true,
-  sourceDetail: true,
-  landingPage: true,
-  device: true,
-  browser: true,
-  isConversion: true,
-  replayUrl: true,
-  properties: true,
-  createdAt: true
-} as const;
-
-async function loadRows(from: Date, to: Date): Promise<EventRow[]> {
-  return prisma.pageAnalyticsEvent.findMany({
-    where: { createdAt: { gte: from, lte: to }, sessionId: { not: null } },
-    orderBy: { createdAt: 'asc' },
-    take: MAX_ROWS,
-    select: SELECT
-  });
-}
-
-async function settings() {
-  const s = await prisma.analyticsSetting.findUnique({ where: { id: 1 } });
-  return {
-    retentionDays: s?.retentionDays ?? 395,
-    engagedSeconds: s?.engagedSeconds ?? 10,
-    openreplayUrl: s?.openreplayUrl || process.env.OPENREPLAY_DASHBOARD_URL || null,
-    trackerConfigured: Boolean(process.env.OPENREPLAY_PROJECT_KEY)
-  };
-}
-
-/** Rows + sessions for a period, with session-level filters (source, landing page type, device). */
-async function loadPeriod(from: Date, to: Date, f: { source?: string; pageType?: string; device?: string }, engagedSeconds: number) {
-  const all = await loadRows(from, to);
-  let sessions = buildSessions(all, engagedSeconds);
-  if (f.source) sessions = sessions.filter((s) => s.source === f.source);
-  if (f.device) sessions = sessions.filter((s) => s.device === f.device);
-  if (f.pageType) sessions = sessions.filter((s) => s.landingPageType === f.pageType);
-  const keep = new Set(sessions.map((s) => s.id));
-  const rows = f.source || f.device || f.pageType ? all.filter((r) => r.sessionId && keep.has(r.sessionId)) : all;
-  return { rows, sessions, truncated: all.length >= MAX_ROWS };
-}
-
-/** Every page we know about (site pages + published articles), with SEO attributes. */
-async function pageCatalog() {
-  const [pages, articles] = await Promise.all([
-    prisma.sitePage.findMany({
-      where: { articleId: null },
-      select: { urlPath: true, title: true, pageType: true, topicCluster: true, primaryKeyword: true, language: true, isIndexable: true, inSitemap: true }
-    }),
-    prisma.article.findMany({
-      where: { status: 'PUBLISHED', deletedAt: null },
-      select: {
-        slug: true,
-        language: true,
-        title: true,
-        category: { select: { name: true } },
-        keywords: { where: { targetType: 'PRIMARY' }, select: { keyword: { select: { keywordText: true } } }, take: 1 }
-      }
-    })
-  ]);
-  const typeOf = (t: string, path: string) =>
-    t === 'HOME' ? 'home' : t === 'MOTHER_HUB' ? (/\/blog\/$/.test(path) ? 'blog_hub' : 'hub') : t === 'CONVERSION' ? (/pricing|tarifs/.test(path) ? 'pricing' : 'conversion') : t === 'LEGAL' ? 'legal' : /pricing|tarifs/.test(path) ? 'pricing' : 'service';
-  const map = new Map<string, { title: string; pageType: string; cluster: string | null; keyword: string | null; language: string; indexable: boolean }>();
-  for (const p of pages) map.set(p.urlPath, { title: p.title, pageType: typeOf(p.pageType, p.urlPath), cluster: p.topicCluster, keyword: p.primaryKeyword, language: p.language, indexable: p.isIndexable && p.inSitemap });
-  for (const a of articles) {
-    map.set(buildArticleUrlPath(a.slug, a.language), {
-      title: a.title,
-      pageType: 'blog_article',
-      cluster: a.category?.name || null,
-      keyword: a.keywords[0]?.keyword.keywordText || null,
-      language: a.language,
-      indexable: true
-    });
-  }
-  return map;
-}
-
-/** Search Console clicks/impressions per URL, when data has been imported (never invented). */
-async function gscByUrl(from: Date, to: Date) {
-  const rows = await prisma.gscPerformance.groupBy({
-    by: ['canonicalUrl'],
-    where: { dateStart: { gte: from }, dateEnd: { lte: to } },
-    _sum: { clicks: true, impressions: true }
-  });
-  return new Map(rows.map((r) => [r.canonicalUrl, { clicks: r._sum.clicks || 0, impressions: r._sum.impressions || 0 }]));
-}
-
-const sessionRow = (s: SessionSummary) => ({
-  id: s.id,
-  start: s.start,
-  durationSec: s.durationSec,
-  entryPage: s.entryPage,
-  exitPage: s.exitPage,
-  pageViews: s.pageViews,
-  pages: s.pages,
-  events: s.events,
-  source: s.source,
-  sourceDetail: s.sourceDetail,
-  device: s.device,
-  browser: s.browser,
-  converted: s.converted,
-  intents: s.intents,
-  engaged: s.engaged,
-  replayUrl: s.replayUrl
-});
+const parseRange = parseBehaviorRange;
+const settings = getBehaviorSettings;
+const loadPeriod = loadBehaviorPeriod;
+const pageCatalog = loadPageCatalog;
+const gscByUrl = loadGscByUrl;
+const sessionRow = toSessionRow;
+const SELECT = EVENT_SELECT;
+const SITE = SITE_ORIGIN;
 
 const funnelStepSchema = z.object({
   type: z.enum(['page', 'event']),
@@ -504,6 +391,42 @@ export const behaviorRoutes: FastifyPluginAsync = async (server) => {
     const last = steps[steps.length - 1]?.sessions || 0;
     return reply.send({ success: true, data: { funnel: f, steps, sessions: sessions.length, overallRate: first ? Math.round((last / first) * 1000) / 10 : 0 } });
   });
+
+  // ---------------------------------------------------------------- export ZIP (PDF + Excel)
+  server.post(
+    '/api/v1/admin/behavior/export',
+    {
+      preHandler: [requireAdminAuth],
+      config: { rateLimit: { max: 15, timeWindow: '1 minute' } }
+    },
+    async (request, reply) => {
+      const parsed = behaviorExportRequestSchema.safeParse(request.body || {});
+      if (!parsed.success) {
+        return bad(reply, { message: parsed.error.issues[0]?.message || 'Paramètres d’export invalides' });
+      }
+      try {
+        const snapshot = await buildBehaviorExportSnapshot(parsed.data);
+        const zip = await buildBehaviorExportZip(snapshot);
+        return reply
+          .header('Content-Type', 'application/zip')
+          .header('Content-Disposition', `attachment; filename="${zip.filename}"`)
+          .header('Cache-Control', 'no-store')
+          .header('X-Content-Type-Options', 'nosniff')
+          .header('X-Export-Scope', snapshot.meta.scope)
+          .header('Content-Length', String(zip.buffer.length))
+          .send(zip.buffer);
+      } catch (e: any) {
+        request.log.error({ err: e }, 'Behavior ZIP export failed');
+        if (e?.message === 'Période invalide') {
+          return bad(reply, e);
+        }
+        return reply.status(500).send({
+          success: false,
+          error: { code: 'EXPORT_FAILED', message: 'Impossible de générer l’archive du rapport.' }
+        });
+      }
+    }
+  );
 
   // ---------------------------------------------------------------- settings
   server.get('/api/v1/admin/behavior/settings', admin, async (_request, reply) => {

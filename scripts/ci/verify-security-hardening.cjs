@@ -82,10 +82,31 @@ async function runSecurityHardeningTests() {
   );
 
   // 2. Unauthorized Access & Tampered JWT Rejection
-  for (const endpoint of ['/api/v1/admin/leads', '/api/v1/admin/audits', '/api/v1/admin/analytics', '/api/v1/admin/ai/providers']) {
+  for (const endpoint of [
+    '/api/v1/admin/leads',
+    '/api/v1/admin/audits',
+    '/api/v1/admin/analytics',
+    '/api/v1/admin/ai/providers',
+    '/api/v1/admin/gsc/status',
+    '/api/v1/admin/gsc/sync-logs',
+    '/api/v1/admin/cms/gsc/overview',
+    '/api/v1/admin/cms/gsc/pages',
+    '/api/v1/admin/cms/gsc/queries',
+    '/api/v1/admin/cms/gsc/opportunities'
+  ]) {
     const res = await fetch(`${API_BASE}${endpoint}`);
     assert(res.status === 401, `Protected route ${endpoint} blocks unauthenticated access (401)`, `got ${res.status}`);
   }
+  const behaviorExportUnauth = await fetch(`${API_BASE}/api/v1/admin/behavior/export`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ scope: 'full' }),
+  });
+  assert(
+    behaviorExportUnauth.status === 401,
+    'Protected route POST /api/v1/admin/behavior/export blocks unauthenticated access (401)',
+    `got ${behaviorExportUnauth.status}`
+  );
 
   // Forged admin token built at run time (no literal JWT in the repo for secret scanners to flag):
   // valid header + payload, signature that the server's secret can never produce.
@@ -139,6 +160,18 @@ async function runSecurityHardeningTests() {
     assert(
       providersRes.status === 200 && !providersBody.includes('encryptedKey'),
       'AI providers endpoint sanitizes secret ciphertext (no encryptedKey field leaked)'
+    );
+
+    const gscStatusRes = await fetch(`${API_BASE}/api/v1/admin/gsc/status`, {
+      headers: { Cookie: adminCookie },
+    });
+    const gscStatusBody = await gscStatusRes.text();
+    assert(
+      gscStatusRes.status === 200 &&
+        !gscStatusBody.includes('encryptedClientSecret') &&
+        !gscStatusBody.includes('encryptedRefreshToken') &&
+        !gscStatusBody.includes('GOCSPX-'),
+      'GSC status endpoint sanitizes OAuth ciphertext and Google secrets'
     );
   }
 

@@ -150,7 +150,8 @@ export const cmsArticleRoutes: FastifyPluginAsync = async (server: FastifyInstan
       totalTranslationGroups,
       keywordsCount,
       pendingSuggestionsCount,
-      categoriesCount
+      categoriesCount,
+      defaultGscProperty
     ] = await Promise.all([
       prisma.article.findMany({
         where: activeWhere,
@@ -172,8 +173,68 @@ export const cmsArticleRoutes: FastifyPluginAsync = async (server: FastifyInstan
       prisma.translationGroup.count(),
       prisma.keyword.count(),
       prisma.aiSuggestion.count({ where: { status: 'PENDING' } }),
-      prisma.category.count()
+      prisma.category.count(),
+      prisma.gscProperty.findFirst({
+        where: { isDefault: true, connection: { status: { not: 'DISCONNECTED' } } },
+        include: { connection: { select: { googleAccountEmail: true, status: true } } }
+      })
     ]);
+
+    let gscSummary: {
+      connected: boolean;
+      propertyUri: string | null;
+      googleAccountEmail: string | null;
+      lastSyncedAt: Date | null;
+      clicks: number;
+      impressions: number;
+      avgCtr: number;
+      avgPosition: number | null;
+      matchedPagesCount: number;
+    } = {
+      connected: false,
+      propertyUri: null,
+      googleAccountEmail: null,
+      lastSyncedAt: null,
+      clicks: 0,
+      impressions: 0,
+      avgCtr: 0,
+      avgPosition: null,
+      matchedPagesCount: 0
+    };
+
+    if (defaultGscProperty) {
+      const latestSnap = await prisma.gscPerformance.findFirst({
+        where: { propertyId: defaultGscProperty.id, queryText: null },
+        orderBy: { dateEnd: 'desc' },
+        select: { dateStart: true, dateEnd: true }
+      });
+      const gscPageRows = latestSnap
+        ? await prisma.gscPerformance.findMany({
+            where: {
+              propertyId: defaultGscProperty.id,
+              queryText: null,
+              dateStart: latestSnap.dateStart,
+              dateEnd: latestSnap.dateEnd
+            },
+            select: { sitePageId: true, clicks: true, impressions: true, averagePosition: true }
+          })
+        : [];
+      const clicks = gscPageRows.reduce((s, r) => s + r.clicks, 0);
+      const impressions = gscPageRows.reduce((s, r) => s + r.impressions, 0);
+      const posWeighted = gscPageRows.reduce((s, r) => s + Number(r.averagePosition) * Math.max(1, r.impressions), 0);
+      const matchedPagesCount = new Set(gscPageRows.map((r) => r.sitePageId).filter(Boolean)).size;
+      gscSummary = {
+        connected: defaultGscProperty.connection.status === 'CONNECTED',
+        propertyUri: defaultGscProperty.propertyUri,
+        googleAccountEmail: defaultGscProperty.connection.googleAccountEmail,
+        lastSyncedAt: defaultGscProperty.lastSyncedAt,
+        clicks,
+        impressions,
+        avgCtr: impressions > 0 ? clicks / impressions : 0,
+        avgPosition: impressions > 0 ? Number((posWeighted / impressions).toFixed(1)) : null,
+        matchedPagesCount
+      };
+    }
 
     const publishedArticles = allActive.filter((a) => a.status === ArticleStatus.PUBLISHED);
     const draftArticles = allActive.filter(
@@ -237,6 +298,7 @@ export const cmsArticleRoutes: FastifyPluginAsync = async (server: FastifyInstan
           fullyPairedBilingualGroups: fullyPairedGroups
         },
         seoHealthBands,
+        gscSummary,
         upcomingScheduled: upcomingScheduled.map((a) => ({
           id: a.id,
           title: a.title,

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Download, ExternalLink, Search, PenLine, Check, Minus } from 'lucide-react';
+import { ChevronDown, Download, ExternalLink, Search, PenLine, Check, Minus, Globe } from 'lucide-react';
 import { InventoryPage, PAGE_TYPE_LABEL, ROLE_LABEL, fmtInt, gscText } from './insights';
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#92CC64] focus-visible:ring-offset-1';
@@ -8,6 +8,11 @@ const TYPE_ORDER = ['HOME', 'MOTHER_HUB', 'CHILD_SILO', 'BLOG_ARTICLE', 'CONVERS
 interface InventoryPanelProps {
   pages: InventoryPage[];
   gscConnected: boolean;
+  topQueriesByPage?: Record<
+    string,
+    Array<{ query: string; clicks: number; impressions: number; ctr: number; position: number }>
+  >;
+  onInspectPage?: (pageId: string) => void;
   onOpenArticle: (articleId: string) => void;
 }
 
@@ -16,7 +21,13 @@ const csvCell = (v: unknown) => {
   return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
-export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnected, onOpenArticle }) => {
+export const InventoryPanel: React.FC<InventoryPanelProps> = ({
+  pages,
+  gscConnected,
+  topQueriesByPage,
+  onInspectPage,
+  onOpenArticle
+}) => {
   const [type, setType] = useState<string>('ALL');
   const [lang, setLang] = useState<'ALL' | 'fr' | 'en'>('ALL');
   const [q, setQ] = useState('');
@@ -131,7 +142,32 @@ export const InventoryPanel: React.FC<InventoryPanelProps> = ({ pages, gscConnec
               <PenLine className="w-3.5 h-3.5" /> Éditer l’article
             </button>
           )}
+          {onInspectPage && (
+            <button
+              type="button"
+              onClick={() => onInspectPage(p.id)}
+              data-testid={`inventory-inspect-gsc-${p.id}`}
+              className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#C8E5B4] bg-[#F4FAF0] text-[13px] font-medium text-[#276A3C] hover:bg-[#EBF6E4] cursor-pointer ${FOCUS}`}
+            >
+              <Globe className="w-3.5 h-3.5" /> Search Console & requêtes
+            </button>
+          )}
         </div>
+        {topQueriesByPage && (topQueriesByPage[p.id]?.length ?? 0) > 0 && (
+          <div className="pt-1">
+            <p className="text-[11px] text-[#60655C] mb-1">Principales requêtes Google observées</p>
+            <ul className="space-y-0.5 text-xs">
+              {topQueriesByPage[p.id].slice(0, 4).map((q) => (
+                <li key={q.query} className="flex items-center justify-between gap-2 text-[#171916]">
+                  <span className="truncate">{q.query}</span>
+                  <span className="shrink-0 tabular-nums text-[#60655C]">
+                    {q.clicks}c · {q.impressions}i · pos. {q.position.toFixed(1)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );

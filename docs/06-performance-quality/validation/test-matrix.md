@@ -21,6 +21,8 @@ To ensure optimal developer velocity without sacrificing quality, the test matri
 | **Route / SEO Metadata** | `scripts/seoPlugin.ts`, `src/pages/` | Build + HTML Prerender Check | `npm run build && python scripts/check_html_seo.py` | `< 20s` |
 | **Design System / CSS** | `src/index.css`, design tokens | Contrast Check + 320px Viewport | `python scripts/contrast.py` + manual DevTools audit | `< 30s` |
 | **E2E Critical Flow** | Modal, Lead Form, Accordion | Playwright Smoke Suite | `npm run test:e2e` | `< 45s` |
+| **Analytics & Behavior Export** | `src/pages/admin/behavior/`, `backend/src/services/behavior*`, `backend/src/routes/behavior.ts` | Backend Export Tests + RTL Modal + E2E Spec 12 + Security Gate | `cd backend; node --test dist/tests/behavior*.test.js` · `npm run test:e2e -- tests/e2e/specs/12-analytics-behavior-export-zip-pdf-excel.spec.ts` · `npm run ci:security` | `< 90s` |
+| **Google Search Console & Keywords** | `src/pages/admin/settings/GscSettingsPanel.tsx`, `src/pages/admin/cms/GscSearchConsoleView.tsx`, `backend/src/services/gsc*`, `backend/src/routes/cmsGsc.ts` | Backend GSC Tests + Vitest Components + E2E Spec 13 + Security Gate | `cd backend; node --test dist/tests/gsc*.test.js dist/tests/cmsGscRoutes.test.js` · `npx vitest run tests/unit/keywordInsights.test.ts tests/components/GscSettingsPanel.test.tsx tests/components/GscSearchConsoleView.test.tsx` · `npm run test:e2e -- tests/e2e/specs/13-gsc-auth-sync-and-articles-content.spec.ts` · `npm run ci:security` | `< 90s` |
 | **Pre-Release Full Suite** | Whole repository | Complete Quality Matrix | Lint + Build + E2E + Validate Docs | `< 90s` |
 
 ---

@@ -56,7 +56,8 @@ import {
   Target,
   PlayCircle,
   SlidersHorizontal,
-  BarChart3
+  BarChart3,
+  Globe
 } from 'lucide-react';
 import { BrandLogo } from '../../components/BrandLogo';
 import { Button } from '../../components/ui/Button';
@@ -68,6 +69,7 @@ const ContentOverviewView = React.lazy(() => import('./cms/ContentOverviewView')
 const ArticlesLibraryView = React.lazy(() => import('./cms/ArticlesLibraryView').then((m) => ({ default: m.ArticlesLibraryView })));
 const MediaLibraryView = React.lazy(() => import('./cms/MediaLibraryView').then((m) => ({ default: m.MediaLibraryView })));
 const KeywordResearchView = React.lazy(() => import('./cms/KeywordResearchView').then((m) => ({ default: m.KeywordResearchView })));
+const GscSearchConsoleView = React.lazy(() => import('./cms/GscSearchConsoleView').then((m) => ({ default: m.GscSearchConsoleView })));
 const SeoAuditsView = React.lazy(() => import('./cms/SeoAuditsView').then((m) => ({ default: m.SeoAuditsView })));
 const InternalLinkingView = React.lazy(() => import('./cms/InternalLinkingView').then((m) => ({ default: m.InternalLinkingView })));
 const ContentTemplatesView = React.lazy(() => import('./cms/ContentTemplatesView').then((m) => ({ default: m.ContentTemplatesView })));
@@ -169,6 +171,7 @@ export const AdminDashboardPage: React.FC<{
       'cms-overview',
       'cms-articles',
       'cms-keywords',
+      'cms-gsc',
       'cms-seo-audits',
       'cms-internal-links',
       'cms-media',
@@ -891,6 +894,7 @@ export const AdminDashboardPage: React.FC<{
     { id: 'cms-overview', label: "Vue d'ensemble Contenu", icon: LayoutGrid },
     { id: 'cms-articles', label: 'Articles', icon: FileText, badge: cmsArticlesCount },
     { id: 'cms-keywords', label: 'Mots-clés & Clusters', icon: KeyRound },
+    { id: 'cms-gsc', label: 'Search Console', icon: Globe },
     { id: 'cms-seo-audits', label: 'Audits SEO', icon: CheckSquare },
     { id: 'cms-internal-links', label: 'Maillage Interne', icon: Network },
     { id: 'cms-media', label: 'Médiathèque', icon: ImageIcon },
@@ -2253,12 +2257,40 @@ export const AdminDashboardPage: React.FC<{
           {/* CMS: Keywords Vault & 2-Tier Cannibalization Engine */}
           {activeTab === 'cms-keywords' && (
             <KeywordResearchView
-              onNavigateTab={(tab) => setActiveTab(tab as typeof activeTab)}
+              onNavigateTab={(tab) => {
+                if (tab === 'settings' || tab === 'settings-gsc') {
+                  window.location.hash = 'settings-gsc';
+                  setActiveTab('settings');
+                  setTimeout(() => document.getElementById('settings-gsc')?.scrollIntoView({ behavior: 'smooth' }), 150);
+                  return;
+                }
+                setActiveTab(tab as typeof activeTab);
+              }}
               onOpenArticle={(articleId) => {
                 const url = new URL(window.location.href);
                 url.searchParams.set('cmsTab', 'cms-articles');
                 url.searchParams.set('editorId', articleId);
                 url.searchParams.delete('kwTab');
+                window.history.replaceState({}, '', url.toString());
+                setIsEditingArticle(true);
+                setActiveTab('cms-articles');
+              }}
+            />
+          )}
+
+          {/* CMS: Google Search Console Pages, Queries & Assignment */}
+          {activeTab === 'cms-gsc' && (
+            <GscSearchConsoleView
+              onOpenSettings={() => {
+                window.location.hash = 'settings-gsc';
+                setActiveTab('settings');
+                setTimeout(() => document.getElementById('settings-gsc')?.scrollIntoView({ behavior: 'smooth' }), 150);
+              }}
+              onOpenKeywordResearch={() => setActiveTab('cms-keywords')}
+              onOpenArticle={(articleId) => {
+                const url = new URL(window.location.href);
+                url.searchParams.set('cmsTab', 'cms-articles');
+                url.searchParams.set('editorId', articleId);
                 window.history.replaceState({}, '', url.toString());
                 setIsEditingArticle(true);
                 setActiveTab('cms-articles');

@@ -54,6 +54,7 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
   );
   const issues = useMemo(() => (insights?.issues || []).filter((i) => i.keywordIds.includes(kw.id)), [insights, kw.id]);
   const gsc = gscText(insights?.gsc.byQuery[ascii(kw.keywordText)]);
+  const observedPages = insights?.gsc.byQueryPages?.[ascii(kw.keywordText)] ?? [];
   const history = kw.metrics;
   const prev = history[1];
   const delta = prev ? kw.searchVolume - prev.searchVolume : 0;
@@ -127,11 +128,33 @@ export const KeywordProfileDrawer: React.FC<KeywordProfileDrawerProps> = ({
           <section aria-label="Search Console">
             <h4 className="text-sm font-semibold text-[#171916] mb-2">Search Console · 28 jours</h4>
             {gsc ? (
-              <dl className="grid grid-cols-3 gap-px rounded-xl overflow-hidden border border-[#EEF0EB] bg-[#EEF0EB] text-[13px]" data-testid="keyword-profile-gsc">
-                {stat('Clics', gsc.clicks)}
-                {stat('Impressions', gsc.impressions)}
-                {stat('Position moy.', gsc.position)}
-              </dl>
+              <div className="space-y-2.5">
+                <dl className="grid grid-cols-3 gap-px rounded-xl overflow-hidden border border-[#EEF0EB] bg-[#EEF0EB] text-[13px]" data-testid="keyword-profile-gsc">
+                  {stat('Clics', gsc.clicks)}
+                  {stat('Impressions', gsc.impressions)}
+                  {stat('Position moy.', gsc.position)}
+                </dl>
+                {observedPages.length > 0 && (
+                  <ul className="rounded-xl border border-[#EEF0EB] bg-[#FAFAF8] divide-y divide-[#EEF0EB] text-xs">
+                    {observedPages.slice(0, 4).map((op) => {
+                      let urlPath = op.canonicalUrl;
+                      try {
+                        urlPath = new URL(op.canonicalUrl).pathname || '/';
+                      } catch {
+                        // keep raw
+                      }
+                      return (
+                        <li key={op.canonicalUrl} className="flex items-center justify-between gap-2 px-3 py-1.5">
+                          <span className="font-mono text-[#171916] truncate">{urlPath}</span>
+                          <span className="shrink-0 tabular-nums text-[#60655C]">
+                            {op.clicks}c · {op.impressions}i · pos. {op.position.toFixed(1)}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
             ) : (
               <p className="text-[13px] text-[#60655C]" data-testid="keyword-profile-gsc-empty">
                 {insights?.gsc.connected ? 'Aucune impression sur cette requête pour le moment.' : 'Search Console non connectée : clics, impressions et position apparaîtront ici.'}
