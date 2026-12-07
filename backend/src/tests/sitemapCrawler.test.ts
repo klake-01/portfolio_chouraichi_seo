@@ -39,7 +39,7 @@ test('content hash only changes when the content changes', () => {
 test('sitemap decision: only 200 + indexable + self-canonical pages are included', () => {
   const base = { status: 200, location: null, canonical: 'https://www.yassinechouraichi.com/seo/', noindex: false };
   assert.deepEqual(sitemapDecision('/seo/', base), { inSitemap: true, note: null });
-  assert.match(sitemapDecision('/web-development/pricing/', { ...base, status: 301, location: '/pricing/?service=web' }).note!, /Redirige \(301\)/);
+  assert.match(sitemapDecision('/web-development/pricing/', { ...base, status: 301, location: '/pricing/#web' }).note!, /Redirige \(301\)/);
   assert.equal(sitemapDecision('/seo/', { ...base, noindex: true }).note, 'noindex');
   assert.match(sitemapDecision('/seo', base).note!, /Canonique vers/);
   assert.match(sitemapDecision('/x/', { ...base, status: 404 }).note!, /404/);

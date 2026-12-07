@@ -66,10 +66,10 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
 
   const content = {
     h1: isEn
-      ? 'Accelerate your business growth in Morocco with high impact organic search optimization.'
+      ? 'SEO Services in Morocco : Direct Senior Alternative to Traditional Agencies'
       : 'Accélérez la croissance de votre entreprise au Maroc grâce au référencement naturel sur Google.',
     subtitle: isEn
-      ? 'I am Yassine CHOURAICHI, senior SEO consultant and web developer. I partner directly with Moroccan SMEs, startups, and enterprises to capture top Google rankings, attract qualified decision-makers, and turn organic visibility into recurring revenue.'
+      ? 'Looking for an SEO agency in Morocco without junior handoffs or agency markups? I am Yassine CHOURAICHI, a senior technical SEO consultant and web engineer. I partner directly with Moroccan SMEs and international brands expanding into Casablanca, Marrakech, Rabat, and Tangier to dominate Google.ma across English, French, and Arabic.'
       : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. J’accompagne les PME, start-ups et grands comptes au Maroc pour conquérir les premières positions sur Google, capter une audience qualifiée et transformer la visibilité en contrats récurrents.',
     
     heroPrimaryCta: isEn ? 'Request a Morocco SEO Audit' : 'Demander un audit de visibilité au Maroc',
@@ -356,13 +356,12 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-black text-[#171916] tracking-tight leading-[1.12] mb-6 text-balance">
                 {isEn ? (
                   <>
-                    Accelerate your business growth in Morocco with{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      strategic SEO
+                      SEO Services in Morocco
                     </span>{' '}
-                    on{' '}
+                    : Direct Senior Alternative to{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Google.</span>
+                      <span className="relative z-10 text-[#171916]">SEO Agencies.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -382,13 +381,12 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Accélérez la croissance de votre entreprise au Maroc grâce au{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      référencement naturel
+                      Référencement naturel au Maroc
                     </span>{' '}
-                    sur{' '}
+                    : développez votre visibilité sur{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Google.</span>
+                      <span className="relative z-10 text-[#171916]">Google.ma.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -816,6 +814,312 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 9b. SERP Deep-Dive (FR): Google.ma FR/AR/EN + GEO, Consultant vs Agence, Anti-Cannibalization Silo Routing & Transparency */}
+      {!isEn && (
+        <>
+          <section className="py-14 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  MARCHÉ GOOGLE.MA &amp; RECHERCHE IA
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Les Spécificités du Référencement Naturel sur Google.ma (FR, AR, EN &amp; GEO)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Réussir son référencement naturel au Maroc exige de comprendre la réalité locale de Google.ma — très différente d’une grille copier-coller conçue pour la France :
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    title: 'Multilinguisme & Intentions Réelles',
+                    desc: 'Les décideurs marocains recherchent majoritairement en français pour le B2B et les services, tout en combinant des variantes sans accents, de l’arabe ou de l’anglais pour les secteurs tech et export.',
+                  },
+                  {
+                    title: 'Vitesse Mobile 4G & Core Web Vitals',
+                    desc: 'Plus de 70 % des premières découvertes au Maroc s’effectuent sur smartphone. Un site rapide, léger et bien structuré prend un avantage immédiat sur des concurrents alourdis.',
+                  },
+                  {
+                    title: 'Double Visibilité SEO + GEO (Moteurs IA)',
+                    desc: 'Au-delà des 10 liens bleus de Google.ma, nous structurons vos entités Schema.org et vos preuves factuelles pour être cité dans Google AI Overviews, ChatGPT Search et Perplexity.',
+                  },
+                ].map((card, idx) => (
+                  <div key={idx} className="rounded-2xl border border-[#E8EAE5] bg-[#FAFAF8] p-6">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#171916] mb-2">{card.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{card.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="py-14 md:py-20 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-8">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  POSITIONNEMENT SENIOR
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Consultant SEO Senior vs. Agence de Référencement Naturel au Maroc
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  De nombreuses entreprises comparent une agence de référencement naturel au Maroc avec un consultant indépendant senior. Voici la différence concrète sur vos résultats :
+                </p>
+              </div>
+              <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] shadow-xs mb-12">
+                <table className="w-full text-left border-collapse bg-white">
+                  <thead>
+                    <tr className="bg-[#171916] text-white text-xs sm:text-sm font-display">
+                      <th className="px-5 py-4 font-semibold">Axe d’Exécution</th>
+                      <th className="px-5 py-4 font-semibold text-[#92CC64]">Consultant SEO Senior &amp; Dev</th>
+                      <th className="px-5 py-4 font-semibold">Agence SEO Traditionnelle</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Pilotage &amp; Expertise</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Échange direct avec le stratège qui exécute</td>
+                      <td className="px-5 py-4">Compte vendu par un senior, délégué à un junior</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Correctifs Techniques &amp; Code</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Implémentés proprement en production</td>
+                      <td className="px-5 py-4">Rapports PDF génériques rarement déployés</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Transparence Budgétaire</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">100 % du budget dédié à la performance</td>
+                      <td className="px-5 py-4">Marges de structure et frais commerciaux élevés</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="rounded-3xl bg-white border border-[#E8EAE5] p-7">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#171916] tracking-tight mb-3">
+                    Nos Expertises SEO Spécialisées au Maroc
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#525650] mb-4">
+                    Chaque besoin spécifique dispose de sa propre méthodologie dédiée :
+                  </p>
+                  <ul className="space-y-2.5 text-xs sm:text-sm">
+                    {[
+                      { url: '/seo/audit-seo/', label: 'Audit SEO technique et sémantique complet au Maroc' },
+                      { url: '/seo/referencement-local/', label: 'Référencement local Casablanca, Marrakech & Google Maps' },
+                      { url: '/seo/referencement-technique/', label: 'SEO technique, crawl Googlebot et Core Web Vitals' },
+                      { url: '/seo/seo-ecommerce/', label: 'SEO e-commerce pour boutiques et catalogues au Maroc' },
+                      { url: '/seo/seo-international/', label: 'SEO international, hreflang et expansion multi-marchés' },
+                    ].map((link) => (
+                      <li key={link.url}>
+                        <a
+                          href={link.url}
+                          onClick={(e) => { e.preventDefault(); onNavigate(link.url); }}
+                          className="inline-flex items-center gap-2 font-semibold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                        >
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                          <span>{link.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-3xl bg-[#F4FAF0] border border-[#C8E5B4] p-7 flex flex-col justify-between">
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#171916] tracking-tight mb-3">
+                      Transparence Totale : Nos Engagements Réels
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-3">
+                      <strong>Ce que nous promettons :</strong> une architecture irréprochable, des contenus alignés sur les SERP Google.ma, un reporting Google Search Console transparent et un suivi rigoureux des leads générés.
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-4">
+                      <strong>Ce que nous ne promettons jamais :</strong> une « 1ère place garantie en 15 jours » ou des backlinks artificiels qui mettent votre domaine en danger.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-4 pt-3 border-t border-[#C8E5B4]/70 text-xs sm:text-sm">
+                    <a
+                      href="/seo/tarifs-consultant-seo/"
+                      onClick={(e) => { e.preventDefault(); onNavigate('/seo/tarifs-consultant-seo/'); }}
+                      className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                    >
+                      Consulter nos tarifs SEO au Maroc
+                    </a>
+                    <a
+                      href="/blog/delai-resultats-seo/"
+                      onClick={(e) => { e.preventDefault(); onNavigate('/blog/delai-resultats-seo/'); }}
+                      className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                    >
+                      Comprendre les délais réalistes du SEO
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* 9c. SERP Deep-Dive (EN): Senior Engineer vs Agency in Morocco, EN/FR/AR Google.ma & Specialized Disciplines */}
+      {isEn && (
+        <>
+          <section className="py-14 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  CONSULTANT VS. AGENCY BENCHMARK
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Senior SEO Engineer vs. Traditional SEO Agency in Morocco
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  International companies searching for an SEO agency in Morocco often hit the same bottleneck: senior partners pitch the contract, then hand delivery to junior account managers who cannot edit React, Next.js, or WordPress code. Working directly with a senior SEO engineer removes the agency tax.
+                </p>
+              </div>
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] shadow-[0_6px_28px_rgba(23,25,22,0.04)]">
+                <table className="w-full text-left border-collapse min-w-[640px]">
+                  <thead>
+                    <tr className="bg-[#F1F4EE] border-b border-[#E8EAE5]">
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Comparison Criteria</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Traditional Moroccan SEO Agency</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#276A3C] bg-[#EBF6E4]/70">Direct Senior SEO Engineer</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm bg-white">
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Account Ownership</td>
+                      <td className="py-4 px-5 text-[#525650]">Account manager layer; junior specialists execute generic checklists</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">100% direct collaboration with Yassine CHOURAICHI from audit to deploy</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Technical &amp; Code Execution</td>
+                      <td className="py-4 px-5 text-[#525650]">Sends static PDF recommendations that stall in your dev backlog</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Ships production PRs for Core Web Vitals, SSR, hreflang, and JSON-LD</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Execution Speed</td>
+                      <td className="py-4 px-5 text-[#525650]">Multi-week approval chains and slow monthly ticket cycles</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">48h diagnostic turnarounds and rapid weekly shipping cadence</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Fee Structure &amp; Lock-in</td>
+                      <td className="py-4 px-5 text-[#525650]">Opaque agency margins and 12-month mandatory retainers</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Transparent USD / EUR / MAD scopes (from $150 audit · $450/mo) with zero lock-in</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-14 md:py-20 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  GOOGLE.MA MULTILINGUAL LANDSCAPE
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Winning Google.ma Across English, French &amp; Arabic Markets
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Morocco is a trilingual search market. Winning commercial demand in Casablanca, Rabat, Marrakech, and Tangier requires matching each industry to the exact language buyers actually type into Google.ma and AI assistants.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    title: 'English Queries (Tourism, Diaspora & Global B2B)',
+                    desc: 'Luxury hospitality in Marrakech, real estate investors, nearshore tech buyers, and international companies entering Morocco search predominantly in English—making clean EN silos high-margin quick wins.'
+                  },
+                  {
+                    title: 'French Commercial Demand (Casablanca & Rabat B2B)',
+                    desc: 'Over 75% of Moroccan B2B procurement, SaaS, legal, and industrial searches happen in French. We pair your English positioning with native French silos and reciprocal hreflang without cross-country cannibalization.'
+                  },
+                  {
+                    title: 'Arabic Search & AI Overviews (GEO Readiness)',
+                    desc: 'Consumer retail and local services blend Arabic, French, and Darija intent. We structure your Schema.org entities and server-rendered HTML so your brand is cited in both Google.ma and ChatGPT / Perplexity.'
+                  }
+                ].map((card, idx) => (
+                  <div key={idx} className="rounded-2xl border border-[#E8EAE5] bg-white p-6">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#171916] mb-2">{card.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{card.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="py-14 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  SPECIALIZED SILOS &amp; RETAINERS
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Specialized SEO Disciplines &amp; Transparent Retainers
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Every engagement is scoped cleanly in USD, EUR, or MAD—starting from a one-off forensic audit ($150 / 1,500 DH) to monthly organic growth retainers ($450–$1,200/mo). Explore the exact discipline your Moroccan roadmap requires:
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  {
+                    title: 'Forensic SEO Audit',
+                    desc: 'Manual traffic-drop diagnostics, server log review, and prioritized P0/P1 dev tickets.',
+                    url: '/en/seo/seo-audit/'
+                  },
+                  {
+                    title: 'Local SEO & Google Maps',
+                    desc: 'Google Business Profile dominance across Casablanca, Marrakech, Rabat, and Tangier.',
+                    url: '/en/seo/local-seo/'
+                  },
+                  {
+                    title: 'Technical SEO Engineering',
+                    desc: 'Core Web Vitals (LCP/INP/CLS), JavaScript SSR, crawl budget, and Schema JSON-LD.',
+                    url: '/en/seo/technical-seo/'
+                  },
+                  {
+                    title: 'Ecommerce SEO',
+                    desc: 'Category hierarchy, faceted navigation control, and Product schema for Shopify & WooCommerce.',
+                    url: '/en/seo/ecommerce-seo/'
+                  },
+                  {
+                    title: 'Transparent SEO Pricing',
+                    desc: 'Full USD, EUR, and MAD breakdown of one-off audits and monthly consulting retainers.',
+                    url: '/en/seo/consulting-pricing/'
+                  },
+                  {
+                    title: 'GEO & AI Search Optimization',
+                    desc: 'Entity structuring and citation engineering for Google AI Overviews, ChatGPT, and Perplexity.',
+                    url: '/en/seo/geo-ai-search/'
+                  }
+                ].map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.url);
+                    }}
+                    className="rounded-2xl border border-[#E8EAE5] hover:border-[#92CC64] bg-[#FAFAF8] p-5 transition-all group flex flex-col justify-between"
+                  >
+                    <div>
+                      <h3 className="font-bold text-sm sm:text-base text-[#171916] group-hover:text-[#276A3C] mb-1.5 flex items-center justify-between gap-2">
+                        <span>{item.title}</span>
+                        <ArrowRight className="w-4 h-4 text-[#7DB950] shrink-0 group-hover:translate-x-1 transition-transform" />
+                      </h3>
+                      <p className="text-xs text-[#525650] leading-relaxed">{item.desc}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* 10. Section 7: FAQs Accordion with Schema.org FAQPage */}
       <section ref={faqRef} className="bg-white py-16 md:py-24 border-y border-[#E8EAE5]">

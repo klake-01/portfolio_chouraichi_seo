@@ -161,6 +161,25 @@ export interface DevPageDataContract {
     desc: string;
     buttonText: string;
   };
+  diagnosticSignals?: {
+    tag: string;
+    h2: string;
+    subtitle: string;
+    items: Array<{ title: string; desc: string }>;
+  };
+  scenarioMatrix?: {
+    tag: string;
+    h2: string;
+    subtitle: string;
+    columns: [string, string, string, string];
+    rows: Array<{ scenario: string; seoRisk: string; timeline: string; budget: string }>;
+  };
+  contextualGuides?: {
+    tag: string;
+    h2: string;
+    subtitle: string;
+    links: Array<{ title: string; desc: string; url: string; anchor: string }>;
+  };
   finalCta: {
     badge?: string;
     h2: string;
@@ -698,6 +717,126 @@ export const DevMotherPageTemplate: React.FC<DevMotherPageTemplateProps> = ({
                     <span>{isEn ? 'Explore this service' : 'Consulter cette prestation'}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          OPTIONAL SERP DEEP-DIVE SECTIONS (Diagnostic Signals, Scenario Matrix, Contextual Guides)
+          ========================================================================= */}
+      {data.diagnosticSignals && (
+        <section className="py-14 sm:py-20 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-medium mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>{data.diagnosticSignals.tag}</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                {data.diagnosticSignals.h2}
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                {data.diagnosticSignals.subtitle}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {data.diagnosticSignals.items.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white rounded-2xl border border-[#E8EAE5] p-6 shadow-xs hover:border-[#92CC64] transition-colors"
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="w-7 h-7 rounded-lg bg-[#EBF6E4] text-[#276A3C] font-mono text-xs font-bold flex items-center justify-center">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="font-display text-base font-bold text-[#171916]">{item.title}</h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {data.scenarioMatrix && (
+        <section className="py-14 sm:py-20 bg-white border-t border-[#E8EAE5]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-medium mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>{data.scenarioMatrix.tag}</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                {data.scenarioMatrix.h2}
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                {data.scenarioMatrix.subtitle}
+              </p>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] shadow-xs">
+              <table className="w-full text-left border-collapse bg-white">
+                <thead>
+                  <tr className="bg-[#171916] text-white text-xs sm:text-sm font-display">
+                    {data.scenarioMatrix.columns.map((col, i) => (
+                      <th key={i} className="px-5 py-4 font-semibold">{col}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm text-[#383D36]">
+                  {data.scenarioMatrix.rows.map((row, idx) => (
+                    <tr key={idx} className={idx % 2 === 1 ? 'bg-[#FAFAF8]' : 'bg-white'}>
+                      <td className="px-5 py-4 font-bold text-[#171916]">{row.scenario}</td>
+                      <td className="px-5 py-4">{row.seoRisk}</td>
+                      <td className="px-5 py-4 font-medium">{row.timeline}</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">{row.budget}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {data.contextualGuides && (
+        <section className="py-12 sm:py-16 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-medium mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>{data.contextualGuides.tag}</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-2">
+                {data.contextualGuides.h2}
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650]">{data.contextualGuides.subtitle}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {data.contextualGuides.links.map((item, idx) => (
+                <a
+                  key={idx}
+                  href={item.url}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate(item.url);
+                  }}
+                  className="bg-white p-5 rounded-2xl border border-[#E8EAE5] hover:border-[#92CC64] transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <h3 className="font-display text-base font-bold text-[#171916] group-hover:text-[#276A3C] mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-3">{item.desc}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#276A3C]">
+                    {item.anchor}
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </a>
               ))}
             </div>

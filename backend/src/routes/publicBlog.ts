@@ -318,6 +318,7 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
         slug: article.slug,
         urlPath: buildArticleUrlPath(article.slug, article.language),
         canonicalUrl: article.canonicalUrl || buildArticleCanonicalUrl(article.slug, article.language),
+        robotsDirective: article.robotsDirective,
         language: article.language,
         contentHtml: responsiveBodyHtml,
         excerpt: article.excerpt,
@@ -396,7 +397,11 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
       : new Map();
     const imageTags = (art: (typeof indexable)[number]) => {
       const urls: string[] = [];
-      if (art.featuredImage) urls.push(absoluteUrl(art.featuredImage.webpUrl || art.featuredImage.publicUrl));
+      if (art.featuredImage) {
+        urls.push(absoluteUrl(art.featuredImage.webpUrl || art.featuredImage.publicUrl));
+      } else {
+        urls.push('https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp');
+      }
       for (const id of figureMediaIds(art.contentHtml || '')) {
         const m = bodyAssets.get(id);
         if (m) urls.push(absoluteUrl(m.webpUrl || m.publicUrl));
@@ -423,6 +428,9 @@ export const publicBlogRoutes: FastifyPluginAsync = async (server) => {
     <xhtml:link rel="alternate" hreflang="fr" href="${frLoc}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${frLoc}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>
+    <image:image>
+      <image:loc>https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp</image:loc>
+    </image:image>
   </url>`;
     });
 
@@ -618,7 +626,10 @@ ${urlEntries.join('\n')}
       const img = article.featuredImage;
       const imgSrc = img ? img.webpUrl || img.publicUrl : null;
       const absImg = imgSrc ? (imgSrc.startsWith('http') ? imgSrc : `https://www.yassinechouraichi.com${imgSrc}`) : 'https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp';
-      const robots = /noindex|none/i.test(article.robotsDirective || '') ? escapeHtml(article.robotsDirective) : 'index, follow, max-image-preview:large';
+      const imgWidth = img?.width || (imgSrc ? 1600 : 1024);
+      const imgHeight = img?.height || (imgSrc ? 840 : 1024);
+      const imgAlt = img?.altText || article.title;
+      const robots = /noindex|none/i.test(article.robotsDirective || '') ? escapeHtml(article.robotsDirective) : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
       const jsonLd = JSON.stringify(generatedSchema.jsonLd).replace(/</g, String.fromCharCode(92) + 'u003c');
       const headTags = [
         `<title>${escapeHtml(title)}</title>`,
@@ -633,12 +644,16 @@ ${urlEntries.join('\n')}
         `<meta property="og:site_name" content="Yassine CHOURAICHI" />`,
         `<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'fr_FR'}" />`,
         `<meta property="og:image" content="${escapeHtml(absImg)}" />`,
+        `<meta property="og:image:width" content="${imgWidth}" />`,
+        `<meta property="og:image:height" content="${imgHeight}" />`,
+        `<meta property="og:image:alt" content="${escapeHtml(imgAlt)}" />`,
         article.publishedAt ? `<meta property="article:published_time" content="${article.publishedAt.toISOString()}" />` : '',
         `<meta property="article:modified_time" content="${article.updatedAt.toISOString()}" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
         `<meta name="twitter:description" content="${escapeHtml(desc)}" />`,
         `<meta name="twitter:image" content="${escapeHtml(absImg)}" />`,
+        `<meta name="twitter:image:alt" content="${escapeHtml(imgAlt)}" />`,
         imgSrc ? `<link rel="preload" as="image" href="${escapeHtml(imgSrc)}" fetchpriority="high" />` : '',
         `<script type="application/ld+json">${jsonLd}</script>`
       ]

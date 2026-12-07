@@ -43,15 +43,15 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
         }
       : {
           prefix: '',
-          targetWord: 'Refonte de site web SEO',
-          suffix: 'au Maroc : modernisation graphique et préservation du trafic',
+          targetWord: 'Refonte de Site Web au Maroc',
+          suffix: ': Modernisation UX & Migration SEO Sans Perte de Trafic',
         },
     heroDescription: isEn
       ? 'Strategic website redesign combining modern full-stack UI, sub-second speeds, and rigorous 1-to-1 301 redirect architecture ensuring 100% preservation of your historical Google rankings.'
-      : 'Refonte de site web au Maroc sans risque pour votre référencement naturel : plan de redirection 301 exhaustif, refonte UX/UI moderne, vitesse décuplée et maintien garanti de vos positions Google.',
+      : 'Refonte de site web au Maroc (Casablanca, Rabat, Marrakech, Tanger) avec migration SEO sécurisée : audit pré-refonte, plan de redirection 301 exhaustif, refonte UX/UI moderne et Core Web Vitals optimisés.',
     heroCta: {
-      primaryText: isEn ? 'Plan Your Risk-Free Redesign' : 'Planifier votre Refonte SEO',
-      secondaryText: isEn ? 'Explore Redesign Rates' : 'Consulter les Tarifs Refonte',
+      primaryText: isEn ? 'Plan Your Risk-Free Redesign' : 'Demander un Diagnostic Pré-Refonte',
+      secondaryText: isEn ? 'Explore Redesign Rates' : 'Estimer le Budget Refonte',
     },
     heroIndicators: isEn
       ? [
@@ -414,8 +414,113 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
               q: 'Peut-on moderniser l’interface tout en conservant notre base de données existante ?',
               a: 'Absolument. Nous concevons régulièrement des front-ends modernes découplés (React / Next.js) qui se branchent directement sur vos bases de données ou ERP actuels sans rupture de service.',
             },
+            {
+              q: 'Quel budget prévoir pour une refonte de site web au Maroc ?',
+              a: 'Une refonte graphique et UX d’un site vitrine se situe généralement entre 6 000 et 12 000 DH. Une refonte complète orientée SEO & Core Web Vitals démarre entre 10 000 et 20 000 DH, et une migration e-commerce ou sur-mesure complexe démarre dès 18 000 DH selon le volume d’URLs et les intégrations.',
+            },
+            {
+              q: 'Intervenez-vous partout au Maroc et combien de temps dure la refonte ?',
+              a: 'Nous accompagnons des PME et entreprises B2B à Casablanca, Rabat, Marrakech, Tanger et à l’international. Une refonte complète sécurisée prend en moyenne 4 à 7 semaines entre l’audit initial, les maquettes, le développement, la recette staging des redirections 301 et la mise en ligne.',
+            },
           ],
     },
+    diagnosticSignals: isEn
+      ? undefined
+      : {
+          tag: 'DIAGNOSTIC PRÉ-REFONTE',
+          h2: 'Quand Faut-Il Lancer une Refonte de Site Web ? (6 Signaux Concrets)',
+          subtitle:
+            'Avant de refaire votre site internet au Maroc, identifiez les freins techniques et UX qui vous coûtent des clients sur Google.',
+          items: [
+            {
+              title: 'Lenteur mobile & Core Web Vitals dégradés',
+              desc: 'Un LCP supérieur à 2,5 secondes ou un thème WordPress/Prestashop surchargé pénalise directement vos classements Google et augmente le taux de rebond sur 4G.',
+            },
+            {
+              title: 'Baisse du taux de conversion & devis',
+              desc: 'Votre site reçoit des visites mais génère peu d’appels ou de formulaires : parcours confus, CTA peu visibles et manque de preuves commerciales claires.',
+            },
+            {
+              title: 'Architecture URL & SEO technique cassés',
+              desc: 'Contenus dupliqués, pages orphelines, balises Hn incohérentes ou absence de données structurées Schema.org freinent votre visibilité sur Google.ma.',
+            },
+            {
+              title: 'Design daté qui affaiblit votre crédibilité',
+              desc: 'Une identité visuelle vieillissante donne un avantage immédiat à vos concurrents à Casablanca, Rabat ou Marrakech dès les 3 premières secondes.',
+            },
+            {
+              title: 'CMS rigide ou difficile à maintenir',
+              desc: 'Chaque modification exige un développeur, les plugins cassent à chaque mise à jour et les failles de sécurité s’accumulent.',
+            },
+            {
+              title: 'Évolution de votre offre ou repositionnement',
+              desc: 'Nouveaux services, expansion multi-villes ou passage à l’international : votre arborescence actuelle ne reflète plus votre modèle économique.',
+            },
+          ],
+        },
+    scenarioMatrix: isEn
+      ? undefined
+      : {
+          tag: 'SCÉNARIOS & FOURCHETTES MAROC',
+          h2: 'Refonte Graphique, Refonte SEO ou Migration Complète : Quel Scénario Choisir ?',
+          subtitle:
+            'Comparez l’impact SEO, les délais et les budgets indicatifs en Dirhams (DH) pour choisir le périmètre le plus rentable.',
+          columns: ['Scénario de Refonte', 'Enjeu & Risque SEO', 'Délai Moyen', 'Budget Indicatif (DH)'],
+          rows: [
+            {
+              scenario: 'Refonte Graphique & UX (Site Vitrine)',
+              seoRisk: 'Risque faible si URLs et balises H1/Title sont strictement conservées',
+              timeline: '3 à 4 semaines',
+              budget: '6 000 – 12 000 DH',
+            },
+            {
+              scenario: 'Refonte SEO, Architecture & Core Web Vitals',
+              seoRisk: 'Risque maîtrisé par audit pré-refonte + matrice 301 + silos sémantiques',
+              timeline: '4 à 6 semaines',
+              budget: '10 000 – 20 000 DH',
+            },
+            {
+              scenario: 'Migration CMS / E-commerce (WordPress, Prestashop → React/Next.js)',
+              seoRisk: 'Risque élevé sans ingénierie : exige crawl complet, 301 Nginx et suivi 30j GSC',
+              timeline: '6 à 8 semaines',
+              budget: 'Dès 18 000 DH',
+            },
+          ],
+        },
+    contextualGuides: isEn
+      ? undefined
+      : {
+          tag: 'RESSOURCES & GUIDES TECHNIQUES',
+          h2: 'Guides Complémentaires pour Sécuriser Votre Refonte SEO',
+          subtitle:
+            'Consultez nos checklists d’ingénierie et nos grilles tarifaires pour préparer votre projet en toute sérénité.',
+          links: [
+            {
+              title: 'Checklist SEO Complète Avant Refonte de Site Web',
+              desc: 'Les vérifications indispensables avant, pendant et après la mise en ligne pour protéger 100 % de vos positions.',
+              url: '/blog/checklist-seo-avant-refonte-site/',
+              anchor: 'Lire la checklist SEO avant refonte',
+            },
+            {
+              title: 'Guide des Redirections 301 lors d’une Migration Web',
+              desc: 'Comment construire un plan de redirection propre, éviter les chaînes 301 et préserver l’autorité de vos backlinks.',
+              url: '/blog/redirection-301-migration-site-web/',
+              anchor: 'Consulter le guide des redirections 301',
+            },
+            {
+              title: 'Audit SEO Technique & Sémantique Pré-Refonte',
+              desc: 'Cartographiez vos pages rentables, vos freins de crawl et vos opportunités de mots-clés avant de toucher au design.',
+              url: '/seo/audit-seo/',
+              anchor: 'Découvrir notre audit SEO pré-refonte',
+            },
+            {
+              title: 'Simulateur de Tarifs SEO & Développement Web',
+              desc: 'Estimez en quelques clics l’investissement de votre refonte et demandez un devis ferme sous 24 heures.',
+              url: '/pricing/',
+              anchor: 'Estimer le budget de votre refonte',
+            },
+          ],
+        },
     pricingAnchor: {
       tag: isEn ? 'TRANSPARENT INVESTMENT' : 'INVESTISSEMENT TRANSPARENT',
       h2: isEn ? 'Predictable Redesign & Migration Packages' : 'Tarifs & Forfaits de Refonte SEO Sécurisée',

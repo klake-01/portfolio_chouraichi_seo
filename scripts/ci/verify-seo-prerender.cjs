@@ -38,6 +38,7 @@ const issues = {
   IMG_004_BROKEN: [],    // broken internal images
   IMG_002_ALT: [],       // unhidden empty alt=""
   SCHEMA_JSONLD: [],     // malformed JSON-LD blocks
+  SERP_MEDIA: [],        // missing max-image-preview:large, og:image, ImageObject, primaryImageOfPage, or 404 schema image
   CANONICAL_HREFLANG: [],// missing/non-self canonical or missing reciprocal hreflang
   IDX_005_NOINDEX: [],   // links to noindex pages from depth-1 hubs
   CONT_001_THIN: [],     // indexable self-canonical pages < 300 words
@@ -60,6 +61,13 @@ if (!fs.existsSync(sitemapStaticPath)) {
     if (!locs.includes(`${SITE}${required}`)) {
       issues.SITEMAP_ROBOTS.push(`${required} missing from dist/sitemap-static.xml`);
     }
+  }
+  if (!xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"')) {
+    issues.SITEMAP_ROBOTS.push('dist/sitemap-static.xml missing xmlns:image namespace');
+  }
+  const imageLocs = xml.match(/<image:loc>[^<]+<\/image:loc>/g) || [];
+  if (imageLocs.length < locs.length) {
+    issues.SITEMAP_ROBOTS.push(`dist/sitemap-static.xml has ${imageLocs.length} <image:loc> entries for ${locs.length} URLs`);
   }
 }
 
@@ -154,9 +162,10 @@ for (const file of htmlFiles) {
 
   // 3c. JSON-LD validation
   const ldBlocks = [...content.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const parsedLdBlocks = [];
   for (const block of ldBlocks) {
     try {
-      JSON.parse(block[1]);
+      parsedLdBlocks.push(JSON.parse(block[1]));
     } catch (err) {
       issues.SCHEMA_JSONLD.push({ file: rel, error: err.message });
     }
@@ -177,6 +186,45 @@ for (const file of htmlFiles) {
   }
 
   if (isSelfCanonical && !isNoindex && !isRedirect && !is404) {
+    // SERP media & schema invariants
+    if (!/max-image-preview:large/i.test(robots)) {
+      issues.SERP_MEDIA.push({ file: rel, reason: `Missing max-image-preview:large in robots ("${robots}")` });
+    }
+    const ogImg = content.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1] || '';
+    const ogImgW = content.match(/<meta\s+property=["']og:image:width["']\s+content=["']([^"']+)["']/i)?.[1] || '';
+    const ogImgH = content.match(/<meta\s+property=["']og:image:height["']\s+content=["']([^"']+)["']/i)?.[1] || '';
+    const ogImgAlt = content.match(/<meta\s+property=["']og:image:alt["']\s+content=["']([^"']+)["']/i)?.[1] || '';
+    const twImg = content.match(/<meta\s+name=["']twitter:image["']\s+content=["']([^"']+)["']/i)?.[1] || '';
+    if (!ogImg || !ogImgW || !ogImgH || !ogImgAlt || !twImg) {
+      issues.SERP_MEDIA.push({ file: rel, reason: 'Incomplete og:image / twitter:image metadata' });
+    } else if (ogImg.startsWith(`${SITE}/`)) {
+      const ogDisk = path.join(DIST_DIR, ogImg.slice(SITE.length + 1).split('?')[0]);
+      if (!fs.existsSync(ogDisk)) {
+        issues.SERP_MEDIA.push({ file: rel, reason: `og:image asset missing in dist/: ${ogImg}` });
+      }
+    }
+
+    const graphNodes = parsedLdBlocks.flatMap((doc) => (Array.isArray(doc['@graph']) ? doc['@graph'] : [doc]));
+    const primaryImageNode = graphNodes.find(
+      (n) => n && n['@type'] === 'ImageObject' && n['@id'] === `${canonical}#primaryimage`
+    );
+    const hasPrimaryImageRef = graphNodes.some((n) => n && n.primaryImageOfPage && n.primaryImageOfPage['@id'] === `${canonical}#primaryimage`);
+    if (!primaryImageNode || !hasPrimaryImageRef) {
+      issues.SERP_MEDIA.push({ file: rel, reason: 'Missing #primaryimage ImageObject or WebPage.primaryImageOfPage' });
+    } else if (typeof primaryImageNode.url === 'string' && primaryImageNode.url.startsWith(`${SITE}/`)) {
+      const schemaDisk = path.join(DIST_DIR, primaryImageNode.url.slice(SITE.length + 1).split('?')[0]);
+      if (!fs.existsSync(schemaDisk)) {
+        issues.SERP_MEDIA.push({ file: rel, reason: `Schema primaryImage asset missing in dist/: ${primaryImageNode.url}` });
+      }
+    }
+    const svgLogo = graphNodes.some((n) => {
+      const logoUrl = typeof n?.logo === 'string' ? n.logo : n?.logo?.url;
+      return typeof logoUrl === 'string' && logoUrl.endsWith('.svg');
+    });
+    if (svgLogo) {
+      issues.SERP_MEDIA.push({ file: rel, reason: 'SVG URL used for Organization.logo in JSON-LD (must be raster)' });
+    }
+
     const hasFr = /<link\s+rel=["']alternate["']\s+hreflang=["']fr["']/i.test(content);
     const hasEn = /<link\s+rel=["']alternate["']\s+hreflang=["']en["']/i.test(content);
     const hasDefault = /<link\s+rel=["']alternate["']\s+hreflang=["']x-default["']/i.test(content);

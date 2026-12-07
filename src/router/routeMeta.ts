@@ -4,6 +4,7 @@
  */
 
 import { Language } from '../data/portfolioData';
+import { getRouteMediaLocalized } from '../data/routeMedia';
 import { RouteType } from './routeParser';
 
 export function updateMetaTag(selector: string, attribute: string, value: string) {
@@ -32,6 +33,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
 
   document.documentElement.lang = lang;
   const isEn = lang === 'en';
+
+  // Published articles own their head (server shell + applyArticleHeadMeta). Writing the generic blog
+  // values here made the rendered canonical point to the blog hub and de-indexed every article.
+  if (currentRoute === 'blog-article') return;
 
   let title = '';
   let description = '';
@@ -121,10 +126,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   } else if (currentRoute === 'web-dev-website-redesign') {
     title = isEn
       ? 'SEO Website Redesign Services | Zero Ranking Loss Plan'
-      : 'Refonte Site Web SEO Maroc | Modernisation & Trafic Garanti';
+      : 'Refonte Site Web Maroc : Sans Perte SEO & Performance';
     description = isEn
       ? 'Strategic SEO website redesign services: modern full-stack UI overhaul, 301 redirect architecture, and seamless migration with zero organic traffic loss.'
-      : 'Refonte de site internet au Maroc avec maintien strict du SEO : plan de redirection 301, modernisation graphique, vitesse accrue et zéro perte de trafic.';
+      : 'Refonte de site web au Maroc avec migration SEO sécurisée : audit pré-refonte, redirections 301, UX/UI moderne et Core Web Vitals. Devis clair sous 24h.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/web-development/website-redesign/'
       : 'https://www.yassinechouraichi.com/web-development/website-redesign/';
@@ -135,9 +140,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
     description = isEn
       ? 'Web development cost estimate & transparent pricing guide: showcase websites, custom web apps, and ecommerce. Transparent written quotes in 24 hours.'
       : 'Guide transparent des tarifs de création de site web au Maroc en 2026 : site vitrine, e-commerce, application sur-mesure. Devis clair sous 24h.';
+    // Legacy URL, 301-redirected to the single pricing page: never advertise it as canonical.
     canonical = isEn
-      ? 'https://www.yassinechouraichi.com/en/web-development/pricing/'
-      : 'https://www.yassinechouraichi.com/web-development/pricing/';
+      ? 'https://www.yassinechouraichi.com/en/pricing/'
+      : 'https://www.yassinechouraichi.com/pricing/';
   } else if (currentRoute === 'seo') {
     title = isEn
       ? 'International SEO Consulting & Strategy | Y.CHOURAICHI'
@@ -151,59 +157,59 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   } else if (currentRoute === 'local-seo') {
     title = isEn
       ? 'Local SEO Services | Google Map Pack & Maps · Y.CHOURAICHI'
-      : 'SEO Local au Maroc | Google Business Profile · Y.CHOURAICHI';
+      : 'SEO Local Maroc & Casablanca : Google Maps & Fiche GBP';
     description = isEn
       ? 'Drive high-intent local customers to your business. Comprehensive Google Business Profile optimization, citation audits, and prominent map pack rankings.'
-      : 'Optimisez votre visibilité locale au Maroc sur Google Maps et dans les recherches de proximité. Attirez des clients dans votre zone de chalandise.';
+      : 'Référencement local au Maroc (Casablanca, Rabat, Marrakech) : optimisation fiche Google Business Profile, Google Maps, avis clients et NAP. Audit offert.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/local-seo/'
       : 'https://www.yassinechouraichi.com/seo/referencement-local/';
   } else if (currentRoute === 'technical-seo') {
     title = isEn
       ? 'Technical SEO Consultant | Crawl & Speed · Y.CHOURAICHI'
-      : 'SEO Technique & Performance Web | Audit · Y.CHOURAICHI';
+      : 'SEO Technique Maroc : Core Web Vitals, Crawl & Indexation';
     description = isEn
       ? 'Resolve complex technical bottlenecks preventing indexation. Advanced crawl budget audits, JavaScript rendering optimization, and Core Web Vitals fixes.'
-      : 'Éliminez les blocages techniques qui freinent Googlebot. Optimisation du crawl budget, de l’indexabilité, des Core Web Vitals et du rendu JavaScript.';
+      : 'Ingénieur SEO technique au Maroc : optimisation Core Web Vitals (LCP, INP, CLS), indexation, rendu JavaScript, canonicals et sprint technique en 2 semaines.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/technical-seo/'
       : 'https://www.yassinechouraichi.com/seo/referencement-technique/';
   } else if (currentRoute === 'seo-audit') {
     title = isEn
-      ? 'Comprehensive SEO Audit | In-Depth Diagnostic · Y.CHOURAICHI'
-      : 'Audit SEO au Maroc | Diagnostic & Plan · Y.CHOURAICHI';
+      ? 'Forensic SEO Audit Services : Traffic Drop & Technical QA'
+      : 'Audit & Analyse SEO Maroc : Diagnostic Complet & Plan 2026';
     description = isEn
-      ? 'Uncover hidden ranking barriers and revenue opportunities with an exhaustive SEO audit. Technical, semantic, and competitor analysis with a clear roadmap.'
-      : 'Audit SEO approfondi de votre site web par Yassine Chouraichi. Diagnostic technique, sémantique et concurrentiel avec feuille de route opérationnelle.';
+      ? 'Senior forensic SEO audit for traffic drops, Core Update recovery, crawl traps, and JS rendering issues. Manual engineering diagnostics & P0/P1 roadmap.'
+      : 'Audit et analyse SEO complet au Maroc : diagnostic technique, sémantique et concurrentiel sur 40+ points, livrable priorisé et tarifs clairs en DH.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/'
       : 'https://www.yassinechouraichi.com/seo/audit-seo/';
   } else if (currentRoute === 'ecommerce-seo') {
     title = isEn
       ? 'Ecommerce SEO Services | Scale Online Revenue · Y.CHOURAICHI'
-      : 'SEO E-commerce au Maroc | Visibilité Boutique · Y.CHOURAICHI';
+      : 'Référencement Site E-commerce Maroc : SEO Boutique 2026';
     description = isEn
       ? 'Turn search queries into steady online orders. Strategic category architecture, clean faceted navigation handling, and high-impact product page SEO.'
-      : 'Générez plus de ventes en ligne grâce au SEO e-commerce : gestion du crawl des facettes, balisage Schema et positionnement des fiches produits.';
+      : 'Référencement site e-commerce au Maroc (Shopify, WooCommerce, PrestaShop) : architecture catégories, filtres, fiches produits, Schema Product et ventes.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/ecommerce-seo/'
       : 'https://www.yassinechouraichi.com/seo/seo-ecommerce/';
   } else if (currentRoute === 'international-seo') {
     title = isEn
       ? 'Multilingual SEO Strategy | Global Growth · Y.CHOURAICHI'
-      : 'SEO International & Multilingue | Hreflang · Y.CHOURAICHI';
+      : 'Référencement International Maroc : Hreflang & Multilingue';
     description = isEn
       ? 'Expand seamlessly into foreign markets. Flawless reciprocal hreflang architecture, localized search intent alignment, and international domain strategy.'
-      : 'Développez votre audience sur les marchés étrangers. Déploiement rigoureux des balises hreflang, architecture multi-pays et ciblage sémantique localisé.';
+      : 'Référencement international depuis le Maroc : architecture multilingue (FR/EN/AR), balises hreflang, transcréation et netlinking export. Audit offert.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/international-seo/'
       : 'https://www.yassinechouraichi.com/seo/seo-international/';
   } else if (currentRoute === 'keyword-research-content') {
     title = isEn
-      ? 'Search Intent Keyword Research | Topic Maps · Y.CHOURAICHI'
+      ? 'Keyword Site Analysis & Search Intent Strategy · Topic Maps'
       : 'Recherche de Mots-Clés & Contenu SEO · Y.CHOURAICHI';
     description = isEn
-      ? 'Target the exact search queries that drive commercial conversions. Exhaustive keyword mapping, buyer intent clustering, and topical authority silos.'
+      ? 'In-depth keyword site analysis, competitor gap mapping, cannibalization cleanup, and commercial topical clusters engineered to rank Page 1 and convert.'
       : 'Ciblez les requêtes à fort potentiel de conversion. Cartographie sémantique complète, analyse de l’intention d’achat et cocons sémantiques interconnectés.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/'
@@ -220,31 +226,31 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       : 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/';
   } else if (currentRoute === 'seo-maroc') {
     title = isEn
-      ? 'SEO Services in Morocco | Organic Growth · Y.CHOURAICHI'
-      : 'Référencement Naturel au Maroc | PME & B2B · Y.CHOURAICHI';
+      ? 'SEO Consultant & Agency Alternative in Morocco · Google.ma'
+      : 'Référencement Naturel Maroc : Consultant SEO & Croissance';
     description = isEn
-      ? 'Dedicated SEO and organic growth services for Moroccan businesses and international companies targeting Morocco. Sustainable Google rankings and qualified traffic.'
-      : 'Référencement naturel dédié aux entreprises et PME au Maroc. Développez une présence pérenne sur Google face aux concurrents de votre secteur d activité.';
+      ? 'Looking for an SEO agency in Morocco? Work directly with a senior SEO engineer in Casablanca for Google.ma rankings, technical SEO, and measurable leads.'
+      : 'Boostez votre visibilité sur Google.ma : stratégie de référencement naturel au Maroc pour PME et B2B, SEO technique, contenu et GEO. Audit initial offert.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/seo-morocco/'
       : 'https://www.yassinechouraichi.com/seo/seo-maroc/';
   } else if (currentRoute === 'consulting-pricing') {
     title = isEn
       ? 'SEO Consulting Pricing & Monthly Retainers | Yassine Chouraichi'
-      : 'Tarifs SEO Maroc | Forfaits & Prix Audit · Y.CHOURAICHI';
+      : 'Combien Coûte le SEO au Maroc ? Tarifs & Devis SEO (2026)';
     description = isEn
       ? 'Discover transparent SEO consulting fees and monthly retainers in Morocco. Predictable investment with documented ROI for SMEs and international brands.'
-      : 'Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.';
+      : 'Prix du SEO au Maroc en 2026 : fourchettes en DH (audit, SEO local, PME, e-commerce), facteurs de coût, comparatif consultant vs agence et devis sous 24h.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/'
       : 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/';
   } else if (currentRoute === 'pricing') {
     title = isEn
       ? 'SEO & Web Development Pricing : Packages & Retainers'
-      : 'Tarifs SEO & Développement Web dès 1 500 DH · Forfaits';
+      : 'Tarifs SEO & Développement Web Maroc dès 1 500 DH · Devis';
     description = isEn
       ? 'Transparent pricing starting from 1,500 DH (~$150 / 140 €). Explore tailored monthly retainers, technical audits, and instant project cost estimation.'
-      : 'Tarification transparente des prestations SEO dès 1 500 DH. Forfaits mensuels, audits techniques et simulateur d’investissement en direct.';
+      : 'Forfaits transparents SEO et création de site web au Maroc dès 1 500 DH. Simulateur de budget en direct, livrables inclus et devis personnalisé sous 24h.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/pricing/'
       : 'https://www.yassinechouraichi.com/pricing/';
@@ -265,16 +271,6 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
     description = isEn
       ? 'In-depth engineering blueprints, Core Web Vitals case studies, and advanced SEO experiments by Yassine Chouraichi.'
       : 'Analyses approfondies, guides d’ingénierie SEO, benchmarks et méthodologies d’acquisition Google par Yassine Chouraichi.';
-    canonical = isEn
-      ? 'https://www.yassinechouraichi.com/en/blog/'
-      : 'https://www.yassinechouraichi.com/blog/';
-  } else if (currentRoute === 'blog-article') {
-    title = isEn
-      ? 'SEO Article & Technical Guide | Yassine Chouraichi'
-      : 'Guide & Article SEO Technique | Yassine Chouraichi';
-    description = isEn
-      ? 'Strategic SEO engineering and organic growth article by Yassine Chouraichi.'
-      : 'Analyse stratégique et guide d’optimisation SEO technique par Yassine Chouraichi.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/blog/'
       : 'https://www.yassinechouraichi.com/blog/';
@@ -374,6 +370,8 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       : 'https://www.yassinechouraichi.com/';
   }
 
+  const pageMedia = getRouteMediaLocalized(currentRoute, lang);
+
   document.title = title;
   updateMetaTag('meta[name="description"]', 'content', description);
   updateMetaTag('link[rel="canonical"]', 'href', canonical);
@@ -381,14 +379,21 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   updateMetaTag('meta[property="og:description"]', 'content', description);
   updateMetaTag('meta[property="og:url"]', 'content', canonical);
   updateMetaTag('meta[property="og:locale"]', 'content', isEn ? 'en_US' : 'fr_FR');
+  updateMetaTag('meta[property="og:image"]', 'content', pageMedia.url);
+  updateMetaTag('meta[property="og:image:width"]', 'content', String(pageMedia.width));
+  updateMetaTag('meta[property="og:image:height"]', 'content', String(pageMedia.height));
+  updateMetaTag('meta[property="og:image:alt"]', 'content', pageMedia.alt);
+  updateMetaTag('meta[name="twitter:card"]', 'content', 'summary_large_image');
   updateMetaTag('meta[name="twitter:title"]', 'content', title);
   updateMetaTag('meta[name="twitter:description"]', 'content', description);
+  updateMetaTag('meta[name="twitter:image"]', 'content', pageMedia.url);
+  updateMetaTag('meta[name="twitter:image:alt"]', 'content', pageMedia.alt);
 
-  // Robots meta: utility pages (booking, privacy requests) stay out of the index but pass link equity
+  // Robots meta: utility pages stay out of the index; indexable pages explicitly allow large SERP image previews
   if (noindex) {
     updateMetaTag('meta[name="robots"]', 'content', 'noindex, follow');
   } else {
-    updateMetaTag('meta[name="robots"]', 'content', 'index, follow');
+    updateMetaTag('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   }
 
   // Official Minimalist Brand Favicon

@@ -100,6 +100,42 @@ async function main() {
     assert.equal(res.headers.get('location'), 'https://www.yassinechouraichi.com/');
   });
 
+  await check('Apex over http (any forwarded scheme) is a single 301 hop straight to https://www', async () => {
+    for (const proto of ['http', 'https']) {
+      const res = await httpRequest('/seo/', { Host: 'yassinechouraichi.com', 'X-Forwarded-Proto': proto });
+      assert.equal(res.status, 301);
+      assert.equal(res.headers.get('location'), 'https://www.yassinechouraichi.com/seo/');
+    }
+  });
+
+  await check('Cloudflare CF-Visitor scheme http is redirected even when X-Forwarded-Proto claims https', async () => {
+    const res = await httpRequest('/seo/seo-maroc/', {
+      Host: 'www.yassinechouraichi.com',
+      'X-Forwarded-Proto': 'https',
+      'CF-Visitor': '{"scheme":"http"}',
+    });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), 'https://www.yassinechouraichi.com/seo/seo-maroc/');
+  });
+
+  await check('Legacy web pricing URLs redirect to /pricing/#web (no ?service= parameter URL)', async () => {
+    for (const [from, to] of [
+      ['/web-development/pricing/', '/pricing/#web'],
+      ['/en/web-development/pricing/', '/en/pricing/#web'],
+    ]) {
+      const res = await httpRequest(from, { Host: 'www.yassinechouraichi.com', 'X-Forwarded-Proto': 'https' });
+      assert.equal(res.status, 301);
+      assert.equal(res.headers.get('location'), to);
+    }
+  });
+
+  await check('HSTS is sent on the production host over https and never on other hosts', async () => {
+    const prod = await httpRequest('/', { Host: 'www.yassinechouraichi.com', 'X-Forwarded-Proto': 'https' });
+    assert.match(prod.headers.get('strict-transport-security') || '', /max-age=31536000/);
+    const internal = await httpRequest('/', { Host: 'frontend' });
+    assert.equal(internal.headers.get('strict-transport-security'), null);
+  });
+
   await check('https://www.yassinechouraichi.com/ returns 200 with mandatory security headers', async () => {
     const res = await httpRequest('/', {
       Host: 'www.yassinechouraichi.com',

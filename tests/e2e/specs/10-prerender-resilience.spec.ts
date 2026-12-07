@@ -65,9 +65,9 @@ test.describe('Spec 10: static prerender, hydration and backend outage behaviour
 
   test('10.4 SEO fixes from the AuditScrape report', async ({ page }) => {
     const book = await (await page.request.get('/book-a-call/')).text();
-    expect(book).toContain('<meta name="robots" content="index, follow" />');
+    expect(book).toMatch(/<meta name="robots" content="index, follow, max-image-preview:large[^"]*" \/>/);
     const pricing = await (await page.request.get('/pricing/')).text();
-    expect(pricing).toMatch(/"@type": "Product",\s*"image": "https:\/\/www\.yassinechouraichi\.com\/Yassine_chouraichi_website\.webp"/);
+    expect(pricing).toMatch(/"@type": "Product",\s*"image": \{\s*"@id": "https:\/\/www\.yassinechouraichi\.com\/pricing\/#primaryimage"\s*\}/);
     const head = await page.request.get('/seo/');
     expect(head.headers()['cache-control']).toBe('public, max-age=0, must-revalidate, s-maxage=600');
   });

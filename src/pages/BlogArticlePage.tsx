@@ -5,6 +5,7 @@ import { parseMarkdownToHtml } from '../utils/markdownParser';
 import { ArticleCta, type ArticleCtaData } from '../components/article/ArticleCta';
 import { ArticleFaq, type FaqItem } from '../components/article/ArticleFaq';
 import { MagneticLink } from '../components/article/MagneticLink';
+import { applyArticleHeadMeta } from '../router/articleMeta';
 
 interface BlogArticlePageProps {
   slug: string;
@@ -170,18 +171,7 @@ export const BlogArticlePage: React.FC<BlogArticlePageProps> = ({ slug, lang, on
         }
         if (json.success && json.data) {
           setArticle(json.data);
-          if (json.data.seoTitle || json.data.title) {
-            document.title = `${json.data.seoTitle || json.data.title} | Yassine Chouraichi`;
-          }
-          if (json.data.metaDescription) {
-            let metaDesc = document.querySelector('meta[name="description"]');
-            if (!metaDesc) {
-              metaDesc = document.createElement('meta');
-              metaDesc.setAttribute('name', 'description');
-              document.head.appendChild(metaDesc);
-            }
-            metaDesc.setAttribute('content', json.data.metaDescription);
-          }
+          applyArticleHeadMeta(json.data);
         } else {
           setError(json.error?.message || 'Article introuvable');
         }

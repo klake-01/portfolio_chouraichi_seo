@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
+sharp.cache(false);
 import {
   VARIANT_WIDTHS,
   asciiFold,
@@ -199,5 +200,6 @@ test('BlogPosting.image becomes ImageObjects with credit and licence', () => {
 
   const noImages = generateArticleJsonLd({ title: 'T', slug: 't', featuredImageUrl: 'https://x/y.webp' });
   const p2 = (noImages.jsonLd['@graph'] as any[]).find((n) => n['@type'] === 'BlogPosting');
-  assert.equal(p2.image, 'https://x/y.webp', 'falls back to the URL when no image metadata');
+  assert.equal(p2.image?.['@type'], 'ImageObject', 'emits structured ImageObject for featuredImageUrl');
+  assert.equal(p2.image?.url, 'https://x/y.webp', 'preserves featuredImageUrl on fallback ImageObject');
 });

@@ -66,10 +66,10 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
   const content = {
     h1: isEn 
       ? 'Transform organic search traffic into recurring revenue for your online store.'
-      : 'Multipliez les ventes de votre boutique en ligne avec une stratégie SEO e-commerce éprouvée.',
+      : 'Référencement Site E-commerce au Maroc : Architecture Catalogue, Fiches Produits & Ventes',
     heroSubtitle: isEn
       ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I resolve faceted crawl waste, optimize category architecture for high-intent transactional queries, and deploy rich Merchant schemas that convert searchers into paying buyers.'
-      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. J’élimine les trappes de crawl des filtres, structure vos catégories sur les intentions d’achat les plus rentables et déploie le balisage Merchant pour transformer vos visiteurs en acheteurs réguliers.',
+      : 'Je suis Yassine CHOURAICHI, consultant SEO e-commerce et développeur web au Maroc. J’optimise vos boutiques Shopify, WooCommerce et PrestaShop : architecture de catégories, contrôle des filtres à facettes, balisage Schema Product (MAD) et ventes organiques durables.',
     ctaPrimary: isEn ? 'Audit My Online Store' : 'Auditer ma boutique e-commerce',
     stats: [
       {
@@ -103,7 +103,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
   const breadcrumbs = [
     { label: isEn ? 'Home' : 'Accueil', path: isEn ? '/en/' : '/' },
     { label: isEn ? 'SEO Services' : 'Services SEO', path: parentSeoPath },
-    { label: isEn ? 'E-commerce SEO Services' : 'SEO E-commerce', path: isEn ? '/en/seo/ecommerce-seo/' : '/seo/seo-ecommerce/' },
+    { label: isEn ? 'E-commerce SEO Services' : 'Référencement Site E-commerce Maroc', path: isEn ? '/en/seo/ecommerce-seo/' : '/seo/seo-ecommerce/' },
   ];
 
   const bottlenecks = [
@@ -324,13 +324,12 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Multipliez les ventes de votre{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      boutique en ligne
+                      Référencement Site E-commerce
                     </span>{' '}
-                    avec une stratégie SEO{' '}
+                    au Maroc : Catégories, Produits &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">e-commerce éprouvée.</span>
+                      <span className="relative z-10 text-[#171916]">Ventes Google.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -620,6 +619,161 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 6B. FR SERP Depth: Categories vs Products, Faceted Filters/Out-of-Stock Matrix, Schema Product MAD & 4G Speed */}
+      {!isEn && (
+        <section className="py-16 sm:py-20 lg:py-24 bg-white border-y border-[#E8EAE5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            {/* Block 1: Pages Catégories vs Fiches Produits & Recherches Maroc (FR/AR/Darija) */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <Tag className="w-3.5 h-3.5" />
+                  <span>ARCHITECTURE CATALOGUE &amp; INTENTIONS MAROC</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Pages Catégories vs. Fiches Produits : Où Se Joue le Trafic E-commerce au Maroc
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Sur Google.ma, plus de 70 % du trafic commercial d’une boutique en ligne arrive sur les <strong>pages catégories et sous-catégories</strong> (requêtes génériques à fort volume) et non sur les fiches produits individuelles. Une boutique bien structurée capte à la fois les requêtes transactionnelles en français, les variantes avec <em>« prix Maroc »</em> ou <em>« livraison Casablanca / Marrakech »</em>, ainsi que les expressions courantes en arabe et darija.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    title: 'Pages Catégories (Le Moteur de Volume)',
+                    desc: 'Elles ciblent les intentions d’achat larges (« chaussure running homme Maroc », « PC portable gamer Casablanca »). Nous structurons un H1 précis, un maillage vers les sous-catégories, un texte éditorial concis et une FAQ acheteur.'
+                  },
+                  {
+                    title: 'Fiches Produits (Le Moteur de Conversion)',
+                    desc: 'Elles captent les références exactes et les recherches avec intention immédiate (« prix », « paiement à la livraison / COD », « garantie »). Zéro texte fournisseur copié-collé : bénéfices concrets, avis clients et caractéristiques structurées.'
+                  },
+                  {
+                    title: 'Recherches FR / Arabe / Darija au Maroc',
+                    desc: 'Nous analysons les volumes réels sur Google.ma (requêtes sans accents, noms de marques, livraison nationale) pour bâtir une taxonomie alignée sur la manière dont vos clients marocains cherchent réellement.'
+                  }
+                ].map((card) => (
+                  <div key={card.title} className="rounded-3xl border border-[#E8EAE5] bg-[#FDFCFB] p-6 sm:p-7">
+                    <h3 className="font-display font-bold text-lg text-[#171916] mb-2.5">{card.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{card.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Block 2: Filtres à Facettes, Contenu Dupliqué & Ruptures de Stock */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <span>GOUVERNANCE TECHNIQUE SHOPIFY / WOOCOMMERCE / PRESTASHOP</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Filtres à Facettes, Contenu Dupliqué &amp; Ruptures de Stock (Shopify, WooCommerce, PrestaShop)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Un catalogue de 500 produits avec filtres couleur, taille, marque et tri peut générer plus de 50 000 URLs dupliquées. Voici la matrice d’ingénierie que nous appliquons sur Shopify, WooCommerce et PrestaShop (voir aussi notre guide détaillé sur la{' '}
+                  <a
+                    href="/blog/balise-canonical/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/blog/balise-canonical/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    balise canonique et le duplicate content
+                  </a>
+                  ) :
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] shadow-[0_6px_28px_rgba(23,25,22,0.04)]">
+                <table className="w-full text-left border-collapse min-w-[680px]">
+                  <thead>
+                    <tr className="bg-[#F1F4EE] border-b border-[#E8EAE5]">
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Cas E-commerce</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Erreur Classique</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#276A3C] bg-[#EBF6E4]/70">Règle Ingénieur SEO</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm bg-white">
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Filtres de tri &amp; multi-critères (?sort=, ?price=)</td>
+                      <td className="py-4 px-5 text-[#525650]">Ouverts au crawl : Googlebot gaspille 70 % de son budget</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Blocage robots.txt / noindex + canonical vers la catégorie mère</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Variantes produit (taille, couleur, capacité)</td>
+                      <td className="py-4 px-5 text-[#525650]">5 URLs quasi identiques qui se cannibalisent sur Google</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">1 URL canonique principale consolidant avis, backlinks et stock</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Rupture de stock temporaire / saisonnière</td>
+                      <td className="py-4 px-5 text-[#525650]">Suppression de la fiche (erreur 404) et perte du classement</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Maintien en HTTP 200 + Schema OutOfStock + alternatives cliquables</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Produit définitivement arrêté</td>
+                      <td className="py-4 px-5 text-[#525650]">404 sèche ou redirection massive vers la page d’accueil</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Redirection 301 vers le successeur direct ou la catégorie parente (410 si sans équivalent ni lien)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Block 3: Données Structurées Product (MAD), Vitesse Mobile 4G & Tarifs */}
+            <div className="rounded-3xl bg-[#F6F8F4] border border-[#DDE7D6] p-7 sm:p-10">
+              <div className="max-w-3xl mb-6">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <ShoppingCart className="w-3.5 h-3.5" />
+                  <span>SCHEMA PRODUCT (MAD) &amp; PERFORMANCE 4G</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Données Structurées Product (MAD), Vitesse Mobile &amp; Tarifs SEO E-commerce
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  L’affichage direct du <strong>prix en MAD</strong>, de la disponibilité (InStock) et des étoiles d’avis (<code>AggregateRating</code>) dans Google.ma augmente le taux de clic (CTR) jusqu’à +30 % et prépare vos flux Google Merchant Center. En parallèle, nous allégeons les extensions Shopify/WooCommerce qui alourdissent le LCP sur mobile 4G — en synergie avec notre expertise en{' '}
+                  <a
+                    href="/seo/referencement-technique/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/seo/referencement-technique/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    SEO technique au Maroc
+                  </a>
+                  , notre service de{' '}
+                  <a
+                    href="/web-development/ecommerce/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/web-development/ecommerce/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    création de site e-commerce performant
+                  </a>{' '}
+                  et nos{' '}
+                  <a
+                    href="/seo/tarifs-consultant-seo/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/seo/tarifs-consultant-seo/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    tarifs SEO transparents en DH
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 7. Structured Interactive FAQs Section */}
       <section ref={faqRef} className="py-16 sm:py-20 lg:py-24 bg-[#FDFCFB]">

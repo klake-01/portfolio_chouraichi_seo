@@ -160,12 +160,17 @@ async function main() {
     const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)]
       .map(([, lang, href]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}" />`)
       .join('');
-    sitemapEntries.push(`  <url>\n    <loc>${canonical}</loc>${alternates}\n  </url>`);
+    const ogImage = attr(html, /<meta\s+property="og:image"\s+content="([^"]+)"/);
+    const ogImageAlt = attr(html, /<meta\s+property="og:image:alt"\s+content="([^"]+)"/);
+    const imageXml = ogImage
+      ? `\n    <image:image>\n      <image:loc>${ogImage}</image:loc>${ogImageAlt ? `\n      <image:title>${ogImageAlt}</image:title>` : ''}\n    </image:image>`
+      : '';
+    sitemapEntries.push(`  <url>\n    <loc>${canonical}</loc>${alternates}${imageXml}\n  </url>`);
   }
 
   fs.writeFileSync(
     path.join(distDir, 'sitemap-static.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapEntries.sort().join('\n')}\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapEntries.sort().join('\n')}\n</urlset>\n`,
     'utf8'
   );
   fs.rmSync(ssrDir, { recursive: true, force: true });

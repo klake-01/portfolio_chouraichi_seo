@@ -445,13 +445,13 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Des formules d’accompagnement SEO transparentes et dimensionnées pour votre{' '}
+                    Combien coûte le{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      retour sur investissement
+                      SEO au Maroc
                     </span>{' '}
-                    sur{' '}
+                    ? Tarifs Transparents, Forfaits &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Google.</span>
+                      <span className="relative z-10 text-[#171916]">Devis.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -828,6 +828,190 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 8b. SERP Deep-Dive (FR): 2026 DH/EUR Pricing Grid, Consultant vs Agence, Low-Cost Warning & Devis 24h */}
+      {!isEn && (
+        <>
+          <section className="py-14 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-8">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  REPÈRES DE PRIX 2026 (MAROC &amp; INTERNATIONAL)
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Grille des Tarifs SEO au Maroc en 2026 (Audit, Local, PME &amp; E-commerce)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Pour répondre concrètement à la question « combien coûte le SEO au Maroc ? », voici nos repères budgétaires en Dirhams (DH) et équivalent indicatif en Euros selon le niveau de concurrence et la taille du site :
+                </p>
+              </div>
+              <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] shadow-xs">
+                <table className="w-full text-left border-collapse bg-white">
+                  <thead>
+                    <tr className="bg-[#171916] text-white text-xs sm:text-sm font-display">
+                      <th className="px-5 py-4 font-semibold">Type de Prestation SEO</th>
+                      <th className="px-5 py-4 font-semibold">Fourchette (DH)</th>
+                      <th className="px-5 py-4 font-semibold">Indicatif (EUR)</th>
+                      <th className="px-5 py-4 font-semibold">Livrables Clés Inclus</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Audit SEO Technique &amp; Sémantique (Ponctuel)</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">1 500 – 4 500 DH</td>
+                      <td className="px-5 py-4">150 – 450 €</td>
+                      <td className="px-5 py-4">Crawl complet, plan d’action priorisé P0/P1/P2, analyse mots-clés &amp; concurrence, restitution 60 min.</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">SEO Local &amp; Google Maps (Mensuel)</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">3 500 – 5 500 DH / mois</td>
+                      <td className="px-5 py-4">350 – 550 € / mois</td>
+                      <td className="px-5 py-4">Optimisation fiche GBP, citations NAP, pages locales, stratégie d’avis et suivi appels/itinéraires.</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Croissance PME &amp; B2B National (Mensuel)</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">5 500 – 9 500 DH / mois</td>
+                      <td className="px-5 py-4">550 – 950 € / mois</td>
+                      <td className="px-5 py-4">Optimisations techniques en code, création/refonte de contenus SERP, maillage interne, GEO &amp; reporting GSC.</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">E-commerce &amp; Multi-Marchés (Mensuel)</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">9 500 – 15 000+ DH / mois</td>
+                      <td className="px-5 py-4">950 – 1 500+ € / mois</td>
+                      <td className="px-5 py-4">Architecture catégories/produits, Core Web Vitals, hreflang FR/AR/EN, netlinking qualitatif et suivi CA.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-14 md:py-20 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-8">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  ARBITRAGE BUDGÉTAIRE
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Consultant SEO Senior, Agence SEO ou Recrutement Interne : Comparatif des Coûts
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Au Maroc, le choix du modèle d’accompagnement influence autant la qualité d’exécution que le coût total sur 12 mois :
+                </p>
+              </div>
+              <div className="overflow-x-auto rounded-2xl border border-[#E8EAE5] shadow-xs">
+                <table className="w-full text-left border-collapse bg-white">
+                  <thead>
+                    <tr className="bg-[#171916] text-white text-xs sm:text-sm font-display">
+                      <th className="px-5 py-4 font-semibold">Critère</th>
+                      <th className="px-5 py-4 font-semibold text-[#92CC64]">Consultant SEO Senior &amp; Dev</th>
+                      <th className="px-5 py-4 font-semibold">Agence SEO Classique</th>
+                      <th className="px-5 py-4 font-semibold">Recrutement Interne (CDI)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Budget Mensuel Moyen</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">3 500 – 9 500 DH / mois</td>
+                      <td className="px-5 py-4">6 000 – 18 000 DH / mois</td>
+                      <td className="px-5 py-4">12 000 – 22 000 DH / mois (charges + outils)</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Interlocuteur Réel</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Direct avec l’expert senior</td>
+                      <td className="px-5 py-4">Commercial puis profil junior</td>
+                      <td className="px-5 py-4">Salarié dédié (souvent non-développeur)</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Exécution Technique (Code)</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Correctifs directs en production</td>
+                      <td className="px-5 py-4">PDF de recommandations non appliquées</td>
+                      <td className="px-5 py-4">Dépendance à un prestataire dev externe</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Flexibilité &amp; Engagement</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Sans verrouillage 12 mois</td>
+                      <td className="px-5 py-4">Contrats rigides 6 à 12 mois</td>
+                      <td className="px-5 py-4">Coût fixe élevé &amp; temps de recrutement</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-14 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] p-7 sm:p-8">
+                  <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                    VIGILANCE MARCHÉ
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#171916] tracking-tight mb-3">
+                    Attention aux Offres SEO Low-Cost au Maroc : Les Coûts Cachés
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-4">
+                    Un forfait « SEO complet » à 500 ou 1 000 DH/mois ne couvre même pas le temps d’un audit sérieux. Voici les risques réels constatés lors de nos audits de reprise :
+                  </p>
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#383D36]">
+                    <li>• <strong>Textes générés à la chaîne sans intention :</strong> pages ignorées par Google ou déclassées.</li>
+                    <li>• <strong>Backlinks de faible qualité :</strong> annuaires spammy qui nuisent à la crédibilité du domaine.</li>
+                    <li>• <strong>Zéro correctif technique :</strong> balises canoniques, vitesse et maillage interne jamais corrigés.</li>
+                    <li>• <strong>Promesses irréalistes (« 1er sur Google en 30 jours ») :</strong> aucun consultant sérieux ne contrôle l’algorithme Google.</li>
+                  </ul>
+                </div>
+
+                <div className="rounded-3xl border border-[#C8E5B4] bg-[#F4FAF0] p-7 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                      DEVIS SEO MAROC SOUS 24H
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#171916] tracking-tight mb-3">
+                      Comment Obtenir Votre Devis SEO Personnalisé sous 24h
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-4">
+                      1. Vous partagez votre site et vos objectifs commerciaux. 2. J’analyse votre visibilité réelle dans Google et vos concurrents directs. 3. Vous recevez un devis ferme détaillant les livrables, les délais réalistes et le budget exact.
+                    </p>
+                  </div>
+                  <div className="space-y-2 pt-3 border-t border-[#C8E5B4]/70 text-xs sm:text-sm">
+                    <p className="font-semibold text-[#171916]">Ressources utiles avant de demander votre devis :</p>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="/blog/delai-resultats-seo/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/blog/delai-resultats-seo/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                      >
+                        Délai réel des résultats SEO
+                      </a>
+                      <a
+                        href="/blog/preparer-audit-seo/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/blog/preparer-audit-seo/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                      >
+                        Comment préparer votre audit SEO
+                      </a>
+                      <a
+                        href="/seo/referencement-local/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/seo/referencement-local/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                      >
+                        SEO Local Maroc
+                      </a>
+                      <a
+                        href="/seo/seo-maroc/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/seo/seo-maroc/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                      >
+                        Stratégie SEO Maroc
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* 9. Section 8: Light Mint Pricing & Calculator Anchor Card */}
       <section ref={pricingAnchorRef} className="py-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">

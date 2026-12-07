@@ -428,12 +428,12 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                 </>
               ) : (
                 <>
-                  Captez les clients de votre ville grâce au{' '}
+                  Référencement local au{' '}
                   <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                    SEO local au Maroc
+                    Maroc & Casablanca
                   </span>{' '}
                   <span className="relative inline-block sm:whitespace-nowrap">
-                    <span className="relative z-10 text-[#171916]">sur Google Maps.</span>
+                    <span className="relative z-10 text-[#171916]">: Google Maps & Pack Local.</span>
                     <svg
                       className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                       viewBox="0 0 260 14"
@@ -759,6 +759,138 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 6a. SERP Deep-Dive (FR): 3 Local Pack Pillars, 8-Point GBP Maroc Checklist & Multi-City ROI */}
+      {!isEn && (
+        <>
+          <section className="py-14 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  ALGORITHME GOOGLE MAPS &amp; RECHERCHE IA
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Comment Google Classe les Entreprises dans le Pack Local au Maroc
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Contrairement au{' '}
+                  <a
+                    href="/seo/seo-maroc/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/seo-maroc/'); }}
+                    className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                  >
+                    référencement naturel national au Maroc
+                  </a>
+                  , le Pack Local Google Maps (Top 3) et les réponses locales des moteurs d’IA (Google AI Overviews, ChatGPT Search) reposent sur trois piliers algorithmiques précis :
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    num: '01',
+                    title: 'Pertinence (Relevance)',
+                    desc: 'Adéquation exacte entre la requête de l’utilisateur (« cabinet comptable Casablanca », « clinique dentaire Rabat »), vos catégories Google Business Profile et le contenu sémantique de vos pages locales.',
+                  },
+                  {
+                    num: '02',
+                    title: 'Distance (Proximity)',
+                    desc: 'Proximité géographique entre le mobile du prospect et votre adresse vérifiée ou votre zone de chalandise déclarée dans votre fiche et votre balisage Schema LocalBusiness.',
+                  },
+                  {
+                    num: '03',
+                    title: 'Proéminence (Prominence)',
+                    desc: 'Notoriété locale mesurée par la régularité et la note de vos avis clients Google, la cohérence de vos citations NAP sur les annuaires marocains et l’autorité SEO de votre site web.',
+                  },
+                ].map((pillar) => (
+                  <div key={pillar.num} className="rounded-2xl border border-[#E8EAE5] bg-[#FAFAF8] p-6">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#EBF6E4] text-[#276A3C] font-mono text-xs font-bold mb-3">
+                      {pillar.num}
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-[#171916] mb-2">{pillar.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{pillar.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="py-14 md:py-20 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  FICHE GOOGLE MY BUSINESS / GBP MAROC
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Checklist en 8 Points pour Optimiser Votre Fiche Google Business Profile au Maroc
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Voici les leviers opérationnels que nous déployons sur chaque fiche Google Business Profile (ex-Google My Business) pour maximiser vos appels entrants et demandes d’itinéraire :
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { title: '1. Catégorie principale ultra-ciblée + catégories secondaires', desc: 'Sélection de la catégorie exacte utilisée par le Top 3 Maps de votre secteur sans dilution sémantique.' },
+                  { title: '2. Cohérence NAP stricte (Nom, Adresse, Téléphone)', desc: 'Formatage identique (+212, rue, code postal) entre la fiche GBP, le footer du site et les annuaires marocains.' },
+                  { title: '3. Catalogue détaillé des services & zones desservies', desc: 'Rédaction de chaque prestation avec vocabulaire client réel (français et requêtes courantes au Maroc).' },
+                  { title: '4. Photographies réelles & visuels géocontextualisés', desc: 'Ajout régulier de photos authentiques (locaux, équipe, réalisations) remplaçant les images génériques.' },
+                  { title: '5. Google Posts & actualités locales récurrentes', desc: 'Publication d’offres, études de cas et actualités pour signaler une activité commerciale vivante à Google.' },
+                  { title: '6. Questions / Réponses (Q&A) pré-remplies', desc: 'Anticipation des objections fréquentes (horaires, parking, devis, zones d’intervention) directement sur la fiche.' },
+                  { title: '7. Protocole éthique d’avis clients & réponses optimisées', desc: 'Séquence de collecte d’avis vérifiés après prestation et réponses systématiques intégrant naturellement vos services.' },
+                  { title: '8. Lien site web balisé UTM & suivi ROI des appels', desc: 'Traçage précis dans Google Analytics et Search Console des clics GBP, appels téléphoniques et conversions.' },
+                ].map((item, idx) => (
+                  <div key={idx} className="bg-white rounded-2xl border border-[#E8EAE5] p-5 flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#276A3C] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-display text-sm sm:text-base font-bold text-[#171916] mb-1">{item.title}</h3>
+                      <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="py-14 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  ANCRAGE RÉGIONAL &amp; MULTI-VILLES MAROC
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Déploiement SEO Local à Casablanca, Rabat, Marrakech &amp; Tanger
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Chaque bassin économique marocain présente une intensité concurrentielle distincte. Nous adaptons votre architecture locale sans jamais créer de pages satellites dupliquées, et vous guidons sur les{' '}
+                  <a
+                    href="/seo/tarifs-consultant-seo/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/tarifs-consultant-seo/'); }}
+                    className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916]"
+                  >
+                    tarifs d’accompagnement SEO au Maroc
+                  </a>{' '}
+                  adaptés à votre zone.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {[
+                  { city: 'Casablanca', focus: 'Maârif, Anfa, Sidi Maârouf, CFC : forte concurrence B2B, cabinets, cliniques et services premium exigeant une autorité locale solide.' },
+                  { city: 'Rabat & Salé', focus: 'Services professionnels, santé, conseil, formation et secteur institutionnel : requêtes qualifiées à forte intention de prise de rendez-vous.' },
+                  { city: 'Marrakech & Agadir', focus: 'Tourisme, hôtellerie, immobilier, restauration et bien-être : poids décisif des photos, avis multilingues (FR/EN) et Google Maps mobile.' },
+                  { city: 'Tanger & Nord', focus: 'Industrie, logistique, immobilier neuf et services B2B : opportunités rapides sur des requêtes locales encore sous-optimisées.' },
+                ].map((c) => (
+                  <div key={c.city} className="rounded-2xl border border-[#E8EAE5] bg-[#FAFAF8] p-5">
+                    <div className="flex items-center gap-2 mb-2">
+                      <MapPin className="w-4 h-4 text-[#276A3C]" />
+                      <h3 className="font-display text-base font-bold text-[#171916]">{c.city}</h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{c.focus}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* 6b. Local SEO Investment Transparency Anchor (Enhanced UI / UX & Magnetic Animations) */}
       <section ref={pricingAnchorRef} className="py-12 md:py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">

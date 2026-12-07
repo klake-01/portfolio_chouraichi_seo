@@ -59,10 +59,10 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
 
   const content = {
     h1: isEn 
-      ? 'Align your content strategy with the real buying journeys of your target customers.'
+      ? 'Keyword Site Analysis & Search Intent Strategy : Map High-Converting Topic Clusters'
       : 'Structurez vos contenus autour des intentions réelles de vos futurs clients.',
     heroSubtitle: isEn
-      ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I map search queries by commercial buying intent, design interconnected topical clusters, and build authoritative semantic silos that outrank competitors and drive predictable inbound revenue.'
+      ? 'I am Yassine CHOURAICHI, a senior technical SEO consultant and web software engineer. I conduct manual keyword site analysis across your Google Search Console, live competitors, and commercial SERPs to eliminate URL cannibalization, map buyer intent, and build Page-1 topical authority silos.'
       : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je cartographie vos requêtes selon l’intention d’achat réelle, architecture vos cocons sémantiques interconnectés et déploie une autorité thématique pérenne pour transformer votre audience en clients réguliers.',
     ctaPrimary: isEn ? 'Target My High-Intent Queries' : 'Cibler mes requêtes prioritaires',
     stats: [
@@ -97,7 +97,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
   const breadcrumbs = [
     { label: isEn ? 'Home' : 'Accueil', path: isEn ? '/en/' : '/' },
     { label: isEn ? 'SEO Services' : 'Services SEO', path: parentSeoPath },
-    { label: isEn ? 'Keyword Research & Content SEO' : 'Mots Clés & Contenu SEO', path: isEn ? '/en/seo/keyword-research-content/' : '/seo/recherche-mots-cles-contenu/' },
+    { label: isEn ? 'Keyword Site Analysis & Content SEO' : 'Mots Clés & Contenu SEO', path: isEn ? '/en/seo/keyword-research-content/' : '/seo/recherche-mots-cles-contenu/' },
   ];
 
   const bottlenecks = [
@@ -292,13 +292,12 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
               <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#171916] leading-[1.15] mb-6">
                 {isEn ? (
                   <>
-                    Align your content strategy with the{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      real buying journeys
+                      Keyword Site Analysis
                     </span>{' '}
-                    of your{' '}
+                    &amp; Search Intent Strategy for{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">target customers.</span>
+                      <span className="relative z-10 text-[#171916]">Page-1 Growth.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -614,6 +613,173 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 6B. EN SERP Depth: Keyword Site Analysis Framework, Tool Export vs Manual Analysis & Deliverables */}
+      {isEn && (
+        <section className="py-16 sm:py-20 lg:py-24 bg-white border-y border-[#E8EAE5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            {/* Block 1: Automated Keyword Tools vs. Manual Keyword Site Analysis */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <Search className="w-3.5 h-3.5" />
+                  <span>KEYWORD SITE ANALYSIS BENCHMARK</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Automated Keyword Tool Exports vs. Manual Keyword Site Analysis
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Exporting 5,000 raw terms from Ahrefs or Semrush does not tell you which pages on your existing website are cannibalizing each other, which Page-2 queries can jump to Top 3 this month, or which commercial entities Google’s live SERPs require.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] shadow-[0_6px_28px_rgba(23,25,22,0.04)]">
+                <table className="w-full text-left border-collapse min-w-[640px]">
+                  <thead>
+                    <tr className="bg-[#F1F4EE] border-b border-[#E8EAE5]">
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Analysis Dimension</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Raw Keyword Tool Export</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#276A3C] bg-[#EBF6E4]/70">Manual Keyword Site Analysis</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm bg-white">
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Live GSC Ownership Audit</td>
+                      <td className="py-4 px-5 text-[#525650]">Third-party volume estimates only; blind to real impressions</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Full Google Search Console query-to-URL mapping isolating quick wins (Pos 4–30)</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Cannibalization Detection</td>
+                      <td className="py-4 px-5 text-[#525650]">Misses multiple URLs competing for identical commercial queries</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Exact 1-to-1 primary keyword ownership ledger eliminating internal SERP overlap</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">SERP Entity &amp; Gap Scoring</td>
+                      <td className="py-4 px-5 text-[#525650]">Static Keyword Difficulty (KD) score without content-gap context</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Top-10 competitor H2, entity, word-count, and schema extraction per target URL</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Revenue Prioritization</td>
+                      <td className="py-4 px-5 text-[#525650]">Sorted by vanity search volume instead of buyer intent</td>
+                      <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Tiered P0/P1/P2 roadmap linking commercial pages, clusters, and internal anchors</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Block 2: What Our Site-Wide Keyword Analysis Covers (5-Step Protocol) */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <Network className="w-3.5 h-3.5" />
+                  <span>5-STEP SITE KEYWORD AUDIT</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Inside Our 5-Step Keyword Site Analysis &amp; Topical Mapping Process
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Every keyword site analysis combines live Search Console telemetry with competitor SERP reverse-engineering so every page on your domain has one unambiguous ranking job:
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {[
+                  {
+                    step: '01',
+                    title: 'Full URL Inventory & Live GSC Extraction',
+                    desc: 'We crawl every indexable URL and join it with live Google Search Console query, impression, and average-position data to see what Google already trusts your site to rank for.'
+                  },
+                  {
+                    step: '02',
+                    title: 'Cannibalization & Intent Mismatch Isolation',
+                    desc: 'We flag every query where Google ranks the wrong URL (e.g., a blog hub instead of a service page) and design clean title, H1, and internal-link realignments.'
+                  },
+                  {
+                    step: '03',
+                    title: 'Competitor Keyword Gap & SERP Reverse-Engineering',
+                    desc: 'We dissect Top-10 SERP winners for your priority money terms to uncover missing subtopics, comparison tables, FAQ entities, and Schema.org structured data.'
+                  },
+                  {
+                    step: '04',
+                    title: '1-to-1 Keyword Ownership & Silo Architecture',
+                    desc: 'Each commercial landing page and supporting cluster receives a locked primary keyword, secondary entity set, and strict parent-child internal linking rules.'
+                  },
+                  {
+                    step: '05',
+                    title: '30-Day Ranking & Conversion Tracking Ledger',
+                    desc: 'We hand over a ready-to-execute tracking workbook so your team measures Day+14 and Day+30 impression, position, and inbound lead gains per upgraded page.'
+                  }
+                ].map((item) => (
+                  <div key={item.step} className="rounded-3xl border border-[#E8EAE5] bg-[#FDFCFB] p-6">
+                    <span className="inline-block font-mono font-bold text-xs text-[#276A3C] bg-[#EBF6E4] px-2.5 py-1 rounded-lg mb-3">
+                      STEP {item.step}
+                    </span>
+                    <h3 className="font-display font-bold text-base sm:text-lg text-[#171916] mb-2">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Block 3: Connected SEO Execution Silos */}
+            <div className="rounded-3xl bg-[#F6F8F4] border border-[#DDE7D6] p-7 sm:p-10">
+              <div className="max-w-3xl">
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#171916] tracking-tight mb-3">
+                  From Keyword Site Analysis to Full Technical &amp; Content Execution
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  A keyword map only generates revenue when paired with clean crawlability and fast templates. Combine your site-wide keyword analysis with our{' '}
+                  <a
+                    href={seoAuditPath}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(seoAuditPath);
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    forensic SEO audit
+                  </a>
+                  ,{' '}
+                  <a
+                    href={technicalSeoPath}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(technicalSeoPath);
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    technical SEO engineering
+                  </a>
+                  ,{' '}
+                  <a
+                    href="/en/seo/geo-ai-search/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/en/seo/geo-ai-search/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    GEO &amp; AI Overviews optimization
+                  </a>
+                  , or review transparent packages on our{' '}
+                  <a
+                    href="/en/seo/consulting-pricing/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/en/seo/consulting-pricing/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    SEO consulting pricing page
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 7. Structured Interactive FAQs Section */}
       <section ref={faqRef} className="py-16 sm:py-20 lg:py-24 bg-[#FDFCFB]">

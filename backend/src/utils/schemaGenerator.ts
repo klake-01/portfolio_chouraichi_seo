@@ -82,8 +82,19 @@ export function generateArticleJsonLd(article: SchemaArticleInput): GeneratedSch
     ? new Date(article.updatedAt).toISOString()
     : datePublished;
 
-  const imageUrl =
-    article.featuredImageUrl || `${baseUrl}/images/og-default-${lang}.jpg`;
+  const defaultFallbackUrl = `${baseUrl}/Yassine_chouraichi_website.webp`;
+  const imageUrl = article.featuredImageUrl
+    ? (article.featuredImageUrl.startsWith('http') ? article.featuredImageUrl : `${baseUrl}${article.featuredImageUrl}`)
+    : defaultFallbackUrl;
+  const primaryImageId = `${canonical}#primaryimage`;
+  const primaryImageInput = article.images && article.images.length > 0
+    ? article.images[0]
+    : { url: imageUrl, width: article.featuredImageUrl ? 1600 : 1024, height: article.featuredImageUrl ? 840 : 1024, caption: headline };
+  const primaryImageObject = {
+    ...buildImageObject(primaryImageInput),
+    '@id': primaryImageId,
+    representativeOfPage: true
+  };
 
   if (!headline) {
     validationErrors.push('BlogPosting requires a non-empty headline/title.');
@@ -97,21 +108,31 @@ export function generateArticleJsonLd(article: SchemaArticleInput): GeneratedSch
     '@type': 'Person',
     name: article.authorName || 'Yassine Chouraichi',
     jobTitle: lang === 'en' ? 'Technical SEO Consultant & Web Architect' : 'Consultant SEO & Architecte Web',
-    url: `${baseUrl}/${lang === 'en' ? 'en/' : ''}about/`,
+    url: `${baseUrl}/${lang === 'en' ? 'en/' : ''}`,
+    image: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}/own_image_profial.webp`,
+      contentUrl: `${baseUrl}/own_image_profial.webp`,
+      width: 1024,
+      height: 682
+    },
     sameAs: [
       'https://www.linkedin.com/in/yassine-chouraichi',
       'https://github.com/ychouraichi'
     ]
   };
 
-  // 2. Publisher Organization Schema
+  // 2. Publisher Organization Schema (Google Rich Results requires raster logo, never SVG)
   const publisherOrg = {
     '@type': 'Organization',
     name: 'Y.CHOURAICHI',
     url: baseUrl,
     logo: {
       '@type': 'ImageObject',
-      url: `${baseUrl}/favicon.svg`
+      url: `${baseUrl}/logo-256.webp`,
+      contentUrl: `${baseUrl}/logo-256.webp`,
+      width: 256,
+      height: 256
     }
   };
 
@@ -150,17 +171,31 @@ export function generateArticleJsonLd(article: SchemaArticleInput): GeneratedSch
     itemListElement: breadcrumbItems
   };
 
-  // 4. Main BlogPosting Schema
+  // 4. WebPage + Main BlogPosting Schema
+  const webPageSchema: Record<string, unknown> = {
+    '@type': 'WebPage',
+    '@id': canonical,
+    url: canonical,
+    name: headline,
+    description,
+    inLanguage: lang,
+    primaryImageOfPage: { '@id': primaryImageId },
+    image: { '@id': primaryImageId },
+    thumbnailUrl: primaryImageInput.url
+  };
+
   const blogPostingSchema: Record<string, unknown> = {
     '@type': 'BlogPosting',
     '@id': `${canonical}#blogposting`,
     mainEntityOfPage: {
-      '@type': 'WebPage',
       '@id': canonical
     },
     headline,
     description,
-    image: article.images && article.images.length ? article.images.map(buildImageObject) : imageUrl,
+    image: article.images && article.images.length
+      ? article.images.map((im, idx) => (idx === 0 ? primaryImageObject : buildImageObject(im)))
+      : primaryImageObject,
+    thumbnailUrl: primaryImageInput.url,
     inLanguage: lang,
     datePublished,
     dateModified,
@@ -187,7 +222,7 @@ export function generateArticleJsonLd(article: SchemaArticleInput): GeneratedSch
     };
   }
 
-  const graphEntities: unknown[] = [blogPostingSchema, breadcrumbSchema];
+  const graphEntities: unknown[] = [webPageSchema, primaryImageObject, blogPostingSchema, breadcrumbSchema];
   if (faqSchema) {
     graphEntities.push(faqSchema);
   }

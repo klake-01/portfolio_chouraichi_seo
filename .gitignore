@@ -38,9 +38,8 @@ Thumbs.db
 .idea/
 .vscode/
 
-# SEO Reference Data & Crawl Exports (Never commit raw competitor exports to source control)
-docs/**/reference/
-docs/seo_implementation/reference/
+# Local SEO Docs, Reports, Workbooks & Crawl Exports (Keep local on disk, never push to Git)
+docs/
 
 # Audit tooling (venv + raw tool outputs; curated evidence lives in docs/audits/)
 tools/.venv-audit/

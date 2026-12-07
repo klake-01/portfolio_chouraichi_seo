@@ -236,8 +236,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
               </>
             ) : (
               <>
-                Des Investissements Clairs,{' '}
-                <span className="text-[#276A3C]">Des Résultats Commerciaux Mesurables.</span>
+                Tarifs SEO &amp; Développement Web au Maroc :{' '}
+                <span className="text-[#276A3C]">Forfaits Clairs et Simulateur.</span>
               </>
             )}
           </h1>
@@ -668,6 +668,101 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
             </div>
           </div>
         </div>
+
+        {/* SERP & Conversion Trust Matrix + Specialist Routing (FR) */}
+        {!isEn && (
+          <div className="mb-20 space-y-14">
+            <section className="rounded-3xl bg-white border border-[#E8EAE5] p-6 sm:p-10 shadow-xs">
+              <div className="max-w-3xl mb-8">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  ENGAGEMENTS &amp; LIVRABLES INCLUS
+                </span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#171916] tracking-tight mb-2">
+                  Ce Qui Est Systématiquement Inclus dans Nos Forfaits
+                </h2>
+                <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                  Que vous choisissiez un forfait d’accompagnement SEO mensuel ou un projet de développement web sur mesure au Maroc, chaque mission respecte les mêmes standards d’ingénierie :
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {[
+                  { title: 'Propriété 100 % du code & domaine', desc: 'Aucun verrouillage propriétaire : vous restez seul titulaire de votre code source, de votre hébergement et de vos comptes Google.' },
+                  { title: 'Performance Core Web Vitals native', desc: 'Temps de chargement optimisés sur mobile 4G, balisage sémantique propre et architecture prête pour l’indexation Google.' },
+                  { title: 'Facturation claire par jalons (MAD / EUR)', desc: 'Devis écrit détaillé sous 24h, acompte de démarrage puis règlement par étapes validées — zéro frais dissimulés.' },
+                  { title: 'SEO technique intégré dès la conception', desc: 'Canoniques propres, données structurées Schema.org, sitemaps XML et plan de redirection 301 lors de toute refonte.' },
+                  { title: 'Interlocuteur senior unique', desc: 'Vous travaillez directement avec Yassine Chouraichi de l’audit initial jusqu’à la mise en production et au suivi.' },
+                  { title: 'Support & transfert de compétences', desc: 'Prise en main guidée, tableaux de bord Search Console lisibles et accompagnement post-livraison inclus.' },
+                ].map((item, idx) => (
+                  <div key={idx} className="rounded-2xl border border-[#E8EAE5] bg-[#FAFAF8] p-5">
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <Check className="w-4 h-4 text-[#276A3C] shrink-0" strokeWidth={3} />
+                      <h3 className="font-display text-sm sm:text-base font-bold text-[#171916]">{item.title}</h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <div className="max-w-3xl mb-6">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  GUIDES PAR SPÉCIALITÉ
+                </span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#171916] tracking-tight mb-2">
+                  Guides Tarifaires Détaillés &amp; Prestations Clés
+                </h2>
+                <p className="text-xs sm:text-sm text-[#525650]">
+                  Approfondissez le périmètre et les facteurs de coût selon votre priorité principale :
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {[
+                  {
+                    title: 'Guide Complet : Combien Coûte le SEO au Maroc ?',
+                    desc: 'Fourchettes détaillées en DH, comparatif consultant vs agence et facteurs qui déterminent un budget SEO mensuel.',
+                    url: '/seo/tarifs-consultant-seo/',
+                    anchor: 'Voir la grille complète SEO Maroc',
+                  },
+                  {
+                    title: 'Refonte de Site Web au Maroc sans Perte SEO',
+                    desc: 'Scénarios de refonte vitrine, SEO ou migration CMS, délais moyens et matrice de redirections 301 sécurisée.',
+                    url: '/web-development/website-redesign/',
+                    anchor: 'Découvrir la refonte SEO sécurisée',
+                  },
+                  {
+                    title: 'SEO Local Maroc & Casablanca (Google Maps)',
+                    desc: 'Optimisation fiche Google Business Profile, citations NAP et stratégie d’avis pour capter les appels locaux.',
+                    url: '/seo/referencement-local/',
+                    anchor: 'Explorer le référencement local',
+                  },
+                ].map((card, idx) => (
+                  <a
+                    key={idx}
+                    href={card.url}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      onNavigate(card.url);
+                    }}
+                    className="rounded-2xl bg-white border border-[#E8EAE5] hover:border-[#92CC64] p-6 transition-all flex flex-col justify-between group"
+                  >
+                    <div>
+                      <h3 className="font-display text-base font-bold text-[#171916] group-hover:text-[#276A3C] mb-2">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-4">{card.desc}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#276A3C]">
+                      {card.anchor}
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
 
         {/* Commercial FAQ Section */}
         <div className="max-w-3xl mx-auto mb-20">

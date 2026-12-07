@@ -64,12 +64,12 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
 
   const content = {
     h1: isEn 
-      ? 'Uncover the real factors holding back your search rankings and organic revenue.'
-      : 'Identifiez les opportunités inexploitées et levez les freins techniques de votre site web.',
+      ? 'Forensic SEO Audit : Uncover Root Causes Behind Traffic Drops & Crawl Debt'
+      : 'Audit & Analyse SEO au Maroc : Diagnostic Complet & Plan d’Action Priorisé',
     heroSubtitle: isEn
-      ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I audit your digital platform using advanced crawling engines to detect indexation bottlenecks, reveal high-intent keyword gaps, and deliver an actionable revenue-first roadmap.'
-      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. J’examine votre écosystème avec les outils d’exploration les plus pointus pour isoler chaque anomalie de crawl, déceler vos angles morts sémantiques et transformer vos blocages en leviers de croissance commerciale.',
-    ctaPrimary: isEn ? 'Request an In-Depth Audit' : 'Demander un audit approfondi',
+      ? 'I am Yassine CHOURAICHI, a senior technical SEO consultant and web software engineer. I run manual forensic SEO audits combining server log analysis, crawl trap isolation, JavaScript rendering diagnostics, and Google Core Update forensics to deliver a ticket-ready P0/P1 recovery roadmap.'
+      : 'Je suis Yassine CHOURAICHI, consultant SEO senior et ingénieur web au Maroc. Je réalise votre audit et analyse SEO manuel sur 40+ points de contrôle (crawl, logs, sémantique, concurrence) pour livrer un plan d’action priorisé par ROI et directement exploitable.',
+    ctaPrimary: isEn ? 'Request a Forensic SEO Audit' : 'Demander un audit approfondi',
     stats: [
       {
         num: '52+',
@@ -102,7 +102,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
   const breadcrumbs = [
     { label: isEn ? 'Home' : 'Accueil', path: isEn ? '/en/' : '/' },
     { label: isEn ? 'SEO Services' : 'Services SEO', path: parentSeoPath },
-    { label: isEn ? 'SEO Audit Services' : 'Audit SEO Approfondi', path: isEn ? '/en/seo/seo-audit/' : '/seo/audit-seo/' },
+    { label: isEn ? 'Forensic SEO Audit' : 'Audit SEO Approfondi', path: isEn ? '/en/seo/seo-audit/' : '/seo/audit-seo/' },
   ];
 
   const bottlenecks = [
@@ -217,34 +217,34 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
   const faqs = [
     {
       q: isEn
-        ? 'How long does a comprehensive SEO audit take from kickoff to delivery?'
+        ? 'How long does a forensic SEO audit take and what deliverables do we receive?'
         : 'Combien de temps prend la réalisation d’un audit SEO complet ?',
       a: isEn
-        ? 'A thorough diagnostic audit typically takes between 5 to 10 business days depending on the volume of pages, CMS complexity, and custom frontend architecture. This allows for deep crawl exploration, server log verification, and granular semantic gap analysis without cutting corners.'
+        ? 'A complete forensic SEO audit typically takes 5 to 10 business days depending on URL volume, CMS complexity, and frontend architecture. You receive an executive root-cause report, a prioritized P0/P1/P2 engineering backlog, raw Screaming Frog and server log evidence datasets, and a recorded 1-on-1 engineer debrief.'
         : 'La réalisation d’un audit SEO approfondi nécessite généralement entre 5 et 10 jours ouvrés selon la volumétrie du site et la complexité technique de votre CMS. Ce délai garantit une analyse chirurgicale des logs, du crawl et du positionnement sans recours à des automatisations superficielles.'
     },
     {
       q: isEn
-        ? 'What makes this audit different from free automated tools or generic agency reports?'
+        ? 'What makes a forensic SEO audit different from an automated Semrush or Ahrefs report?'
         : 'Quelle est la différence entre votre audit et un rapport automatisé d’agence ?',
       a: isEn
-        ? 'Automated tools spit out raw generic scores (e.g. missing meta tags) with zero understanding of your business model, profit margins, or commercial intent. My audit is executed directly by a senior SEO consultant and engineer who prioritizes each ticket by commercial revenue return and provides actionable code instructions for your developers.'
+        ? 'Automated scanners output generic warnings with zero business context. A manual forensic SEO audit is executed directly by a senior technical SEO consultant and software engineer—correlating Google Search Console queries, server access logs, JavaScript rendering, canonical signals, and Core Update timelines to deliver prioritized Jira/GitHub tickets ranked by revenue impact.'
         : 'Les outils gratuits et rapports d’agences juniors génèrent des exports PDF de 80 pages remplis d’alertes automatisées sans contexte commercial. Mon audit est réalisé directement par un consultant et ingénieur senior : chaque recommandation est contextualisée selon vos marges, hiérarchisée par impact business et directement actionnable dans votre code source.'
     },
     {
       q: isEn
-        ? 'Do you provide code implementation or only written recommendations?'
+        ? 'Can a forensic SEO audit diagnose a sudden Google Core Update or post-migration traffic drop?'
         : 'Fournissez-vous les correctifs techniques ou uniquement des recommandations ?',
       a: isEn
-        ? 'The audit delivers precise, developer-ready specifications (including code snippets, Schema.org JSON-LD scripts, and routing rules). If your internal team lacks developer capacity, I can intervene directly in your codebase (React, Next.js, WordPress, TypeScript) as part of our technical implementation packages.'
+        ? 'Yes. We overlay your traffic decline against Google Core Update rollouts, crawl logs, 301 redirect chains, index bloat, and keyword cannibalization to isolate whether the drop stems from technical regressions, E-E-A-T/intent mismatches, or lost internal link equity—then map a step-by-step recovery sprint.'
         : 'L’audit fournit un cahier des charges rigoureux prêt pour vos équipes (extraits de code, balisages Schema.org, directives de redirection). Si vous ne disposez pas de développeurs en interne, je peux intervenir directement dans votre code source dans le cadre d’un forfait d’implémentation technique clé en main.'
     },
     {
       q: isEn
-        ? 'What access is required to initiate the audit?'
+        ? 'Does the forensic audit check visibility in Google AI Overviews and AI search engines?'
         : 'Quels accès devez-vous avoir pour démarrer l’audit SEO ?',
       a: isEn
-        ? 'To deliver the deepest diagnostic possible, read-only access to Google Search Console and Google Analytics is strongly recommended, along with server access logs if available. If access is restricted, an external crawl-based audit can be performed with high accuracy.'
+        ? 'Yes. Every forensic audit includes an AI Search & GEO readiness check evaluating structured data (@graph JSON-LD), entity clarity, server-side HTML extractability, and whether your commercial pages are cited in Google AI Overviews, ChatGPT, and Perplexity.'
         : 'Pour une précision optimale, un accès en lecture seule à Google Search Console et Google Analytics est recommandé, ainsi qu’un échantillon de logs serveur si disponible. Si vous ne pouvez pas partager ces accès, un audit externe approfondi peut être réalisé avec une excellente fidélité.'
     },
     {
@@ -268,13 +268,13 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
   // Head Metadata & Schema Injection
   useEffect(() => {
     document.title = isEn
-      ? 'Comprehensive SEO Audit | In-Depth Diagnostic · Y.CHOURAICHI'
-      : 'Audit SEO au Maroc | Diagnostic & Plan · Y.CHOURAICHI';
+      ? 'Forensic SEO Audit Services : Traffic Drop & Technical QA'
+      : 'Audit & Analyse SEO Maroc : Diagnostic Complet & Plan 2026';
 
     const metaDesc = document.querySelector('meta[name="description"]');
     const descContent = isEn
-      ? 'Uncover hidden ranking barriers and revenue opportunities with an exhaustive SEO audit. Technical, semantic, and competitor analysis with a clear roadmap.'
-      : 'Audit SEO approfondi de votre site web par Yassine Chouraichi. Diagnostic technique, sémantique et concurrentiel avec feuille de route opérationnelle.';
+      ? 'Senior forensic SEO audit for traffic drops, Core Update recovery, crawl traps, and JS rendering issues. Manual engineering diagnostics & P0/P1 roadmap.'
+      : 'Audit et analyse SEO complet au Maroc : diagnostic technique, sémantique et concurrentiel sur 40+ points, livrable priorisé et tarifs clairs en DH.';
     if (metaDesc) {
       metaDesc.setAttribute('content', descContent);
     }
@@ -328,7 +328,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
         {
           '@type': 'Service',
           '@id': isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/#service' : 'https://www.yassinechouraichi.com/seo/audit-seo/#service',
-          name: isEn ? 'Comprehensive SEO Audit Services' : 'Audit SEO Approfondi & Diagnostic Complet',
+          name: isEn ? 'Forensic SEO Audit Services' : 'Audit SEO Approfondi & Diagnostic Complet',
           url: isEn ? 'https://www.yassinechouraichi.com/en/seo/seo-audit/' : 'https://www.yassinechouraichi.com/seo/audit-seo/',
           provider: {
             '@id': 'https://www.yassinechouraichi.com/#organization'
@@ -445,13 +445,13 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#171916] tracking-tight leading-[1.12] mb-5">
                 {isEn ? (
                   <>
-                    Uncover the real factors holding back your{' '}
+                    Forensic SEO Audit : Uncover Root Causes Behind{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      search rankings
+                      Traffic Drops
                     </span>{' '}
-                    and{' '}
+                    &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">organic revenue.</span>
+                      <span className="relative z-10 text-[#171916]">Crawl Debt.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -471,13 +471,12 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Identifiez les opportunités inexploitées et levez les{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      freins techniques
+                      Audit &amp; Analyse SEO
                     </span>{' '}
-                    de votre{' '}
+                    au Maroc : Diagnostic Complet &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">site web.</span>
+                      <span className="relative z-10 text-[#171916]">Plan d’Action.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -762,6 +761,376 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 6B. EN Forensic SERP Depth: Automated vs Forensic, 5 Red Flags & Deliverable Spec */}
+      {isEn && (
+        <section className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8 space-y-20">
+          {/* Block 1: Standard Automated Tool Audit vs. Manual Forensic SEO Audit */}
+          <div>
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>DIAGNOSTIC BENCHMARK</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#171916] leading-tight mb-4">
+                Standard Automated Tool Audit vs. Manual Forensic SEO Audit
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Most agencies export an automated Semrush or Ahrefs PDF filled with surface-level warnings like missing alt tags or slow images—while completely missing the architectural, server-log, and algorithmic triggers actually suppressing your organic pipeline.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.04)]">
+              <table className="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr className="bg-[#F6F8F4] border-b border-[#E8EAE5]">
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Diagnostic Dimension</th>
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Automated Tool Export</th>
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#276A3C] bg-[#EBF6E4]/60">Manual Forensic SEO Audit</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm">
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Root-Cause Depth</td>
+                    <td className="py-4 px-5 text-[#525650]">Generic 0–100 health score with hundreds of unranked warnings</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Manual correlation of GSC queries, traffic-drop dates, and code-level defects</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Server Logs &amp; Crawl Traps</td>
+                    <td className="py-4 px-5 text-[#525650]">Simulated bot crawl only; blind to real Googlebot hit waste</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Full log-file inspection isolating index bloat, faceted traps, and orphaned URLs</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Core Updates &amp; Cannibalization</td>
+                    <td className="py-4 px-5 text-[#525650]">Cannot diagnose Google Core Update demotions or URL intent overlap</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Query-to-URL mapping against Google algorithm rollouts &amp; cannibalization cleanup</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">JS Rendering &amp; AI Overviews (GEO)</td>
+                    <td className="py-4 px-5 text-[#525650]">Misses client-side React/Next.js hydration failures &amp; AI citation gaps</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Raw HTML vs. rendered DOM diff, Core Web Vitals (LCP/INP/CLS), and AI Overviews readiness</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Engineering Handoff &amp; ROI</td>
+                    <td className="py-4 px-5 text-[#525650]">80-page static PDF that stalls in developer backlogs</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Prioritized P0/P1/P2 Jira &amp; GitHub tickets with exact code diffs and revenue impact</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Block 2: When Do You Need a Forensic SEO Investigation? (5 Red Flags) */}
+          <div>
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>5 FORENSIC RED FLAGS</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#171916] leading-tight mb-4">
+                When Do You Need a Forensic SEO Investigation? (5 Red Flags)
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                If your organic traffic is sliding despite publishing new content or buying backlinks, you do not need another content calendar—you need a forensic investigation into what is breaking crawl, indexation, or algorithmic trust.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                {
+                  num: '01',
+                  title: 'Sudden Traffic Drop After a Google Core Update',
+                  desc: 'Impressions or commercial rankings fell sharply within days of a Core Update or Spam Update, and your team cannot isolate which templates or content clusters triggered the demotion.'
+                },
+                {
+                  num: '02',
+                  title: 'Post-Migration or Redesign Ranking Collapse',
+                  desc: 'Traffic dropped after a domain change, CMS switch, or frontend rebuild due to broken 301 redirect chains, mismatched canonicals, or stripped internal links.'
+                },
+                {
+                  num: '03',
+                  title: 'Index Bloat, Crawl Traps & Orphaned Pages',
+                  desc: 'Google Search Console shows thousands of "Crawled — currently not indexed" or "Discovered — currently not indexed" URLs caused by faceted filters, parameters, or duplicate variants.'
+                },
+                {
+                  num: '04',
+                  title: 'JavaScript Rendering & Hydration Gaps',
+                  desc: 'Your React, Next.js, Vue, or headless storefront looks fine in Chrome, but raw HTML lacks headings, internal links, or JSON-LD—leaving Googlebot and AI crawlers blind.'
+                },
+                {
+                  num: '05',
+                  title: 'Zero Visibility in AI Overviews & AI Search (GEO)',
+                  desc: 'Competitors are cited in Google AI Overviews, ChatGPT, and Perplexity while your brand is omitted due to fragmented entities, missing @graph schema, or thin commercial proof.'
+                }
+              ].map((flag) => (
+                <div
+                  key={flag.num}
+                  className="p-6 rounded-3xl bg-white border border-[#E8EAE5] hover:border-[#92CC64] shadow-[0_4px_18px_rgba(23,25,22,0.03)] transition-all duration-200 flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="inline-block text-xs font-mono font-bold text-[#276A3C] bg-[#EBF6E4] px-2.5 py-1 rounded-lg mb-3">
+                      RED FLAG {flag.num}
+                    </span>
+                    <h3 className="font-display font-bold text-base sm:text-lg text-[#171916] mb-2">
+                      {flag.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                      {flag.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Block 3: What Your Forensic Audit Deliverable Includes */}
+          <div className="rounded-3xl bg-[#F6F8F4] border border-[#DDE7D6] p-7 sm:p-10">
+            <div className="max-w-3xl mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>ACTIONABLE DELIVERABLES</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#171916] leading-tight mb-4">
+                What Your Forensic Audit Deliverable Includes
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Every forensic engagement is engineered for immediate execution—whether implemented by your in-house developers or through our dedicated{' '}
+                <a
+                  href={technicalSeoPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(technicalSeoPath);
+                  }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                >
+                  technical SEO engineering sprints
+                </a>
+                ,{' '}
+                <a
+                  href="/en/seo/geo-ai-search/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/en/seo/geo-ai-search/');
+                  }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                >
+                  AI Search &amp; GEO optimization
+                </a>
+                , or{' '}
+                <a
+                  href="/en/seo/consulting-pricing/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/en/seo/consulting-pricing/');
+                  }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                >
+                  transparent SEO consulting retainers
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                {
+                  title: '1. Executive Root-Cause & Traffic-Drop Briefing',
+                  desc: 'Clear C-suite summary showing exact traffic loss vectors, impacted revenue pages, Core Update alignment, and 90-day recovery projections.'
+                },
+                {
+                  title: '2. Ticket-Ready P0 / P1 / P2 Engineering Backlog',
+                  desc: 'Jira/GitHub-ready specifications with exact HTTP status fixes, canonical rules, robots.txt directives, JSON-LD snippets, and Core Web Vitals patches.'
+                },
+                {
+                  title: '3. Full Crawl, Log & Cannibalization Evidence Pack',
+                  desc: 'Cleaned Screaming Frog datasets, server-log bot hit distributions, GSC query-to-URL cannibalization matrix, and AI Overviews extractability checks.'
+                },
+                {
+                  title: '4. Recorded 1-on-1 Engineer Handover & QA Call',
+                  desc: 'Live walkthrough with your leadership and engineering team, plus post-fix verification support to confirm Googlebot re-indexes every repaired template.'
+                }
+              ].map((item) => (
+                <div key={item.title} className="p-5 rounded-2xl bg-white border border-[#E8EAE5] flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#276A3C] shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-bold text-sm sm:text-base text-[#171916] mb-1">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 6C. FR SERP Depth: Automated Tool vs Human Audit, 40-Pt Checklist & Deliverables, Timing + DH Pricing */}
+      {!isEn && (
+        <section className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8 space-y-20">
+          {/* Block 1: Analyse SEO Automatisée vs Audit SEO Expert Humain */}
+          <div>
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>COMPARATIF DIAGNOSTIC</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#171916] leading-tight mb-4">
+                Analyse SEO Automatisée (Outil Gratuit) vs. Audit SEO Expert Humain
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Un outil d’analyse SEO gratuit vous donne une note sur 100 en 30 secondes, mais il ne voit ni votre modèle économique, ni la cannibalisation réelle dans votre Google Search Console, ni les blocages de rendu JavaScript qui empêchent vos pages commerciales de ranker sur Google.ma.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.04)]">
+              <table className="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr className="bg-[#F6F8F4] border-b border-[#E8EAE5]">
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Critère d’Analyse</th>
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Outil Automatisé Gratuit</th>
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#276A3C] bg-[#EBF6E4]/60">Audit SEO Expert Humain</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm">
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Profondeur Technique</td>
+                    <td className="py-4 px-5 text-[#525650]">Scan superficiel de la page d’accueil (balises meta, poids d’images)</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Crawl intégral Screaming Frog, logs serveur, canonicals, redirections et indexation</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Rendu JavaScript / SPA</td>
+                    <td className="py-4 px-5 text-[#525650]">Aveugle aux bugs d’hydratation React, Next.js ou filtres e-commerce</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Comparaison HTML brut vs DOM rendu + diagnostic Core Web Vitals sur mobile 4G</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Intentions Maroc (Google.ma)</td>
+                    <td className="py-4 px-5 text-[#525650]">Zéro compréhension du marché marocain (FR/AR/EN, requêtes locales)</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Cartographie des mots-clés acheteurs au Maroc et détection des pages qui se cannibalisent</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Priorisation Business (ROI)</td>
+                    <td className="py-4 px-5 text-[#525650]">Liste brute de 200 alertes sans distinction d’impact chiffre d’affaires</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Matrice Impact / Effort classée P0 / P1 / P2 pour viser les gains rapides d’abord</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">Livrable Exploitable</td>
+                    <td className="py-4 px-5 text-[#525650]">Export PDF générique inutilisable par un dirigeant ou un développeur</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Synthèse dirigeant claire + tickets développeurs précis + restitution vidéo 1:1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Block 2: Checklist 40+ Points & Livrables Concrets */}
+          <div>
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>CE QUE VOUS RECEVEZ CONCRÈTEMENT</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#171916] leading-tight mb-4">
+                Ce Que Contrôle Notre Audit SEO (Checklist 40+ Points &amp; Livrables Concrets)
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Conçu à la fois pour les dirigeants qui veulent décider vite et pour les développeurs qui doivent implémenter sans ambiguïté, chaque audit livre 4 pièces opérationnelles :
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {[
+                {
+                  title: '1. Rapport de Synthèse Dirigeant (PDF Clair)',
+                  desc: 'Diagnostic sans jargon des 4 piliers (Crawl & Indexation, Vitesse Mobile 4G, Contenu & Cannibalisation, Autorité & Concurrents) avec estimation du potentiel de trafic.'
+                },
+                {
+                  title: '2. Matrice Excel / Notion Priorisée (P0 / P1 / P2)',
+                  desc: 'Chaque correctif est ordonné par impact commercial et effort technique : vous savez exactement quoi corriger la semaine 1 pour débloquer vos classements.'
+                },
+                {
+                  title: '3. Export Crawl Complet & Preuves Search Console',
+                  desc: 'Fichiers Screaming Frog nettoyés listant les URLs en erreur 4xx/5xx, redirections 301 en chaîne, balises canonicals cassées, pages orphelines et titres dupliqués.'
+                },
+                {
+                  title: '4. Restitution Vidéo 1:1 & Support Équipe Technique',
+                  desc: 'Présentation interactive de 30 à 45 minutes avec enregistrement vidéo pour répondre à toutes vos questions et accompagner la mise en production.'
+                }
+              ].map((item) => (
+                <div key={item.title} className="p-6 rounded-2xl bg-white border border-[#E8EAE5] flex items-start gap-3 shadow-[0_4px_18px_rgba(23,25,22,0.03)]">
+                  <CheckCircle2 className="w-5 h-5 text-[#276A3C] shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-bold text-sm sm:text-base text-[#171916] mb-1">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Block 3: Quand Faire un Audit SEO au Maroc & Combien Ça Coûte ? */}
+          <div className="rounded-3xl bg-[#F6F8F4] border border-[#DDE7D6] p-7 sm:p-10">
+            <div className="max-w-3xl mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>QUAND AUDITER &amp; BUDGET EN DH</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#171916] leading-tight mb-4">
+                Quand Faire un Audit SEO au Maroc &amp; Combien Ça Coûte ?
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Quatre situations déclenchent un ROI immédiat sur un audit : <strong>avant une refonte de site web</strong>, après une <strong>chute brutale de trafic Google</strong>, lorsqu’un site vitrine ou e-commerce <strong>stagne en page 2–3</strong>, ou avant d’investir dans un budget contenu/netlinking. Côté budget, comptez <strong>1 500 DH</strong> pour un Audit Flash Express (25+ points) et <strong>3 000 à 4 500 DH</strong> pour un Audit &amp; Analyse SEO Complet (40+ points + plan de mots-clés + restitution) — détails complets sur notre page{' '}
+                <a
+                  href="/seo/tarifs-consultant-seo/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/seo/tarifs-consultant-seo/');
+                  }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                >
+                  tarifs consultant SEO au Maroc
+                </a>
+                .
+              </p>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+              Pour préparer votre diagnostic ou approfondir les points techniques contrôlés : consultez notre guide pratique{' '}
+              <a
+                href="/blog/preparer-audit-seo/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/blog/preparer-audit-seo/');
+                }}
+                className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+              >
+                comment préparer un audit SEO
+              </a>
+              , notre dossier sur la{' '}
+              <a
+                href="/blog/balise-canonical/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/blog/balise-canonical/');
+                }}
+                className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+              >
+                balise canonique et les doublons d’URL
+              </a>{' '}
+              et notre service de{' '}
+              <a
+                href="/seo/referencement-technique/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/seo/referencement-technique/');
+                }}
+                className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+              >
+                SEO technique au Maroc
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 7. Structured FAQ Section with Interactive Accordions */}
       <section ref={faqRef} className="py-16 md:py-24 max-w-4xl mx-auto px-6 sm:px-8">
@@ -1103,7 +1472,7 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                   {isEn ? (
                     <>
                       <span className="hidden sm:inline">Or review our transparent pricing tiers (from $150)</span>
-                      <span className="sm:hidden">Consulter les forfaits et tarifs (dès $150)</span>
+                      <span className="sm:hidden">View audit packages &amp; pricing (from $150)</span>
                     </>
                   ) : (
                     <>

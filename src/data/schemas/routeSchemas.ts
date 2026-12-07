@@ -4,10 +4,12 @@
  */
 
 import { Language } from '../portfolioData';
+import { enrichJsonLdWithMedia } from '../routeMedia';
 import { RouteType } from '../../router/routeParser';
 
 export function updateJsonLd(route: RouteType, lang: Language) {
   if (typeof document === 'undefined') return;
+  if (route === 'blog-article') return;
   let script = document.querySelector('script[type="application/ld+json"]');
   if (!script) {
     script = document.createElement('script');
@@ -15,6 +17,27 @@ export function updateJsonLd(route: RouteType, lang: Language) {
     document.head.appendChild(script);
   }
 
+  populateRawJsonLd(script, route, lang);
+
+  try {
+    const raw = JSON.parse(script.textContent || '{}');
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    const canonicalUrl = canonicalEl?.getAttribute('href') || window.location.href;
+    const descEl = document.querySelector('meta[name="description"]');
+    const enriched = enrichJsonLdWithMedia(raw, {
+      pageKey: route,
+      canonicalUrl,
+      lang,
+      title: document.title || undefined,
+      description: descEl?.getAttribute('content') || undefined,
+    });
+    script.textContent = JSON.stringify(enriched, null, 2);
+  } catch {
+    // Keep raw JSON-LD if parsing fails
+  }
+}
+
+function populateRawJsonLd(script: Element, route: RouteType, lang: Language) {
   const isEn = lang === 'en';
 
   if (route === 'web-development') {
@@ -426,10 +449,10 @@ export function updateJsonLd(route: RouteType, lang: Language) {
     'web-dev-website-redesign': {
       canonicalFr: 'https://www.yassinechouraichi.com/web-development/website-redesign/',
       canonicalEn: 'https://www.yassinechouraichi.com/en/web-development/website-redesign/',
-      nameFr: 'Refonte de Site Web SEO au Maroc',
+      nameFr: 'Refonte de Site Web au Maroc (SEO & UX/UI)',
       nameEn: 'SEO Website Redesign Services',
       serviceType: 'Website Redesign & SEO Migration',
-      descFr: 'Refonte de site internet au Maroc avec maintien strict du SEO : plan de redirection 301, modernisation graphique, vitesse accrue et zéro perte de trafic.',
+      descFr: 'Refonte de site web au Maroc avec migration SEO sécurisée : audit pré-refonte, redirections 301, UX/UI moderne et Core Web Vitals. Devis clair sous 24h.',
       descEn: 'Strategic SEO website redesign services: modern full-stack UI overhaul, 301 redirect architecture, and seamless migration with zero organic traffic loss.',
       pageTitleFr: 'Refonte Site Web SEO Maroc | Modernisation & Trafic Garanti',
       pageTitleEn: 'SEO Website Redesign Services | Zero Ranking Loss Plan',
@@ -681,14 +704,14 @@ export function updateJsonLd(route: RouteType, lang: Language) {
         {
           '@type': 'Service',
           '@id': `${canonical}#service`,
-          name: isEn ? 'Local SEO & Google Maps Optimization' : 'Référencement Local & Pack Google Maps Maroc',
+          name: isEn ? 'Local SEO & Google Maps Optimization' : 'SEO Local Maroc & Casablanca : Google Maps et Google Business Profile',
           provider: {
             '@id': 'https://www.yassinechouraichi.com/#person'
           },
           serviceType: 'Local SEO Services',
           description: isEn
             ? 'Drive high-intent local customers to your business. Comprehensive Google Business Profile optimization, citation audits, and prominent map pack rankings.'
-            : 'Optimisez votre visibilité locale au Maroc sur Google Maps et dans les recherches de proximité. Attirez des clients dans votre zone de chalandise.',
+            : 'Référencement local au Maroc (Casablanca, Rabat, Marrakech) : optimisation fiche Google Business Profile, Google Maps, avis clients et NAP.',
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'United Arab Emirates' },

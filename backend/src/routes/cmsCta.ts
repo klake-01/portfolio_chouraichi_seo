@@ -459,7 +459,10 @@ export async function cmsCtaRoutes(server: FastifyInstance) {
     const aliasKey = `${decoded.replace(/\/+$/, '')}/`;
     const alias = routeAliases[aliasKey];
     if (alias) {
-      const location = query && !alias.includes('?') ? `${alias}?${query}` : alias;
+      // Keep the visitor's query string, placed before any fragment (/pricing/?a=b#web).
+      const [aliasPath, aliasHash] = alias.split('#');
+      const withQuery = query && !aliasPath.includes('?') ? `${aliasPath}?${query}` : aliasPath;
+      const location = aliasHash ? `${withQuery}#${aliasHash}` : withQuery;
       return reply.status(301).header('Cache-Control', 'public, max-age=86400').redirect(location);
     }
     const hit = (await redirectMap()).get(normalizeRedirectPath(path));

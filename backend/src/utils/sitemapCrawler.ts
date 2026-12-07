@@ -200,6 +200,28 @@ export function scheduleSitemapCrawl(prisma: PrismaClient, log: (msg: string) =>
 
 const xmlEsc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Deterministic primary SERP image per static route for sitemap-pages.xml (mirrors src/data/routeMedia.ts). */
+function resolveStaticPageImage(urlPath: string): string {
+  const clean = urlPath.replace(/^\/en(?=\/|$)/, '') || '/';
+  if (clean === '/') return `${SITE}/silver-laptop-showing-search-console-dashboard.webp`;
+  if (clean === '/seo/') return `${SITE}/pages_componente/seo-strategy/seo-performance-dashboard.webp`;
+  if (clean === '/seo/audit-seo/' || clean === '/seo/seo-audit/') return `${SITE}/pages_componente/seo-audit/seo-audit-diagnostic-dashboard.webp`;
+  if (clean === '/seo/seo-technique/' || clean === '/seo/technical-seo/') return `${SITE}/pages_componente/technical-seo/technical-seo-performance-audit.webp`;
+  if (clean === '/seo/seo-local/' || clean === '/seo/local-seo/') return `${SITE}/pages_componente/local-seo/local-seo-maps-dashboard.webp`;
+  if (clean === '/seo/seo-ecommerce/' || clean === '/seo/ecommerce-seo/') return `${SITE}/pages_componente/ecommerce-seo/ecommerce-seo-dashboard.webp`;
+  if (clean === '/seo/seo-international/' || clean === '/seo/international-seo/') return `${SITE}/pages_componente/international-seo/international-seo-dashboard.webp`;
+  if (clean === '/seo/recherche-mots-cles-contenu/' || clean === '/seo/keyword-research-content/') return `${SITE}/pages_componente/keyword-research/keyword-research-dashboard.webp`;
+  if (clean === '/seo/geo-ai-search/') return `${SITE}/pages_componente/geo-ai-search/geo-ai-dashboard.webp`;
+  if (clean === '/seo/consultant-seo-maroc/' || clean === '/seo/seo-morocco/') return `${SITE}/pages_componente/seo-maroc/seo-morocco-storefront-performance.webp`;
+  if (clean === '/seo/tarifs-consulting-seo/' || clean === '/seo/seo-consulting-pricing/' || clean === '/pricing/') {
+    return `${SITE}/pages_componente/consulting-pricing/consulting-pricing-dashboard.webp`;
+  }
+  if (clean.startsWith('/web-development/') || clean === '/book-a-call/') {
+    return `${SITE}/own_image_profial.webp`;
+  }
+  return `${SITE}/Yassine_chouraichi_website.webp`;
+}
+
 /** sitemap-pages.xml body from verified pages (unit-tested). */
 export function renderPagesSitemap(
   pages: Array<{ urlPath: string; alternates: unknown; contentModifiedAt: Date | null; updatedAt: Date }>
@@ -208,7 +230,9 @@ export function renderPagesSitemap(
     const alts = Array.isArray(p.alternates) ? (p.alternates as Array<{ lang: string; href: string }>) : [];
     const altTags = alts.map((a) => `\n    <xhtml:link rel="alternate" hreflang="${xmlEsc(a.lang)}" href="${xmlEsc(a.href)}"/>`).join('');
     const lastmod = (p.contentModifiedAt || p.updatedAt).toISOString();
-    return `  <url>\n    <loc>${xmlEsc(SITE + p.urlPath)}</loc>\n    <lastmod>${lastmod}</lastmod>${altTags}\n  </url>`;
+    const imageLoc = resolveStaticPageImage(p.urlPath);
+    const imageTag = `\n    <image:image>\n      <image:loc>${xmlEsc(imageLoc)}</image:loc>\n    </image:image>`;
+    return `  <url>\n    <loc>${xmlEsc(SITE + p.urlPath)}</loc>\n    <lastmod>${lastmod}</lastmod>${altTags}${imageTag}\n  </url>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>`;
 }

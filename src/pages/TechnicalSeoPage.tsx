@@ -69,10 +69,10 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
   const content = {
     h1: isEn 
       ? 'Engineer a flawless technical foundation for effortless search engine crawling and indexation.'
-      : 'Optimisez l’architecture technique et la vitesse de votre site pour une indexation parfaite.',
+      : 'SEO Technique au Maroc : Core Web Vitals, Crawl, Indexation & Architecture Web',
     heroSubtitle: isEn
       ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I eliminate server bottlenecks, resolve complex JavaScript rendering issues, optimize Core Web Vitals, and ensure Googlebot crawls your high-margin commercial pages without friction.'
-      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. J’interviens directement dans votre code source pour éliminer les freins d’indexation, accélérer vos Core Web Vitals, optimiser le crawl budget et transformer votre socle technique en un avantage concurrentiel décisif sur Google.',
+      : 'Je suis Yassine CHOURAICHI, ingénieur SEO technique et développeur web au Maroc. J’interviens directement dans votre code source pour éliminer les erreurs d’indexation, accélérer vos Core Web Vitals sur mobile 4G, optimiser votre crawl budget et livrer un sprint technique complet en 2 semaines.',
     ctaPrimary: isEn ? 'Request a Technical Audit' : 'Demander un audit technique',
     ctaSecondary: isEn ? 'Explore Our 4-Phase Method' : 'Découvrir notre méthode 4 phases',
     
@@ -344,7 +344,7 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
   const breadcrumbs = [
     { label: isEn ? 'Home' : 'Accueil', path: isEn ? '/en/' : '/' },
     { label: isEn ? 'SEO Strategy Hub' : 'Hub Stratégie SEO', path: isEn ? '/en/seo/' : '/seo/' },
-    { label: isEn ? 'Technical SEO Services' : 'SEO Technique & Vitesse', path: isEn ? '/en/seo/technical-seo/' : '/seo/referencement-technique/' }
+    { label: isEn ? 'Technical SEO Services' : 'SEO Technique Maroc', path: isEn ? '/en/seo/technical-seo/' : '/seo/referencement-technique/' }
   ];
 
   return (
@@ -420,13 +420,12 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Optimisez l’architecture technique et la vitesse pour une{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      indexation Google
+                      SEO Technique au Maroc
                     </span>{' '}
-                    sans{' '}
+                    : Core Web Vitals, Crawl &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">aucun frein d’exploration.</span>
+                      <span className="relative z-10 text-[#171916]">Indexation Google.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -850,6 +849,196 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 6B. FR SERP Depth: Top 6 Technical Errors Table, CWV Thresholds & 2-Week Engineer Sprint */}
+      {!isEn && (
+        <section className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8 space-y-20">
+          {/* Block 1: Top 6 Technical SEO Errors in Morocco */}
+          <div>
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>DIAGNOSTIC TERRAIN MAROC</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-4">
+                Les 6 Erreurs Techniques SEO les Plus Fréquentes au Maroc (et Comment les Corriger)
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Sur plus de 80 % des sites marocains audités (WordPress, Shopify, PrestaShop ou React/Next.js), ce ne sont pas les backlinks qui bloquent la progression, mais ces 6 anomalies techniques récurrentes dans Google Search Console :
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.04)]">
+              <table className="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr className="bg-[#F6F8F4] border-b border-[#E8EAE5]">
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Erreur Technique</th>
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Symptôme Search Console</th>
+                    <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#276A3C] bg-[#EBF6E4]/60">Correctif Ingénieur</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm">
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">1. Balises Canonical cassées ou contradictoires</td>
+                    <td className="py-4 px-5 text-[#525650]">« Page en double sans URL canonique sélectionnée »</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Self-canonical absolu HTTPS sur chaque URL propre + nettoyage des paramètres</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">2. Chaînes de redirections 301 / HTTP mixte</td>
+                    <td className="py-4 px-5 text-[#525650]">URLs http:// et https:// concurrentes, perte de PageRank</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Redirection 301 directe en 1 saut au niveau serveur (Nginx/Cloudflare) + HSTS</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">3. Rendu JavaScript client (SPA vide)</td>
+                    <td className="py-4 px-5 text-[#525650]">« Explorée, actuellement non indexée » sur pages React/Vue</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Pré-rendu statique (SSG) ou SSR livrant titres, textes et liens dès le HTML brut</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">4. Core Web Vitals dégradés sur mobile 4G</td>
+                    <td className="py-4 px-5 text-[#525650]">LCP &gt; 4 s, CLS instable, TTFB serveur &gt; 1 000 ms</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Compression WebP/AVIF, cache serveur/CDN, purge JS tiers et CSS critique</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">5. Gaspillage de Crawl Budget (facettes / filtres)</td>
+                    <td className="py-4 px-5 text-[#525650]">Milliers d’URLs ?sort= ou ?filter= indexées inutilement</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Règles robots.txt chirurgicales, noindex ciblé et sitemap XML strictement propre</td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#171916]">6. Données structurées JSON-LD absentes ou invalides</td>
+                    <td className="py-4 px-5 text-[#525650]">Zéro extrait enrichi ni citation dans Google AI Overviews</td>
+                    <td className="py-4 px-5 text-[#171916] font-medium bg-[#FAFCF9]">Graphe Schema.org unifié (Organization, Service, Product, FAQPage, BreadcrumbList)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Block 2: Core Web Vitals Thresholds & 4G Mobile Context */}
+          <div>
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>SEUILS OFFICIELS GOOGLE &amp; MOBILE 4G</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-4">
+                Core Web Vitals (LCP, INP, CLS), Mobile 4G &amp; Rendu JavaScript
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Au Maroc, plus de 75 % des recherches Google s’effectuent sur smartphone en connexion 4G. Atteindre les seuils verts officiels de Google (Page Experience) réduit directement votre taux de rebond et renforce vos positions face aux sites vitrines surchargés.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  metric: 'LCP < 2,5 s',
+                  title: 'Largest Contentful Paint',
+                  desc: 'Temps d’affichage de l’élément principal au-dessus de la ligne de flottaison. Optimisé par préchargement de l’image héros WebP, réduction du TTFB serveur et suppression des scripts bloquants.'
+                },
+                {
+                  metric: 'INP < 200 ms',
+                  title: 'Interaction to Next Paint',
+                  desc: 'Réactivité réelle de la page aux clics et interactions mobiles. Améliorée en découpant les tâches JavaScript longues et en différant les trackers marketing non critiques.'
+                },
+                {
+                  metric: 'CLS < 0,1',
+                  title: 'Cumulative Layout Shift',
+                  desc: 'Stabilité visuelle pendant le chargement. Garantie par des dimensions explicites width/height sur chaque image, le préchargement des polices et la réservation d’espace dynamique.'
+                }
+              ].map((cwv) => (
+                <div key={cwv.metric} className="rounded-3xl bg-white border border-[#E8EAE5] p-6 sm:p-7 shadow-[0_4px_18px_rgba(23,25,22,0.03)]">
+                  <span className="inline-block font-mono font-extrabold text-sm text-[#276A3C] bg-[#EBF6E4] px-3 py-1 rounded-xl mb-3">
+                    {cwv.metric}
+                  </span>
+                  <h3 className="font-display font-bold text-lg text-[#171916] mb-2">{cwv.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{cwv.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Block 3: 2-Week Technical SEO Optimization Sprint & Contextual Silo Links */}
+          <div className="rounded-3xl bg-[#F6F8F4] border border-[#DDE7D6] p-7 sm:p-10">
+            <div className="max-w-3xl mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>SPRINT INGÉNIEUR 2 SEMAINES</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-4">
+                Sprint d’Optimisation SEO Technique en 2 Semaines &amp; Tarifs au Maroc
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Parce que je suis à la fois consultant SEO et développeur Full-Stack, nous éliminons l’aller-retour stérile entre agence marketing et prestataire technique. Les interventions techniques démarrent dès <strong>1 500 DH</strong> (diagnostic ciblé) jusqu’au sprint complet en 2 semaines (voir tous les{' '}
+                <a
+                  href="/seo/tarifs-consultant-seo/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/seo/tarifs-consultant-seo/');
+                  }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                >
+                  tarifs SEO au Maroc
+                </a>
+                ).
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+              <div className="p-6 rounded-2xl bg-white border border-[#E8EAE5]">
+                <span className="text-xs font-mono font-bold text-[#276A3C] uppercase tracking-wider">SEMAINE 1 · DIAGNOSTIC &amp; PLAN</span>
+                <h3 className="font-bold text-base sm:text-lg text-[#171916] mt-1 mb-2">Crawl Exhaustif, Logs Serveur &amp; Priorisation</h3>
+                <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                  Extraction Screaming Frog, analyse des statuts Google Search Console, vérification des balises canonicals et hreflang, mesure réelle des Core Web Vitals et classement des correctifs par impact ROI.
+                </p>
+              </div>
+              <div className="p-6 rounded-2xl bg-white border border-[#E8EAE5]">
+                <span className="text-xs font-mono font-bold text-[#276A3C] uppercase tracking-wider">SEMAINE 2 · CODE &amp; VALIDATION GSC</span>
+                <h3 className="font-bold text-base sm:text-lg text-[#171916] mt-1 mb-2">Correctifs en Production, Schema &amp; Recrawl</h3>
+                <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                  Déploiement direct dans votre code (React, Next.js, WordPress ou Shopify), compression médias, balisage JSON-LD, nettoyage sitemap/robots.txt et validation finale dans Search Console.
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+              Ressources techniques liées : consultez notre guide complet sur la{' '}
+              <a
+                href="/blog/balise-canonical/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/blog/balise-canonical/');
+                }}
+                className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+              >
+                balise canonique et le duplicate content
+              </a>
+              , notre prestation d’
+              <a
+                href="/seo/audit-seo/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/seo/audit-seo/');
+                }}
+                className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+              >
+                audit &amp; analyse SEO au Maroc
+              </a>{' '}
+              ou notre accompagnement en{' '}
+              <a
+                href="/seo/seo-international/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/seo/seo-international/');
+                }}
+                className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+              >
+                référencement international et hreflang
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 7. Strategic Sibling Links: High-Engagement Previews */}
       <section ref={siblingsRef} className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8 relative">

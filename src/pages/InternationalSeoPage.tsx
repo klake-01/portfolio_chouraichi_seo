@@ -62,10 +62,10 @@ export const InternationalSeoPage: React.FC<InternationalSeoPageProps> = ({
   const content = {
     h1: isEn 
       ? 'Expand your brand across borders with an airtight multilingual search architecture.'
-      : 'Conquérez de nouveaux marchés à l’international avec une architecture SEO multilingue sans faille.',
+      : 'Référencement International au Maroc : Architecture Multilingue, Hreflang & Export',
     heroSubtitle: isEn
       ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I engineer airtight reciprocal hreflang deployments, structure geo-targeted subdirectories, and eliminate semantic cannibalization across multi-country domains to drive sustainable global organic growth.'
-      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je conçois des architectures hreflang réciproques irréprochables, structure vos sous-dossiers géolocalisés et neutralise la cannibalisation entre pays pour propulser votre acquisition organique internationale.',
+      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et ingénieur web au Maroc. J’accompagne les entreprises marocaines exportatrices et marques multi-pays sur leur architecture multilingue (FR/EN/AR), leurs balises hreflang réciproques et leur acquisition organique en Europe, MENA et Afrique.',
     ctaPrimary: isEn ? 'Audit My International Architecture' : 'Auditer mon architecture multi-pays',
     stats: [
       {
@@ -320,13 +320,12 @@ export const InternationalSeoPage: React.FC<InternationalSeoPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Conquérez de nouveaux marchés à l’international avec une{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      architecture SEO
+                      Référencement International
                     </span>{' '}
-                    multilingue{' '}
+                    au Maroc : Architecture Multilingue, Hreflang &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">sans faille.</span>
+                      <span className="relative z-10 text-[#171916]">Export.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -616,6 +615,165 @@ export const InternationalSeoPage: React.FC<InternationalSeoPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 6B. FR SERP Depth: URL Matrix, Arabic RTL & Transcreation, Hreflang + Netlinking Checklist */}
+      {!isEn && (
+        <section className="py-16 sm:py-20 lg:py-24 bg-white border-y border-[#E8EAE5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            {/* Block 1: URL Architecture Decision Matrix */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <Network className="w-3.5 h-3.5" />
+                  <span>CHOIX D’ARCHITECTURE MULTI-PAYS</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Quelle Architecture URL Choisir pour un Site Multilingue ? (Comparatif)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Avant de traduire une seule page, le choix entre domaines nationaux (ccTLD), sous-répertoires ou sous-domaines conditionne votre autorité de domaine, vos coûts de maintenance et votre vitesse de classement sur Google.fr, Google.ma, Google.co.uk ou Google.ae.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] shadow-[0_6px_28px_rgba(23,25,22,0.04)]">
+                <table className="w-full text-left border-collapse min-w-[680px]">
+                  <thead>
+                    <tr className="bg-[#F1F4EE] border-b border-[#E8EAE5]">
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Structure URL</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Autorité SEO</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#525650]">Coût &amp; Maintenance</th>
+                      <th className="py-4 px-5 text-xs font-mono font-bold uppercase tracking-wider text-[#276A3C] bg-[#EBF6E4]/70">Recommandation Export Maroc</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-xs sm:text-sm bg-white">
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Sous-répertoires<br /><span className="font-mono text-xs text-[#276A3C] font-normal">site.com/fr/ · /en/ · /ar/</span></td>
+                      <td className="py-4 px-5 text-[#171916] font-medium">Mutualisée sur 1 seul domaine racine (effet cumulatif rapide)</td>
+                      <td className="py-4 px-5 text-[#525650]">Faible : 1 seul CMS, 1 certificat SSL, 1 hébergement</td>
+                      <td className="py-4 px-5 text-[#171916] font-semibold bg-[#FAFCF9]">Recommandé pour 90 % des PME, SaaS &amp; e-commerce export</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">ccTLD (Extensions Pays)<br /><span className="font-mono text-xs text-[#525650] font-normal">site.ma · site.fr · site.es</span></td>
+                      <td className="py-4 px-5 text-[#525650]">Séparée : chaque pays repart de zéro en netlinking</td>
+                      <td className="py-4 px-5 text-[#525650]">Élevé : achats de domaines, infrastructures et suivis multiples</td>
+                      <td className="py-4 px-5 text-[#525650] bg-[#FAFCF9]">Pertinent uniquement pour grands groupes avec filiales locales</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-bold text-[#171916]">Sous-domaines<br /><span className="font-mono text-xs text-[#525650] font-normal">fr.site.com · en.site.com</span></td>
+                      <td className="py-4 px-5 text-[#525650]">Partiellement fragmentée selon le maillage interne</td>
+                      <td className="py-4 px-5 text-[#525650]">Moyen : gestion DNS et suivi Search Console séparés</td>
+                      <td className="py-4 px-5 text-[#525650] bg-[#FAFCF9]">Utile si chaque pays repose sur un serveur ou CMS distinct</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Block 2: FR / EN / Arabic RTL & Transcreation */}
+            <div>
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <Languages className="w-3.5 h-3.5" />
+                  <span>TRANSCRÉATION &amp; ARABE RTL</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Français, Anglais, Arabe (RTL) : Transcréation &amp; Pièges d’Indexation
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Pour une entreprise basée au Maroc visant l’Europe, le Golfe (MENA) ou l’Afrique, le SEO multilingue obéit à une règle d’or : <strong>une langue, une URL, une intention de recherche locale</strong>.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    title: 'Transcréation vs. Traduction Littérale',
+                    desc: 'Un acheteur à Paris, Casablanca ou Dubaï n’emploie pas les mêmes mots-clés ni les mêmes devises (EUR, MAD, AED). Nous mappons chaque page sur les requêtes locales réelles plutôt que de calquer un texte traduit mot à mot.'
+                  },
+                  {
+                    title: 'Ingénierie Arabe & Mise en Page RTL',
+                    desc: 'L’indexation arabe exige un attribut html lang="ar-MA" ou lang="ar-AE", un basculement natif dir="rtl", des propriétés CSS logiques pour préserver le CLS (Core Web Vitals) et des URLs propres sans encodage cassé.'
+                  },
+                  {
+                    title: 'Zéro Duplicate Content (fr-MA vs fr-FR)',
+                    desc: 'Cibler à la fois le Maroc et la France en français sans adapter les preuves locales, les tarifs et les balises hreflang crée un contenu dupliqué inter-pays où Google finit par désindexer l’une des deux versions.'
+                  }
+                ].map((card) => (
+                  <div key={card.title} className="rounded-3xl border border-[#E8EAE5] bg-[#FDFCFB] p-6 sm:p-7">
+                    <h3 className="font-display font-bold text-lg text-[#171916] mb-2.5">{card.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{card.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Block 3: Hreflang Checklist & International Netlinking */}
+            <div className="rounded-3xl bg-[#F6F8F4] border border-[#DDE7D6] p-7 sm:p-10">
+              <div className="max-w-3xl mb-8">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#C8E5B4] text-[#276A3C] text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>CHECKLIST HREFLANG &amp; NETLINKING EXPORT</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#171916] tracking-tight mb-4">
+                  Checklist Hreflang &amp; Netlinking International (Europe, MENA, Afrique)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Un déploiement international réussi associe une hygiène technique irréprochable — coordonnée avec notre{' '}
+                  <a
+                    href="/seo/referencement-technique/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/seo/referencement-technique/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    ingénierie SEO technique
+                  </a>
+                  , notre{' '}
+                  <a
+                    href="/seo/seo-maroc/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/seo/seo-maroc/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    stratégie SEO Maroc
+                  </a>{' '}
+                  et nos{' '}
+                  <a
+                    href="/seo/tarifs-consultant-seo/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/seo/tarifs-consultant-seo/');
+                    }}
+                    className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64]"
+                  >
+                    tarifs consultant SEO
+                  </a>{' '}
+                  — à l’acquisition de backlinks thématiques hébergés dans chaque pays cible (.fr, .co.uk, .ae, .es).
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  'Réciprocité stricte : chaque URL référence toutes ses variantes linguistiques ainsi qu’elle-même (self-hreflang).',
+                  'Self-canonical indépendant : la page /en/ pointe vers /en/ et jamais vers la version /fr/ par défaut.',
+                  'Balise x-default configurée pour orienter proprement les visiteurs hors zones géographiques ciblées.',
+                  'Aucune redirection IP automatique forcée susceptible de bloquer Googlebot (qui crawle depuis les États-Unis).',
+                  'Sitemaps XML segmentés par langue/pays et validés dans Google Search Console sans erreur 3xx/4xx.',
+                  'Netlinking international ciblé : presse sectorielle et partenaires locaux dans chaque marché export (Europe, MENA, Afrique).'
+                ].map((point, i) => (
+                  <div key={i} className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E8EAE5] flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[#276A3C] shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm text-[#171916] leading-relaxed">{point}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 7. Structured Interactive FAQs Section */}
       <section ref={faqRef} className="py-16 sm:py-20 lg:py-24 bg-[#FDFCFB]">

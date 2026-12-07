@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { Plugin } from 'vite';
+import { enrichJsonLdWithMedia, getRouteMediaLocalized } from '../src/data/routeMedia';
 
 interface PageSeoMeta {
   lang: 'fr' | 'en';
@@ -1345,38 +1346,41 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'web-dev-website-redesign-fr': {
     lang: 'fr',
-    title: "Refonte Site Web SEO Maroc | Modernisation & Trafic Garanti",
-    description: "Refonte de site internet au Maroc avec maintien strict du SEO : plan de redirection 301, modernisation graphique, vitesse accrue et zéro perte de trafic.",
+    title: "Refonte Site Web Maroc : Sans Perte SEO & Performance",
+    description: "Refonte de site web au Maroc avec migration SEO sécurisée : audit pré-refonte, redirections 301, UX/UI moderne et Core Web Vitals. Devis clair sous 24h.",
     canonical: "https://www.yassinechouraichi.com/web-development/website-redesign/",
     ogLocale: 'fr_FR',
     alternateFr: "https://www.yassinechouraichi.com/web-development/website-redesign/",
     alternateEn: "https://www.yassinechouraichi.com/en/web-development/website-redesign/",
-    h1: "Refonte de site web SEO au Maroc : modernisation graphique et préservation du trafic",
-    heroDesc: "Refonte de site internet au Maroc avec maintien strict du SEO : plan de redirection 301, modernisation graphique, vitesse accrue et zéro perte de trafic.",
+    h1: "Refonte de Site Web au Maroc : Modernisation UX & Migration SEO Sans Perte de Trafic",
+    heroDesc: "Refonte de site web au Maroc avec migration SEO sécurisée : audit pré-refonte, redirections 301, UX/UI moderne et Core Web Vitals. Devis clair sous 24h.",
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/web-development/website-redesign/#service',
-          name: "refonte de site web SEO",
-          serviceType: 'Web Development & Architecture',
+          name: "Refonte de site web au Maroc (SEO & UX/UI)",
+          serviceType: 'Website Redesign & SEO Migration',
           provider: {
             '@type': 'Person',
             name: 'Yassine CHOURAICHI',
             url: 'https://www.yassinechouraichi.com/',
           },
-          areaServed: {
-            '@type': 'Country',
-            name: 'Morocco',
-          },
-          description: "Refonte de site internet au Maroc avec maintien strict du SEO : plan de redirection 301, modernisation graphique, vitesse accrue et zéro perte de trafic.",
+          areaServed: [
+            { '@type': 'Country', name: 'Morocco' },
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'City', name: 'Tangier' },
+          ],
+          description: "Refonte de site web au Maroc avec migration SEO sécurisée : audit pré-refonte, redirections 301, UX/UI moderne et Core Web Vitals. Devis clair sous 24h.",
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/web-development/website-redesign/#webpage',
           url: 'https://www.yassinechouraichi.com/web-development/website-redesign/',
-          name: "Refonte Site Web SEO Maroc | Modernisation & Trafic Garanti",
+          name: "Refonte Site Web Maroc : Sans Perte SEO & Performance",
           isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
           inLanguage: 'fr',
         },
@@ -1399,8 +1403,46 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             {
               '@type': 'ListItem',
               position: 3,
-              name: "Website Redesign",
+              name: "Refonte Site Web Maroc",
               item: 'https://www.yassinechouraichi.com/web-development/website-redesign/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/web-development/website-redesign/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: "Comment sécurisez-vous le trafic SEO lors d'une refonte de site web au Maroc ?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: "Par un crawl exhaustif préalable de toutes les URLs indexées, une matrice de redirections 301 serveur (Nginx), la préservation des balises Title/H1 stratégiques et un suivi Google Search Console pendant 30 jours après la mise en ligne.",
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "Quel budget prévoir pour une refonte de site web au Maroc ?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: "Une refonte graphique et UX d'un site vitrine démarre autour de 6 000 à 12 000 DH ; une refonte SEO & performance complète se situe entre 10 000 et 20 000 DH ; une migration e-commerce ou sur-mesure complexe démarre dès 18 000 DH selon le volume d'URLs et d'intégrations.",
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "Combien de temps dure une refonte de site web sans perte SEO ?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: "Comptez généralement 4 à 7 semaines entre l'audit pré-refonte, les maquettes UX/UI, le développement, la recette staging des redirections 301 et la bascule en production.",
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "Peut-on changer de nom de domaine ou de CMS (WordPress vers React/Next.js) pendant la refonte ?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: "Oui. Nous orchestrons les changements de domaine et migrations CMS avec déclaration dans Google Search Console, règles 301 1-pour-1 et conservation intégrale du maillage interne.",
+              },
             },
           ],
         },
@@ -1717,16 +1759,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'local-seo-fr': {
     lang: 'fr',
-    title: 'SEO Local au Maroc | Google Business Profile · Y.CHOURAICHI',
+    title: 'SEO Local Maroc & Casablanca : Google Maps & Fiche GBP',
     description:
-      'Optimisez votre visibilité locale au Maroc sur Google Maps et dans les recherches de proximité. Attirez des clients dans votre zone de chalandise.',
+      'Référencement local au Maroc (Casablanca, Rabat, Marrakech) : optimisation fiche Google Business Profile, Google Maps, avis clients et NAP. Audit offert.',
     canonical: 'https://www.yassinechouraichi.com/seo/referencement-local/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/referencement-local/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/local-seo/',
-    h1: 'SEO Local au Maroc : Dominez Google Maps & le Pack Local de Proximité',
+    h1: 'Référencement Local au Maroc & Casablanca : Dominez Google Maps et le Pack Local',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’optimise votre fiche Google My Business (aujourd’hui Google Business Profile), sécurise votre position dans le Pack Local Google Maps et bâtis votre visibilité géographique au Maroc.',
+      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’optimise votre fiche Google Business Profile (ex-Google My Business), sécurise votre position dans le Pack Local Google Maps et bâtis votre visibilité à Casablanca, Rabat, Marrakech et Tanger.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -1744,10 +1786,10 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'LocalBusiness',
           '@id': 'https://www.yassinechouraichi.com/seo/referencement-local/#localbusiness',
-          name: 'Yassine Chouraichi - Consultant SEO & Développement Web',
+          name: 'Yassine Chouraichi - Consultant SEO Local & Développement Web',
           url: 'https://www.yassinechouraichi.com/seo/referencement-local/',
           telephone: '+212681345765',
-          priceRange: '$$$',
+          priceRange: '$$',
           address: {
             '@type': 'PostalAddress',
             addressLocality: 'Casablanca',
@@ -1763,36 +1805,86 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             { '@type': 'City', name: 'Rabat' },
             { '@type': 'City', name: 'Marrakech' },
             { '@type': 'City', name: 'Tanger' },
+            { '@type': 'City', name: 'Agadir' },
             { '@type': 'Country', name: 'Morocco' },
           ],
         },
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/referencement-local/#service',
-          name: 'Référencement Local & Pack Google Maps Maroc',
+          name: 'SEO Local Maroc & Casablanca : Google Maps et Google Business Profile',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
           serviceType: 'Local SEO Services',
           description:
-            'Optimisez votre visibilité locale au Maroc sur Google Maps et dans les recherches de proximité. Attirez des clients dans votre zone de chalandise.',
+            'Référencement local au Maroc (Casablanca, Rabat, Marrakech) : optimisation fiche Google Business Profile, Google Maps, avis clients et NAP.',
           areaServed: [
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'City', name: 'Tanger' },
             { '@type': 'Country', name: 'Morocco' },
-            { '@type': 'Country', name: 'France' },
-            { '@type': 'Country', name: 'United Arab Emirates' },
           ],
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/referencement-local/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/referencement-local/',
-          name: 'SEO Local au Maroc | Google Business Profile · Y.CHOURAICHI',
+          name: 'SEO Local Maroc & Casablanca : Google Maps & Fiche GBP',
           description:
-            'Optimisez votre visibilité locale au Maroc sur Google Maps et dans les recherches de proximité. Attirez des clients dans votre zone de chalandise.',
+            'Référencement local au Maroc (Casablanca, Rabat, Marrakech) : optimisation fiche Google Business Profile, Google Maps, avis clients et NAP. Audit offert.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/referencement-local/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Services SEO', item: 'https://www.yassinechouraichi.com/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'SEO Local Maroc', item: 'https://www.yassinechouraichi.com/seo/referencement-local/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/referencement-local/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Comment optimiser sa fiche Google My Business (Google Business Profile) au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Choisissez la catégorie principale la plus précise, complétez les catégories secondaires, services, horaires, zones desservies et photos réelles, garantissez une cohérence NAP stricte avec votre site et les annuaires marocains, puis sollicitez et répondez régulièrement aux avis clients en français ou en arabe.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Intervenez-vous en référencement local à Casablanca, Rabat, Marrakech ou Tanger ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui. J’accompagne les entreprises à Casablanca, Rabat, Marrakech, Tanger et dans tout le Maroc. Chaque audit part des requêtes locales réelles de votre ville et de votre secteur.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Combien de temps faut-il pour intégrer le Pack Local Google Maps ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les premières améliorations apparaissent généralement entre 4 et 8 semaines après l’optimisation de la fiche Google Business Profile et la correction des citations NAP ; la consolidation dans le Top 3 sur les secteurs concurrentiels se fait en 3 à 6 mois.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Qu’est-ce que le NAP et pourquoi est-il déterminant en SEO local ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'NAP signifie Nom, Adresse et Téléphone. Des coordonnées strictement identiques sur votre site, votre fiche Google Business Profile et les annuaires marocains renforcent la confiance algorithmique de Google.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -1876,16 +1968,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'technical-seo-fr': {
     lang: 'fr',
-    title: 'SEO Technique & Performance Web | Audit · Y.CHOURAICHI',
+    title: 'SEO Technique Maroc : Core Web Vitals, Crawl & Indexation',
     description:
-      'Éliminez les blocages techniques qui freinent Googlebot. Optimisation du crawl budget, de l’indexabilité, des Core Web Vitals et du rendu JavaScript.',
+      'Ingénieur SEO technique au Maroc : optimisation Core Web Vitals (LCP, INP, CLS), indexation, rendu JavaScript, canonicals et sprint technique en 2 semaines.',
     canonical: 'https://www.yassinechouraichi.com/seo/referencement-technique/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/referencement-technique/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/technical-seo/',
-    h1: 'Consultant SEO Technique : Architecture Web, Core Web Vitals & Crawl Budget',
+    h1: 'SEO Technique au Maroc : Core Web Vitals, Crawl, Indexation & Architecture Web',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’interviens directement dans votre code source pour éliminer les freins d’indexation, accélérer vos Core Web Vitals et optimiser le crawl budget.',
+      'Je suis Yassine CHOURAICHI, ingénieur SEO technique et développeur web au Maroc. J’interviens directement dans votre code source pour corriger vos erreurs d’indexation, accélérer vos Core Web Vitals sur mobile 4G et livrer un sprint d’optimisation technique complet en 2 semaines.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -1893,7 +1985,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'Person',
           '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
-          jobTitle: 'Consultant Senior SEO Technique & Développeur Web',
+          jobTitle: 'Consultant Senior SEO Technique & Développeur Web au Maroc',
           url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
@@ -1903,11 +1995,11 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/referencement-technique/#service',
-          name: 'SEO Technique & Vitesse Web',
+          name: 'SEO Technique au Maroc & Performance Web',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
           serviceType: 'Technical SEO Optimization',
           description:
-            'Éliminez les blocages techniques qui freinent Googlebot. Optimisation du crawl budget, de l’indexabilité, des Core Web Vitals et du rendu JavaScript.',
+            'Ingénieur SEO technique au Maroc : optimisation Core Web Vitals (LCP, INP, CLS), indexation, rendu JavaScript, canonicals et sprint technique en 2 semaines.',
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'France' },
@@ -1918,15 +2010,62 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/referencement-technique/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/referencement-technique/',
-          name: 'SEO Technique & Performance Web | Audit · Y.CHOURAICHI',
+          name: 'SEO Technique Maroc : Core Web Vitals, Crawl & Indexation',
           description:
-            'Éliminez les blocages techniques qui freinent Googlebot. Optimisation du crawl budget, de l’indexabilité, des Core Web Vitals et du rendu JavaScript.',
+            'Ingénieur SEO technique au Maroc : optimisation Core Web Vitals (LCP, INP, CLS), indexation, rendu JavaScript, canonicals et sprint technique en 2 semaines.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/referencement-technique/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Hub Stratégie SEO', item: 'https://www.yassinechouraichi.com/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'SEO Technique Maroc', item: 'https://www.yassinechouraichi.com/seo/referencement-technique/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/referencement-technique/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quels sont les délais pour constater les effets des correctifs techniques ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Googlebot enregistre généralement les modifications de robots.txt, les corrections canoniques et les nouveaux sitemaps en quelques jours à deux semaines. La réévaluation complète des gabarits et la progression dans les classements se consolident sur 4 à 8 semaines.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Pouvez-vous intervenir sur des frameworks JavaScript comme React, Next.js ou Vite ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Absolument. En tant que développeur web et consultant SEO, j’interviens directement dans votre code source pour déployer le pré-rendu statique (SSG) ou le rendu serveur (SSR) et garantir la parité DOM avec Googlebot.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'En quoi les Core Web Vitals influencent-ils concrètement le référencement ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les Core Web Vitals (LCP < 2,5 s, INP < 200 ms, CLS < 0,1) constituent un signal officiel de classement Google (Page Experience) et réduisent fortement le taux de rebond sur mobile 4G au Maroc.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Fournissez-vous de simples recommandations ou des correctifs directement dans le code ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Contrairement aux agences qui livrent uniquement un PDF, je produis directement des correctifs dans votre code source, des pull requests et des fichiers de configuration optimisés (robots.txt, sitemaps, Schema.org) prêts pour la production.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -1991,16 +2130,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'seo-audit-fr': {
     lang: 'fr',
-    title: 'Audit SEO au Maroc | Diagnostic & Plan · Y.CHOURAICHI',
+    title: 'Audit & Analyse SEO Maroc : Diagnostic Complet & Plan 2026',
     description:
-      'Audit SEO approfondi de votre site web par Yassine Chouraichi. Diagnostic technique, sémantique et concurrentiel avec feuille de route opérationnelle.',
+      'Audit et analyse SEO complet au Maroc : diagnostic technique, sémantique et concurrentiel sur 40+ points, livrable priorisé et tarifs clairs en DH.',
     canonical: 'https://www.yassinechouraichi.com/seo/audit-seo/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/audit-seo/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/seo-audit/',
-    h1: 'Audit SEO au Maroc : Diagnostic Technique Approfondi & Plan de Croissance Clair',
+    h1: 'Audit & Analyse SEO au Maroc : Diagnostic Complet & Plan d’Action Priorisé',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’examine votre écosystème avec les outils d’exploration les plus pointus pour isoler chaque anomalie de crawl et bâtir votre feuille de route priorisée.',
+      'Je suis Yassine CHOURAICHI, consultant SEO et ingénieur web au Maroc. Je réalise votre audit et analyse SEO manuel sur 40+ points de contrôle techniques, sémantiques et concurrentiels avec livrable actionnable et tarifs transparents en DH.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2018,24 +2157,42 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/audit-seo/#service',
-          name: 'Audit SEO Approfondi & Diagnostic Complet',
+          name: 'Audit & Analyse SEO au Maroc',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          serviceType: 'Comprehensive SEO Audit Services',
+          serviceType: 'Audit & Analyse SEO',
           description:
-            'Audit SEO approfondi de votre site web par Yassine Chouraichi. Diagnostic technique, sémantique et concurrentiel avec feuille de route opérationnelle.',
+            'Audit et analyse SEO complet au Maroc : diagnostic technique, sémantique et concurrentiel sur 40+ points, livrable priorisé et tarifs clairs en DH.',
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'France' },
             { '@type': 'Country', name: 'United Arab Emirates' },
           ],
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Offres Audit & Analyse SEO Maroc',
+            itemListElement: [
+              {
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name: 'Audit SEO Express (25+ points)' },
+                price: '1500',
+                priceCurrency: 'MAD',
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name: 'Audit & Analyse SEO Complet (40+ points + Logs)' },
+                price: '4500',
+                priceCurrency: 'MAD',
+              },
+            ],
+          },
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/audit-seo/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/audit-seo/',
-          name: 'Audit SEO au Maroc | Diagnostic & Plan · Y.CHOURAICHI',
+          name: 'Audit & Analyse SEO Maroc : Diagnostic Complet & Plan 2026',
           description:
-            'Audit SEO approfondi de votre site web par Yassine Chouraichi. Diagnostic technique, sémantique et concurrentiel avec feuille de route opérationnelle.',
+            'Audit et analyse SEO complet au Maroc : diagnostic technique, sémantique et concurrentiel sur 40+ points, livrable priorisé et tarifs clairs en DH.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
@@ -2043,21 +2200,68 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             name: 'Yassine Chouraichi',
           },
         },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/audit-seo/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Services SEO', item: 'https://www.yassinechouraichi.com/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'Audit & Analyse SEO Maroc', item: 'https://www.yassinechouraichi.com/seo/audit-seo/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/audit-seo/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Combien de temps prend la réalisation d’un audit SEO complet ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'La réalisation d’un audit SEO approfondi nécessite généralement entre 5 et 10 jours ouvrés selon la volumétrie du site et la complexité technique de votre CMS, incluant l’analyse du crawl, des logs et des concurrents.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quelle est la différence entre votre audit et un rapport automatisé d’agence ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les outils gratuits génèrent un score automatisé sans contexte commercial. Notre audit est réalisé manuellement par un consultant et ingénieur senior : chaque recommandation est hiérarchisée par impact business (ROI) et actionnable dans votre code source.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Fournissez-vous les correctifs techniques ou uniquement des recommandations ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'L’audit livre un cahier des charges précis prêt pour vos équipes (extraits de code, balisages Schema.org, redirections 301). Si vous n’avez pas de développeur interne, je peux également déployer les correctifs directement dans votre codebase.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Mon site est sous Shopify, WordPress ou React, est-ce adapté ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Absolument. Grâce à une double expertise SEO et ingénierie logicielle, j’audite aussi bien WordPress, WooCommerce, Shopify et PrestaShop que les architectures modernes React, Next.js et headless.',
+              },
+            },
+          ],
+        },
       ],
     },
   },
   'seo-audit-en': {
     lang: 'en',
-    title: 'Comprehensive SEO Audit | In-Depth Diagnostic · Y.CHOURAICHI',
+    title: 'Forensic SEO Audit Services : Traffic Drop & Technical QA',
     description:
-      'Uncover hidden ranking barriers and revenue opportunities with an exhaustive SEO audit. Technical, semantic, and competitor analysis with a clear roadmap.',
+      'Senior forensic SEO audit for traffic drops, Core Update recovery, crawl traps, and JS rendering issues. Manual engineering diagnostics & P0/P1 roadmap.',
     canonical: 'https://www.yassinechouraichi.com/en/seo/seo-audit/',
     ogLocale: 'en_US',
     alternateFr: 'https://www.yassinechouraichi.com/seo/audit-seo/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/seo-audit/',
-    h1: 'Comprehensive SEO Audit Services : Uncover Critical Roadblocks & Scale Organic Search Revenue',
+    h1: 'Forensic SEO Audit : Uncover Root Causes Behind Traffic Drops & Crawl Debt',
     heroDesc:
-      'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I audit your digital platform using advanced crawling engines to detect indexation bottlenecks and deliver an actionable revenue-first roadmap.',
+      'I am Yassine CHOURAICHI, a senior technical SEO consultant and web software engineer. I run manual forensic SEO audits combining server log analysis, crawl traps, JavaScript rendering inspection, and Core Update diagnostics to deliver a ticket-ready P0/P1 recovery roadmap.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2075,11 +2279,11 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/en/seo/seo-audit/#service',
-          name: 'Comprehensive SEO Audit Services',
+          name: 'Forensic SEO Audit Services',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          serviceType: 'Comprehensive SEO Audit Services',
+          serviceType: 'Forensic & Technical SEO Audit',
           description:
-            'Uncover hidden ranking barriers and revenue opportunities with an exhaustive SEO audit. Technical, semantic, and competitor analysis with a clear roadmap.',
+            'Senior forensic SEO audit for traffic drops, Core Update recovery, crawl traps, and JS rendering issues. Manual engineering diagnostics & P0/P1 roadmap.',
           areaServed: [
             { '@type': 'Country', name: 'United Kingdom' },
             { '@type': 'Country', name: 'United Arab Emirates' },
@@ -2091,9 +2295,9 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/en/seo/seo-audit/#webpage',
           url: 'https://www.yassinechouraichi.com/en/seo/seo-audit/',
-          name: 'Comprehensive SEO Audit | In-Depth Diagnostic · Y.CHOURAICHI',
+          name: 'Forensic SEO Audit Services : Traffic Drop & Technical QA',
           description:
-            'Uncover hidden ranking barriers and revenue opportunities with an exhaustive SEO audit. Technical, semantic, and competitor analysis with a clear roadmap.',
+            'Senior forensic SEO audit for traffic drops, Core Update recovery, crawl traps, and JS rendering issues. Manual engineering diagnostics & P0/P1 roadmap.',
           inLanguage: 'en',
           isPartOf: {
             '@type': 'WebSite',
@@ -2101,21 +2305,68 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             name: 'Yassine Chouraichi',
           },
         },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/seo-audit/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.yassinechouraichi.com/en/' },
+            { '@type': 'ListItem', position: 2, name: 'SEO Services', item: 'https://www.yassinechouraichi.com/en/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'Forensic SEO Audit', item: 'https://www.yassinechouraichi.com/en/seo/seo-audit/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/seo-audit/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What makes a forensic SEO audit different from an automated Semrush or Ahrefs report?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Automated scanners output generic warnings with zero business context. A manual forensic SEO audit correlates Google Search Console data, server access logs, JavaScript rendering, canonical signals, and Core Update timelines to pinpoint the exact root cause of ranking drops and deliver prioritized Jira/GitHub engineering tickets.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Can a forensic SEO audit diagnose a sudden Google Core Update or post-migration traffic drop?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. We overlay your traffic decline against Google Core Update rollouts, crawl logs, redirect chains, index bloat, and keyword cannibalization to isolate whether the drop stems from technical regressions, E-E-A-T/intent mismatches, or lost internal link equity, then map a step-by-step recovery sprint.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Does the forensic audit check visibility in Google AI Overviews and AI search engines?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Every forensic audit includes an AI Search & GEO readiness check evaluating structured data (@graph JSON-LD), entity clarity, server-side HTML extractability, and whether your commercial pages are cited in Google AI Overviews, ChatGPT, and Perplexity.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How long does a forensic SEO audit take and what deliverables do we receive?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'A complete forensic audit takes 5 to 10 business days depending on URL volume and architecture complexity. You receive an executive root-cause report, a prioritized P0/P1/P2 engineering backlog, raw Screaming Frog and log evidence datasets, and a recorded 1-on-1 engineer debrief.',
+              },
+            },
+          ],
+        },
       ],
     },
   },
   'ecommerce-seo-fr': {
     lang: 'fr',
-    title: 'SEO E-commerce au Maroc | Visibilité Boutique · Y.CHOURAICHI',
+    title: 'Référencement Site E-commerce Maroc : SEO Boutique 2026',
     description:
-      'Générez plus de ventes en ligne grâce au SEO e-commerce : gestion du crawl des facettes, balisage Schema et positionnement des fiches produits.',
+      'Référencement site e-commerce au Maroc (Shopify, WooCommerce, PrestaShop) : architecture catégories, filtres, fiches produits, Schema Product et ventes.',
     canonical: 'https://www.yassinechouraichi.com/seo/seo-ecommerce/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/seo-ecommerce/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/ecommerce-seo/',
-    h1: 'SEO E-Commerce au Maroc : Visibilité Catégories, Produits & Ventes Organiques',
+    h1: 'Référencement Site E-commerce au Maroc : Architecture Catalogue, Fiches Produits & Ventes',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’élimine les trappes de crawl des filtres, structure vos catégories sur les intentions d’achat les plus rentables et déploie le balisage Merchant pour transformer vos visiteurs en acheteurs réguliers.',
+      'Je suis Yassine CHOURAICHI, consultant SEO e-commerce et développeur web au Maroc. J’optimise vos boutiques Shopify, WooCommerce et PrestaShop : architecture de catégories, maîtrise des filtres à facettes, balisage Schema Product (MAD) et conversion organique.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2133,11 +2384,11 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/seo-ecommerce/#service',
-          name: 'Services SEO E-Commerce & Architecture de Catalogue',
+          name: 'Référencement Site E-commerce au Maroc',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
           serviceType: 'E-commerce Search Engine Optimization',
           description:
-            'Générez plus de ventes en ligne grâce à un référencement e-commerce optimisé. Gestion du crawl des filtres, balisage Schema et positionnement des catégories.',
+            'Référencement site e-commerce au Maroc (Shopify, WooCommerce, PrestaShop) : architecture catégories, filtres, fiches produits, Schema Product et ventes.',
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'France' },
@@ -2148,15 +2399,62 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/seo-ecommerce/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/seo-ecommerce/',
-          name: 'SEO E-commerce au Maroc | Visibilité Boutique · Y.CHOURAICHI',
+          name: 'Référencement Site E-commerce Maroc : SEO Boutique 2026',
           description:
-            'Générez plus de ventes en ligne grâce à un référencement e-commerce optimisé. Gestion du crawl des filtres, balisage Schema et positionnement des catégories.',
+            'Référencement site e-commerce au Maroc (Shopify, WooCommerce, PrestaShop) : architecture catégories, filtres, fiches produits, Schema Product et ventes.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/seo-ecommerce/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Services SEO', item: 'https://www.yassinechouraichi.com/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'Référencement Site E-commerce Maroc', item: 'https://www.yassinechouraichi.com/seo/seo-ecommerce/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/seo-ecommerce/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quelles plateformes et CMS e-commerce prenez-vous en charge ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'J’interviens sur Shopify, WooCommerce, PrestaShop, Magento, Adobe Commerce ainsi que sur les boutiques headless modernes en Next.js ou Nuxt, avec intervention directe dans les templates Liquid, PHP ou TypeScript.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Comment gérez-vous les milliers de filtres sans gaspiller le budget de crawl ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les combinaisons de filtres sans demande (tri par prix, multi-couleurs) sont verrouillées via balises canoniques, noindex ou rendu AJAX. Seules les facettes à fort volume commercial sont ouvertes à l’indexation avec un contenu dédié.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Comment gérer les produits en rupture de stock ou définitivement épuisés ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Pour une rupture temporaire, la page reste en HTTP 200 avec statut Schema OutOfStock et produits alternatifs. Pour un produit définitivement arrêté, une redirection 301 vers le successeur ou la catégorie mère préserve l’autorité SEO acquise.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quels sont les tarifs pour un accompagnement SEO e-commerce ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les prestations débutent dès 1 500 DH pour un diagnostic initial du catalogue et des facettes, puis s’adaptent au nombre de références, aux langues ciblées et aux objectifs de croissance mensuelle.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -2221,16 +2519,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'international-seo-fr': {
     lang: 'fr',
-    title: 'SEO International & Multilingue | Hreflang · Y.CHOURAICHI',
+    title: 'Référencement International Maroc : Hreflang & Multilingue',
     description:
-      'Développez votre audience sur les marchés étrangers. Déploiement rigoureux des balises hreflang, architecture multi-pays et ciblage sémantique localisé.',
+      'Référencement international depuis le Maroc : architecture multilingue (FR/EN/AR), balises hreflang, transcréation et netlinking export. Audit offert.',
     canonical: 'https://www.yassinechouraichi.com/seo/seo-international/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/seo-international/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/international-seo/',
-    h1: 'Consultant SEO International : Stratégie Multilingue, Hreflang & Marchés Export',
+    h1: 'Référencement International au Maroc : Architecture Multilingue, Hreflang & Export',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. Je conçois des architectures hreflang réciproques irréprochables, structure vos sous-dossiers géolocalisés et neutralise la cannibalisation entre pays.',
+      'Je suis Yassine CHOURAICHI, consultant SEO et ingénieur web au Maroc. Je conçois des architectures multilingues (FR, EN, AR/RTL), déploie des balises hreflang réciproques irréprochables et neutralise la cannibalisation inter-pays pour développer votre acquisition export.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2248,30 +2546,78 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/seo-international/#service',
-          name: 'Services de SEO International & Stratégie Multilingue',
+          name: 'Référencement International au Maroc & Stratégie Multilingue',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
           serviceType: 'International Search Engine Optimization',
           description:
-            'Développez votre audience sur les marchés étrangers. Déploiement rigoureux des balises hreflang, architecture multi-pays et ciblage sémantique localisé.',
+            'Référencement international depuis le Maroc : architecture multilingue (FR/EN/AR), balises hreflang, transcréation et netlinking export. Audit offert.',
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'France' },
             { '@type': 'Country', name: 'United Arab Emirates' },
+            { '@type': 'Country', name: 'United Kingdom' },
           ],
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/seo-international/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/seo-international/',
-          name: 'SEO International & Multilingue | Hreflang · Y.CHOURAICHI',
+          name: 'Référencement International Maroc : Hreflang & Multilingue',
           description:
-            'Développez votre audience sur les marchés étrangers. Déploiement rigoureux des balises hreflang, architecture multi-pays et ciblage sémantique localisé.',
+            'Référencement international depuis le Maroc : architecture multilingue (FR/EN/AR), balises hreflang, transcréation et netlinking export. Audit offert.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/seo-international/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Services SEO', item: 'https://www.yassinechouraichi.com/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'Référencement International Maroc', item: 'https://www.yassinechouraichi.com/seo/seo-international/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/seo-international/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Faut-il privilégier les sous-dossiers, les sous-domaines ou des extensions ccTLD ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Pour la majorité des entreprises, les sous-dossiers (/fr/, /en/, /ar/) constituent la solution la plus performante car ils concentrent toute l’autorité sur un seul domaine mère tout en simplifiant la maintenance. Les ccTLD (.ma, .fr) se justifient surtout pour de grands groupes disposant de filiales et budgets indépendants.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'À quoi servent les balises hreflang et pourquoi la réciprocité est-elle obligatoire ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'La balise hreflang indique à Google quelle version linguistique ou géographique présenter selon le pays de l’internaute. La réciprocité est obligatoire : si la version FR pointe vers la version EN, celle-ci doit impérativement renvoyer vers la version FR, sinon Google ignore le signal.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Peut-on utiliser la traduction automatique brute pour son référencement international ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Non. La traduction automatique brute traduit des mots littéraux au lieu des requêtes réellement tapées par vos prospects dans chaque pays. Une transcréation SEO basée sur les volumes locaux est indispensable pour se positionner.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quels sont les tarifs pour une prestation de SEO international ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les prestations de SEO international débutent dès 1 500 DH pour un diagnostic d’architecture et un audit hreflang, puis s’adaptent au nombre de langues, de marchés cibles (Europe, MENA, Afrique) et à la taille du catalogue.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -2393,16 +2739,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'keyword-research-en': {
     lang: 'en',
-    title: 'Search Intent Keyword Research | Topic Maps · Y.CHOURAICHI',
+    title: 'Keyword Site Analysis & Search Intent Strategy · Topic Maps',
     description:
-      'Target the exact search queries that drive commercial conversions. Exhaustive keyword mapping, buyer intent clustering, and topical authority silos.',
+      'In-depth keyword site analysis, competitor gap mapping, cannibalization cleanup, and commercial topical clusters engineered to rank Page 1 and convert.',
     canonical: 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/',
     ogLocale: 'en_US',
     alternateFr: 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/',
-    h1: 'Keyword Research & SEO Content Strategy : Capturing Commercial Search Intent',
+    h1: 'Keyword Site Analysis & Search Intent Strategy : Map High-Converting Topic Clusters',
     heroDesc:
-      'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I map search queries by commercial buying intent, design interconnected topical clusters, and build authoritative semantic silos that outrank competitors and drive predictable inbound revenue.',
+      'I am Yassine CHOURAICHI, a senior technical SEO consultant and web software engineer. I run manual keyword site analysis across your Google Search Console, competitors, and commercial SERPs to eliminate cannibalization, map buyer intent, and build topical authority silos.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2420,11 +2766,11 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/#service',
-          name: 'Search Intent Keyword Research & Topic Maps',
+          name: 'Keyword Site Analysis & Search Intent Strategy',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          serviceType: 'Search Intent Keyword Research',
+          serviceType: 'Keyword Site Analysis & Content Strategy',
           description:
-            'Target the exact search queries that drive commercial conversions. Exhaustive keyword mapping, buyer intent clustering, and topical authority silos.',
+            'In-depth keyword site analysis, competitor gap mapping, cannibalization cleanup, and commercial topical clusters engineered to rank Page 1 and convert.',
           areaServed: [
             { '@type': 'Country', name: 'United Kingdom' },
             { '@type': 'Country', name: 'United Arab Emirates' },
@@ -2436,15 +2782,62 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/#webpage',
           url: 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/',
-          name: 'Search Intent Keyword Research | Topic Maps · Y.CHOURAICHI',
+          name: 'Keyword Site Analysis & Search Intent Strategy · Topic Maps',
           description:
-            'Target the exact search queries that drive commercial conversions. Exhaustive keyword mapping, buyer intent clustering, and topical authority silos.',
+            'In-depth keyword site analysis, competitor gap mapping, cannibalization cleanup, and commercial topical clusters engineered to rank Page 1 and convert.',
           inLanguage: 'en',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.yassinechouraichi.com/en/' },
+            { '@type': 'ListItem', position: 2, name: 'SEO Services', item: 'https://www.yassinechouraichi.com/en/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'Keyword Site Analysis & Content SEO', item: 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What is the difference between search volume and search intent?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Search volume measures how often a query is searched per month, while search intent reveals why the user is searching—informational research versus active buying intent. Targeting 200-volume commercial queries consistently outperforms 10,000-volume vanity keywords in pipeline revenue.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How do you prevent keyword cannibalization on my website?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We build a strict one-to-one keyword ownership matrix assigning each primary intent to a single canonical URL. Overlapping pages are consolidated via 301 redirects, rel="canonical" rules, or distinct parent-child semantic boundaries.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Do you write the articles or provide editorial briefs?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We deliver exhaustive engineering-grade editorial briefs covering word count targets, H1/H2/H3 structures, entity vocabulary, internal linking rules, and Schema.org JSON-LD templates, and can also oversee end-to-end production.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'What is the investment required for a keyword research and topic mapping project?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Keyword site analysis and semantic architecture engagements start from $150 (1,500 DH) for initial commercial intent scoping and cluster mapping, scaling with site size and market depth.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -2566,16 +2959,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'seo-maroc-fr': {
     lang: 'fr',
-    title: 'Référencement Naturel au Maroc | PME & B2B · Y.CHOURAICHI',
+    title: 'Référencement Naturel Maroc : Consultant SEO & Croissance',
     description:
-      'Référencement naturel dédié aux entreprises et PME au Maroc. Développez une présence pérenne sur Google face aux concurrents de votre secteur d activité.',
+      'Boostez votre visibilité sur Google.ma : stratégie de référencement naturel au Maroc pour PME et B2B, SEO technique, contenu et GEO. Audit initial offert.',
     canonical: 'https://www.yassinechouraichi.com/seo/seo-maroc/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/seo-maroc/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/seo-morocco/',
-    h1: 'Référencement Naturel au Maroc : Stratégie SEO Stratégique pour Entreprises & PME',
+    h1: 'Référencement Naturel au Maroc : Développez Votre Visibilité Durable sur Google.ma',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. J’accompagne les entreprises marocaines pour conquérir des positions pérennes sur Google, capter les intentions d’achat locales et B2B, et convertir votre audience en opportunités commerciales rentables.',
+      'Je suis Yassine CHOURAICHI, consultant SEO senior et développeur web. J’accompagne les PME et entreprises B2B au Maroc pour bâtir une visibilité durable sur Google.ma et les moteurs d’IA (GEO), sans sous-traitance commerciale.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2593,11 +2986,11 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/seo-maroc/#service',
-          name: 'Référencement Naturel au Maroc (SEO Maroc)',
+          name: 'Référencement Naturel au Maroc (Consultant SEO & GEO)',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
           serviceType: 'Search Engine Optimization',
           description:
-            'Référencement naturel dédié aux entreprises et PME au Maroc. Développez une présence pérenne sur Google face aux concurrents de votre secteur d activité.',
+            'Stratégie de référencement naturel au Maroc pour PME et B2B : audit, architecture technique, contenu SERP, GEO (recherche IA) et acquisition organique durable sur Google.ma.',
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'City', name: 'Casablanca' },
@@ -2610,9 +3003,9 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/seo-maroc/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/seo-maroc/',
-          name: 'Référencement Naturel au Maroc | PME & B2B · Y.CHOURAICHI',
+          name: 'Référencement Naturel Maroc : Consultant SEO & Croissance',
           description:
-            'Référencement naturel dédié aux entreprises et PME au Maroc. Développez une présence pérenne sur Google face aux concurrents de votre secteur d activité.',
+            'Boostez votre visibilité sur Google.ma : stratégie de référencement naturel au Maroc pour PME et B2B, SEO technique, contenu et GEO. Audit initial offert.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
@@ -2620,21 +3013,60 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             name: 'Yassine Chouraichi',
           },
         },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/seo-maroc/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Services SEO', item: 'https://www.yassinechouraichi.com/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'Référencement Naturel Maroc', item: 'https://www.yassinechouraichi.com/seo/seo-maroc/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/seo-maroc/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Pourquoi choisir un consultant SEO senior plutôt qu’une agence de référencement au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un consultant SEO senior et développeur intervient directement sur votre stratégie et votre code sans intermédiaire junior, offrant une exécution plus rapide et une transparence totale sur les livrables.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quelles sont les spécificités du référencement naturel sur Google.ma ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Le marché marocain combine des requêtes commerciales francophones, des recherches bilingues français/arabe/anglais, un trafic majoritairement mobile 4G et une montée rapide des réponses IA (Google AI Overviews et ChatGPT Search).',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Combien de temps faut-il pour voir les premiers résultats SEO au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les premiers gains d’indexation et de positions sur des requêtes ciblées apparaissent généralement sous 60 à 90 jours, et l’acquisition commerciale durable se consolide entre 4 et 8 mois selon la concurrence.',
+              },
+            },
+          ],
+        },
       ],
     },
   },
   'seo-maroc-en': {
     lang: 'en',
-    title: 'SEO Services in Morocco | Organic Growth · Y.CHOURAICHI',
+    title: 'SEO Consultant & Agency Alternative in Morocco · Google.ma',
     description:
-      'Professional SEO services for businesses and SMEs in Morocco. Sustainable Google rankings, commercial visibility, and qualified organic client acquisition.',
+      'Looking for an SEO agency in Morocco? Work directly with a senior SEO engineer in Casablanca for Google.ma rankings, technical SEO, and measurable leads.',
     canonical: 'https://www.yassinechouraichi.com/en/seo/seo-morocco/',
     ogLocale: 'en_US',
     alternateFr: 'https://www.yassinechouraichi.com/seo/seo-maroc/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/seo-morocco/',
-    h1: 'SEO Services in Morocco : Strategic Google Search Acquisition for Growing Businesses',
+    h1: 'SEO Services in Morocco : Direct Senior Alternative to Traditional Agencies',
     heroDesc:
-      'I am Yassine CHOURAICHI, an SEO consultant and web software developer. I help Moroccan enterprises and expanding brands capture dominant Google rankings, win high-intent commercial searches, and turn organic search visibility into sustainable business revenue.',
+      'Looking for an SEO agency in Morocco without junior handoffs or opaque markups? I am Yassine CHOURAICHI, a senior technical SEO consultant and web engineer helping international and Moroccan businesses rank #1 on Google.ma across English, French, and Arabic search.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2652,11 +3084,11 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/en/seo/seo-morocco/#service',
-          name: 'SEO Services in Morocco',
+          name: 'SEO Services & Agency Alternative in Morocco',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
           serviceType: 'Search Engine Optimization',
           description:
-            'Professional SEO services for businesses and SMEs in Morocco. Sustainable Google rankings, commercial visibility, and qualified organic client acquisition.',
+            'Looking for an SEO agency in Morocco? Work directly with a senior SEO engineer in Casablanca for Google.ma rankings, technical SEO, and measurable leads.',
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'United Kingdom' },
@@ -2669,9 +3101,9 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/en/seo/seo-morocco/#webpage',
           url: 'https://www.yassinechouraichi.com/en/seo/seo-morocco/',
-          name: 'SEO Services in Morocco | Organic Growth · Y.CHOURAICHI',
+          name: 'SEO Consultant & Agency Alternative in Morocco · Google.ma',
           description:
-            'Professional SEO services for businesses and SMEs in Morocco. Sustainable Google rankings, commercial visibility, and qualified organic client acquisition.',
+            'Looking for an SEO agency in Morocco? Work directly with a senior SEO engineer in Casablanca for Google.ma rankings, technical SEO, and measurable leads.',
           inLanguage: 'en',
           isPartOf: {
             '@type': 'WebSite',
@@ -2679,21 +3111,60 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             name: 'Yassine Chouraichi',
           },
         },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/seo-morocco/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.yassinechouraichi.com/en/' },
+            { '@type': 'ListItem', position: 2, name: 'SEO Strategy Hub', item: 'https://www.yassinechouraichi.com/en/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'SEO in Morocco', item: 'https://www.yassinechouraichi.com/en/seo/seo-morocco/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/seo-morocco/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Why choose an independent senior consultant over a digital agency?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'With me, you collaborate directly with the senior specialist executing your code and strategy. There are no junior account managers, no opaque markups, and no disconnected sales intermediaries. You get direct access and rapid execution.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How do we get started with SEO in Morocco?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We start with a one-off diagnostic (from 1,500 DH, ~$150) that measures your site technical health, its current Google visibility, and the queries worth targeting. Monthly retainers start at 4,500 DH (~$450/mo) with no long-term lock-in.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How do you handle bilingual French and Arabic websites?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We deploy strict reciprocal hreflang annotations, independent self-referencing canonical URLs, and distinct topical keyword clusters adapted to native search habits in English, French, and Arabic on Google.ma, avoiding duplicate content issues.',
+              },
+            },
+          ],
+        },
       ],
     },
   },
   'consulting-pricing-fr': {
     lang: 'fr',
-    title: 'Tarifs SEO Maroc | Forfaits & Prix Audit · Y.CHOURAICHI',
+    title: 'Combien Coûte le SEO au Maroc ? Tarifs & Devis SEO (2026)',
     description:
-      'Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.',
+      'Prix du SEO au Maroc en 2026 : fourchettes en DH (audit, SEO local, PME, e-commerce), facteurs de coût, comparatif consultant vs agence et devis sous 24h.',
     canonical: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/',
-    h1: 'Tarifs SEO au Maroc : Forfaits & Devis de Conseil en Référencement Naturel',
+    h1: 'Combien Coûte le SEO au Maroc ? Tarifs Transparents, Forfaits & Devis',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je structure des forfaits d’accompagnement transparents, sans frais cachés, basés sur des livrables techniques précis et un calcul rigoureux de votre retour sur investissement organique.',
+      'Je suis Yassine CHOURAICHI, consultant SEO senior et développeur web. Découvrez les prix réels du référencement naturel au Maroc en 2026 : audits dès 1 500 DH, forfaits mensuels sans frais cachés et devis détaillé sous 24h.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2711,41 +3182,88 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/#service',
-          name: 'Tarifs SEO & Forfaits de Conseil au Maroc',
+          name: 'Tarifs Consultant SEO Maroc & Devis Référencement Naturel',
           provider: {
             '@id': 'https://www.yassinechouraichi.com/#person',
           },
           serviceType: 'SEO Consulting and Strategy',
           description:
-            'Tarification claire et sans frais cachés pour votre accompagnement SEO au Maroc. Forfaits mensuels, audits stratégiques et calcul prédictif de retour sur investissement.',
+            'Prix du SEO au Maroc en 2026 : fourchettes transparentes en DH (audit ponctuel, SEO local, PME, e-commerce) et devis personnalisé sous 24h.',
           offers: {
             '@type': 'AggregateOffer',
             priceCurrency: 'MAD',
             lowPrice: '1500',
-            highPrice: '9500',
+            highPrice: '15000',
             offerCount: '4',
           },
           areaServed: [
             { '@type': 'Country', name: 'Morocco' },
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
             { '@type': 'Country', name: 'France' },
-            { '@type': 'Country', name: 'United Arab Emirates' },
-            { '@type': 'Country', name: 'United Kingdom' },
-            { '@type': 'Country', name: 'United States' },
           ],
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/',
-          name: 'Tarifs SEO Maroc | Forfaits & Conseil Stratégique · Y.CHOURAICHI',
+          name: 'Combien Coûte le SEO au Maroc ? Tarifs & Devis SEO (2026)',
           description:
-            'Combien coûte le SEO au Maroc ? Diagnostic dès 1 500 DH, accompagnement mensuel dès 4 500 DH, sans engagement. Forfaits et facteurs de prix détaillés.',
+            'Prix du SEO au Maroc en 2026 : fourchettes en DH (audit, SEO local, PME, e-commerce), facteurs de coût, comparatif consultant vs agence et devis sous 24h.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Services SEO', item: 'https://www.yassinechouraichi.com/seo/' },
+            { '@type': 'ListItem', position: 3, name: 'Tarifs SEO Maroc', item: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Combien coûte le SEO au Maroc en 2026 ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un audit SEO complet démarre dès 1 500 à 4 500 DH ; un accompagnement SEO local ou PME se situe entre 3 500 et 7 500 DH/mois ; un dispositif B2B compétitif ou e-commerce démarre entre 8 000 et 15 000 DH/mois selon la concurrence et le volume de pages.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quelle est la différence de prix entre un consultant SEO senior et une agence SEO au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un consultant SEO senior intervient directement sur votre stratégie et votre code sans frais de structure ni juniors intermédiaires, offrant un rapport livrables/investissement nettement supérieur à une agence traditionnelle.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Pourquoi faut-il se méfier des offres SEO à 500 DH par mois au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les packs low-cost automatisent des contenus sans valeur et achètent des liens toxiques sans corriger la technique, ce qui expose votre domaine à une stagnation ou une perte durable de visibilité sur Google.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Comment recevoir un devis SEO Maroc précis et sans engagement ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Il suffit de partager votre URL et vos objectifs lors d’un échange de 30 minutes ou via le simulateur : vous recevez un devis écrit détaillant les livrables et le calendrier sous 24 heures ouvrées.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -3122,14 +3640,14 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'pricing-fr': {
     lang: 'fr',
-    title: 'Tarifs SEO & Développement Web dès 1 500 DH · Forfaits',
+    title: 'Tarifs SEO & Développement Web Maroc dès 1 500 DH · Devis',
     description:
-      'Tarification transparente des prestations SEO dès 1 500 DH. Forfaits mensuels, audits techniques et simulateur d’investissement en direct.',
+      'Forfaits transparents SEO et création de site web au Maroc dès 1 500 DH. Simulateur de budget en direct, livrables inclus et devis personnalisé sous 24h.',
     canonical: 'https://www.yassinechouraichi.com/pricing/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/pricing/',
     alternateEn: 'https://www.yassinechouraichi.com/en/pricing/',
-    h1: 'Des Investissements Clairs, Des Résultats Commerciaux Mesurables.',
+    h1: 'Tarifs SEO & Développement Web au Maroc : Forfaits Clairs et Simulateur',
     heroDesc:
       'Conseil SEO senior et développement web haute performance pour les entreprises au Maroc, en Europe, au Royaume-Uni, aux Émirats et aux États-Unis. Des forfaits sans frais dissimulés.',
     jsonLd: {
@@ -3137,9 +3655,9 @@ const PAGES_META: Record<string, PageSeoMeta> = {
       '@graph': [
         {
           '@type': 'Product',
-          image: 'https://www.yassinechouraichi.com/Yassine_chouraichi_website.webp',
-          name: 'Services SEO & Développement Web',
-          description: 'Tarification transparente dès 1 500 DH. Forfaits mensuels et audits techniques.',
+          image: 'https://www.yassinechouraichi.com/pages_componente/consulting-pricing/consulting-pricing-dashboard.webp',
+          name: 'Forfaits SEO & Développement Web au Maroc',
+          description: 'Forfaits transparents SEO et création de site web au Maroc dès 1 500 DH, avec simulateur budgétaire en direct et devis sous 24h.',
           offers: {
             '@type': 'AggregateOffer',
             priceCurrency: 'MAD',
@@ -3147,6 +3665,36 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             highPrice: '24000',
             offerCount: '6',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/pricing/#breadcrumb',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.yassinechouraichi.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Tarifs & Forfaits', item: 'https://www.yassinechouraichi.com/pricing/' },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/pricing/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quels modes de paiement et devises acceptez-vous ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'La facturation est disponible en Dirhams marocains (MAD), Euros (EUR), Dollars (USD) et Livres Sterling (GBP) par virement bancaire, avec échéancier par jalons sur les projets web.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Le code source et le nom de domaine m’appartiennent-ils à 100 % ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui. Dès la livraison finale, vous détenez 100 % de la propriété intellectuelle du code source, de l’hébergement, du nom de domaine et de vos comptes Google Search Console et Analytics.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -3264,19 +3812,20 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
     `<meta name="description" content="${escapeHtml(meta.description)}" />`
   );
 
-  // 3b. Robots Meta Tag for noindex pages
-  if (meta.noindex) {
-    if (transformed.includes('name="robots"')) {
-      transformed = transformed.replace(
-        /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
-        '<meta name="robots" content="noindex, follow" />'
-      );
-    } else {
-      transformed = transformed.replace(
-        '</head>',
-        '  <meta name="robots" content="noindex, follow" />\n</head>'
-      );
-    }
+  // 3b. Robots Meta Tag (noindex for utility/404 pages, max-image-preview:large for all indexable pages)
+  const robotsValue = meta.noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  if (transformed.includes('name="robots"')) {
+    transformed = transformed.replace(
+      /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="robots" content="${robotsValue}" />`
+    );
+  } else {
+    transformed = transformed.replace(
+      '</head>',
+      `  <meta name="robots" content="${robotsValue}" />\n</head>`
+    );
   }
 
   // 4. canonical
@@ -3348,7 +3897,8 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
 
 
 
-  // 5. OpenGraph
+  // 5. OpenGraph & Per-Page Media
+  const pageMedia = getRouteMediaLocalized(pageKey, meta.lang);
   transformed = transformed.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`
@@ -3365,6 +3915,22 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
     /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/,
     `<meta property="og:locale" content="${meta.ogLocale}" />`
   );
+  transformed = transformed.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:image" content="${escapeHtml(pageMedia.url)}" />`
+  );
+  transformed = transformed.replace(
+    /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:image:width" content="${pageMedia.width}" />`
+  );
+  transformed = transformed.replace(
+    /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:image:height" content="${pageMedia.height}" />`
+  );
+  transformed = transformed.replace(
+    /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:image:alt" content="${escapeHtml(pageMedia.alt)}" />`
+  );
 
   // 6. Twitter
   transformed = transformed.replace(
@@ -3375,9 +3941,24 @@ export function transformHtmlForPage(html: string, pageKey: string, customCanoni
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`
   );
+  transformed = transformed.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:image" content="${escapeHtml(pageMedia.url)}" />`
+  );
+  transformed = transformed.replace(
+    /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:image:alt" content="${escapeHtml(pageMedia.alt)}" />`
+  );
 
-  // 7. Schema.org JSON-LD
-  const newJsonLd = JSON.stringify(meta.jsonLd, null, 2);
+  // 7. Schema.org JSON-LD (enriched with ImageObject, primaryImageOfPage, thumbnailUrl, entity images & raster logo)
+  const enrichedJsonLd = enrichJsonLdWithMedia(meta.jsonLd as Record<string, any>, {
+    pageKey,
+    canonicalUrl,
+    lang: meta.lang,
+    title: meta.title,
+    description: meta.description,
+  });
+  const newJsonLd = JSON.stringify(enrichedJsonLd, null, 2);
   transformed = transformed.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">\n${newJsonLd}\n    </script>`

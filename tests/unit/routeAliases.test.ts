@@ -13,7 +13,7 @@ describe('Router alias 301s', () => {
 
   it('never chains, loops or points at a non-canonical URL', () => {
     for (const [from, to] of Object.entries(committed)) {
-      const targetPath = to.split('?')[0];
+      const targetPath = to.split(/[?#]/)[0];
       expect(committed[targetPath], `${from} -> ${to} chains`).toBeUndefined();
       expect(targetPath).not.toBe(from);
       expect(targetPath.endsWith('/'), `${to} has no trailing slash`).toBe(true);
@@ -24,7 +24,7 @@ describe('Router alias 301s', () => {
     expect(committed['/seo/mots-cles/']).toBe('/seo/recherche-mots-cles-contenu/');
     expect(committed['/en/seo/audit-seo/']).toBe('/en/seo/seo-audit/');
     expect(committed['/reserver/']).toBe('/book-a-call/');
-    expect(committed['/web-development/pricing/']).toBe('/pricing/?service=web');
+    expect(committed['/web-development/pricing/']).toBe('/pricing/#web');
     expect(committed['/seo/audit-seo/']).toBeUndefined();
   });
 });
