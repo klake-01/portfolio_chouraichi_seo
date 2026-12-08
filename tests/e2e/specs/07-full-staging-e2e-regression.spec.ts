@@ -97,7 +97,7 @@ test.describe('Final Release Gate: Complete Staging Multi-Device E2E Regression 
   test('07.4 User Conversion Funnel Navigation: Homepage -> Service Silo -> Pricing -> Booking', async ({ page }) => {
     // 1. Visit Home
     await page.goto('/', { waitUntil: 'networkidle' });
-    expect(await page.title()).toContain('Y.CHOURAICHI');
+    expect(await page.title()).toContain('Consultant SEO Maroc');
 
     // 2. Navigate to SEO Hub
     await page.goto('/seo/', { waitUntil: 'networkidle' });

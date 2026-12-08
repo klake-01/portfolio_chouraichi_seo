@@ -168,12 +168,17 @@ jobs:
           ENCRYPTION_KEY=$(openssl rand -hex 32)
           ADMIN_EMAIL="admin@yassinechouraichi.com"
           ADMIN_PASSWORD="CiSecure$(openssl rand -hex 8)!1"
+          GSC_CLIENT_ID="ci-e2e-staging.apps.googleusercontent.com"
+          GSC_CLIENT_SECRET=$(openssl rand -hex 24)
+          GSC_PROJECT_ID="ci-e2e-staging"
+          GSC_REDIRECT_URI="https://www.yassinechouraichi.com/api/auth/google/callback"
 
           echo "::add-mask::$POSTGRES_PASSWORD"
           echo "::add-mask::$JWT_SECRET"
           echo "::add-mask::$COOKIE_SECRET"
           echo "::add-mask::$ENCRYPTION_KEY"
           echo "::add-mask::$ADMIN_PASSWORD"
+          echo "::add-mask::$GSC_CLIENT_SECRET"
 
           cat > .env <<EOF
           POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -182,6 +187,10 @@ jobs:
           ENCRYPTION_KEY=${ENCRYPTION_KEY}
           ADMIN_EMAIL=${ADMIN_EMAIL}
           ADMIN_PASSWORD=${ADMIN_PASSWORD}
+          GSC_CLIENT_ID=${GSC_CLIENT_ID}
+          GSC_CLIENT_SECRET=${GSC_CLIENT_SECRET}
+          GSC_PROJECT_ID=${GSC_PROJECT_ID}
+          GSC_REDIRECT_URI=${GSC_REDIRECT_URI}
           EOF
 
           {
