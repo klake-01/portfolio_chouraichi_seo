@@ -46,10 +46,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   if (currentRoute === 'web-development') {
     title = isEn
       ? 'Custom Web Development Services | Fast & Scalable Sites'
-      : 'Création Site Web Maroc : Agence Digital & Tarifs 2026';
+      : 'Création Site Web Maroc 2026 : Sur-Mesure, SEO & Tarifs DH';
     description = isEn
       ? 'Engineering high-performance custom websites, web applications and digital platforms for international enterprises. Sub-second speed and native SEO.'
-      : 'Création de site web au Maroc : site vitrine, e-commerce et sur-mesure. Performance ultra-rapide, SEO intégré et tarifs transparents. Devis sous 24h.';
+      : 'Création de site web au Maroc (vitrine, e-commerce, React/SaaS) : vitesse Core Web Vitals, SEO & GEO intégrés dès le code, conformité CNDP et tarifs en DH.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/web-development/'
       : 'https://www.yassinechouraichi.com/web-development/';
@@ -66,40 +66,40 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   } else if (currentRoute === 'web-dev-ecommerce') {
     title = isEn
       ? 'Ecommerce Website Development | Fast & High Conversion'
-      : 'Création Site E-Commerce Maroc | Paiement CMI & Ventes';
+      : 'Création Site E-Commerce Maroc 2026 : CMI, COD & Tarifs DH';
     description = isEn
       ? 'Custom ecommerce website development engineered for high sales conversion: instant page loads, international payment gateways, and friction-free checkout.'
-      : 'Conception de boutiques e-commerce à forte conversion au Maroc : passerelle CMI, paiement carte bancaire, vitesse sub-seconde et SEO de fiches produits.';
+      : 'Création de site e-commerce au Maroc (WooCommerce, Shopify, sur-mesure) : paiement CMI & COD, vitesse mobile 4G, SEO fiches produits et tarifs en DH.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/web-development/ecommerce/'
       : 'https://www.yassinechouraichi.com/web-development/ecommerce/';
   } else if (currentRoute === 'web-dev-web-applications') {
     title = isEn
       ? 'React Web Application Development | Modern SaaS Portals'
-      : 'Application Web React & SaaS Maroc | Ingénierie Full-Stack';
+      : 'Développement React Marrakech & Maroc : Apps Web & SaaS';
     description = isEn
       ? 'React and Next.js web application development: responsive dashboards, SaaS client portals, real-time interfaces, and resilient TypeScript backends.'
-      : 'Développement d’applications web React, Next.js et TypeScript au Maroc. Plateformes SaaS, portails clients B2B et interfaces ultra-rapides et sécurisées.';
+      : 'Ingénieur React, Next.js et TypeScript à Marrakech et au Maroc : applications web SaaS, portails clients B2B, APIs sécurisées et hébergement souverain.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/web-development/web-applications/'
       : 'https://www.yassinechouraichi.com/web-development/web-applications/';
   } else if (currentRoute === 'web-dev-mobile-apps') {
     title = isEn
       ? 'Mobile App Development Services | iOS & Android Apps'
-      : 'Développement Application Mobile Maroc | iOS & Android';
+      : 'Développement Mobile Marrakech & Maroc : Apps iOS & Android';
     description = isEn
       ? 'Full-cycle mobile app development services for iOS and Android. Cross-platform React Native and Flutter engineering with seamless backend integrations.'
-      : 'Développement d’applications mobiles iOS et Android au Maroc. Applications React Native et Flutter, design UX mobile et intégration API temps réel.';
+      : 'Développement d’application mobile à Marrakech et au Maroc (iOS, Android, React Native, Flutter) : architecture API, UX mobile, publication Stores et devis.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/web-development/mobile-apps/'
       : 'https://www.yassinechouraichi.com/web-development/mobile-apps/';
   } else if (currentRoute === 'web-dev-wordpress') {
     title = isEn
       ? 'Custom WordPress Development | Headless & Lightweight'
-      : 'Développement WordPress Sur Mesure | Thèmes & ACF Maroc';
+      : 'Développeur WordPress Maroc : Sur-Mesure, Vitesse & Tarifs';
     description = isEn
       ? 'Custom WordPress development built for high-performance publishing: custom Gutenberg blocks, zero plugin bloat, sub-second TTFB, and rock-solid security.'
-      : 'Développement WordPress sur mesure au Maroc : thèmes Gutenberg personnalisés, zéro constructeur lourd, sécurité blindée et PageSpeed 95+ garanti.';
+      : 'Développeur WordPress indépendant au Maroc : thèmes Gutenberg & ACF sur-mesure, zéro plugin lourd, WooCommerce CMI, PageSpeed 95+ et tarifs clairs en DH.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/web-development/wordpress/'
       : 'https://www.yassinechouraichi.com/web-development/wordpress/';
@@ -147,10 +147,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   } else if (currentRoute === 'seo') {
     title = isEn
       ? 'International SEO Consulting & Strategy | Y.CHOURAICHI'
-      : 'Consultant SEO au Maroc : Expert Référencement Naturel';
+      : 'Expert SEO Maroc : Améliorer Votre Référencement sur Google';
     description = isEn
       ? 'Scale your organic search visibility with senior SEO consulting by Yassine Chouraichi. Technical audits, commercial intent clustering, Core Web Vitals, and compound ROI.'
-      : 'Développez votre acquisition organique avec un accompagnement SEO stratégique sur mesure par Yassine Chouraichi. Audits techniques, cocons sémantiques et rentabilité pérenne.';
+      : 'Améliorez votre référencement naturel au Maroc avec un expert SEO & ingénieur web : audit, SEO technique, local, e-commerce, GEO et tarifs clairs en DH.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/'
       : 'https://www.yassinechouraichi.com/seo/';
@@ -166,10 +166,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       : 'https://www.yassinechouraichi.com/seo/referencement-local/';
   } else if (currentRoute === 'technical-seo') {
     title = isEn
-      ? 'Technical SEO Consultant | Crawl & Speed · Y.CHOURAICHI'
+      ? 'Technical SEO Consultant : Crawl, JS Rendering & Speed QA'
       : 'SEO Technique Maroc : Core Web Vitals, Crawl & Indexation';
     description = isEn
-      ? 'Resolve complex technical bottlenecks preventing indexation. Advanced crawl budget audits, JavaScript rendering optimization, and Core Web Vitals fixes.'
+      ? 'Independent technical SEO consultant and full-stack engineer: server log audits, React/Next.js SSR, Core Web Vitals, Schema @graph, and PR-ready fixes.'
       : 'Ingénieur SEO technique au Maroc : optimisation Core Web Vitals (LCP, INP, CLS), indexation, rendu JavaScript, canonicals et sprint technique en 2 semaines.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/technical-seo/'
@@ -207,20 +207,20 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   } else if (currentRoute === 'keyword-research-content') {
     title = isEn
       ? 'Keyword Site Analysis & Search Intent Strategy · Topic Maps'
-      : 'Recherche de Mots-Clés & Contenu SEO · Y.CHOURAICHI';
+      : 'Recherche de Mots-Clés SEO & Stratégie de Contenu au Maroc';
     description = isEn
       ? 'In-depth keyword site analysis, competitor gap mapping, cannibalization cleanup, and commercial topical clusters engineered to rank Page 1 and convert.'
-      : 'Ciblez les requêtes à fort potentiel de conversion. Cartographie sémantique complète, analyse de l’intention d’achat et cocons sémantiques interconnectés.';
+      : 'Étude sémantique et recherche de mots-clés SEO au Maroc : analyse d’intention, cocons sémantiques anti-cannibalisation, briefs éditoriaux et ROI Google.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/'
       : 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/';
   } else if (currentRoute === 'geo-ai-search') {
     title = isEn
       ? 'Generative Engine Optimization | AI Search · Y.CHOURAICHI'
-      : 'GEO & AEO | Référencement Moteurs IA & Search · Y.CHOURAICHI';
+      : 'Référencement IA & GEO Maroc : Visibilité ChatGPT & Google';
     description = isEn
       ? 'Position your brand prominently within AI search engines. Authoritative entity management, direct answer formatting for ChatGPT, Perplexity, and Gemini.'
-      : 'Positionnez votre marque dans les réponses des moteurs d intelligence artificielle : ChatGPT, Perplexity et Google AI Overviews. Visibilité d avenir.';
+      : 'Expert référencement IA (GEO) au Maroc : positionnez votre marque dans ChatGPT, Perplexity et Google AI Overviews grâce aux entités, llms.txt et JSON-LD.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/geo-ai-search/'
       : 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/';
@@ -236,10 +236,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       : 'https://www.yassinechouraichi.com/seo/seo-maroc/';
   } else if (currentRoute === 'consulting-pricing') {
     title = isEn
-      ? 'SEO Consulting Pricing & Monthly Retainers | Yassine Chouraichi'
+      ? 'Monthly SEO Consulting & Pricing : Transparent Retainers'
       : 'Combien Coûte le SEO au Maroc ? Tarifs & Devis SEO (2026)';
     description = isEn
-      ? 'Discover transparent SEO consulting fees and monthly retainers in Morocco. Predictable investment with documented ROI for SMEs and international brands.'
+      ? 'Transparent monthly SEO consulting pricing with zero lock-in: clear USD/EUR/GBP retainers, month-by-month deliverables, direct senior execution, and ROI.'
       : 'Prix du SEO au Maroc en 2026 : fourchettes en DH (audit, SEO local, PME, e-commerce), facteurs de coût, comparatif consultant vs agence et devis sous 24h.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/'
@@ -361,10 +361,10 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
     // Homepage
     title = isEn
       ? 'SEO Consultant & Search Growth Strategist | Y.CHOURAICHI'
-      : 'Consultant SEO au Maroc & Stratège Web | Y.CHOURAICHI';
+      : 'Consultant SEO Maroc : Expert Référencement & Dev Web';
     description = isEn
       ? 'Work with Yassine Chouraichi to improve search visibility, attract qualified organic traffic and build a stronger online presence.'
-      : 'Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité.';
+      : 'Yassine Chouraichi, consultant SEO au Maroc et ingénieur web : audits techniques, SEO local, e-commerce, GEO/IA et création de sites rapides. Devis 24h.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/'
       : 'https://www.yassinechouraichi.com/';

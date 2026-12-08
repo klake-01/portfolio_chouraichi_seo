@@ -344,6 +344,18 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
               url: '/en/web-development/ux-ui-design/',
               iconType: 'ux',
             },
+            {
+              title: 'All Web Development Services',
+              desc: 'Explore our complete full-stack web engineering hub: custom software, SaaS, e-commerce, and WordPress.',
+              url: '/en/web-development/',
+              iconType: 'custom',
+            },
+            {
+              title: 'Technical SEO Engineering',
+              desc: 'Pair your redesign with crawl-budget governance, server-side rendering, and sub-second Core Web Vitals.',
+              url: '/en/seo/technical-seo/',
+              iconType: 'maintenance',
+            },
           ]
         : [
             {

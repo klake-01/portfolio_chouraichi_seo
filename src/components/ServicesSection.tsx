@@ -119,28 +119,54 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     </div>
                   </div>
 
-                  {/* Contextual In-Content Link to SEO Mother Page */}
-                  {service.number === '01' && (
-                    <div className="mb-4 pt-1">
-                      <a
-                        href={seoPath}
-                        onClick={(e) => {
-                          if (onNavigate) {
-                            e.preventDefault();
-                            onNavigate(seoPath);
-                          }
-                        }}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#276A3C] hover:text-[#171916] transition-colors group/link py-1"
-                      >
-                        <span>
-                          {isEn
-                            ? 'Explore our comprehensive strategic SEO consulting services'
-                            : 'Découvrir notre offre complète d’accompagnement et conseil SEO'}
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />
-                      </a>
-                    </div>
-                  )}
+                  {/* Contextual In-Content Link to Dedicated Service Silo */}
+                  {(() => {
+                    const cardLinks: Record<string, { href: string; label: string }> = {
+                      '01': {
+                        href: seoPath,
+                        label: isEn
+                          ? 'Explore our comprehensive strategic SEO consulting services'
+                          : 'Découvrir notre offre complète d’accompagnement et conseil SEO',
+                      },
+                      '02': {
+                        href: isEn ? '/en/web-development/' : '/web-development/',
+                        label: isEn
+                          ? 'Explore our custom web development & engineering services'
+                          : 'Découvrir nos services de création de site web sur mesure',
+                      },
+                      '03': {
+                        href: isEn ? '/en/web-development/ecommerce/' : '/web-development/ecommerce/',
+                        label: isEn
+                          ? 'Explore our e-commerce architecture & store development'
+                          : 'Découvrir notre expertise en développement e-commerce',
+                      },
+                      '04': {
+                        href: isEn ? '/en/seo/seo-audit/' : '/seo/audit-seo/',
+                        label: isEn
+                          ? 'Explore our forensic technical SEO audit methodology'
+                          : 'Découvrir notre méthodologie d’audit SEO complet',
+                      },
+                    };
+                    const link = cardLinks[service.number];
+                    if (!link) return null;
+                    return (
+                      <div className="mb-4 pt-1">
+                        <a
+                          href={link.href}
+                          onClick={(e) => {
+                            if (onNavigate) {
+                              e.preventDefault();
+                              onNavigate(link.href);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] transition-colors group/link py-1"
+                        >
+                          <span>{link.label}</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />
+                        </a>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* High-Conversion Service CTA (Symmetric & Direct Arrow Alignment) */}
@@ -161,6 +187,43 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               </div>
             );
           })}
+        </div>
+
+        {/* High-CRO Quick Navigation Hub Strip */}
+        <div className="mt-10 pt-8 border-t border-[#E8EAE5] flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm">
+          {[
+            {
+              href: isEn ? '/en/seo/seo-morocco/' : '/seo/seo-maroc/',
+              label: isEn ? 'SEO Consultant in Morocco' : 'Consultant SEO au Maroc',
+            },
+            {
+              href: isEn ? '/en/pricing/' : '/pricing/',
+              label: isEn ? 'Transparent Pricing & Packages' : 'Tarifs Transparents & Forfaits',
+            },
+            {
+              href: isEn ? '/en/blog/' : '/blog/',
+              label: isEn ? 'Technical SEO & Engineering Guides' : 'Guides Techniques SEO & Web',
+            },
+            {
+              href: isEn ? '/en/book-a-call/' : '/book-a-call/',
+              label: isEn ? 'Book a Free 30-Min Strategy Call' : 'Réserver un Appel Stratégique (30 min)',
+            },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate(item.href);
+                }
+              }}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2 transition-colors"
+            >
+              <span>{item.label}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+            </a>
+          ))}
         </div>
       </div>
     </section>

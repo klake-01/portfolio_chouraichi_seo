@@ -32,7 +32,7 @@ export const MobileAppsPage: React.FC<MobileAppsPageProps> = ({
         label: isEn ? 'Web Development Services' : 'Création de Site Web Maroc',
         path: isEn ? '/en/web-development/' : '/web-development/',
       },
-      current: isEn ? 'Mobile App Development' : 'Développement Application Mobile',
+      current: isEn ? 'Mobile App Development' : 'Développement Mobile Marrakech',
     },
     h1: isEn
       ? {
@@ -41,13 +41,13 @@ export const MobileAppsPage: React.FC<MobileAppsPageProps> = ({
           suffix: 'for scalable digital products on iOS and Android',
         }
       : {
-          prefix: 'Expertise en',
-          targetWord: 'développement application mobile',
-          suffix: 'performante et intuitive au Maroc',
+          prefix: '',
+          targetWord: 'Développement Mobile à Marrakech & au Maroc',
+          suffix: ': Applications iOS, Android & React Native',
         },
     heroDescription: isEn
       ? 'Custom mobile application engineering for iOS and Android. High-performance React Native and Flutter builds with native device capabilities, offline sync, and App Store approval.'
-      : 'Développement d’applications mobiles iOS et Android au Maroc : architectures React Native et Flutter, synchronisation hors-ligne, design UX tactile et publication certifiée sur les stores.',
+      : 'Développement d’applications mobiles iOS et Android à Marrakech et au Maroc (React Native, Flutter) : architecture API sécurisée, paiement CMI/Stripe, mode hors-ligne, design UX tactile et publication certifiée sur App Store et Google Play.',
     heroCta: {
       primaryText: isEn ? 'Launch Your Mobile App' : 'Lancer votre Application Mobile',
       secondaryText: isEn ? 'Explore Mobile Rates' : 'Consulter les Tarifs Mobiles',
@@ -77,15 +77,15 @@ export const MobileAppsPage: React.FC<MobileAppsPageProps> = ({
           { value: '100%', label: 'Validation sur les Stores', sublabel: 'Respect strict des chartes Apple & Google' },
         ],
     differentiation: {
-      tag: isEn ? 'WHY CROSS-PLATFORM' : 'POURQUOI LE MULTI-PLATEFORME',
+      tag: isEn ? 'WHY CROSS-PLATFORM' : 'NATIF VS MULTIPLATEFORME',
       h2: isEn
         ? 'Cross-Platform React Native vs Two Separate Native Builds'
-        : 'React Native & Flutter vs Deux Équipes Natives Séparées',
+        : 'Application Native (Swift / Kotlin) vs. Multiplateforme (React Native / Flutter) : Quel Choix ?',
       subtitle: isEn
         ? 'Why forward-thinking tech companies choose modern cross-platform engineering for their mobile apps.'
-        : 'Pourquoi les entreprises modernes choisissent une architecture mutualisée pour diviser par deux le coût de maintenance.',
-      colStandard: isEn ? 'Two Monolithic Native Teams' : 'Développements Natifs Séparés',
-      colBespoke: isEn ? 'Our Cross-Platform Engineering' : 'Notre Ingénierie Mobile Mutualisée',
+        : 'Comment choisir la bonne architecture mobile à Marrakech et au Maroc selon votre budget, vos délais de lancement et vos exigences de performance iOS / Android.',
+      colStandard: isEn ? 'Two Monolithic Native Teams' : 'Option Native (Swift & Kotlin Séparés)',
+      colBespoke: isEn ? 'Our Cross-Platform Engineering' : 'Option Multiplateforme (React Native / Flutter)',
       rows: isEn
         ? [
             { aspect: 'Development Timeline', standard: 'Double engineering effort with disconnected Swift & Kotlin sprints', bespoke: 'Single unified TypeScript sprint delivering iOS and Android simultaneously' },
@@ -406,8 +406,8 @@ export const MobileAppsPage: React.FC<MobileAppsPageProps> = ({
               a: "Oui, nous gérons l'ensemble du processus de validation technique, de signature des certificats et de déploiement sur les deux stores.",
             },
             {
-              q: 'L’application fonctionnera-t-elle sans connexion Internet ?',
-              a: 'Oui. Grâce à notre approche offline-first et au stockage SQLite local, les données restent consultables hors-ligne et les nouvelles saisies se synchronisent dès le retour du réseau.',
+              q: 'Combien coûte le développement d’une application mobile à Marrakech et au Maroc ?',
+              a: 'Un MVP mobile iOS et Android démarre à partir de 20 000 DH HT. Une application métier ou de réservation complète avec API et paiement CMI/Stripe se situe entre 45 000 et 90 000 DH HT selon le périmètre fonctionnel.',
             },
             {
               q: 'Serai-je propriétaire de l’application et des comptes développeurs ?',
@@ -420,9 +420,102 @@ export const MobileAppsPage: React.FC<MobileAppsPageProps> = ({
       h2: isEn ? 'Predictable Mobile Engineering Packages' : 'Tarifs Clairs & Forfaits Mobiles au Sprint',
       desc: isEn
         ? 'Custom mobile applications delivered with clear fixed-price milestones. Includes both iOS and Android stores with zero monthly license fees.'
-        : 'Des forfaits d’ingénierie mobile au forfait couvrant simultanément iOS et Android avec publication sur les stores incluse.',
+        : 'Des forfaits d’ingénierie mobile transparents en DH couvrant simultanément iOS et Android, avec architecture API et publication sur les stores incluses.',
       buttonText: isEn ? 'View Mobile Development Rates' : 'Consulter les Tarifs Mobiles',
     },
+    ...(isEn
+      ? {}
+      : {
+          diagnosticSignals: {
+            tag: 'CONTEXTE MARRAKCHI & HOMOLOGATION STORES',
+            h2: 'Développement Mobile à Marrakech : Secteurs Clés & Publication App Store / Google Play',
+            subtitle:
+              'Le marché marrakchi combine une double exigence : des applications locales rapides pour les commerces et opérations terrain, et une expérience internationale irréprochable pour le tourisme, l’hôtellerie et l’immobilier.',
+            items: [
+              {
+                title: 'Hôtellerie, Riads, Conciergerie & Tourisme Multilingue',
+                desc: 'Applications mobiles FR/EN/AR pour la réservation directe d’expériences, check-in digital, conciergerie in-app et paiement sécurisé international par Stripe ou Apple Pay / Google Pay.',
+              },
+              {
+                title: 'Livraison, E-Commerce Local & Paiement CMI / Cash',
+                desc: 'Parcours de commande ultra-fluide avec géolocalisation temps réel, suivi livreur sur carte, notifications push ciblées et intégration native des passerelles CMI Maroc et paiement à la livraison.',
+              },
+              {
+                title: 'Applications Métier B2B, Immobilier & Mode Hors-Ligne',
+                desc: 'Outils terrain pour forces de vente, maintenance, logistique et visites immobilières : capture photo compressée, signature électronique et synchronisation SQLite automatique dès le retour du réseau 4G/Wi-Fi.',
+              },
+              {
+                title: 'Checklist Complète Apple App Store & Google Play Console',
+                desc: 'Gestion de bout en bout des comptes développeurs, certificats de signature, fiches de confidentialité CNDP/Apple Privacy Labels, tests TestFlight / Closed Testing et validation sans rejet sur les deux stores.',
+              },
+            ],
+          },
+          scenarioMatrix: {
+            tag: 'BUDGETS TRANSPARENTS EN DIRHAMS (2026)',
+            h2: 'Combien Coûte une Application Mobile au Maroc en 2026 ? (Facteurs & Budgets)',
+            subtitle:
+              'Le budget d’une application mobile dépend du nombre d’écrans, des intégrations API/paiement et du niveau de personnalisation UX. Voici nos fourchettes transparentes en DH HT.',
+            columns: ['Niveau de Projet', 'Périmètre Fonctionnel & Technique', 'Délai Moyen', 'Budget Indicatif (HT)'],
+            rows: [
+              {
+                scenario: 'MVP Mobile iOS & Android',
+                seoRisk: 'React Native / Flutter, 8-12 écrans, auth, push notifications & publication Stores',
+                timeline: '4 à 6 semaines',
+                budget: 'Dès 20 000 DH',
+              },
+              {
+                scenario: 'App Métier / Réservation / Tourisme',
+                seoRisk: 'UX Figma sur-mesure, API Node/PostgreSQL, multilingue, géolocalisation & back-office',
+                timeline: '6 à 10 semaines',
+                budget: '45 000 – 90 000 DH',
+              },
+              {
+                scenario: 'App E-Commerce / Livraison Temps Réel',
+                seoRisk: 'Paiement CMI/Stripe, suivi GPS livreur, double app client/chauffeur & alertes push',
+                timeline: '8 à 12 semaines',
+                budget: '65 000 – 130 000 DH',
+              },
+              {
+                scenario: 'Plateforme SaaS Web + Mobile & SLA',
+                seoRisk: 'Codebase partagée React/React Native, mode hors-ligne SQLite, CI/CD & astreinte 24/7',
+                timeline: '12 à 16 semaines',
+                budget: 'Sur devis (130k+ DH)',
+              },
+            ],
+          },
+          contextualGuides: {
+            tag: 'ÉCOSYSTÈME PRODUIT & TARIFICATION',
+            h2: 'Connectez votre Application Mobile à un Socle Web & UX Performant',
+            subtitle:
+              'Mutualisez votre backend, votre design system et vos coûts d’acquisition entre votre plateforme web et votre application mobile.',
+            links: [
+              {
+                title: 'Développement React Marrakech & Apps Web SaaS',
+                desc: 'Partagez vos modèles TypeScript et votre API Fastify/PostgreSQL entre votre plateforme web React et votre app mobile.',
+                url: '/web-development/web-applications/',
+                anchor: 'Voir le développement React →',
+              },
+              {
+                title: 'Création de Site Web & Ingénierie au Maroc',
+                desc: 'Découvrez notre pôle complet d’ingénierie web, architectures sur-mesure et refontes orientées conversion.',
+                url: '/web-development/',
+                anchor: 'Explorer le pôle Web Dev →',
+              },
+              {
+                title: 'Conception UX/UI Design & Prototypage Figma',
+                desc: 'Validez vos parcours tactiles et vos maquettes interactives avant la première ligne de code mobile.',
+                url: '/web-development/ux-ui-design/',
+                anchor: 'Découvrir le design UX/UI →',
+              },
+              {
+                title: 'Tarifs Développement Web & Mobile au Maroc',
+                desc: 'Comparez nos forfaits transparents en DH et EUR pour cadrer sereinement votre MVP ou votre refonte.',
+                url: '/pricing/',
+                anchor: 'Consulter les tarifs →',
+              },
+            ],
+          },
+        }),
     finalCta: {
       h2: isEn ? 'Ready to Build a High-Performance Mobile Product?' : 'Prêt à Créer une Application Mobile Performante ?',
       desc: isEn

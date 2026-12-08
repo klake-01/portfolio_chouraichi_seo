@@ -60,10 +60,10 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
   const content = {
     h1: isEn 
       ? 'Make your brand the recommended authority in generative AI answers and search results.'
-      : 'Faites recommander votre entreprise par les moteurs de recherche à intelligence artificielle.',
+      : 'Référencement IA (GEO) au Maroc : Faites Citer Votre Marque par ChatGPT & Google IA',
     heroSubtitle: isEn
       ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I structure your digital footprint for large language models, encode authoritative entity schemas, and format direct answers to position your brand as the primary source cited by ChatGPT, Perplexity, and Google AI Overviews.'
-      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je structure votre présence pour les grands modèles de langage, déploie un balisage d’entités haute précision et formate vos réponses directes pour faire de votre marque la source prioritaire citée par ChatGPT, Perplexity et Google AI Overviews.',
+      : 'Expert référencement IA (GEO) et ingénieur SEO au Maroc : nous structurons vos entités JSON-LD @graph, votre fichier llms.txt et vos réponses sourcées pour faire citer votre entreprise par ChatGPT, Perplexity et Google AI Overviews.',
     ctaPrimary: isEn ? 'Optimize My Brand for AI Search' : 'Optimiser ma marque pour l’IA',
     stats: [
       {
@@ -267,12 +267,16 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]">{crumb.label}</span>
               ) : (
-                <button type="button"
-                  onClick={() => onNavigate(crumb.path)}
+                <a
+                  href={crumb.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(crumb.path);
+                  }}
                   className="hover:text-[#276A3C] transition-colors cursor-pointer"
                 >
                   {crumb.label}
-                </button>
+                </a>
               )}
             </li>
           ))}
@@ -319,13 +323,12 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Faites recommander votre marque par les{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      moteurs de recherche
+                      Référencement IA (GEO)
                     </span>{' '}
-                    à{' '}
+                    au Maroc : Faites Citer Votre Marque par{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">intelligence artificielle</span>
+                      <span className="relative z-10 text-[#171916]">ChatGPT &amp; Google IA.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -357,10 +360,14 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                   variant="primary"
                   size="lg"
                   withGlow={true}
+                  href={bookingPath}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(bookingPath)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(bookingPath);
+                  }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
                 >
                   {content.ctaPrimary}
@@ -369,7 +376,11 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(pricingPath)}
+                  href={pricingPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pricingPath);
+                  }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -755,7 +766,11 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -796,8 +811,12 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Sibling Card 1: Keyword Research & Semantic Content */}
-            <div 
-              onClick={() => onNavigate(keywordResearchPath)}
+            <a
+              href={keywordResearchPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(keywordResearchPath);
+              }}
               style={{ transitionDelay: '0ms' }}
               className={`group p-8 rounded-3xl bg-white border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:border-[#92CC64] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                 siblingsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -821,11 +840,15 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                 <span>{isEn ? 'Discover Keyword Research' : 'Découvrir Mots Clés & Contenu'}</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
-            </div>
+            </a>
 
             {/* Sibling Card 2: Technical SEO */}
-            <div 
-              onClick={() => onNavigate(technicalSeoPath)}
+            <a
+              href={technicalSeoPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(technicalSeoPath);
+              }}
               style={{ transitionDelay: '100ms' }}
               className={`group p-8 rounded-3xl bg-white border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:border-[#92CC64] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                 siblingsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -849,10 +872,180 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                 <span>{isEn ? 'Discover Technical SEO' : 'Découvrir le SEO Technique'}</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>
+
+      {/* 9.5 FR GEO SERP Blueprint: GEO vs SEO vs AEO, Technical llms.txt Blueprint & Visible FAQ */}
+      {!isEn && (
+        <>
+          <section className="py-16 md:py-20 bg-white border-y border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  COMPRENDRE LE RÉFÉRENCEMENT IA 2026
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  GEO vs. SEO vs. AEO : Quelles Différences et Synergies en 2026 ?
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Au Maroc, vos prospects B2B et B2C interrogent désormais autant ChatGPT, Perplexity et Gemini que Google.ma. Voici comment articuler SEO, AEO et GEO pour dominer chaque point de contact.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#171916] text-white">
+                      <th className="px-5 py-4 font-bold">Discipline</th>
+                      <th className="px-5 py-4 font-bold">Moteurs Cibles</th>
+                      <th className="px-5 py-4 font-bold">Signal Dominant</th>
+                      <th className="px-5 py-4 font-bold text-[#92CC64]">Impact Commercial</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">SEO Traditionnel</td>
+                      <td className="px-5 py-4">Google.ma, Bing (liens organiques)</td>
+                      <td className="px-5 py-4">Crawl, Core Web Vitals, mots-clés, backlinks</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Trafic organique continu &amp; demandes de devis</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">AEO (Answer Engine)</td>
+                      <td className="px-5 py-4">Featured Snippets, PAA, recherche vocale</td>
+                      <td className="px-5 py-4">Réponses concises Q&amp;R + Schema FAQPage</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Capture immédiate en Position Zéro</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">GEO (Generative Engine)</td>
+                      <td className="px-5 py-4">ChatGPT Search, Perplexity, Google AI Overviews</td>
+                      <td className="px-5 py-4">Graphe d’entités @id, llms.txt, preuves chiffrées &amp; citations tierces</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Recommandation directe de votre marque à forte intention</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 max-w-6xl mx-auto px-6 sm:px-8">
+            <div className="max-w-3xl mb-10">
+              <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                BLUEPRINT TECHNIQUE CITABILITÉ IA
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                Le Blueprint Technique de la Citabilité IA : llms.txt, robots.txt &amp; Entités JSON-LD
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Être recommandé par un LLM n’est pas le fruit du hasard : c’est une architecture technique précise qui rend vos preuves, vos tarifs et vos expertises immédiatement vérifiables par les crawlers IA.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                {
+                  title: '1. Directives robots.txt pour Crawlers IA',
+                  desc: 'Audit et autorisation maîtrisée des agents GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot et Google-Extended tout en protégeant vos zones privées ou back-office.',
+                },
+                {
+                  title: '2. Déploiement d’un Fichier /llms.txt Structuré',
+                  desc: 'Création d’un index Markdown clair à la racine de votre domaine listant vos pages piliers, tarifs en DH, études de cas et coordonnées vérifiées pour guider les modèles génératifs.',
+                },
+                {
+                  title: '3. Graphe d’Entités Schema.org @graph & sameAs',
+                  desc: 'Interconnexion rigoureuse entre Organization, Person, Service, Offer et FAQPage reliés à vos profils LinkedIn, GitHub et Google Business Profile pour supprimer toute ambiguïté de marque.',
+                },
+                {
+                  title: '4. Blocs de Preuves Extractibles & Tableaux Chiffrés',
+                  desc: 'Structuration de vos pages en synthèses factuelles, tableaux comparatifs et réponses directes que ChatGPT et Google AI Overviews peuvent citer mot pour mot avec lien source.',
+                },
+              ].map((card, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white p-6 sm:p-7 rounded-3xl border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)]"
+                >
+                  <h3 className="text-base sm:text-lg font-bold text-[#171916] mb-2">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-4xl mx-auto px-6 sm:px-8">
+              <div className="mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  MESURE &amp; QUESTIONS FRÉQUENTES GEO
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Comment Mesurer Votre Visibilité dans les Moteurs IA au Maroc
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Nous suivons chaque mois votre part de citations sur vos prompts commerciaux clés dans ChatGPT, Perplexity et Google AI Overviews, en complément de votre{' '}
+                  <a
+                    href="/seo/audit-seo/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/audit-seo/'); }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    audit SEO complet
+                  </a>
+                  , de notre{' '}
+                  <a
+                    href="/seo/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/'); }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    stratégie SEO Maroc
+                  </a>{' '}
+                  et de nos{' '}
+                  <a
+                    href="/seo/tarifs-consultant-seo/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/tarifs-consultant-seo/'); }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    tarifs d’accompagnement en DH
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  {
+                    q: 'Quelle est la différence entre le SEO classique et le référencement IA (GEO) ?',
+                    a: 'Le SEO classique optimise vos pages pour apparaître dans les 10 liens bleus de Google. Le GEO (Generative Engine Optimization) structure vos entités, preuves chiffrées et balises JSON-LD pour que ChatGPT, Perplexity et Google AI Overviews citent et recommandent directement votre marque.',
+                  },
+                  {
+                    q: 'À quoi sert le fichier llms.txt pour la visibilité dans les moteurs IA ?',
+                    a: 'Le fichier /llms.txt fournit aux robots d’IA un index clair et hiérarchisé de vos pages stratégiques, tarifs et expertises, réduisant les hallucinations et augmentant la précision des citations générées.',
+                  },
+                  {
+                    q: 'Combien de temps faut-il pour être cité par ChatGPT et Google AI Overviews au Maroc ?',
+                    a: 'Les moteurs connectés au web en temps réel (Perplexity, ChatGPT Search, Google AI Overviews) reflètent les optimisations techniques, schémas @graph et réponses structurées généralement entre 4 et 10 semaines.',
+                  },
+                  {
+                    q: 'Faut-il abandonner le SEO traditionnel au profit du GEO ?',
+                    a: 'Non. Le GEO s’appuie directement sur un socle SEO technique irréprochable (indexation, vitesse, autorité thématique). Les deux disciplines se renforcent mutuellement pour capter à la fois les clics Google et les recommandations IA.',
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl border border-[#E8EAE5] bg-[#FAFAF8] p-6"
+                  >
+                    <h3 className="text-base font-bold text-[#171916] mb-2">{item.q}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* 10. Unified Obsidian Final CTA Section (Section 34.3 & Zero Orphan Punctuation Compliant) */}
       <section ref={ctaRef} className="py-20 sm:py-24 bg-[#171916] text-white relative overflow-hidden">
@@ -905,10 +1098,14 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
               size="lg"
               withGlow={true}
               withShimmer={false}
+              href={bookingPath}
               icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
               iconPosition="right"
               iconAnimation="horizontal"
-              onClick={() => onNavigate(bookingPath)}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(bookingPath);
+              }}
               className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)] hover:shadow-[0_8px_32px_rgba(146,204,100,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               <span className="hidden sm:inline">
@@ -920,10 +1117,13 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
             </Button>
 
             <div className="mt-3.5 sm:mt-4 px-2 w-full">
-              <button
-                type="button"
-                onClick={() => onNavigate(pricingPath)}
-                className="text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
+              <a
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
+                className="inline-block text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
               >
                 {isEn ? (
                   <>
@@ -936,7 +1136,7 @@ export const GeoAiSearchPage: React.FC<GeoAiSearchPageProps> = ({
                     <span className="sm:hidden">Consulter les forfaits et tarifs (dès 1 500&nbsp;DH)</span>
                   </>
                 )}
-              </button>
+              </a>
             </div>
           </div>
 

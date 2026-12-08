@@ -212,6 +212,7 @@ export const Button: React.FC<ButtonProps> = ({
         target={target}
         rel={target === '_blank' ? (rel || 'noopener noreferrer') : rel}
         onMouseMove={handlePointerMove}
+        onClick={rest.onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}
         className={combinedClasses}
         aria-disabled={disabled || isLoading}
       >

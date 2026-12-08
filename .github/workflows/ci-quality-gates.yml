@@ -109,6 +109,9 @@ jobs:
       - name: Run Strict SEO & Prerender Audit Gate
         run: npm run ci:seo
 
+      - name: Run Contextual Internal-Linking & Silo Purity Gate
+        run: npm run ci:links
+
       - name: HTML conformance gate (Nu HTML Checker — any error fails the build)
         run: |
           docker run --rm -v "$PWD/dist:/dist" ghcr.io/validator/validator:latest \
@@ -347,6 +350,9 @@ jobs:
           curl -fsSL https://www.yassinechouraichi.com/api/v1/health
           curl -fsSL -o /dev/null -w "%{http_code}\n" https://www.yassinechouraichi.com/sitemap.xml | grep -q "^200$"
           curl -fsSL -o /dev/null -w "%{http_code}\n" https://www.yassinechouraichi.com/blog/ | grep -q "^200$"
+          for p in /seo/recherche-mots-cles-contenu/ /seo/geo-recherche-ia/ /en/seo/technical-seo/ /blog/fiche-google-my-business-maroc/; do
+            curl -fsSL -o /dev/null -w "%{http_code}\n" "https://www.yassinechouraichi.com${p}" | grep -q "^200$"
+          done
           # Security headers and the CORS lock-down must survive every deploy (audit P0-01, P8-01, P8-06).
           headers=$(curl -fsSI https://www.yassinechouraichi.com/)
           echo "$headers" | grep -qi '^x-content-type-options: nosniff'

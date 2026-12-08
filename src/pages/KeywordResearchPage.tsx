@@ -60,10 +60,10 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
   const content = {
     h1: isEn 
       ? 'Keyword Site Analysis & Search Intent Strategy : Map High-Converting Topic Clusters'
-      : 'Structurez vos contenus autour des intentions réelles de vos futurs clients.',
+      : 'Recherche de Mots-Clés SEO & Stratégie de Contenu : Captez les Intentions d’Achat',
     heroSubtitle: isEn
       ? 'I am Yassine CHOURAICHI, a senior technical SEO consultant and web software engineer. I conduct manual keyword site analysis across your Google Search Console, live competitors, and commercial SERPs to eliminate URL cannibalization, map buyer intent, and build Page-1 topical authority silos.'
-      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je cartographie vos requêtes selon l’intention d’achat réelle, architecture vos cocons sémantiques interconnectés et déploie une autorité thématique pérenne pour transformer votre audience en clients réguliers.',
+      : 'Étude sémantique et recherche de mots-clés SEO au Maroc par Yassine CHOURAICHI : classification par intention d’achat, matrice anti-cannibalisation (1 mot-clé = 1 URL), cocons sémantiques et briefs éditoriaux basés sur les SERP réelles.',
     ctaPrimary: isEn ? 'Target My High-Intent Queries' : 'Cibler mes requêtes prioritaires',
     stats: [
       {
@@ -267,12 +267,16 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]">{crumb.label}</span>
               ) : (
-                <button type="button"
-                  onClick={() => onNavigate(crumb.path)}
+                <a
+                  href={crumb.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(crumb.path);
+                  }}
                   className="hover:text-[#276A3C] transition-colors cursor-pointer"
                 >
                   {crumb.label}
-                </button>
+                </a>
               )}
             </li>
           ))}
@@ -317,13 +321,12 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Structurez vos contenus autour des{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      intentions réelles
+                      Recherche de Mots-Clés SEO
                     </span>{' '}
-                    de vos{' '}
+                    &amp; Stratégie de Contenu : Captez les{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">futurs clients.</span>
+                      <span className="relative z-10 text-[#171916]">Intentions d’Achat.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -355,10 +358,14 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                   variant="primary"
                   size="lg"
                   withGlow={true}
+                  href={bookingPath}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(bookingPath)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(bookingPath);
+                  }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
                 >
                   {content.ctaPrimary}
@@ -367,7 +374,11 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(pricingPath)}
+                  href={pricingPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pricingPath);
+                  }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -920,7 +931,11 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -961,8 +976,12 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Sibling Card 1: Technical SEO */}
-            <div 
-              onClick={() => onNavigate(technicalSeoPath)}
+            <a
+              href={technicalSeoPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(technicalSeoPath);
+              }}
               style={{ transitionDelay: '0ms' }}
               className={`group p-8 rounded-3xl bg-white border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:border-[#92CC64] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                 siblingsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -986,11 +1005,15 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                 <span>{isEn ? 'Discover Technical SEO' : 'Découvrir le SEO Technique'}</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
-            </div>
+            </a>
 
             {/* Sibling Card 2: SEO Audit */}
-            <div 
-              onClick={() => onNavigate(seoAuditPath)}
+            <a
+              href={seoAuditPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(seoAuditPath);
+              }}
               style={{ transitionDelay: '100ms' }}
               className={`group p-8 rounded-3xl bg-white border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:border-[#92CC64] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                 siblingsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -1014,10 +1037,202 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                 <span>{isEn ? 'Discover SEO Audit' : 'Découvrir l’Audit SEO'}</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>
+
+      {/* 9.5 FR Keyword Research SERP Blueprint: 4 Search Intents, 5-Step Protocol & Visible FAQ */}
+      {!isEn && (
+        <>
+          <section className="py-16 md:py-20 bg-white border-y border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  MATRICE DES INTENTIONS DE RECHERCHE
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Les 4 Intentions de Recherche : Transformer Vos Mots-Clés en Clients
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Un fort volume de recherche ne rapporte aucun client s’il ne correspond pas à la bonne étape du parcours d’achat. Chaque mot-clé de notre étude est classé selon son intention réelle sur Google.ma.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#171916] text-white">
+                      <th className="px-5 py-4 font-bold">Intention</th>
+                      <th className="px-5 py-4 font-bold">Exemple Maroc (Google.ma)</th>
+                      <th className="px-5 py-4 font-bold">Type de Page Adapté</th>
+                      <th className="px-5 py-4 font-bold text-[#92CC64]">Potentiel de Conversion</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Transactionnelle</td>
+                      <td className="px-5 py-4">« devis seo maroc », « développeur wordpress maroc »</td>
+                      <td className="px-5 py-4">Page service / tarification dédiée</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Très élevé (achat immédiat)</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Commerciale</td>
+                      <td className="px-5 py-4">« combien coûte le seo au maroc », « consultant vs agence »</td>
+                      <td className="px-5 py-4">Comparatif, grille tarifaire &amp; étude de cas</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Élevé (phase de décision)</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Informationnelle</td>
+                      <td className="px-5 py-4">« checklist seo refonte site web », « balise canonique »</td>
+                      <td className="px-5 py-4">Guide de fond en cocon relié aux pages services</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Autorité &amp; captation amont</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Navigationnelle / Locale</td>
+                      <td className="px-5 py-4">« seo local casablanca », « fiche google my business maroc »</td>
+                      <td className="px-5 py-4">Page locale + Google Business Profile optimisé</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Appels &amp; demandes directes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 max-w-6xl mx-auto px-6 sm:px-8">
+            <div className="max-w-3xl mb-10">
+              <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                PROTOCOLE D’ÉTUDE SÉMANTIQUE
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                Notre Protocole d’Étude Sémantique en 5 Étapes (GSC, SERP &amp; Anti-Cannibalisation)
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Plutôt que de livrer une feuille Excel brute de 2 000 mots-clés inexploitables, nous transformons la donnée en un plan d’architecture précis et prêt à exécuter.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  step: '01',
+                  title: 'Extraction Google Search Console & Opportunités Page 2',
+                  desc: 'Analyse des requêtes générant déjà des impressions entre les positions 8 et 50 pour identifier les gains rapides à plus fort retour sur investissement.',
+                },
+                {
+                  step: '02',
+                  title: 'Analyse Concurrentielle du Top 10 Google.ma',
+                  desc: 'Extraction des volumes, structures H1/H2, schémas JSON-LD et lacunes éditoriales des leaders réels sur chaque mot-clé prioritaire.',
+                },
+                {
+                  step: '03',
+                  title: 'Matrice Anti-Cannibalisation (1 Mot-Clé = 1 URL)',
+                  desc: 'Attribution exclusive de chaque requête principale à une URL unique pour empêcher vos pages de se concurrencer mutuellement dans Google.',
+                },
+                {
+                  step: '04',
+                  title: 'Architecture en Cocons Sémantiques & Maillage Interne',
+                  desc: 'Regroupement des pages mères, sous-pages services et guides blog reliés par des ancres optimisées qui transfèrent l’autorité vers vos pages commerciales.',
+                },
+                {
+                  step: '05',
+                  title: 'Briefs Éditoriaux & Entités GEO Prêts à Publier',
+                  desc: 'Livraison de cahiers des charges complets (Title, Meta, H1, plan H2/H3, entités sémantiques et FAQ) optimisés à la fois pour Google et les moteurs IA.',
+                },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="bg-white p-6 rounded-3xl border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)]"
+                >
+                  <span className="inline-block font-mono text-xs font-bold text-[#276A3C] bg-[#EBF6E4] border border-[#C8E5B4] px-2.5 py-1 rounded-lg mb-3">
+                    Étape {item.step}
+                  </span>
+                  <h3 className="text-base font-bold text-[#171916] mb-2">{item.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-4xl mx-auto px-6 sm:px-8">
+              <div className="mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  OUTILS &amp; QUESTIONS FRÉQUENTES
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Outils Professionnels Utilisés &amp; Synergie avec l’Audit SEO et le GEO
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Nous croisons Google Search Console, Semrush, Ahrefs, Screaming Frog et l’inspection directe des SERP Google.ma. Pour un impact maximal, cette étude s’articule avec votre{' '}
+                  <a
+                    href="/seo/audit-seo/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/audit-seo/'); }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    audit SEO complet
+                  </a>
+                  , notre pôle{' '}
+                  <a
+                    href="/seo/geo-recherche-ia/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/geo-recherche-ia/'); }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    GEO &amp; référencement IA
+                  </a>
+                  , le hub{' '}
+                  <a
+                    href="/seo/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/'); }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    expert SEO Maroc
+                  </a>{' '}
+                  et nos{' '}
+                  <a
+                    href="/seo/tarifs-consultant-seo/"
+                    onClick={(e) => { e.preventDefault(); onNavigate('/seo/tarifs-consultant-seo/'); }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    tarifs SEO transparents
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  {
+                    q: 'Pourquoi un export brut d’outil de mots-clés ne suffit-il pas pour ranker sur Google ?',
+                    a: 'Un export brut mélange des intentions incompatibles et ignore la concurrence réelle de la SERP Google.ma. Notre étude manuelle classe chaque requête par intention commerciale et attribue un mot-clé unique à chaque URL.',
+                  },
+                  {
+                    q: 'Comment évitez-vous la cannibalisation entre plusieurs pages de mon site ?',
+                    a: 'Nous construisons une matrice d’attribution stricte (1 mot-clé principal = 1 URL propriétaire) vérifiée dans Google Search Console, puis nous consolidons les pages concurrentes par redirection 301 ou repositionnement éditorial.',
+                  },
+                  {
+                    q: 'Quels outils utilisez-vous pour une étude de mots-clés SEO au Maroc ?',
+                    a: 'Nous croisons vos données réelles Google Search Console, Semrush, Ahrefs, Screaming Frog et l’analyse manuelle du Top 10 Google.ma afin de capter les formulations exactes utilisées par les acheteurs marocains.',
+                  },
+                  {
+                    q: 'Quels livrables reçoit-on à l’issue d’une étude sémantique ?',
+                    a: 'Vous recevez une matrice complète mots-clés/URLs priorisée par ROI, le plan de maillage interne en cocons sémantiques et des briefs éditoriaux détaillés (Title, H1, H2, entités et FAQ) prêts à publier.',
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl border border-[#E8EAE5] bg-[#FAFAF8] p-6"
+                  >
+                    <h3 className="text-base font-bold text-[#171916] mb-2">{item.q}</h3>
+                    <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* 10. Unified Obsidian Final CTA Section (Section 34.3 & Zero Orphan Punctuation Compliant) */}
       <section ref={ctaRef} className="py-20 sm:py-24 bg-[#171916] text-white relative overflow-hidden">
@@ -1070,10 +1285,14 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
               size="lg"
               withGlow={true}
               withShimmer={false}
+              href={bookingPath}
               icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
               iconPosition="right"
               iconAnimation="horizontal"
-              onClick={() => onNavigate(bookingPath)}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(bookingPath);
+              }}
               className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)] hover:shadow-[0_8px_32px_rgba(146,204,100,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               <span className="hidden sm:inline">
@@ -1085,10 +1304,13 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
             </Button>
 
             <div className="mt-3.5 sm:mt-4 px-2 w-full">
-              <button
-                type="button"
-                onClick={() => onNavigate(pricingPath)}
-                className="text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
+              <a
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
+                className="inline-block text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
               >
                 {isEn ? (
                   <>
@@ -1101,7 +1323,7 @@ export const KeywordResearchPage: React.FC<KeywordResearchPageProps> = ({
                     <span className="sm:hidden">Consulter les forfaits et tarifs (dès 1 500&nbsp;DH)</span>
                   </>
                 )}
-              </button>
+              </a>
             </div>
           </div>
 

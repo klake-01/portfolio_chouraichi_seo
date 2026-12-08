@@ -32,7 +32,7 @@ export const WordpressDevPage: React.FC<WordpressDevPageProps> = ({
         label: isEn ? 'Web Development Services' : 'Création de Site Web Maroc',
         path: isEn ? '/en/web-development/' : '/web-development/',
       },
-      current: isEn ? 'Custom WordPress Development' : 'WordPress Sur Mesure',
+      current: isEn ? 'Custom WordPress Development' : 'Développeur WordPress Maroc',
     },
     h1: isEn
       ? {
@@ -42,12 +42,12 @@ export const WordpressDevPage: React.FC<WordpressDevPageProps> = ({
         }
       : {
           prefix: '',
-          targetWord: 'Développement WordPress sur mesure',
-          suffix: ': thèmes rapides & blocs Gutenberg au Maroc',
+          targetWord: 'Développeur WordPress au Maroc',
+          suffix: ': Sites Sur-Mesure, Ultra-Rapides & Sécurisés',
         },
     heroDescription: isEn
       ? 'Bespoke WordPress engineering stripped of plugin bloat. Custom Gutenberg block editors, hardened server security, sub-second TTFB, and PageSpeed 95+ guaranteed.'
-      : 'Développement WordPress professionnel débarrassé de tout constructeur lourd : thèmes légers codés à la main, blocs Gutenberg sur-mesure avec ACF, sécurité blindée et PageSpeed 95+ garanti.',
+      : 'Développeur WordPress indépendant au Maroc : thèmes Gutenberg & ACF codés sur-mesure, zéro constructeur lourd (sans Elementor ni Divi), WooCommerce CMI, sécurité serveur blindée et PageSpeed 95+ garanti.',
     heroCta: {
       primaryText: isEn ? 'Build Your Custom WordPress' : 'Créer votre WordPress Sur-Mesure',
       secondaryText: isEn ? 'View WordPress Pricing' : 'Consulter les Tarifs WordPress',
@@ -77,15 +77,15 @@ export const WordpressDevPage: React.FC<WordpressDevPageProps> = ({
           { value: '0', label: 'Constructeur Tiers Utilisé', sublabel: 'Thème exclusif développé à la main' },
         ],
     differentiation: {
-      tag: isEn ? 'WHY CUSTOM WORDPRESS' : 'POURQUOI LE SUR-MESURE',
+      tag: isEn ? 'WHY CUSTOM WORDPRESS' : 'FREELANCE SENIOR VS AGENCE / TEMPLATE',
       h2: isEn
         ? 'Custom Gutenberg Engineering vs Off-the-Shelf Market Themes'
-        : 'WordPress Sur-Mesure vs Thèmes Préconçus Envato',
+        : 'Développeur WordPress Sur-Mesure vs. Template Elementor / Agence Low-Cost',
       subtitle: isEn
         ? 'Why serious corporate brands replace slow commercial templates with lightweight bespoke WordPress themes.'
-        : 'Pourquoi les entreprises exigeantes abandonnent les thèmes commerciaux empilant 40 extensions.',
-      colStandard: isEn ? 'Commercial Marketplace Themes' : 'Thèmes Marchands / Elementor',
-      colBespoke: isEn ? 'Our Custom Gutenberg Build' : 'Notre WordPress Sur-Mesure',
+        : 'Un vrai partenaire technique senior plutôt qu’un template Envato empilant 40 plugins ou une agence généraliste avec sous-traitance.',
+      colStandard: isEn ? 'Commercial Marketplace Themes' : 'Templates Elementor & Agences Low-Cost',
+      colBespoke: isEn ? 'Our Custom Gutenberg Build' : 'Développeur WordPress Senior Sur-Mesure',
       rows: isEn
         ? [
             { aspect: 'Performance Budget', standard: 'Heavy page builders loading 3MB+ of unused CSS & JS', bespoke: 'Lean, semantic markup loading under 180kB total page weight' },
@@ -406,8 +406,8 @@ export const WordpressDevPage: React.FC<WordpressDevPageProps> = ({
               a: "Nous appliquons des règles de durcissement serveur strictes, désactivons l'exécution XML-RPC non sollicitée, isolons la base de données et configurons un pare-feu applicatif.",
             },
             {
-              q: 'Mes équipes marketing pourront-elles modifier les contenus en toute autonomie ?',
-              a: 'Parfaitement. Les blocs Gutenberg sur-mesure offrent une interface d’édition visuelle et intuitive permettant de modifier textes, images et agencements sans aucune compétence technique.',
+              q: 'Combien coûte un développeur WordPress sur-mesure au Maroc ?',
+              a: 'Un site vitrine WordPress sur-mesure Gutenberg/ACF démarre dès 4 500 DH HT. Une boutique WooCommerce complète avec paiement CMI/COD se situe entre 9 500 et 22 000 DH HT selon le catalogue.',
             },
             {
               q: 'Peut-on utiliser WordPress en mode Headless avec React ?',
@@ -420,9 +420,102 @@ export const WordpressDevPage: React.FC<WordpressDevPageProps> = ({
       h2: isEn ? 'Predictable Custom WordPress Packages' : 'Tarifs & Forfaits WordPress Sur-Mesure',
       desc: isEn
         ? 'Fixed-price engineering packages including bespoke Gutenberg blocks, speed optimization, and server hardening. Zero recurring theme licenses.'
-        : 'Des forfaits d’ingénierie WordPress clairs au forfait, incluant vos blocs sur-mesure et l’optimisation PageSpeed 95+ garantie.',
+        : 'Des forfaits d’ingénierie WordPress transparents en DH incluant vos blocs Gutenberg/ACF sur-mesure, le durcissement sécurité et l’optimisation PageSpeed 95+ garantie.',
       buttonText: isEn ? 'View WordPress Pricing & Packages' : 'Consulter les Tarifs WordPress',
     },
+    ...(isEn
+      ? {}
+      : {
+          diagnosticSignals: {
+            tag: 'SÉCURITÉ, VITESSE 4G & ZÉRO SURCHARGE',
+            h2: 'Sécurité WordPress, Zéro Surcharge & Maintenance Technique au Maroc',
+            subtitle:
+              'Un site WordPress mal architecturé devient lent et vulnérable en quelques mois. Voici nos 4 standards d’ingénierie appliqués sur chaque livraison à Casablanca, Rabat et Marrakech.',
+            items: [
+              {
+                title: 'Blocs Gutenberg & ACF Natifs (Zéro Constructeur Lourd)',
+                desc: 'Chaque section est codée en PHP/React propre selon votre charte Figma. Vos équipes éditent textes, visuels et pages librement sans jamais casser la mise en page ni alourdir le DOM.',
+              },
+              {
+                title: 'Durcissement Sécurité Serveur & Moins de 5 Plugins',
+                desc: 'Désactivation de XML-RPC, protection brute-force, isolation des clés wp-config, pare-feu applicatif et sauvegardes chiffrées quotidiennes pour éliminer 99 % des vecteurs de piratage WordPress.',
+              },
+              {
+                title: 'Core Web Vitals 95+ sur Mobile 4G & Cache Redis',
+                desc: 'Conversion automatique des images en WebP/AVIF, préchargement des polices locales, OPcache PHP 8.3 et cache objet Redis pour un TTFB sous 400 ms partout au Maroc.',
+              },
+              {
+                title: 'Conformité CNDP Loi 09-08 & Propriété 100 % du Code',
+                desc: 'Gestion propre du consentement cookies, hébergement réversible sur vos propres serveurs Maroc/UE et cession intégrale du dépôt Git sans aucune licence captive annuelle.',
+              },
+            ],
+          },
+          scenarioMatrix: {
+            tag: 'GRILLE TARIFAIRE WORDPRESS MAROC 2026',
+            h2: 'Tarifs Développeur WordPress au Maroc en 2026 (Forfaits & Délais)',
+            subtitle:
+              'Des fourchettes claires en dirhams (DH HT) pour choisir le bon périmètre entre création sur-mesure, boutique WooCommerce CMI et reprise de performance.',
+            columns: ['Prestation WordPress', 'Périmètre Technique Inclus', 'Délai Moyen', 'Budget Indicatif (HT)'],
+            rows: [
+              {
+                scenario: 'Site Vitrine WordPress Sur-Mesure',
+                seoRisk: 'Thème Gutenberg/ACF exclusif, SEO natif, multilingue FR/EN/AR & PageSpeed 95+',
+                timeline: '2 à 3 semaines',
+                budget: 'Dès 4 500 DH',
+              },
+              {
+                scenario: 'Boutique WooCommerce CMI / COD',
+                seoRisk: 'Passerelle CMI 3D Secure, paiement à la livraison, tunnel mobile rapide & Schema Product',
+                timeline: '3 à 5 semaines',
+                budget: '9 500 – 22 000 DH',
+              },
+              {
+                scenario: 'Débuggage, Sécurité & Vitesse (CWV)',
+                seoRisk: 'Nettoyage plugins lourds, correction piratage, optimisation LCP/INP/CLS & cache serveur',
+                timeline: '5 à 10 jours',
+                budget: '3 500 – 8 000 DH',
+              },
+              {
+                scenario: 'WordPress Headless (API + React)',
+                seoRisk: 'Back-office WordPress éditorial couplé à un front-end React / Next.js ultra-rapide',
+                timeline: '4 à 7 semaines',
+                budget: 'Sur devis (25k+ DH)',
+              },
+            ],
+          },
+          contextualGuides: {
+            tag: 'SYNERGIE WORDPRESS, E-COMMERCE & SEO',
+            h2: 'Synergie WordPress, E-Commerce & SEO Technique au Maroc',
+            subtitle:
+              'Combinez votre socle WordPress propre avec une stratégie SEO technique, une boutique CMI ou une refonte sécurisée sans perte de trafic.',
+            links: [
+              {
+                title: 'Création Site E-Commerce Maroc (CMI & COD)',
+                desc: 'Lancez ou modernisez votre boutique WooCommerce / Shopify avec un tunnel mobile ultra-rapide.',
+                url: '/web-development/ecommerce/',
+                anchor: 'Voir la création e-commerce →',
+              },
+              {
+                title: 'Refonte de Site Web Sans Perte SEO',
+                desc: 'Migrez votre ancien site WordPress lent vers un thème léger avec cartographie 301 complète.',
+                url: '/web-development/website-redesign/',
+                anchor: 'Découvrir la refonte SEO →',
+              },
+              {
+                title: 'SEO Technique & Core Web Vitals Maroc',
+                desc: 'Optimisez le crawl, les balises canoniques et les performances mobiles de votre site WordPress.',
+                url: '/seo/referencement-technique/',
+                anchor: 'Voir le SEO technique →',
+              },
+              {
+                title: 'Tarifs Développement Web & WordPress en DH',
+                desc: 'Simulez votre budget WordPress, e-commerce ou maintenance directement en ligne.',
+                url: '/pricing/',
+                anchor: 'Consulter les tarifs →',
+              },
+            ],
+          },
+        }),
     finalCta: {
       h2: isEn ? 'Ready for a Lightning-Fast WordPress Site?' : 'Prêt pour un Site WordPress Rapide et Sécurisé ?',
       desc: isEn

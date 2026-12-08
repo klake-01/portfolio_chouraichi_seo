@@ -14,6 +14,7 @@
     "test:integration": "vitest run tests/integration --maxWorkers=1",
     "test:e2e": "playwright test --config=tests/e2e/playwright.config.ts",
     "ci:seo": "node scripts/ci/verify-seo-prerender.cjs",
+    "ci:links": "node scripts/ci/verify-internal-links.cjs",
     "ci:nginx": "node scripts/ci/verify-nginx-contracts.mjs",
     "ci:security": "node scripts/ci/verify-security-hardening.cjs",
     "ci:html": "html-validate --config scripts/audit/htmlvalidate.audit.json \"dist/**/*.html\""

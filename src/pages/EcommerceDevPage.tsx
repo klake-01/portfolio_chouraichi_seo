@@ -32,7 +32,7 @@ export const EcommerceDevPage: React.FC<EcommerceDevPageProps> = ({
         label: isEn ? 'Web Development Services' : 'Création de Site Web Maroc',
         path: isEn ? '/en/web-development/' : '/web-development/',
       },
-      current: isEn ? 'Ecommerce Website Development' : 'Création Site E-Commerce',
+      current: isEn ? 'Ecommerce Website Development' : 'Création Site E-Commerce Maroc',
     },
     h1: isEn
       ? {
@@ -41,13 +41,13 @@ export const EcommerceDevPage: React.FC<EcommerceDevPageProps> = ({
           suffix: 'and friction-free checkout',
         }
       : {
-          prefix: 'Accélérez vos ventes avec une',
-          targetWord: 'création site e-commerce Maroc',
-          suffix: 'sur-mesure et paiement CMI',
+          prefix: '',
+          targetWord: 'Création de Site E-Commerce au Maroc',
+          suffix: ': Boutiques Rapides, Paiement CMI & SEO Natif',
         },
     heroDescription: isEn
       ? 'Custom ecommerce storefronts built for instant mobile loading, friction-free checkout, native payment gateways, and automated stock synchronization with zero revenue loss.'
-      : 'Boutiques en ligne sur-mesure optimisées pour l’achat mobile instantané, intégration certifiée CMI et cartes bancaires, tunnel de commande sans friction et SEO e-commerce natif.',
+      : 'Création de site e-commerce au Maroc (WooCommerce, Shopify ou React sur-mesure) : passerelle CMI 3D Secure, paiement à la livraison (COD), vitesse mobile 4G, SEO fiches produits et tarifs transparents en DH.',
     heroCta: {
       primaryText: isEn ? 'Launch Your Ecommerce Store' : 'Lancer votre Boutique en Ligne',
       secondaryText: isEn ? 'View Ecommerce Pricing' : 'Consulter les Tarifs E-Commerce',
@@ -343,6 +343,24 @@ export const EcommerceDevPage: React.FC<EcommerceDevPageProps> = ({
               url: '/en/web-development/web-applications/',
               iconType: 'webapps',
             },
+            {
+              title: 'E-Commerce SEO Optimization',
+              desc: 'Drive organic buyer traffic to your category and product pages with faceted-crawl and Schema engineering.',
+              url: '/en/seo/ecommerce-seo/',
+              iconType: 'ecommerce',
+            },
+            {
+              title: 'Custom WordPress & WooCommerce',
+              desc: 'Lightweight Gutenberg & WooCommerce builds engineered for speed, security, and easy team publishing.',
+              url: '/en/web-development/wordpress/',
+              iconType: 'wordpress',
+            },
+            {
+              title: 'Full-Stack Web Development Hub',
+              desc: 'Discover our complete web engineering practice across e-commerce, custom apps, and SEO-first redesigns.',
+              url: '/en/web-development/',
+              iconType: 'custom',
+            },
           ]
         : [
             {
@@ -406,8 +424,8 @@ export const EcommerceDevPage: React.FC<EcommerceDevPageProps> = ({
               a: 'Nous concevons une architecture en silos sémantiques, gérons proprement le crawl des facettes de filtres, et injectons les microdonnées Schema.org Product et Offer.',
             },
             {
-              q: 'Prenez-vous une commission sur les ventes générées par le site ?',
-              a: 'Absolument aucune. Votre boutique et votre base de données vous appartiennent à 100%. Nous ne prélevons aucun pourcentage sur votre chiffre d’affaires.',
+              q: 'Combien coûte la création d’un site e-commerce au Maroc en 2026 ?',
+              a: 'Une boutique e-commerce professionnelle WooCommerce ou Shopify avec COD/CMI démarre entre 9 500 et 15 000 DH HT. Une boutique avancée multi-devises ou sur-mesure React/Headless se situe entre 16 000 et 35 000+ DH HT.',
             },
             {
               q: 'Le site peut-il être connecté à notre logiciel de gestion ou ERP ?',
@@ -420,9 +438,102 @@ export const EcommerceDevPage: React.FC<EcommerceDevPageProps> = ({
       h2: isEn ? 'Predictable Ecommerce Store Pricing' : 'Tarifs Clairs & Forfaits E-Commerce',
       desc: isEn
         ? 'Turnkey custom ecommerce builds starting at clear fixed-price sprint packages. Zero monthly platform fees or transaction commission.'
-        : 'Des forfaits d’ingénierie e-commerce clairs et transparents avec intégration CMI incluse. Aucun abonnement logiciel captif.',
+        : 'Des forfaits e-commerce transparents en DH avec intégration CMI / COD, optimisation mobile 4G et SEO fiches produits inclus. Zéro commission sur vos ventes.',
       buttonText: isEn ? 'View Ecommerce Pricing & Packages' : 'Consulter les Tarifs E-Commerce',
     },
+    ...(isEn
+      ? {}
+      : {
+          diagnosticSignals: {
+            tag: 'PAIEMENT CMI, COD & LOGISTIQUE MAROC',
+            h2: 'Paiement CMI, COD & Logistique E-Commerce au Maroc : L’Architecture qui Convertit',
+            subtitle:
+              'Vendre en ligne au Maroc demande une maîtrise précise des moyens de paiement locaux, de la confirmation des commandes COD et des performances sur réseau mobile 4G.',
+            items: [
+              {
+                title: 'Passerelle CMI 3D Secure, Stripe & Multi-Devises',
+                desc: 'Accompagnement complet jusqu’à l’homologation bancaire CMI (cartes marocaines et internationales), couplé à Stripe / PayPal pour encaisser en EUR ou USD à l’export sans blocage.',
+              },
+              {
+                title: 'Paiement à la Livraison (COD) & Confirmation WhatsApp',
+                desc: 'Tunnel de commande en 1 page pensé pour le marché marocain : sélection rapide ville/quartier, validation numéro de téléphone et notification WhatsApp automatique pour réduire le taux de retour.',
+              },
+              {
+                title: 'Connecteurs Transporteurs Marocains & ERP',
+                desc: 'Synchronisation fluide des étiquettes d’expédition, statuts de livraison et niveaux de stock avec Amana, Aramex, Cathedis, Ozons ou votre logiciel de facturation interne.',
+              },
+              {
+                title: 'SEO E-Commerce Natif & Données Structurées Product',
+                desc: 'Architecture en silos catégories, gestion propre des filtres à facettes (zéro duplicate content) et balisage Schema.org Product/Offer pour afficher prix et disponibilité dès Google.',
+              },
+            ],
+          },
+          scenarioMatrix: {
+            tag: 'BUDGETS E-COMMERCE MAROC 2026',
+            h2: 'Combien Coûte la Création d’un Site E-Commerce au Maroc en 2026 ?',
+            subtitle:
+              'Comparez nos 4 niveaux de boutiques en ligne (WooCommerce, Shopify ou React Headless) avec des fourchettes transparentes en DH HT et zéro commission cachée.',
+            columns: ['Formule E-Commerce', 'Architecture & Inclusions Clés', 'Délai Moyen', 'Budget Indicatif (HT)'],
+            rows: [
+              {
+                scenario: 'Boutique Starter (WooCommerce / Shopify)',
+                seoRisk: 'Design mobile-first, paiement COD + CMI, jusqu’à 100 produits & SEO de base',
+                timeline: '2 à 3 semaines',
+                budget: '9 500 – 15 000 DH',
+              },
+              {
+                scenario: 'E-Commerce Pro CMI & SEO Catalogue',
+                seoRisk: 'Thème sur-mesure ultra-rapide, CMI + Stripe, multi-devises, filtres SEO & Schema Product',
+                timeline: '4 à 6 semaines',
+                budget: '16 000 – 28 000 DH',
+              },
+              {
+                scenario: 'Refonte & Migration E-Commerce Sans Perte',
+                seoRisk: 'Redirections 301 complètes, reprise clients/commandes & accélération Core Web Vitals 4G',
+                timeline: '3 à 5 semaines',
+                budget: '12 000 – 22 000 DH',
+              },
+              {
+                scenario: 'Boutique Headless React / Marketplace B2B',
+                seoRisk: 'Architecture sur-mesure React/Next.js + API Node/PostgreSQL, ERP temps réel & SLA',
+                timeline: '8 à 12 semaines',
+                budget: 'Sur devis (35k+ DH)',
+              },
+            ],
+          },
+          contextualGuides: {
+            tag: 'ACCÉLÉREZ VOS VENTES EN LIGNE',
+            h2: 'Accélérez Vos Ventes : SEO E-Commerce, WordPress & Tarifs',
+            subtitle:
+              'Associez votre boutique en ligne à une stratégie de référencement e-commerce ciblée et à des fondations techniques conçues pour durer.',
+            links: [
+              {
+                title: 'Référencement Site E-Commerce Maroc (SEO Boutique)',
+                desc: 'Multipliez votre trafic organique sur vos pages catégories et fiches produits sur Google.ma.',
+                url: '/seo/seo-ecommerce/',
+                anchor: 'Voir le SEO e-commerce →',
+              },
+              {
+                title: 'Développeur WordPress & WooCommerce Sur-Mesure',
+                desc: 'Découvrez notre approche WordPress sans plugin lourd pour des boutiques WooCommerce 95+ PageSpeed.',
+                url: '/web-development/wordpress/',
+                anchor: 'Explorer WordPress sur-mesure →',
+              },
+              {
+                title: 'Création de Site Web & Ingénierie au Maroc',
+                desc: 'Parcourez l’ensemble de nos solutions web, refontes SEO et applications sur-mesure.',
+                url: '/web-development/',
+                anchor: 'Voir le pôle Web Dev →',
+              },
+              {
+                title: 'Tarifs & Simulateur E-Commerce en DH',
+                desc: 'Estimez instantanément le budget de votre boutique CMI / COD et demandez votre devis sous 24h.',
+                url: '/pricing/',
+                anchor: 'Consulter les tarifs →',
+              },
+            ],
+          },
+        }),
     finalCta: {
       h2: isEn ? 'Ready to Scale Your Online Store Revenue?' : 'Prêt à Développer une Boutique E-Commerce Rentable ?',
       desc: isEn

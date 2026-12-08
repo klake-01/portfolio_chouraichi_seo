@@ -273,12 +273,16 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-[#171916]">{crumb.label}</span>
               ) : (
-                <button type="button"
-                  onClick={() => onNavigate(crumb.path)}
+                <a
+                  href={crumb.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(crumb.path);
+                  }}
                   className="hover:text-[#276A3C] transition-colors cursor-pointer"
                 >
                   {crumb.label}
-                </button>
+                </a>
               )}
             </li>
           ))}
@@ -361,10 +365,14 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                   variant="primary"
                   size="lg"
                   withGlow={true}
+                  href={bookingPath}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(bookingPath)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(bookingPath);
+                  }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
                 >
                   {content.ctaPrimary}
@@ -373,7 +381,11 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(pricingPath)}
+                  href={pricingPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pricingPath);
+                  }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -914,7 +926,11 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -955,8 +971,12 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Sibling Card 1: SEO Audit */}
-            <div 
-              onClick={() => onNavigate(seoAuditPath)}
+            <a
+              href={seoAuditPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(seoAuditPath);
+              }}
               style={{ transitionDelay: '0ms' }}
               className={`group p-8 rounded-3xl bg-white border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:border-[#92CC64] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                 siblingsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -980,11 +1000,15 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 <span>{isEn ? 'Discover SEO Audit' : 'Découvrir l’Audit SEO'}</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
-            </div>
+            </a>
 
             {/* Sibling Card 2: Technical SEO */}
-            <div 
-              onClick={() => onNavigate(technicalSeoPath)}
+            <a
+              href={technicalSeoPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(technicalSeoPath);
+              }}
               style={{ transitionDelay: '100ms' }}
               className={`group p-8 rounded-3xl bg-white border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:border-[#92CC64] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                 siblingsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
@@ -1008,7 +1032,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 <span>{isEn ? 'Discover Technical SEO' : 'Découvrir le SEO Technique'}</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -1064,10 +1088,14 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
               size="lg"
               withGlow={true}
               withShimmer={false}
+              href={bookingPath}
               icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
               iconPosition="right"
               iconAnimation="horizontal"
-              onClick={() => onNavigate(bookingPath)}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(bookingPath);
+              }}
               className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)] hover:shadow-[0_8px_32px_rgba(146,204,100,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               <span className="hidden sm:inline">
@@ -1079,10 +1107,13 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
             </Button>
 
             <div className="mt-3.5 sm:mt-4 px-2 w-full">
-              <button
-                type="button"
-                onClick={() => onNavigate(pricingPath)}
-                className="text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
+              <a
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
+                className="inline-block text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
               >
                 {isEn ? (
                   <>
@@ -1095,7 +1126,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                     <span className="sm:hidden">Consulter les forfaits et tarifs (dès 1 500&nbsp;DH)</span>
                   </>
                 )}
-              </button>
+              </a>
             </div>
           </div>
 

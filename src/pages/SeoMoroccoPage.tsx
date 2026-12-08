@@ -418,10 +418,14 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                   variant="primary"
                   size="lg"
                   withGlow={true}
+                  href={isEn ? '/en/book-a-call/' : '/book-a-call/'}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(isEn ? '/en/book-a-call/' : '/book-a-call/')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(isEn ? '/en/book-a-call/' : '/book-a-call/');
+                  }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
                 >
                   {content.heroPrimaryCta}
@@ -430,7 +434,11 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(isEn ? '/en/pricing/' : '/pricing/')}
+                  href={isEn ? '/en/pricing/' : '/pricing/'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(isEn ? '/en/pricing/' : '/pricing/');
+                  }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -790,7 +798,11 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(isEn ? '/en/pricing/' : '/pricing/')}
+                href={isEn ? '/en/pricing/' : '/pricing/'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(isEn ? '/en/pricing/' : '/pricing/');
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -910,8 +922,11 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                       { url: '/seo/audit-seo/', label: 'Audit SEO technique et sémantique complet au Maroc' },
                       { url: '/seo/referencement-local/', label: 'Référencement local Casablanca, Marrakech & Google Maps' },
                       { url: '/seo/referencement-technique/', label: 'SEO technique, crawl Googlebot et Core Web Vitals' },
+                      { url: '/seo/recherche-mots-cles-contenu/', label: 'Recherche de mots-clés et stratégie de contenu SEO' },
+                      { url: '/seo/geo-recherche-ia/', label: 'Optimisation GEO et visibilité dans les moteurs IA (ChatGPT & Perplexity)' },
                       { url: '/seo/seo-ecommerce/', label: 'SEO e-commerce pour boutiques et catalogues au Maroc' },
                       { url: '/seo/seo-international/', label: 'SEO international, hreflang et expansion multi-marchés' },
+                      { url: '/blog/', label: 'Guides pratiques et ressources SEO pour le marché marocain' },
                     ].map((link) => (
                       <li key={link.url}>
                         <a
@@ -1095,6 +1110,21 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                     title: 'GEO & AI Search Optimization',
                     desc: 'Entity structuring and citation engineering for Google AI Overviews, ChatGPT, and Perplexity.',
                     url: '/en/seo/geo-ai-search/'
+                  },
+                  {
+                    title: 'International & Multilingual SEO',
+                    desc: 'Cross-border hreflang governance and regional architecture for FR, EN, and AR target markets.',
+                    url: '/en/seo/international-seo/'
+                  },
+                  {
+                    title: 'Keyword Research & Content Strategy',
+                    desc: 'Search-intent mapping, semantic clusters, and commercial content roadmaps built to convert.',
+                    url: '/en/seo/keyword-research-content/'
+                  },
+                  {
+                    title: 'Complete SEO Strategy Hub',
+                    desc: 'Explore our overarching SEO consulting methodology, roadmap frameworks, and full service catalog.',
+                    url: '/en/seo/'
                   }
                 ].map((item) => (
                   <a
@@ -1231,10 +1261,14 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                 size="lg"
                 withGlow={true}
                 withShimmer={false}
+                href={isEn ? '/en/book-a-call/' : '/book-a-call/'}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(isEn ? '/en/book-a-call/' : '/book-a-call/')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(isEn ? '/en/book-a-call/' : '/book-a-call/');
+                }}
                 className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)]"
               >
                 <span className="hidden sm:inline">{content.ctaButton}</span>
@@ -1242,10 +1276,13 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
               </Button>
 
               <div className="mt-3.5 sm:mt-4 px-2 w-full">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(isEn ? '/en/pricing/' : '/pricing/')}
-                  className="text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
+                <a
+                  href={isEn ? '/en/pricing/' : '/pricing/'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(isEn ? '/en/pricing/' : '/pricing/');
+                  }}
+                  className="inline-block text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
                 >
                   {isEn ? (
                     <>
@@ -1258,7 +1295,7 @@ export const SeoMoroccoPage: React.FC<SeoMoroccoPageProps> = ({
                       <span className="sm:hidden">Consulter les forfaits et tarifs (dès 1 500 DH)</span>
                     </>
                   )}
-                </button>
+                </a>
               </div>
             </div>
 

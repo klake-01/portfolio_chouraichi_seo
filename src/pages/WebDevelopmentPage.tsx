@@ -71,7 +71,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
   const content = {
     subtitle: isEn
       ? 'I am Yassine CHOURAICHI, full-stack web developer and SEO specialist. I build corporate showcase websites, high-conversion e-commerce stores, and custom web applications for businesses in Morocco and internationally. Engineered with Vite/React 19, sub-500ms speed, CMI payment gateway integration, and 100% code ownership.'
-      : 'Je suis Yassine CHOURAICHI, développeur web indépendant et consultant SEO. Je conçois des sites vitrines modernes, des boutiques e-commerce à forte conversion et des applications sur-mesure pour les entreprises au Maroc et à l’international. Développés avec Vite/React 19, vitesse sub-500ms, paiement CMI sécurisé et 100% de propriété du code source.',
+      : 'Création de site web au Maroc par Yassine CHOURAICHI, ingénieur web et expert SEO : sites vitrines professionnels, boutiques e-commerce CMI/COD et applications React/SaaS. Vitesse Core Web Vitals sur mobile 4G, SEO & GEO intégrés dès le code source, conformité CNDP et tarifs transparents en DH.',
     
     heroPrimaryCta: isEn ? 'Schedule an Engineering Call' : 'Planifier un Échange Stratégique',
     heroSecondaryCta: isEn ? 'Explore Development Pricing' : 'Consulter les Tarifs & Forfaits',
@@ -409,13 +409,13 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                   </>
                 ) : (
                   <>
-                    Développez votre activité avec notre expertise en{' '}
+                    Création de{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      création de site web
+                      Site Web au Maroc
                     </span>{' '}
-                    sur-mesure au{' '}
+                    : Ingénierie Sur-Mesure, Performance &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Maroc.</span>
+                      <span className="relative z-10 text-[#171916]">SEO Natif.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -447,10 +447,14 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                   variant="primary"
                   size="lg"
                   withGlow={true}
+                  href={bookingPath}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(bookingPath)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(bookingPath);
+                  }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow cursor-pointer"
                 >
                   {content.heroPrimaryCta}
@@ -459,7 +463,11 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(pricingPath)}
+                  href={pricingPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pricingPath);
+                  }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
@@ -719,7 +727,11 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                       variant={isHighlight ? 'primary' : 'secondary'}
                       size="md"
                       withGlow={isHighlight}
-                      onClick={() => onNavigate(pricingPath)}
+                      href={pricingPath}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(pricingPath);
+                      }}
                       icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                       iconPosition="right"
                       iconAnimation="horizontal"
@@ -895,6 +907,142 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
         </div>
       </section>
 
+      {/* 9.5 FR Mother Hub SERP Blueprint: SEO-First vs Low-Cost/IA & 2026 Moroccan DH Budget Matrix */}
+      {!isEn && (
+        <>
+          <section className="py-16 md:py-20 bg-white border-y border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  COMPARATIF INGÉNIERIE VS LOW-COST
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Site Web Sur-Mesure SEO-First vs. Site Low-Cost ou Généré par IA (Comparatif)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Au Maroc, un site à 1 500 DH généré à la chaîne finit presque toujours par coûter trois fois plus cher en refonte et en publicité perdue. Voici ce qui différencie une véritable ingénierie web conçue pour dominer Google et les IA.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#171916] text-white">
+                      <th className="px-5 py-4 font-bold">Critère Décisif</th>
+                      <th className="px-5 py-4 font-bold text-[#92CC64]">Site Sur-Mesure SEO-First</th>
+                      <th className="px-5 py-4 font-bold">Site Low-Cost / Généré par IA</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Vitesse Mobile 4G &amp; Core Web Vitals</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">LCP &lt; 1,2s sur 4G marocaine, images WebP, code minifié sans surcharge</td>
+                      <td className="px-5 py-4">4 à 8 secondes sur mobile, 25+ plugins lourds, rebond élevé</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Visibilité Google &amp; Moteurs IA (GEO)</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Architecture sémantique, pré-rendu HTML, schémas JSON-LD &amp; balises propres</td>
+                      <td className="px-5 py-4">Pages clonées non indexées, aucune donnée structurée, zéro trafic organique</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Propriété du Code &amp; Conformité CNDP</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">100 % propriétaire (dépôt Git), hébergement souverain &amp; Loi 09-08</td>
+                      <td className="px-5 py-4">Abonnement captif ou template piraté sans garantie de sécurité</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Coût Réel sur 24 Mois</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Actif rentable qui génère des leads qualifiés sans dépendre 100 % des Ads</td>
+                      <td className="px-5 py-4">Refonte obligatoire sous 6–12 mois + perte de crédibilité commerciale</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 max-w-6xl mx-auto px-6 sm:px-8">
+            <div className="max-w-3xl mb-10">
+              <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                BUDGETS &amp; TYPOLOGIES 2026
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                Quel Type de Site Web &amp; Quel Budget Prévoir au Maroc en 2026 ?
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Chaque entreprise a un objectif distinct : crédibilité B2B, vente en ligne avec paiement CMI/COD, application SaaS ou refonte SEO. Consultez nos fourchettes transparentes en DH HT et accédez directement à la spécialité adaptée :
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)] mb-8">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-[#171916] text-white">
+                    <th className="px-5 py-4 font-bold">Type de Projet</th>
+                    <th className="px-5 py-4 font-bold">Inclusions Clés</th>
+                    <th className="px-5 py-4 font-bold">Délai Moyen</th>
+                    <th className="px-5 py-4 font-bold">Budget Indicatif (HT)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                  <tr>
+                    <td className="px-5 py-4 font-bold text-[#171916]">Site Vitrine Pro &amp; SEO Natif</td>
+                    <td className="px-5 py-4">Design sur-mesure, WordPress propre ou React, Core Web Vitals 95+, formulaire WhatsApp/CRM</td>
+                    <td className="px-5 py-4">2 à 3 semaines</td>
+                    <td className="px-5 py-4 font-semibold text-[#276A3C]">Dès 3 900 DH</td>
+                  </tr>
+                  <tr className="bg-[#FAFAF8]">
+                    <td className="px-5 py-4 font-bold text-[#171916]">Boutique E-Commerce (CMI &amp; COD)</td>
+                    <td className="px-5 py-4">Passerelle CMI / Stripe, paiement à la livraison, tunnel rapide mobile &amp; SEO fiches produits</td>
+                    <td className="px-5 py-4">3 à 5 semaines</td>
+                    <td className="px-5 py-4 font-semibold text-[#276A3C]">9 500 – 25 000 DH</td>
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-4 font-bold text-[#171916]">Application Web React / SaaS</td>
+                    <td className="px-5 py-4">Portail client B2B, API Node/PostgreSQL, auth RBAC &amp; hébergement souverain CNDP</td>
+                    <td className="px-5 py-4">4 à 10 semaines</td>
+                    <td className="px-5 py-4 font-semibold text-[#276A3C]">35 000 – 120 000 DH</td>
+                  </tr>
+                  <tr className="bg-[#FAFAF8]">
+                    <td className="px-5 py-4 font-bold text-[#171916]">Refonte de Site Sans Perte SEO</td>
+                    <td className="px-5 py-4">Cartographie 301 complète, préservation des positions Google &amp; modernisation UX/vitesse</td>
+                    <td className="px-5 py-4">3 à 5 semaines</td>
+                    <td className="px-5 py-4 font-semibold text-[#276A3C]">Dès 6 500 DH</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="p-6 rounded-3xl bg-[#F4FAF0] border border-[#C8E5B4] flex flex-col gap-3">
+              <p className="text-xs sm:text-sm font-bold text-[#171916]">
+                Accès direct à nos pôles spécialisés de développement web &amp; mobile au Maroc :
+              </p>
+              <div className="flex flex-wrap gap-3 text-xs sm:text-sm">
+                {[
+                  { label: 'Refonte de Site Web & Migration SEO', url: '/web-development/website-redesign/' },
+                  { label: 'Développement React Marrakech & SaaS', url: '/web-development/web-applications/' },
+                  { label: 'Développement Mobile iOS & Android', url: '/web-development/mobile-apps/' },
+                  { label: 'Création Site E-Commerce CMI', url: '/web-development/ecommerce/' },
+                  { label: 'Développement WordPress Sur-Mesure', url: '/web-development/wordpress/' },
+                  { label: 'Simulateur de Tarifs en DH', url: '/pricing/' },
+                ].map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(link.url);
+                    }}
+                    className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* 10. Section 8: Light Mint Pricing Anchor Card */}
       <section ref={pricingAnchorRef} className="py-8 max-w-6xl mx-auto px-6 sm:px-8">
         <div className={`relative rounded-3xl overflow-hidden border border-[#C8E5B4] bg-gradient-to-br from-[#EBF6E4] via-[#F3F9EE] to-white p-8 sm:p-10 md:p-12 shadow-[0_12px_40px_rgba(39,106,60,0.06)] hover:shadow-[0_20px_50px_rgba(39,106,60,0.12)] transition-all duration-700 ease-out group ${
@@ -978,7 +1126,11 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -1044,6 +1196,39 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Cross-Silo SEO, Mobile & Guides Bridge */}
+      <section className="py-10 bg-[#FAFAF8] border-b border-[#E8EAE5]">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+          {(isEn
+            ? [
+                { url: '/en/web-development/mobile-apps/', label: 'Custom mobile app development (iOS & Android)' },
+                { url: '/en/web-development/wordpress/', label: 'Custom WordPress engineering' },
+                { url: '/en/seo/', label: 'SEO-first search strategy & consulting' },
+                { url: '/en/blog/', label: 'Technical engineering & SEO guides' },
+              ]
+            : [
+                { url: '/web-development/mobile-apps/', label: 'Création d’applications mobiles iOS & Android' },
+                { url: '/web-development/wordpress/', label: 'Développement WordPress sur mesure' },
+                { url: '/seo/', label: 'Stratégie de référencement naturel (SEO)' },
+                { url: '/blog/', label: 'Guides techniques refonte, performance & SEO' },
+              ]
+          ).map((item) => (
+            <a
+              key={item.url}
+              href={item.url}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(item.url);
+              }}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2 transition-colors"
+            >
+              <span>{item.label}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+            </a>
+          ))}
         </div>
       </section>
 
@@ -1117,10 +1302,12 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                 size="lg"
                 withGlow={true}
                 withShimmer={false}
+                href={bookingPath}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
                   if (onOpenContact) {
                     onOpenContact();
                   } else {
@@ -1133,10 +1320,13 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
               </Button>
 
               <div className="mt-3.5 sm:mt-4 px-2 w-full">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(pricingPath)}
-                  className="text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
+                <a
+                  href={pricingPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pricingPath);
+                  }}
+                  className="inline-block text-xs text-[#92CC64] hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-center max-w-full leading-relaxed"
                 >
                   {isEn ? (
                     <>
@@ -1149,7 +1339,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({
                       <span className="sm:hidden">Consulter les forfaits et tarifs (dès 3 900 DH)</span>
                     </>
                   )}
-                </button>
+                </a>
               </div>
             </div>
 

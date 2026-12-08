@@ -68,10 +68,10 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
 
   const content = {
     h1: isEn 
-      ? 'Engineer a flawless technical foundation for effortless search engine crawling and indexation.'
+      ? 'Technical SEO Consultant : Crawl Architecture, JS Rendering & Core Web Vitals'
       : 'SEO Technique au Maroc : Core Web Vitals, Crawl, Indexation & Architecture Web',
     heroSubtitle: isEn
-      ? 'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I eliminate server bottlenecks, resolve complex JavaScript rendering issues, optimize Core Web Vitals, and ensure Googlebot crawls your high-margin commercial pages without friction.'
+      ? 'Independent technical SEO consultant and full-stack software engineer: server log audits, React/Next.js SSR & prerendering, Core Web Vitals optimization, Schema.org @graph, and production-ready pull requests that unlock Googlebot indexation.'
       : 'Je suis Yassine CHOURAICHI, ingénieur SEO technique et développeur web au Maroc. J’interviens directement dans votre code source pour éliminer les erreurs d’indexation, accélérer vos Core Web Vitals sur mobile 4G, optimiser votre crawl budget et livrer un sprint technique complet en 2 semaines.',
     ctaPrimary: isEn ? 'Request a Technical Audit' : 'Demander un audit technique',
     ctaSecondary: isEn ? 'Explore Our 4-Phase Method' : 'Découvrir notre méthode 4 phases',
@@ -394,13 +394,12 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#171916] tracking-tight leading-[1.12] mb-5">
                 {isEn ? (
                   <>
-                    Engineer an ultra-fast foundation for{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      search crawling
+                      Technical SEO Consultant
                     </span>{' '}
-                    and{' '}
+                    : Crawl Architecture, JS Rendering &amp;{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">instant indexation.</span>
+                      <span className="relative z-10 text-[#171916]">Core Web Vitals.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -457,10 +456,14 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                   variant="primary"
                   size="lg"
                   withGlow={true}
+                  href={bookingPath}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(bookingPath)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(bookingPath);
+                  }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
                 >
                   {content.ctaPrimary}
@@ -469,7 +472,11 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(pricingPath)}
+                  href={pricingPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pricingPath);
+                  }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -825,7 +832,11 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -1040,6 +1051,209 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
         </section>
       )}
 
+      {/* 6.75 EN Technical SEO Engineering Sections (6 Bottlenecks Matrix, Independent vs Agency, 2-Week Sprint) */}
+      {isEn && (
+        <>
+          <section className="py-16 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  PRODUCTION ENGINEERING MATRIX
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  6 High-Impact Technical SEO Bottlenecks We Fix in Production Code
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Every technical SEO intervention maps a verified Google Search Console symptom directly to its server or frontend root cause and ships a tested pull request to production.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#171916] text-white">
+                      <th className="px-5 py-4 font-bold">Search Console Symptom</th>
+                      <th className="px-5 py-4 font-bold">Engineering Root Cause</th>
+                      <th className="px-5 py-4 font-bold text-[#92CC64]">Direct Production Fix</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Discovered — Currently Not Indexed</td>
+                      <td className="px-5 py-4">Client-side React/SPA shell or thin crawl budget wasted on faceted parameters</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">SSR / build-time static prerendering + robots.txt &amp; parameter pruning</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Duplicate, Google Chose Different Canonical</td>
+                      <td className="px-5 py-4">Trailing-slash conflicts, HTTP/www duplicates, or mismatched rel=canonical</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Single-hop 301 Nginx/edge normalization + strict self-referencing canonicals</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Poor Mobile Core Web Vitals (LCP / INP / CLS)</td>
+                      <td className="px-5 py-4">Uncompressed hero assets, render-blocking JS bundles, and layout-shifting fonts</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">AVIF/WebP preload, code-splitting, LCP &lt; 2.5s, INP &lt; 200ms, CLS &lt; 0.1</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Crawl Budget Exhaustion on Large Catalogs</td>
+                      <td className="px-5 py-4">Infinite filter combinations, orphan URLs, and 4xx/5xx chains in server logs</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Server log segmentation, clean XML sitemaps &amp; faceted indexation rules</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Wrong Country / Language Ranking</td>
+                      <td className="px-5 py-4">Non-reciprocal hreflang annotations or missing x-default fallback tags</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Automated reciprocal hreflang matrix validated in CI before deploy</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Zero Rich Snippets or AI Overview Citations</td>
+                      <td className="px-5 py-4">Disconnected or invalid JSON-LD schemas lacking entity @id graphs</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Connected Schema.org @graph (Service, FAQPage, BreadcrumbList, Offer)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  DIRECT ENGINEER DELIVERY
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Independent Technical SEO Consultant vs. Traditional Agency Delivery
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Most technical SEO audits fail in translation between a non-technical agency and an overloaded product engineering team. Working directly with an independent technical SEO engineer closes that gap permanently.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#171916] text-white">
+                      <th className="px-5 py-4 font-bold">Dimension</th>
+                      <th className="px-5 py-4 font-bold text-[#92CC64]">Independent Technical SEO Engineer</th>
+                      <th className="px-5 py-4 font-bold">Traditional Agency Technical Team</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Deliverable Format</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Git pull requests, Nginx configs &amp; automated CI SEO gates</td>
+                      <td className="px-5 py-4">100-page static PDF audit that stalls in Jira</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Modern JS &amp; Framework Fluency</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Native React, Next.js, Vite, TypeScript, Node &amp; headless CMS</td>
+                      <td className="px-5 py-4">Generic WordPress plugin checklists applied blindly</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Accountability &amp; Speed</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Direct senior access; P0 fixes shipped in days, not quarters</td>
+                      <td className="px-5 py-4">Account manager relay adding weeks of latency</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  2-WEEK EXECUTION SPRINT
+                </span>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  2-Week Technical SEO Optimization Sprint &amp; Connected Disciplines
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  A structured two-week engineering sprint designed to resolve high-severity indexation, rendering, and speed debt with verifiable Google Search Console telemetry.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div className="p-6 sm:p-7 rounded-3xl bg-[#FAFAF8] border border-[#E8EAE5]">
+                  <span className="text-xs font-mono font-bold text-[#276A3C] uppercase tracking-wider">WEEK 1 · LOGS, CRAWL &amp; PARITY AUDIT</span>
+                  <h3 className="font-bold text-base sm:text-lg text-[#171916] mt-1.5 mb-2">Full Crawl Diagnostics &amp; P0 Prioritization</h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    Screaming Frog &amp; server log inspection, raw HTML vs. rendered DOM parity verification, canonical/hreflang validation, Core Web Vitals profiling, and ROI-ranked engineering specification.
+                  </p>
+                </div>
+                <div className="p-6 sm:p-7 rounded-3xl bg-[#FAFAF8] border border-[#E8EAE5]">
+                  <span className="text-xs font-mono font-bold text-[#276A3C] uppercase tracking-wider">WEEK 2 · PRODUCTION PRS &amp; GSC QA</span>
+                  <h3 className="font-bold text-base sm:text-lg text-[#171916] mt-1.5 mb-2">Code Deployment, Schema @graph &amp; Recrawl Validation</h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    Direct pull requests shipped to staging and production, automated pre-deploy SEO verification gates, clean XML sitemap submission, and live Google Search Console indexation confirmation.
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                Connected English SEO disciplines:{' '}
+                <a
+                  href="/en/seo/seo-audit/"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/seo-audit/'); }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] cursor-pointer"
+                >
+                  Forensic SEO Audit Services
+                </a>
+                ,{' '}
+                <a
+                  href="/en/seo/consulting-pricing/"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/consulting-pricing/'); }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] cursor-pointer"
+                >
+                  Monthly SEO Consulting &amp; Pricing
+                </a>
+                ,{' '}
+                <a
+                  href="/en/seo/keyword-research-content/"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/keyword-research-content/'); }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] cursor-pointer"
+                >
+                  Keyword Research &amp; Site Analysis
+                </a>
+                ,{' '}
+                <a
+                  href="/en/seo/geo-ai-search/"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/geo-ai-search/'); }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] cursor-pointer"
+                >
+                  GEO &amp; AI Search Optimization
+                </a>
+                ,{' '}
+                <a
+                  href="/en/seo/international-seo/"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/international-seo/'); }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] cursor-pointer"
+                >
+                  International &amp; Multilingual SEO
+                </a>
+                ,{' '}
+                <a
+                  href="/en/seo/ecommerce-seo/"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/ecommerce-seo/'); }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] cursor-pointer"
+                >
+                  E-Commerce Technical SEO
+                </a>
+                , and our{' '}
+                <a
+                  href="/en/seo/"
+                  onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/'); }}
+                  className="font-bold text-[#276A3C] hover:text-[#171916] underline underline-offset-4 decoration-[#92CC64] cursor-pointer"
+                >
+                  SEO Strategy Hub
+                </a>
+                .
+              </p>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* 7. Strategic Sibling Links: High-Engagement Previews */}
       <section ref={siblingsRef} className="py-16 md:py-24 max-w-6xl mx-auto px-6 sm:px-8 relative">
         <div className="max-w-2xl mb-12">
@@ -1212,10 +1426,14 @@ export const TechnicalSeoPage: React.FC<TechnicalSeoPageProps> = ({
                 size="lg"
                 withGlow={true}
                 withShimmer={false}
+                href={bookingPath}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(bookingPath)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                 className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)]"
               >
                 {isEn ? (

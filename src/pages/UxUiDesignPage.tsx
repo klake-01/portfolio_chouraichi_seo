@@ -343,6 +343,18 @@ export const UxUiDesignPage: React.FC<UxUiDesignPageProps> = ({
               url: '/en/web-development/custom-development/',
               iconType: 'custom',
             },
+            {
+              title: 'Mobile App UX & Engineering',
+              desc: 'Native-feel iOS & Android applications built from your Figma design system with React Native & Flutter.',
+              url: '/en/web-development/mobile-apps/',
+              iconType: 'mobile',
+            },
+            {
+              title: 'Full-Stack Web Development Hub',
+              desc: 'Discover our complete web engineering capabilities from UX/UI prototypes to production deployments.',
+              url: '/en/web-development/',
+              iconType: 'custom',
+            },
           ]
         : [
             {
@@ -367,6 +379,18 @@ export const UxUiDesignPage: React.FC<UxUiDesignPageProps> = ({
               title: 'Développement Web Sur Mesure',
               desc: 'Ingénierie logicielle sur mesure et APIs découplées pour donner vie à vos projets numériques.',
               url: '/web-development/custom-development/',
+              iconType: 'custom',
+            },
+            {
+              title: 'Interfaces & Applications Mobiles',
+              desc: 'Conception et développement d’applications mobiles iOS & Android fidèles à votre Design System Figma.',
+              url: '/web-development/mobile-apps/',
+              iconType: 'mobile',
+            },
+            {
+              title: 'Pôle Développement Web Maroc',
+              desc: 'Découvrez l’ensemble de notre pôle d’ingénierie web, du prototype UX/UI à la mise en production.',
+              url: '/web-development/',
               iconType: 'custom',
             },
           ],

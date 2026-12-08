@@ -122,23 +122,29 @@ export const DevPricingPage: React.FC<DevPricingPageProps> = ({
           <nav aria-label={isEn ? 'Breadcrumb' : "Fil d'ariane"} className="mb-6 sm:mb-8 text-xs text-[#525650]">
             <ol className="flex items-center gap-2 flex-wrap">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(isEn ? '/en/' : '/')}
+                <a
+                  href={isEn ? '/en/' : '/'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(isEn ? '/en/' : '/');
+                  }}
                   className="hover:text-[#171916] transition-colors cursor-pointer"
                 >
                   {isEn ? 'Home' : 'Accueil'}
-                </button>
+                </a>
               </li>
               <li aria-hidden="true" className="text-[#6E736B]">/</li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(isEn ? '/en/web-development/' : '/web-development/')}
+                <a
+                  href={isEn ? '/en/web-development/' : '/web-development/'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(isEn ? '/en/web-development/' : '/web-development/');
+                  }}
                   className="hover:text-[#171916] transition-colors cursor-pointer"
                 >
                   {isEn ? 'Web Development Services' : 'Création de Site Web Maroc'}
-                </button>
+                </a>
               </li>
               <li aria-hidden="true" className="text-[#6E736B]">/</li>
               <li className="text-[#276A3C] font-semibold">
@@ -549,7 +555,11 @@ export const DevPricingPage: React.FC<DevPricingPageProps> = ({
 
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
                 <Button
-                  onClick={() => onNavigate(bookingBasePath)}
+                  href={bookingBasePath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(bookingBasePath);
+                  }}
                   variant="primary"
                   size="lg"
                   className="font-bold shadow-lg shadow-[#99d868]/20"
@@ -558,7 +568,11 @@ export const DevPricingPage: React.FC<DevPricingPageProps> = ({
                   <ArrowRight className="w-4 h-4" />
                 </Button>
                 <Button
-                  onClick={() => onNavigate(isEn ? '/en/web-development/' : '/web-development/')}
+                  href={isEn ? '/en/web-development/' : '/web-development/'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(isEn ? '/en/web-development/' : '/web-development/');
+                  }}
                   variant="secondary"
                   size="lg"
                   className="bg-white/10 hover:bg-white/15 text-white border-white/20"

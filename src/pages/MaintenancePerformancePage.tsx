@@ -343,6 +343,18 @@ export const MaintenancePerformancePage: React.FC<MaintenancePerformancePageProp
               url: '/en/web-development/web-applications/',
               iconType: 'webapps',
             },
+            {
+              title: 'Custom Mobile App Development',
+              desc: 'Cross-platform iOS & Android applications built with React Native & Flutter on reliable backend APIs.',
+              url: '/en/web-development/mobile-apps/',
+              iconType: 'mobile',
+            },
+            {
+              title: 'All Web Development Services',
+              desc: 'Explore our full-stack web engineering hub from custom software and WordPress to SEO-safe redesigns.',
+              url: '/en/web-development/',
+              iconType: 'custom',
+            },
           ]
         : [
             {

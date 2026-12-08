@@ -508,10 +508,14 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                   variant="primary"
                   size="lg"
                   withGlow={true}
+                  href={bookingPath}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(bookingPath)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(bookingPath);
+                  }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
                 >
                   {content.ctaPrimary}
@@ -520,7 +524,11 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(pricingPath)}
+                  href={pricingPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pricingPath);
+                  }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -1270,7 +1278,11 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -1316,8 +1328,12 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Sibling Card 1: Technical SEO */}
-          <div
-            onClick={() => onNavigate(technicalSeoPath)}
+          <a
+            href={technicalSeoPath}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(technicalSeoPath);
+            }}
             className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E8EAE5] hover:border-[#92CC64] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#92CC64] transition-colors duration-300" />
@@ -1341,11 +1357,15 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
               <span>{isEn ? 'Explore Technical SEO' : 'Découvrir le SEO Technique'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
-          </div>
+          </a>
 
           {/* Sibling Card 2: Local SEO */}
-          <div
-            onClick={() => onNavigate(localSeoPath)}
+          <a
+            href={localSeoPath}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(localSeoPath);
+            }}
             className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E8EAE5] hover:border-[#92CC64] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#92CC64] transition-colors duration-300" />
@@ -1369,7 +1389,96 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
               <span>{isEn ? 'Explore Local SEO' : 'Découvrir le SEO Local'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
-          </div>
+          </a>
+
+          {/* Sibling Card 3: Keyword Research & Content SEO */}
+          <a
+            href={isEn ? '/en/seo/keyword-research-content/' : '/seo/recherche-mots-cles-contenu/'}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(isEn ? '/en/seo/keyword-research-content/' : '/seo/recherche-mots-cles-contenu/');
+            }}
+            className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E8EAE5] hover:border-[#92CC64] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+          >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#92CC64] transition-colors duration-300" />
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-2xl bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] flex items-center justify-center group-hover:bg-[#92CC64] group-hover:text-[#171916] transition-colors duration-200 shadow-xs">
+                  <Search className="w-6 h-6" />
+                </div>
+                <ArrowRight className="w-5 h-5 text-[#92CC64] group-hover:translate-x-1.5 transition-transform duration-200" />
+              </div>
+              <h3 className="font-display font-bold text-lg sm:text-xl text-[#171916] mb-2 group-hover:text-[#276A3C] transition-colors">
+                {isEn ? 'Keyword Research & Content Architecture' : 'Recherche de Mots-Clés & Stratégie de Contenu'}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-6">
+                {isEn
+                  ? 'Turn your audit gaps into high-converting topic clusters, search-intent briefs, and semantic internal linking.'
+                  : 'Transformez les opportunités de votre audit en cocons sémantiques, briefs éditoriaux et contenus orientés conversion.'}
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F1F2EE] group-hover:bg-[#92CC64] text-[#171916] font-bold text-xs transition-all duration-200 self-start shadow-xs">
+              <span>{isEn ? 'Explore Keyword Strategy' : 'Planification éditoriale & mots-clés'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </a>
+
+          {/* Sibling Card 4: GEO & AI Search */}
+          <a
+            href={isEn ? '/en/seo/geo-ai-search/' : '/seo/geo-recherche-ia/'}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(isEn ? '/en/seo/geo-ai-search/' : '/seo/geo-recherche-ia/');
+            }}
+            className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E8EAE5] hover:border-[#92CC64] shadow-[0_4px_20px_rgba(23,25,22,0.03)] hover:shadow-[0_16px_40px_rgba(146,204,100,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+          >
+            <div className="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#92CC64] transition-colors duration-300" />
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-12 h-12 rounded-2xl bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] flex items-center justify-center group-hover:bg-[#92CC64] group-hover:text-[#171916] transition-colors duration-200 shadow-xs">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <ArrowRight className="w-5 h-5 text-[#92CC64] group-hover:translate-x-1.5 transition-transform duration-200" />
+              </div>
+              <h3 className="font-display font-bold text-lg sm:text-xl text-[#171916] mb-2 group-hover:text-[#276A3C] transition-colors">
+                {isEn ? 'GEO & AI Search Visibility' : 'GEO & Visibilité dans les Moteurs IA'}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#525650] leading-relaxed mb-6">
+                {isEn
+                  ? 'Position your brand for citations in Google AI Overviews, ChatGPT Search, and Perplexity with entity-rich JSON-LD.'
+                  : 'Structurez vos entités Schema.org et vos contenus citables pour apparaître dans ChatGPT, Perplexity et Google IA.'}
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F1F2EE] group-hover:bg-[#92CC64] text-[#171916] font-bold text-xs transition-all duration-200 self-start shadow-xs">
+              <span>{isEn ? 'Explore GEO Optimization' : 'Découvrir l’optimisation GEO'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </a>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-[#E8EAE5] flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+          <a
+            href={isEn ? '/en/seo/seo-morocco/' : '/seo/seo-maroc/'}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(isEn ? '/en/seo/seo-morocco/' : '/seo/seo-maroc/');
+            }}
+            className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2"
+          >
+            <span>{isEn ? 'SEO consulting services in Morocco' : 'Accompagnement consultant SEO au Maroc'}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+          </a>
+          <a
+            href={isEn ? '/en/blog/' : '/blog/'}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(isEn ? '/en/blog/' : '/blog/');
+            }}
+            className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2"
+          >
+            <span>{isEn ? 'Read our technical SEO guides & playbooks' : 'Lire nos guides pratiques d’audit et SEO technique'}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+          </a>
         </div>
       </section>
 
@@ -1441,10 +1550,14 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({
                 size="lg"
                 withGlow={true}
                 withShimmer={false}
+                href={bookingPath}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(bookingPath)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                 className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)]"
               >
                 {isEn ? (

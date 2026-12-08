@@ -467,7 +467,11 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(bookingPath)}
+                href={bookingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                 className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
               >
                 {content.ctaPrimary}
@@ -476,7 +480,11 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
               <Button
                 variant="secondary"
                 size="lg"
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -983,7 +991,11 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -1066,6 +1078,36 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
               </a>
             );
           })}
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-[#E8EAE5] flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm">
+          {(isEn
+            ? [
+                { url: '/en/seo/seo-morocco/', label: 'Nationwide SEO strategy in Morocco' },
+                { url: '/en/seo/keyword-research-content/', label: 'Local keyword research & content clusters' },
+                { url: '/en/seo/geo-ai-search/', label: 'AI search visibility (GEO) for local businesses' },
+                { url: '/en/seo/international-seo/', label: 'Multilingual & international SEO' },
+              ]
+            : [
+                { url: '/seo/recherche-mots-cles-contenu/', label: 'Recherche de mots-clés locaux et contenu SEO' },
+                { url: '/seo/geo-recherche-ia/', label: 'Référencement IA (GEO) pour entreprises locales' },
+                { url: '/seo/seo-maroc/', label: 'Stratégie SEO nationale au Maroc' },
+                { url: '/blog/fiche-google-my-business-maroc/', label: 'Guide complet : fiche Google My Business Maroc' },
+              ]
+          ).map((item) => (
+            <a
+              key={item.url}
+              href={item.url}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(item.url);
+              }}
+              className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2 transition-colors"
+            >
+              <span>{item.label}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+            </a>
+          ))}
         </div>
       </section>
 
@@ -1181,7 +1223,11 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(bookingPath)}
+                href={bookingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                 className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)]"
               >
                 {isEn ? (

@@ -83,10 +83,10 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
 
   const content = {
     h1: isEn
-      ? 'Transparent consulting packages structured to deliver measurable organic growth.'
+      ? 'Monthly SEO Consulting & Pricing : Transparent Retainers With Direct Senior Execution'
       : 'Des formules d’accompagnement SEO transparentes et dimensionnées pour votre retour sur investissement.',
     subtitle: isEn
-      ? 'I am Yassine CHOURAICHI, senior SEO consultant and web software developer. I provide clear milestone retainers without agency markups, vague vanity reports, or forced long term lock in contracts.'
+      ? 'Transparent monthly SEO consulting pricing with zero lock-in: clear USD, EUR, GBP, and MAD retainers, month-by-month engineering deliverables, direct senior code execution, and 30-day Google Search Console ROI tracking.'
       : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je propose des forfaits mensuels prévisibles et transparents, sans frais dissimulés, sans délégation à des juniors et sans engagement contractuel forcé.',
     
     heroPrimaryCta: isEn ? 'Schedule Free Strategy Call (30 min)' : 'Réserver une consultation stratégique (30 min)',
@@ -419,13 +419,13 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#171916] tracking-tight leading-[1.12] mb-5 sm:mb-6 text-balance">
                 {isEn ? (
                   <>
-                    Transparent consulting packages structured to deliver{' '}
+                    Monthly SEO Consulting &amp; Pricing :{' '}
                     <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                      measurable organic growth
+                      Transparent Retainers
                     </span>{' '}
-                    on{' '}
+                    With Direct{' '}
                     <span className="relative inline-block sm:whitespace-nowrap">
-                      <span className="relative z-10 text-[#171916]">Google.</span>
+                      <span className="relative z-10 text-[#171916]">Senior Execution.</span>
                       <svg
                         className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                         viewBox="0 0 260 14"
@@ -486,7 +486,11 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                   iconPosition="right"
                   iconAnimation="horizontal"
-                  onClick={() => onNavigate(bookingPath)}
+                  href={bookingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                   className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
                 >
                   {content.heroPrimaryCta}
@@ -495,7 +499,11 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                 <Button
                   variant="secondary"
                   size="lg"
-                  onClick={() => onNavigate(pricingPath)}
+                  href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                   icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -685,7 +693,11 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                   variant={pkg.highlight ? 'primary' : 'secondary'}
                   size="sm"
                   fullWidth
-                  onClick={() => onNavigate(`${bookingPath}?package=${pkg.id}&currency=${activeCurrency}`)}
+                  href={`${bookingPath}?package=${pkg.id}&currency=${activeCurrency}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`${bookingPath}?package=${pkg.id}&currency=${activeCurrency}`);
+                }}
                   className="mt-2"
                 >
                   {pkg.cta}
@@ -1013,6 +1025,224 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
         </>
       )}
 
+      {/* 8.75 EN Monthly SEO Consulting Deep-Dive Sections (Month 1-6 Roadmap, Consultant vs Agency, Audit vs Retainer) */}
+      {isEn && (
+        <>
+          <section className="py-16 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  MONTH-BY-MONTH DELIVERABLES
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  What Is Included in Monthly SEO Consulting? (Month 1 to Month 6 Roadmap)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Every monthly SEO consulting retainer follows a structured engineering cadence so you know exactly what is shipped, tested, and measured inside Google Search Console every 30 days.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div className="rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] p-6 sm:p-7">
+                  <span className="inline-block font-mono text-xs font-bold text-[#276A3C] bg-[#EBF6E4] border border-[#C8E5B4] px-2.5 py-1 rounded-lg mb-3">
+                    Month 1
+                  </span>
+                  <h3 className="text-lg font-bold text-[#171916] mb-2">
+                    Forensic Audit, Crawl Cleanup &amp; Quick Wins
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    Full technical baseline across status codes, canonicals, XML sitemaps, JavaScript rendering, and Core Web Vitals. We ship immediate P0 fixes directly to production and capture Page-2 Google Search Console quick wins.
+                  </p>
+                </div>
+
+                <div className="rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] p-6 sm:p-7">
+                  <span className="inline-block font-mono text-xs font-bold text-[#276A3C] bg-[#EBF6E4] border border-[#C8E5B4] px-2.5 py-1 rounded-lg mb-3">
+                    Months 2–3
+                  </span>
+                  <h3 className="text-lg font-bold text-[#171916] mb-2">
+                    Commercial Silo Rebuilds, Schema &amp; Internal Linking
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    SERP-driven upgrades of your highest-margin service and product pages, strict one-keyword-per-URL cannibalization governance, structured JSON-LD deployment (Service, FAQPage, Offer), and contextual hub-to-spoke internal linking.
+                  </p>
+                </div>
+
+                <div className="rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] p-6 sm:p-7">
+                  <span className="inline-block font-mono text-xs font-bold text-[#276A3C] bg-[#EBF6E4] border border-[#C8E5B4] px-2.5 py-1 rounded-lg mb-3">
+                    Months 4–6
+                  </span>
+                  <h3 className="text-lg font-bold text-[#171916] mb-2">
+                    Authority Scaling, GEO / AI Overviews &amp; 30-Day GSC Iteration
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    Data-led expansion into adjacent commercial clusters, entity optimization for Google AI Overviews and LLM citations, CTR testing on Page-1 queries, and monthly conversion-rate refinement tied directly to pipeline inquiries.
+                  </p>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#171916] text-white">
+                      <th className="px-5 py-4 font-bold">Engagement Tier</th>
+                      <th className="px-5 py-4 font-bold">Indicative Fee (USD / EUR / GBP)</th>
+                      <th className="px-5 py-4 font-bold">Core Monthly Scope</th>
+                      <th className="px-5 py-4 font-bold">Best Fit For</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Forensic SEO Diagnostic (One-Off)</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">From $150 / €140 / £120</td>
+                      <td className="px-5 py-4">25-point technical &amp; indexation audit + P0/P1 roadmap</td>
+                      <td className="px-5 py-4">Validating issues before a retainer</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Local &amp; SME Monthly Retainer</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">$450 – $650 / mo</td>
+                      <td className="px-5 py-4">Technical fixes, 2–4 page rebuilds/mo, GBP &amp; GSC tracking</td>
+                      <td className="px-5 py-4">Service businesses, SaaS startups &amp; B2B SMEs</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Growth, E-Commerce &amp; International</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">$900 – $1,800+ / mo</td>
+                      <td className="px-5 py-4">Multi-market hreflang, large catalogs, code PRs &amp; GEO/AI</td>
+                      <td className="px-5 py-4">Scaling e-commerce, UK/US/EU &amp; multi-country sites</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  INDEPENDENT SENIOR MODEL
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  Independent Monthly SEO Consultant vs. Traditional Agency Retainer
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Why founders and marketing directors switch from bloated agency retainers to direct senior monthly SEO consulting with hands-on engineering execution.
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-3xl border border-[#E8EAE5] bg-white shadow-[0_6px_28px_rgba(23,25,22,0.03)]">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#171916] text-white">
+                      <th className="px-5 py-4 font-bold">Evaluation Criterion</th>
+                      <th className="px-5 py-4 font-bold text-[#92CC64]">Independent Senior Consultant</th>
+                      <th className="px-5 py-4 font-bold">Traditional SEO Agency</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E8EAE5] text-[#383D36]">
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Who Works on Your Account</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">100% direct senior specialist &amp; developer</td>
+                      <td className="px-5 py-4">Senior sales pitch, then delegated to junior account managers</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Code &amp; Technical Implementation</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Production-ready PRs in React, Next.js, WordPress &amp; Shopify</td>
+                      <td className="px-5 py-4">Generic PDF decks waiting months in your dev backlog</td>
+                    </tr>
+                    <tr>
+                      <td className="px-5 py-4 font-bold text-[#171916]">Contract Lock-In</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">Rolling monthly agreement — zero 12-month lock-in</td>
+                      <td className="px-5 py-4">Rigid 6- to 12-month minimum commitment clauses</td>
+                    </tr>
+                    <tr className="bg-[#FAFAF8]">
+                      <td className="px-5 py-4 font-bold text-[#171916]">Monthly Fee Efficiency</td>
+                      <td className="px-5 py-4 font-semibold text-[#276A3C]">100% of your fee funds engineering &amp; search growth</td>
+                      <td className="px-5 py-4">40–60% absorbed by agency overhead and account layers</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 md:py-20 bg-white border-t border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <span className="inline-block text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-2">
+                  DECISION GUIDE
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171916] tracking-tight mb-3">
+                  One-Off Forensic Audit vs. Ongoing Monthly Retainer : Which Should You Start With?
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Choosing the right starting point protects your budget and accelerates time-to-ROI based on your internal engineering capacity.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="rounded-3xl border border-[#E8EAE5] bg-[#FAFAF8] p-7 sm:p-8">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#171916] mb-3">
+                    Start With a One-Off Forensic SEO Audit If…
+                  </h3>
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#383D36]">
+                    <li>• You recently suffered a traffic drop after a Google Core Update or site migration.</li>
+                    <li>• You already have an in-house developer and need an exact P0/P1 engineering blueprint.</li>
+                    <li>• You want to verify your real ranking potential before committing to a monthly retainer.</li>
+                  </ul>
+                </div>
+
+                <div className="rounded-3xl border border-[#C8E5B4] bg-[#F4FAF0] p-7 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-bold text-[#171916] mb-3">
+                      Start With a Monthly SEO Retainer If…
+                    </h3>
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-[#383D36] mb-5">
+                      <li>• You want continuous hands-on implementation across technical SEO, content, and schema.</li>
+                      <li>• You compete in a commercial market where competitors publish and optimize every month.</li>
+                      <li>• You want 30-day Google Search Console feedback loops compounding qualified pipeline leads.</li>
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#C8E5B4]/70 text-xs sm:text-sm">
+                    <p className="font-semibold text-[#171916] mb-2">Explore related English SEO services:</p>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="/en/seo/seo-audit/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/seo-audit/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                      >
+                        Forensic SEO Audit
+                      </a>
+                      <a
+                        href="/en/seo/technical-seo/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/technical-seo/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                      >
+                        Technical SEO Consultant
+                      </a>
+                      <a
+                        href="/en/seo/keyword-research-content/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/en/seo/keyword-research-content/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                      >
+                        Keyword &amp; Site Analysis
+                      </a>
+                      <a
+                        href="/en/pricing/"
+                        onClick={(e) => { e.preventDefault(); onNavigate('/en/pricing/'); }}
+                        className="font-semibold text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] hover:text-[#171916] cursor-pointer"
+                      >
+                        Interactive Pricing Simulator
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* 9. Section 8: Light Mint Pricing & Calculator Anchor Card */}
       <section ref={pricingAnchorRef} className="py-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div className="relative rounded-3xl overflow-hidden border border-[#C8E5B4] bg-gradient-to-br from-[#EBF6E4] via-[#F3F9EE] to-white p-8 sm:p-10 md:p-12 shadow-[0_12px_40px_rgba(39,106,60,0.06)] hover:shadow-[0_20px_50px_rgba(39,106,60,0.12)] transition-all duration-300 group">
@@ -1094,7 +1324,11 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -1115,6 +1349,48 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/book:translate-x-0.5" />
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contextual Silo Bridge: Connect Pricing Intent to Specialized SEO Disciplines */}
+      <section className="py-12 bg-[#FAFAF8] border-t border-[#E8EAE5]">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8">
+          <p className="text-xs font-mono font-bold uppercase tracking-widest text-[#276A3C] mb-3">
+            {isEn ? 'INCLUDED SEO DISCIPLINES & RESOURCES' : 'EXPERTISES SEO INCLUSES & RESSOURCES'}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm">
+            {(isEn
+              ? [
+                  { url: '/en/seo/keyword-research-content/', label: 'Keyword research & editorial roadmap' },
+                  { url: '/en/seo/geo-ai-search/', label: 'GEO & AI search optimization' },
+                  { url: '/en/seo/international-seo/', label: 'International & multilingual SEO' },
+                  { url: '/en/seo/ecommerce-seo/', label: 'E-commerce SEO retainers' },
+                  { url: '/en/seo/seo-morocco/', label: 'Morocco SEO retainer packages' },
+                  { url: '/en/blog/', label: 'Technical SEO guides & playbooks' },
+                ]
+              : [
+                  { url: '/seo/recherche-mots-cles-contenu/', label: 'Recherche de mots-clés et stratégie de contenu SEO' },
+                  { url: '/seo/geo-recherche-ia/', label: 'Accompagnement GEO (ChatGPT & Perplexity)' },
+                  { url: '/seo/seo-international/', label: 'Architecture hreflang et SEO international' },
+                  { url: '/seo/seo-ecommerce/', label: 'Accompagnement SEO e-commerce au Maroc' },
+                  { url: '/seo/seo-maroc/', label: 'Consultant SEO au Maroc' },
+                  { url: '/blog/', label: 'Guides pratiques et ressources SEO' },
+                ]
+            ).map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.url);
+                }}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2 transition-colors"
+              >
+                <span>{item.label}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -1232,7 +1508,11 @@ export const ConsultingPricingPage: React.FC<ConsultingPricingPageProps> = ({
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(bookingPath)}
+                href={bookingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                 className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)]"
               >
                 <span className="hidden sm:inline">{content.ctaButton}</span>

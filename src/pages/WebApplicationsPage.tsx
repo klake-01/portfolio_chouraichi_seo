@@ -32,7 +32,7 @@ export const WebApplicationsPage: React.FC<WebApplicationsPageProps> = ({
         label: isEn ? 'Web Development Services' : 'Création de Site Web Maroc',
         path: isEn ? '/en/web-development/' : '/web-development/',
       },
-      current: isEn ? 'Web Applications' : 'Applications Web React',
+      current: isEn ? 'Web Applications' : 'Développement React Marrakech',
     },
     h1: isEn
       ? {
@@ -42,12 +42,12 @@ export const WebApplicationsPage: React.FC<WebApplicationsPageProps> = ({
         }
       : {
           prefix: '',
-          targetWord: 'Développement application web React',
-          suffix: '& plateformes SaaS sur-mesure au Maroc',
+          targetWord: 'Développement React à Marrakech & au Maroc',
+          suffix: ': Applications Web & SaaS de Production',
         },
     heroDescription: isEn
       ? 'Custom web application engineering using React, Next.js, and TypeScript. We build secure B2B client portals, high-volume SaaS dashboards, and real-time operational platforms.'
-      : 'Développement d’applications web React, Next.js et TypeScript au Maroc : plateformes SaaS, portails clients B2B sécurisés et tableaux de bord temps réel à forte valeur ajoutée.',
+      : 'Ingénieur React, Next.js et TypeScript à Marrakech et au Maroc : conception d’applications web SaaS, portails clients B2B, APIs Node.js/PostgreSQL sécurisées et hébergement souverain conforme CNDP.',
     heroCta: {
       primaryText: isEn ? 'Discuss Your Web Application' : 'Cadrer votre Application Web',
       secondaryText: isEn ? 'View Pricing & Sprints' : 'Consulter les Tarifs',
@@ -77,15 +77,15 @@ export const WebApplicationsPage: React.FC<WebApplicationsPageProps> = ({
           { value: '100%', label: 'Typage Strict TypeScript', sublabel: 'Zéro régression ou bug silencieux' },
         ],
     differentiation: {
-      tag: isEn ? 'WHY CUSTOM WEB APPS' : 'POURQUOI UNE APPLICATION SUR-MESURE',
+      tag: isEn ? 'WHY CUSTOM WEB APPS' : 'INGÉNIERIE PRODUCTION VS NO-CODE / SAAS',
       h2: isEn
         ? 'Custom React Web Applications vs Off-the-Shelf SaaS'
-        : 'Application Web Sur-Mesure vs Logiciels SaaS Prêts à l’Emploi',
+        : 'Développement React & Next.js à Marrakech : Du Code de Production, Pas des Maquettes',
       subtitle: isEn
         ? 'Why companies switch from rigid third-party software subscriptions to bespoke React platforms.'
-        : 'Pourquoi les entreprises choisissent de développer leur propre plateforme plutôt que de payer des licences par utilisateur.',
-      colStandard: isEn ? 'Off-the-Shelf SaaS' : 'Logiciels SaaS Génériques',
-      colBespoke: isEn ? 'Our Custom Web Applications' : 'Nos Applications Web Sur-Mesure',
+        : 'Pourquoi les entreprises à Marrakech et au Maroc choisissent une architecture React / TypeScript / PostgreSQL plutôt que des prototypes no-code fragiles ou des licences SaaS captives.',
+      colStandard: isEn ? 'Off-the-Shelf SaaS' : 'Prototypes No-Code & SaaS Génériques',
+      colBespoke: isEn ? 'Our Custom Web Applications' : 'Ingénierie React & Next.js de Production',
       rows: isEn
         ? [
             { aspect: 'Recurring License Cost', standard: '$50 to $200 per user every month indefinitely', bespoke: '0 MAD monthly user fees. 100% capital asset owned by you' },
@@ -420,9 +420,102 @@ export const WebApplicationsPage: React.FC<WebApplicationsPageProps> = ({
       h2: isEn ? 'Predictable Application Engineering Sprints' : 'Tarifs & Forfaits par Sprints Applicatifs',
       desc: isEn
         ? 'Custom web applications are delivered through fixed-price two-week sprints. Zero unexpected cost overruns or ongoing licensing fees.'
-        : 'Nos applications web sont développées par sprints forfaitaires de deux semaines avec des livrables fonctionnels validés.',
+        : 'Nos applications web React sont développées par sprints forfaitaires de deux semaines avec des livrables fonctionnels validés en pré-production.',
       buttonText: isEn ? 'View Web App Sprints & Pricing' : 'Consulter les Tarifs Applicatifs',
     },
+    ...(isEn
+      ? {}
+      : {
+          diagnosticSignals: {
+            tag: 'SOUVERAINETÉ & CONFORMITÉ CNDP / RGPD',
+            h2: 'Architecture Sécurisée, Hébergement Souverain & Conformité CNDP / RGPD',
+            subtitle:
+              'La réglementation sur l’hébergement souverain des données impose une maîtrise totale de l’infrastructure, du chiffrement et des journaux d’accès pour les plateformes B2B et SaaS opérant au Maroc.',
+            items: [
+              {
+                title: 'Hébergement Souverain Maroc / UE & Conteneurisation Docker',
+                desc: 'Déploiement réversible par Docker Compose sur datacenters souverains au Maroc ou clouds européens conformes RGPD, sans verrouillage propriétaire ni dépendance à un fournisseur tiers.',
+              },
+              {
+                title: 'Isolation Multi-Tenant & Chiffrement PostgreSQL',
+                desc: 'Séparation stricte des données clients au niveau schéma ou ligne (Row-Level Security), chiffrement TLS 1.3 en transit et sauvegardes chiffrées quotidiennes avec plan de reprise d’activité (PRA).',
+              },
+              {
+                title: 'Authentification JWT / RBAC & Piste d’Audit Complète',
+                desc: 'Contrôle d’accès granulaire par rôle (RBAC), cookies HttpOnly protégés contre XSS/CSRF, rotation des jetons et journalisation immuable des actions sensibles pour vos audits de sécurité.',
+              },
+              {
+                title: 'Conformité Loi 09-08 (CNDP) & Minimisation des Données',
+                desc: 'Conception Privacy-by-Design respectant la Loi 09-08 encadrée par la CNDP : gestion du consentement, droit à l’oubli automatisé, anonymisation des logs et documentation technique prête pour déclaration.',
+              },
+            ],
+          },
+          scenarioMatrix: {
+            tag: 'DÉLAIS & BUDGETS MARRAKECH / MAROC',
+            h2: 'Délais, Budgets & Typologies d’Applications React à Marrakech',
+            subtitle:
+              'Des fourchettes réalistes en MAD et EUR pour planifier votre développement React, Next.js et Node.js sans dépassement budgétaire.',
+            columns: ['Typologie de Projet', 'Architecture & Enjeu Clé', 'Délai Moyen', 'Budget Indicatif'],
+            rows: [
+              {
+                scenario: 'MVP SaaS React 19 / Next.js',
+                seoRisk: 'Auth RBAC, tableau de bord temps réel, API Fastify & PostgreSQL',
+                timeline: '4 à 6 semaines',
+                budget: '35 000 – 65 000 MAD',
+              },
+              {
+                scenario: 'Portail Client B2B / Extranet Métier',
+                seoRisk: 'Workflows sur-mesure, connecteurs ERP/CRM, hébergement souverain',
+                timeline: '6 à 10 semaines',
+                budget: '65 000 – 120 000 MAD',
+              },
+              {
+                scenario: 'Migration Legacy (PHP / jQuery) vers React',
+                seoRisk: 'Refonte progressive sans coupure de service ni perte de données',
+                timeline: '5 à 8 semaines',
+                budget: '45 000 – 90 000 MAD',
+              },
+              {
+                scenario: 'Plateforme Multi-Tenant & SLA Entreprise',
+                seoRisk: 'Isolation CNDP, files Redis, CI/CD automatisée et monitoring 24/7',
+                timeline: '10 à 16 semaines',
+                budget: 'Sur devis (120k+ MAD)',
+              },
+            ],
+          },
+          contextualGuides: {
+            tag: 'SYNERGIE PRODUIT, MOBILE & SEO',
+            h2: 'Délais, Budgets & Synergie SEO / Mobile à Marrakech',
+            subtitle:
+              'Connectez votre application web React à une architecture mobile native, un socle web sur-mesure et un référencement technique conçu pour convertir.',
+            links: [
+              {
+                title: 'Développement Mobile iOS & Android à Marrakech',
+                desc: 'Déclinez votre plateforme React en application mobile React Native / Flutter partageant la même API sécurisée.',
+                url: '/web-development/mobile-apps/',
+                anchor: 'Voir le développement mobile →',
+              },
+              {
+                title: 'Création de Site Web & Ingénierie au Maroc',
+                desc: 'Découvrez l’ensemble de notre pôle d’ingénierie web, architectures sur-mesure et refontes haute performance.',
+                url: '/web-development/',
+                anchor: 'Explorer le pôle Web Dev →',
+              },
+              {
+                title: 'Tarifs & Forfaits Sprints Applicatifs',
+                desc: 'Consultez nos grilles tarifaires transparentes en MAD et EUR pour vos sprints React, SaaS et maintenance SLA.',
+                url: '/pricing/',
+                anchor: 'Consulter les tarifs →',
+              },
+              {
+                title: 'SEO Technique & Core Web Vitals (SSR / Next.js)',
+                desc: 'Assurez l’indexabilité complète de vos pages publiques React/Next.js grâce au pré-rendu et aux données structurées.',
+                url: '/seo/referencement-technique/',
+                anchor: 'Optimiser le SEO technique →',
+              },
+            ],
+          },
+        }),
     finalCta: {
       h2: isEn ? 'Ready to Build Your Custom Web Application?' : 'Prêt à Développer votre Application Web Sur-Mesure ?',
       desc: isEn

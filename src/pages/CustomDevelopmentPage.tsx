@@ -343,6 +343,18 @@ export const CustomDevelopmentPage: React.FC<CustomDevelopmentPageProps> = ({
               url: '/en/web-development/ux-ui-design/',
               iconType: 'ux',
             },
+            {
+              title: 'Custom Mobile App Development',
+              desc: 'Cross-platform iOS & Android apps engineered with React Native & Flutter sharing your custom API.',
+              url: '/en/web-development/mobile-apps/',
+              iconType: 'mobile',
+            },
+            {
+              title: 'All Web Development Services',
+              desc: 'Explore our full-stack web engineering hub: custom software, SaaS, WordPress, and redesigns.',
+              url: '/en/web-development/',
+              iconType: 'custom',
+            },
           ]
         : [
             {
@@ -368,6 +380,18 @@ export const CustomDevelopmentPage: React.FC<CustomDevelopmentPageProps> = ({
               desc: 'Design systems Figma et parcours utilisateurs orientés maximisation du taux de conversion.',
               url: '/web-development/ux-ui-design/',
               iconType: 'ux',
+            },
+            {
+              title: 'Applications Mobiles iOS & Android',
+              desc: 'Développement d’applications mobiles React Native & Flutter connectées à votre API sur mesure.',
+              url: '/web-development/mobile-apps/',
+              iconType: 'mobile',
+            },
+            {
+              title: 'Pôle Création de Site Web Maroc',
+              desc: 'Explorez l’ensemble de notre offre d’ingénierie web, architectures sur mesure et refontes SEO.',
+              url: '/web-development/',
+              iconType: 'custom',
             },
           ],
     },

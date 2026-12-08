@@ -68,10 +68,10 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
   const content = {
     h1: isEn 
       ? 'Scale your organic search visibility and capture qualified international demand.'
-      : 'Développez votre acquisition organique avec un accompagnement SEO stratégique sur mesure.',
+      : 'Expert SEO au Maroc : Améliorez Durablement Votre Référencement sur Google',
     heroSubtitle: isEn
       ? 'I am Yassine CHOURAICHI, an independent SEO consultant and web developer. I partner with growth-focused businesses, SaaS companies, and international brands to transform organic search presence into a compounding commercial revenue pipeline.'
-      : 'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. J’accompagne les entreprises ambitieuses et les PME pour bâtir une visibilité pérenne sur Google, dominer les requêtes à fort potentiel commercial et générer des opportunités d’affaires qualifiées.',
+      : 'Améliorez votre référencement naturel au Maroc avec Yassine CHOURAICHI, expert SEO et ingénieur web. Audit forensique, SEO technique, local, e-commerce, GEO/IA et accompagnement orienté ROI sur Google.ma.',
     ctaPrimary: isEn ? 'Schedule a Strategic Consultation' : 'Discutons de votre stratégie SEO',
     ctaSecondary: isEn ? 'Explore Our 4-Phase Method' : 'Découvrir notre méthode 4 phases',
     
@@ -404,13 +404,13 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                 </>
               ) : (
                 <>
-                  Développez votre{' '}
+                  Expert SEO au Maroc :{' '}
                   <span className="bg-gradient-to-r from-[#276A3C] via-[#7DB950] to-[#276A3C] bg-clip-text text-transparent font-black">
-                    acquisition organique
+                    Améliorez Durablement
                   </span>{' '}
-                  avec un accompagnement SEO{' '}
+                  Votre{' '}
                   <span className="relative inline-block sm:whitespace-nowrap">
-                    <span className="relative z-10 text-[#171916]">stratégique sur mesure.</span>
+                    <span className="relative z-10 text-[#171916]">Référencement sur Google.</span>
                     <svg
                       className="absolute -bottom-2 left-0 w-full h-3 text-[#92CC64] pointer-events-none overflow-visible"
                       viewBox="0 0 260 14"
@@ -444,7 +444,11 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(bookingPath)}
+                href={bookingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                 className="w-full sm:w-auto shrink-0 shadow-sm hover:shadow"
               >
                 {content.ctaPrimary}
@@ -453,7 +457,11 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
               <Button
                 variant="secondary"
                 size="lg"
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916]" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -777,7 +785,11 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                 variant="primary"
                 size="lg"
                 withGlow={true}
-                onClick={() => onNavigate(pricingPath)}
+                href={pricingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(pricingPath);
+                }}
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" />}
                 iconPosition="right"
                 iconAnimation="horizontal"
@@ -868,6 +880,425 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
         </div>
       </section>
 
+      {/* 7.5 FR Mother Hub SERP Blueprint: 5 Levers, 4 Moroccan SEO Errors, 8 Child Silos & FAQ */}
+      {!isEn && (
+        <>
+          {/* 5 Concrete Levers to Improve Google Rankings in Morocco */}
+          <section className="py-16 md:py-20 bg-white border-y border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-12">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-bold uppercase tracking-wider mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                  <span>FEUILLE DE ROUTE GOOGLE.MA</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-4">
+                  5 Leviers Concrets pour Améliorer Votre Référencement sur Google au Maroc
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Améliorer son référencement naturel au Maroc demande une exécution méthodique adaptée aux comportements de recherche sur Google.ma, à la vitesse 4G mobile et à la concurrence sectorielle à Casablanca, Rabat et Marrakech.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[
+                  {
+                    step: '01',
+                    title: 'Cartographier l’Intention sur Google.ma (FR / EN / AR)',
+                    desc: 'Identifier les requêtes transactionnelles à forte valeur commerciale utilisées au Maroc (services B2B, immobilier, santé, tourisme, e-commerce) et attribuer un mot-clé principal unique à chaque URL pour éviter toute cannibalisation.',
+                  },
+                  {
+                    step: '02',
+                    title: 'Assainir le Socle Technique & les Core Web Vitals 4G',
+                    desc: 'Éliminer les erreurs de crawl, les boucles de redirection et les balises canonical mal configurées tout en optimisant le LCP sous 2,5s sur mobile 4G afin que Googlebot indexe et valorise chaque page stratégique.',
+                  },
+                  {
+                    step: '03',
+                    title: 'Bâtir une Architecture en Cocons Sémantiques',
+                    desc: 'Relier vos pages piliers, pages services et articles de fond par un maillage interne cohérent qui concentre l’autorité sur vos pages commerciales et répond précisément aux attentes de vos prospects.',
+                  },
+                  {
+                    step: '04',
+                    title: 'Activer le SEO Local (Maps) & le GEO (Réponses IA)',
+                    desc: 'Optimiser votre fiche Google Business Profile, vos citations locales NAP et vos données structurées JSON-LD (Service, FAQPage, LocalBusiness) pour apparaître dans le Pack Local et être cité par Google AI Overviews et ChatGPT.',
+                  },
+                  {
+                    step: '05',
+                    title: 'Piloter par la Donnée Search Console (30 / 90 Jours)',
+                    desc: 'Suivre chaque mois vos impressions, CTR, positions moyennes et conversions réelles dans Google Search Console pour renforcer les pages proches du Top 3 et éliminer les investissements improductifs.',
+                  },
+                ].map((lever) => (
+                  <div
+                    key={lever.step}
+                    className="bg-[#FAFAF8] p-6 sm:p-7 rounded-3xl border border-[#E8EAE5] flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="inline-block font-mono text-xs font-bold text-[#276A3C] bg-[#EBF6E4] border border-[#C8E5B4] px-2.5 py-1 rounded-lg mb-4">
+                        Étape {lever.step}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#171916] mb-2.5">
+                        {lever.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                        {lever.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 4 Common Errors Blocking Moroccan Sites on Google */}
+          <section className="py-16 md:py-20 max-w-6xl mx-auto px-6 sm:px-8">
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>DIAGNOSTIC TERRAIN MAROC</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-4">
+                Les 4 Erreurs qui Freinent le Plus les Sites Marocains sur Google
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Avant de produire de nouveaux contenus ou d’acheter des liens, corriger ces quatre blocages débloque souvent 60 % du potentiel organique dormant d’un site d’entreprise au Maroc.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                {
+                  title: '1. Cannibalisation entre Pages Services & Articles',
+                  desc: 'Plusieurs URLs ciblent le même mot-clé (« agence seo », « création site web »), diluant vos signaux d’autorité et empêchant Google de positionner votre page commerciale en première page.',
+                },
+                {
+                  title: '2. Sites Lourds Non Optimisés pour le Mobile 4G',
+                  desc: 'Images non compressées, constructeurs de pages surchargés et scripts bloquants dégradent l’expérience mobile — or plus de 75 % des recherches au Maroc s’effectuent sur smartphone.',
+                },
+                {
+                  title: '3. Contenus Génériques IA Sans Preuve Métier',
+                  desc: 'Des textes interchangeables copiés ou générés sans expertise locale (tarifs en DH, cas réels, spécificités marocaines) ne convertissent ni Google ni vos décideurs B2B.',
+                },
+                {
+                  title: '4. Absence de Pilotage Google Search Console & GA4',
+                  desc: 'Piloter son SEO sans suivre les requêtes exactes qui génèrent des impressions et des clics conduit à optimiser les mauvaises pages pendant que des opportunités Page 1 restent inexploitées.',
+                },
+              ].map((err, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white p-6 sm:p-7 rounded-3xl border border-[#E8EAE5] shadow-[0_4px_20px_rgba(23,25,22,0.03)]"
+                >
+                  <h3 className="text-base sm:text-lg font-bold text-[#171916] mb-2">
+                    {err.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    {err.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Complete 8-Pillar SEO Hub Directory */}
+          <section className="py-16 md:py-20 bg-white border-y border-[#E8EAE5]">
+            <div className="max-w-6xl mx-auto px-6 sm:px-8">
+              <div className="max-w-3xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-bold uppercase tracking-wider mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                  <span>HUB D’EXPERTISES SEO</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-4">
+                  Nos 9 Piliers d’Expertise SEO au Maroc (Navigation par Besoin)
+                </h2>
+                <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                  Chaque problématique SEO dispose d’une page dédiée et d’une méthodologie éprouvée. Accédez directement au levier prioritaire pour votre site :
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {[
+                  {
+                    title: 'Audit SEO Complet',
+                    url: '/seo/audit-seo/',
+                    desc: 'Diagnostic forensique technique, sémantique et concurrentiel avec feuille de route priorisée P0/P1.',
+                  },
+                  {
+                    title: 'SEO Technique & CWV',
+                    url: '/seo/referencement-technique/',
+                    desc: 'Crawl, indexation, rendu JavaScript/React, vitesse mobile et Core Web Vitals 95+.',
+                  },
+                  {
+                    title: 'Mots-Clés & Contenu SEO',
+                    url: '/seo/recherche-mots-cles-contenu/',
+                    desc: 'Cartographie des intentions d’achat, architecture sémantique et contenus SEO orientés conversion.',
+                  },
+                  {
+                    title: 'SEO Local & Google Maps',
+                    url: '/seo/referencement-local/',
+                    desc: 'Domination du Pack Local Google Maps à Casablanca, Rabat et Marrakech via Google Business Profile.',
+                  },
+                  {
+                    title: 'SEO E-Commerce',
+                    url: '/seo/seo-ecommerce/',
+                    desc: 'Optimisation des catalogues Shopify, WooCommerce et PrestaShop, filtres à facettes et fiches produits.',
+                  },
+                  {
+                    title: 'SEO International',
+                    url: '/seo/seo-international/',
+                    desc: 'Architecture multilingue FR/EN/AR, balises hreflang et conquête des marchés Europe, MENA et US.',
+                  },
+                  {
+                    title: 'Consultant SEO Maroc',
+                    url: '/seo/seo-maroc/',
+                    desc: 'Accompagnement mensuel de proximité adapté au marché marocain et à la concurrence sur Google.ma.',
+                  },
+                  {
+                    title: 'GEO & Recherche IA',
+                    url: '/seo/geo-recherche-ia/',
+                    desc: 'Visibilité dans Google AI Overviews, ChatGPT Search et Perplexity grâce aux entités et données structurées.',
+                  },
+                  {
+                    title: 'Tarifs Consultant SEO',
+                    url: '/seo/tarifs-consultant-seo/',
+                    desc: 'Grille transparente en dirhams (DH) : audits ponctuels, sprints techniques et forfaits mensuels.',
+                  },
+                ].map((pillar) => (
+                  <a
+                    key={pillar.url}
+                    href={pillar.url}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(pillar.url);
+                    }}
+                    className="bg-[#FAFAF8] p-5 rounded-2xl border border-[#E8EAE5] hover:border-[#92CC64] transition-all flex flex-col justify-between group cursor-pointer"
+                  >
+                    <div>
+                      <h3 className="text-sm sm:text-base font-bold text-[#171916] group-hover:text-[#276A3C] mb-2">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs text-[#525650] leading-relaxed mb-4">
+                        {pillar.desc}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#276A3C]">
+                      <span>Explorer</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+
+              <div className="mt-8 p-5 rounded-2xl bg-[#EBF6E4]/60 border border-[#C8E5B4] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-[#171916] leading-relaxed">
+                  <strong>Ressource Technique :</strong> Vous gérez des paramètres d’URL, une pagination ou du contenu dupliqué ? Consultez notre guide complet sur la{' '}
+                  <a
+                    href="/blog/balise-canonical/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/blog/balise-canonical/');
+                    }}
+                    className="font-bold text-[#276A3C] underline underline-offset-4 hover:text-[#171916] cursor-pointer"
+                  >
+                    balise canonical en SEO technique
+                  </a>
+                  .
+                </p>
+              </div>
+              <div className="mt-8 pt-6 border-t border-[#E8EAE5] flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+                <a
+                  href="/blog/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/blog/');
+                  }}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2"
+                >
+                  <span>Consulter nos ressources et guides SEO pratiques</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+                </a>
+                <a
+                  href="/web-development/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/web-development/');
+                  }}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2"
+                >
+                  <span>Découvrir notre pôle développement web SEO-first</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Visible FAQ Section aligned with FAQPage JSON-LD */}
+          <section ref={faqRef} className="py-16 md:py-20 max-w-4xl mx-auto px-6 sm:px-8 w-full">
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>QUESTIONS FRÉQUENTES SEO MAROC</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight">
+                Questions Fréquentes sur le Référencement Naturel au Maroc
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {[
+                {
+                  q: 'Quels sont les délais pour améliorer son référencement naturel au Maroc ?',
+                  a: 'Les correctifs techniques et d’indexation produisent leurs premiers effets entre 4 et 8 semaines sur Google.ma. Une croissance durable du trafic qualifié et des demandes commerciales s’installe généralement entre 3 et 6 mois.',
+                },
+                {
+                  q: 'En quoi votre approche diffère-t-elle d’une agence SEO classique au Maroc ?',
+                  a: 'Vous collaborez directement avec un expert SEO senior également ingénieur web : pas d’intermédiaires ni de rapports automatisés, les correctifs techniques (Core Web Vitals, balises, schémas, pré-rendu) sont déployés directement dans votre code.',
+                },
+                {
+                  q: 'Quels sont les tarifs d’un accompagnement SEO au Maroc ?',
+                  a: 'Un audit SEO complet démarre à partir de 3 500 DH HT, et un accompagnement mensuel orienté ROI (technique, contenu, SEO local et reporting Google Search Console) débute dès 4 500 DH HT / mois selon la concurrence.',
+                },
+                {
+                  q: 'Pouvez-vous optimiser un site React, Next.js, WordPress ou Shopify pour Google ?',
+                  a: 'Oui. Nous intervenons aussi bien sur les architectures JavaScript modernes (React, Vite, Next.js avec pré-rendu) que sur WordPress, WooCommerce, Shopify et PrestaShop pour garantir une indexation parfaite.',
+                },
+              ].map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white rounded-2xl border border-[#E8EAE5] p-6 shadow-[0_2px_12px_rgba(23,25,22,0.02)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    className="w-full flex items-center justify-between text-left gap-4 cursor-pointer"
+                  >
+                    <span className="text-base font-bold text-[#171916]">{item.q}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-[#276A3C] shrink-0 transition-transform ${
+                        openFaq === idx ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <p className="mt-3 text-xs sm:text-sm text-[#525650] leading-relaxed">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* Complete 9-Pillar EN SEO Hub Directory */}
+      {isEn && (
+        <section className="py-16 md:py-20 bg-white border-y border-[#E8EAE5]">
+          <div className="max-w-6xl mx-auto px-6 sm:px-8">
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF6E4] border border-[#C8E5B4] text-[#276A3C] text-xs font-bold uppercase tracking-wider mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7DB950]" />
+                <span>SPECIALIZED SEO HUB DIRECTORY</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#171916] tracking-tight mb-4">
+                9 Specialized SEO Engineering Disciplines
+              </h2>
+              <p className="text-sm sm:text-base text-[#525650] leading-relaxed">
+                Every organic growth bottleneck has a dedicated engineering workflow. Navigate directly to the discipline your roadmap needs:
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                {
+                  title: 'Forensic SEO Audit',
+                  url: '/en/seo/seo-audit/',
+                  desc: 'Manual crawl, log, semantic, and competitor gap diagnostics delivered with P0/P1 dev tickets.',
+                },
+                {
+                  title: 'Technical SEO & Core Web Vitals',
+                  url: '/en/seo/technical-seo/',
+                  desc: 'JavaScript SSR/prerendering, crawl budget governance, Schema JSON-LD, and 95+ Lighthouse speed.',
+                },
+                {
+                  title: 'Keyword Research & Content SEO',
+                  url: '/en/seo/keyword-research-content/',
+                  desc: 'Buyer-intent mapping, semantic clusters, and commercial content roadmaps built to rank Page 1.',
+                },
+                {
+                  title: 'Local SEO & Google Maps',
+                  url: '/en/seo/local-seo/',
+                  desc: 'Google Business Profile optimization, NAP citations, and Map Pack dominance across target cities.',
+                },
+                {
+                  title: 'E-Commerce SEO',
+                  url: '/en/seo/ecommerce-seo/',
+                  desc: 'Faceted navigation control, Product schema, and category hierarchy for Shopify & WooCommerce.',
+                },
+                {
+                  title: 'International & Multilingual SEO',
+                  url: '/en/seo/international-seo/',
+                  desc: 'Reciprocal hreflang architecture and regional targeting across Europe, MENA, and North America.',
+                },
+                {
+                  title: 'SEO Consultant in Morocco',
+                  url: '/en/seo/seo-morocco/',
+                  desc: 'Bilingual EN/FR/AR search growth tailored for businesses operating or expanding in Morocco.',
+                },
+                {
+                  title: 'GEO & AI Search Visibility',
+                  url: '/en/seo/geo-ai-search/',
+                  desc: 'Entity authority and citation engineering for Google AI Overviews, ChatGPT Search, and Perplexity.',
+                },
+                {
+                  title: 'SEO Consulting Pricing',
+                  url: '/en/seo/consulting-pricing/',
+                  desc: 'Transparent USD, EUR, and MAD packages for one-off audits, technical sprints, and monthly retainers.',
+                },
+              ].map((pillar) => (
+                <a
+                  key={pillar.url}
+                  href={pillar.url}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(pillar.url);
+                  }}
+                  className="group bg-[#FAFAF8] hover:bg-white rounded-2xl border border-[#E8EAE5] hover:border-[#92CC64] p-5 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <h3 className="font-bold text-sm sm:text-base text-[#171916] group-hover:text-[#276A3C] mb-1.5 flex items-center justify-between gap-2">
+                      <span>{pillar.title}</span>
+                      <ArrowRight className="w-4 h-4 text-[#7DB950] shrink-0 group-hover:translate-x-1 transition-transform" />
+                    </h3>
+                    <p className="text-xs text-[#525650] leading-relaxed">{pillar.desc}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#E8EAE5] flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+              <a
+                href="/en/blog/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/en/blog/');
+                }}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2"
+              >
+                <span>Read our in-depth technical SEO guides &amp; playbooks</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+              </a>
+              <a
+                href="/en/web-development/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/en/web-development/');
+                }}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#171916] hover:text-[#276A3C] underline underline-offset-4 decoration-[#92CC64] decoration-2"
+              >
+                <span>Explore our SEO-first custom web development hub</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#276A3C]" />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 9. Final CTA Conversion Box: Revitalized Magnetic Centerpiece (Responsive Mobile Optimization) */}
       <section ref={ctaRef} className="py-16 md:py-24 max-w-6xl mx-auto px-4 sm:px-6 md:px-8 w-full">
         <div className={`bg-[#171B19] rounded-3xl p-6 sm:p-12 md:p-16 text-center text-white relative overflow-hidden shadow-[0_24px_60px_rgba(23,25,22,0.25)] border border-white/10 transition-all duration-700 ease-out ${
@@ -941,7 +1372,11 @@ export const SeoStrategyPage: React.FC<SeoStrategyPageProps> = ({
                 icon={<ArrowRight className="w-4 h-4 text-[#171916] shrink-0" strokeWidth={2.4} />}
                 iconPosition="right"
                 iconAnimation="horizontal"
-                onClick={() => onNavigate(bookingPath)}
+                href={bookingPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(bookingPath);
+                }}
                 className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)]"
               >
                 {isEn ? (

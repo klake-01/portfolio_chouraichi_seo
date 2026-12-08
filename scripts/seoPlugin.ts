@@ -6,7 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { Plugin } from 'vite';
-import { enrichJsonLdWithMedia, getRouteMediaLocalized } from '../src/data/routeMedia';
+import { enrichJsonLdWithMedia, getRouteMediaLocalized } from '../src/data/routeMedia.ts';
 
 interface PageSeoMeta {
   lang: 'fr' | 'en';
@@ -127,16 +127,16 @@ const HERO_PRELOAD_MAP: Record<string, { desktop: string; mobile: string }> = {
 const PAGES_META: Record<string, PageSeoMeta> = {
   'home-fr': {
     lang: 'fr',
-    title: 'Consultant SEO au Maroc & Stratège Web | Y.CHOURAICHI',
+    title: 'Consultant SEO Maroc : Expert Référencement & Dev Web',
     description:
-      'Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité.',
+      'Yassine Chouraichi, consultant SEO au Maroc et ingénieur web : audits techniques, SEO local, e-commerce, GEO/IA et création de sites rapides. Devis 24h.',
     canonical: 'https://www.yassinechouraichi.com/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/',
     alternateEn: 'https://www.yassinechouraichi.com/en/',
     h1: 'Consultant SEO au Maroc : Visibilité Google Stratégique & Acquisition Client',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant SEO et développeur web. J’accompagne les entreprises qui souhaitent améliorer leur visibilité sur Google, attirer les bons visiteurs et transformer leur présence en ligne en opportunités commerciales.',
+      'Je suis Yassine CHOURAICHI, consultant SEO au Maroc et ingénieur web. J’accompagne les PME, e-commerçants et entreprises B2B à Casablanca, Rabat et Marrakech pour dominer Google, le GEO/IA et convertir durablement.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -144,13 +144,18 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'Person',
           '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
-          jobTitle: 'Consultant SEO & Développeur Web',
+          jobTitle: 'Consultant SEO & Ingénieur Web au Maroc',
           description:
-            "Consultant SEO et développeur web. J'accompagne les entreprises au Maroc et à l'international pour développer leur visibilité organique sur Google.",
+            "Consultant SEO indépendant et développeur web au Maroc. J'accompagne les entreprises au Maroc et à l'international pour développer leur visibilité organique sur Google et les moteurs IA.",
           url: 'https://www.yassinechouraichi.com/',
+          sameAs: [
+            'https://www.linkedin.com/in/yassine-chouraichi/',
+            'https://github.com/yassine-chouraichi',
+          ],
           knowsAbout: [
             'Search Engine Optimization (SEO)',
             'Technical SEO',
+            'Generative Engine Optimization (GEO)',
             'Web Development',
             'E-commerce SEO',
             'Local SEO',
@@ -166,15 +171,70 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           inLanguage: ['fr', 'en'],
         },
         {
+          '@type': 'ProfessionalService',
+          '@id': 'https://www.yassinechouraichi.com/#service',
+          name: 'Yassine CHOURAICHI — Consultant SEO & Ingénieur Web Maroc',
+          url: 'https://www.yassinechouraichi.com/',
+          provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
+          areaServed: [
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'Country', name: 'Morocco' },
+            { '@type': 'Country', name: 'France' },
+          ],
+          priceRange: '1500 MAD - 45000 MAD',
+          description:
+            'Yassine Chouraichi, consultant SEO au Maroc et ingénieur web : audits techniques, SEO local, e-commerce, GEO/IA et création de sites rapides.',
+        },
+        {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/#webpage',
           url: 'https://www.yassinechouraichi.com/',
-          name: 'Consultant SEO au Maroc | Yassine Chouraichi',
+          name: 'Consultant SEO Maroc : Expert Référencement & Dev Web',
           description:
-            'Yassine Chouraichi, consultant SEO au Maroc. Améliorez votre visibilité sur Google, attirez des visiteurs qualifiés et développez votre activité.',
+            'Yassine Chouraichi, consultant SEO au Maroc et ingénieur web : audits techniques, SEO local, e-commerce, GEO/IA et création de sites rapides. Devis 24h.',
           isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
           about: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          inLanguage: 'fr',
+          inLanguage: 'fr-MA',
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Pourquoi travailler avec un consultant SEO indépendant plutôt qu’une agence ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Collaborer avec un consultant indépendant vous garantit un interlocuteur direct, expérimenté et personnellement investi dans votre réussite. Vous échangez toujours avec la personne qui conçoit la stratégie et réalise les optimisations, sans surcoûts superflus.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Combien de temps faut il pour observer des progrès en SEO ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Des améliorations techniques et de vitesse de chargement se mesurent dès les premières semaines après déploiement. Pour la progression des positions sur des mots-clés concurrentiels, il faut généralement compter entre 3 et 6 mois de travail régulier.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Que comprend un accompagnement SEO ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un accompagnement type comprend l’audit technique approfondi, l’étude de mots-clés, l’optimisation des pages stratégiques, la mise en place des données structurées, l’amélioration de la vitesse d’affichage et un suivi régulier Search Console.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quel est le prix d’une prestation SEO au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Le tarif varie selon l’état initial de votre site, la complexité technique, le niveau de concurrence et l’étendue de la mission (audit ponctuel ou accompagnement mensuel). Un devis clair et détaillé est remis sans engagement.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -235,43 +295,52 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'web-development-fr': {
     lang: 'fr',
-    title: 'Création Site Web Maroc : Agence Digital & Tarifs 2026',
+    title: 'Création Site Web Maroc 2026 : Sur-Mesure, SEO & Tarifs DH',
     description:
-      'Création de site web au Maroc : site vitrine, e-commerce et sur-mesure. Performance ultra-rapide, SEO intégré et tarifs transparents. Devis sous 24h.',
+      'Création de site web au Maroc (vitrine, e-commerce, React/SaaS) : vitesse Core Web Vitals, SEO & GEO intégrés dès le code, conformité CNDP et tarifs en DH.',
     canonical: 'https://www.yassinechouraichi.com/web-development/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/web-development/',
     alternateEn: 'https://www.yassinechouraichi.com/en/web-development/',
-    h1: 'Création de Site Web au Maroc : Sites Performants, SEO & Sur-Mesure',
+    h1: 'Création de Site Web au Maroc : Ingénierie Sur-Mesure, Performance & SEO Natif',
     heroDesc:
-      'Conception de sites vitrines professionnels, boutiques e-commerce à forte conversion et applications web sur-mesure au Maroc. Vitesse sub-seconde et SEO natif.',
+      'Création de site web au Maroc (vitrine, e-commerce CMI/COD, application React/SaaS) : vitesse Core Web Vitals sur 4G, SEO & GEO intégrés dès le code, conformité CNDP et tarifs transparents en DH.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/web-development/#service',
-          name: 'Création de Site Web au Maroc',
-          serviceType: 'Web Development & Web Architecture',
+          name: 'Création de Site Web au Maroc : Sur-Mesure, E-Commerce & SaaS',
+          serviceType: 'Web Development & SEO-First Architecture',
           provider: {
             '@type': 'Person',
             name: 'Yassine CHOURAICHI',
             url: 'https://www.yassinechouraichi.com/',
           },
-          areaServed: {
-            '@type': 'Country',
-            name: 'Morocco',
+          areaServed: [
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'Country', name: 'Morocco' },
+          ],
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'MAD',
+            lowPrice: '3900',
+            highPrice: '45000',
+            offerCount: '4',
           },
           description:
-            'Services professionnels de création de site web au Maroc : sites vitrines, e-commerce avec paiement CMI et plateformes sur-mesure.',
+            'Création de site web au Maroc (vitrine, e-commerce, React/SaaS) : vitesse Core Web Vitals, SEO & GEO intégrés dès le code, conformité CNDP et tarifs en DH.',
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/web-development/#webpage',
           url: 'https://www.yassinechouraichi.com/web-development/',
-          name: 'Création Site Web Maroc : Agence Digital & Tarifs 2026',
+          name: 'Création Site Web Maroc 2026 : Sur-Mesure, SEO & Tarifs DH',
           isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
-          inLanguage: 'fr',
+          inLanguage: 'fr-MA',
         },
         {
           '@type': 'BreadcrumbList',
@@ -578,40 +647,49 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'web-dev-ecommerce-fr': {
     lang: 'fr',
-    title: "Création Site E-Commerce Maroc | Paiement CMI & Ventes",
-    description: "Conception de boutiques e-commerce à forte conversion au Maroc : passerelle CMI, paiement carte bancaire, vitesse sub-seconde et SEO de fiches produits.",
+    title: "Création Site E-Commerce Maroc 2026 : CMI, COD & Tarifs DH",
+    description: "Création de site e-commerce au Maroc (WooCommerce, Shopify, sur-mesure) : paiement CMI & COD, vitesse mobile 4G, SEO fiches produits et tarifs en DH.",
     canonical: "https://www.yassinechouraichi.com/web-development/ecommerce/",
     ogLocale: 'fr_FR',
     alternateFr: "https://www.yassinechouraichi.com/web-development/ecommerce/",
     alternateEn: "https://www.yassinechouraichi.com/en/web-development/ecommerce/",
-    h1: "Accélérez vos ventes avec une création site e-commerce Maroc sur-mesure",
-    heroDesc: "Conception de boutiques e-commerce à forte conversion au Maroc : passerelle CMI, paiement carte bancaire, vitesse sub-seconde et SEO de fiches produits.",
+    h1: "Création de Site E-Commerce au Maroc : Boutiques Rapides, Paiement CMI & SEO Natif",
+    heroDesc: "Création de site e-commerce au Maroc (WooCommerce, Shopify ou React sur-mesure) : paiement CMI 3D Secure & COD, tunnel 1 étape mobile 4G, SEO fiches produits et tarifs transparents en DH.",
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/web-development/ecommerce/#service',
-          name: "création site e-commerce Maroc",
-          serviceType: 'Web Development & Architecture',
+          name: "Création Site E-Commerce Maroc : CMI, COD & Boutiques Sur-Mesure",
+          serviceType: 'E-Commerce Website Development & CMI Integration',
           provider: {
             '@type': 'Person',
             name: 'Yassine CHOURAICHI',
             url: 'https://www.yassinechouraichi.com/',
           },
-          areaServed: {
-            '@type': 'Country',
-            name: 'Morocco',
+          areaServed: [
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'Country', name: 'Morocco' },
+          ],
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'MAD',
+            lowPrice: '9500',
+            highPrice: '45000',
+            offerCount: '4',
           },
-          description: "Conception de boutiques e-commerce à forte conversion au Maroc : passerelle CMI, paiement carte bancaire, vitesse sub-seconde et SEO de fiches produits.",
+          description: "Création de site e-commerce au Maroc (WooCommerce, Shopify, sur-mesure) : paiement CMI & COD, vitesse mobile 4G, SEO fiches produits et tarifs en DH.",
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/web-development/ecommerce/#webpage',
           url: 'https://www.yassinechouraichi.com/web-development/ecommerce/',
-          name: "Création Site E-Commerce Maroc | Paiement CMI & Ventes",
+          name: "Création Site E-Commerce Maroc 2026 : CMI, COD & Tarifs DH",
           isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
-          inLanguage: 'fr',
+          inLanguage: 'fr-MA',
         },
         {
           '@type': 'BreadcrumbList',
@@ -632,8 +710,46 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             {
               '@type': 'ListItem',
               position: 3,
-              name: "Ecommerce",
+              name: "Création Site E-Commerce Maroc",
               item: 'https://www.yassinechouraichi.com/web-development/ecommerce/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/web-development/ecommerce/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quelles passerelles de paiement marocaines intégrez-vous ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Nous intégrons le CMI (Centre Monétique Interbancaire) 3D Secure pour cartes bancaires marocaines et internationales, le paiement à la livraison (COD), CashPlus ainsi que Stripe et PayPal pour l’export.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "Comment optimisez-vous le SEO d'une boutique e-commerce ?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Nous concevons une architecture en silos catégories, maîtrisons le crawl des facettes de filtres et déployons les données structurées Schema.org Product, Offer et avis clients.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Combien coûte la création d’un site e-commerce au Maroc en 2026 ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Une boutique e-commerce professionnelle WooCommerce ou Shopify avec COD/CMI démarre entre 9 500 et 15 000 DH HT. Une boutique avancée multi-devises ou sur-mesure React/Headless se situe entre 16 000 et 35 000+ DH HT.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Le site peut-il être connecté à notre logiciel de gestion ou ERP ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui. Nous développons des connecteurs API sur-mesure pour synchroniser automatiquement stocks, commandes, transporteurs marocains et factures avec votre ERP existant.',
+              },
             },
           ],
         },
@@ -706,40 +822,41 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'web-dev-web-applications-fr': {
     lang: 'fr',
-    title: "Application Web React & SaaS Maroc | Ingénierie Full-Stack",
-    description: "Développement d’applications web React, Next.js et TypeScript au Maroc. Plateformes SaaS, portails clients B2B et interfaces ultra-rapides et sécurisées.",
+    title: "Développement React Marrakech & Maroc : Apps Web & SaaS",
+    description: "Ingénieur React, Next.js et TypeScript à Marrakech et au Maroc : applications web SaaS, portails clients B2B, APIs sécurisées et hébergement souverain.",
     canonical: "https://www.yassinechouraichi.com/web-development/web-applications/",
     ogLocale: 'fr_FR',
     alternateFr: "https://www.yassinechouraichi.com/web-development/web-applications/",
     alternateEn: "https://www.yassinechouraichi.com/en/web-development/web-applications/",
-    h1: "Développement application web React & plateformes SaaS sur-mesure au Maroc",
-    heroDesc: "Développement d’applications web React, Next.js et TypeScript au Maroc. Plateformes SaaS, portails clients B2B et interfaces ultra-rapides et sécurisées.",
+    h1: "Développement React à Marrakech & au Maroc : Applications Web & SaaS de Production",
+    heroDesc: "Ingénieur React, Next.js et TypeScript à Marrakech et au Maroc : applications web SaaS, portails clients B2B, APIs Node.js/PostgreSQL sécurisées et hébergement souverain conforme CNDP.",
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/web-development/web-applications/#service',
-          name: "développement application web React",
-          serviceType: 'Web Development & Architecture',
+          name: "Développement React Marrakech & Applications Web SaaS",
+          serviceType: 'Web Application & React Engineering',
           provider: {
             '@type': 'Person',
             name: 'Yassine CHOURAICHI',
             url: 'https://www.yassinechouraichi.com/',
           },
-          areaServed: {
-            '@type': 'Country',
-            name: 'Morocco',
-          },
-          description: "Développement d’applications web React, Next.js et TypeScript au Maroc. Plateformes SaaS, portails clients B2B et interfaces ultra-rapides et sécurisées.",
+          areaServed: [
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'Country', name: 'Morocco' },
+          ],
+          description: "Ingénieur React, Next.js et TypeScript à Marrakech et au Maroc : applications web SaaS, portails clients B2B, APIs sécurisées et hébergement souverain.",
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/web-development/web-applications/#webpage',
           url: 'https://www.yassinechouraichi.com/web-development/web-applications/',
-          name: "Application Web React & SaaS Maroc | Ingénierie Full-Stack",
+          name: "Développement React Marrakech & Maroc : Apps Web & SaaS",
           isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
-          inLanguage: 'fr',
+          inLanguage: 'fr-MA',
         },
         {
           '@type': 'BreadcrumbList',
@@ -760,8 +877,46 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             {
               '@type': 'ListItem',
               position: 3,
-              name: "Web Applications",
+              name: "Développement React Marrakech",
               item: 'https://www.yassinechouraichi.com/web-development/web-applications/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/web-development/web-applications/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quelle stack technologique utilisez-vous pour les applications web ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Nous développons avec React, Next.js, TypeScript et Tailwind CSS pour le front-end, associés à Fastify / Node.js, PostgreSQL et Redis pour les backends haute performance.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Pouvez-vous migrer une application legacy vers React ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui, nous réalisons des migrations progressives ou complètes vers React et TypeScript avec maintien de l’intégrité des données et continuité de service.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Pouvons-nous héberger l’application sur nos propres serveurs d’entreprise ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Absolument. Nos architectures sont 100 % conteneurisées avec Docker, permettant un hébergement souverain au Maroc ou sur vos propres serveurs dédiés en conformité avec la Loi 09-08 (CNDP) et le RGPD.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Proposez-vous un contrat de maintenance avec engagement de niveau de service (SLA) ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui, nous proposons des contrats SLA incluant surveillance 24/7, sauvegardes quotidiennes automatisées, mises à jour de sécurité et intervention prioritaire.',
+              },
             },
           ],
         },
@@ -834,40 +989,41 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'web-dev-mobile-apps-fr': {
     lang: 'fr',
-    title: "Développement Application Mobile Maroc | iOS & Android",
-    description: "Conception et développement d'applications mobiles iOS & Android au Maroc (React Native, Flutter). Expérience fluide, API robuste et publication stores.",
+    title: "Développement Mobile Marrakech & Maroc : Apps iOS & Android",
+    description: "Développement d’application mobile à Marrakech et au Maroc (iOS, Android, React Native, Flutter) : architecture API, UX mobile, publication Stores et devis.",
     canonical: "https://www.yassinechouraichi.com/web-development/mobile-apps/",
     ogLocale: 'fr_FR',
     alternateFr: "https://www.yassinechouraichi.com/web-development/mobile-apps/",
     alternateEn: "https://www.yassinechouraichi.com/en/web-development/mobile-apps/",
-    h1: "Conception & développement application mobile iOS et Android sur-mesure au Maroc",
-    heroDesc: "Conception et développement d'applications mobiles iOS & Android au Maroc (React Native, Flutter). Expérience fluide, API robuste et publication stores.",
+    h1: "Développement Mobile à Marrakech & au Maroc : Applications iOS, Android & React Native",
+    heroDesc: "Développement d’application mobile à Marrakech et au Maroc (iOS, Android, React Native, Flutter) : architecture API, paiement CMI/Stripe, mode hors-ligne et publication App Store & Google Play.",
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/web-development/mobile-apps/#service',
-          name: "développement application mobile",
-          serviceType: 'Web Development & Architecture',
+          name: "Développement Mobile Marrakech & Applications iOS / Android",
+          serviceType: 'Mobile App Development (iOS, Android, React Native, Flutter)',
           provider: {
             '@type': 'Person',
             name: 'Yassine CHOURAICHI',
             url: 'https://www.yassinechouraichi.com/',
           },
-          areaServed: {
-            '@type': 'Country',
-            name: 'Morocco',
-          },
-          description: "Conception et développement d'applications mobiles iOS & Android au Maroc (React Native, Flutter). Expérience fluide, API robuste et publication stores.",
+          areaServed: [
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'Country', name: 'Morocco' },
+          ],
+          description: "Développement d’application mobile à Marrakech et au Maroc (iOS, Android, React Native, Flutter) : architecture API, UX mobile, publication Stores et devis.",
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/web-development/mobile-apps/#webpage',
           url: 'https://www.yassinechouraichi.com/web-development/mobile-apps/',
-          name: "Développement Application Mobile Maroc | iOS & Android",
+          name: "Développement Mobile Marrakech & Maroc : Apps iOS & Android",
           isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
-          inLanguage: 'fr',
+          inLanguage: 'fr-MA',
         },
         {
           '@type': 'BreadcrumbList',
@@ -888,8 +1044,46 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             {
               '@type': 'ListItem',
               position: 3,
-              name: "Mobile Apps",
+              name: "Développement Mobile Marrakech",
               item: 'https://www.yassinechouraichi.com/web-development/mobile-apps/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/web-development/mobile-apps/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quelle est la différence entre React Native et Flutter pour mon projet ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'React Native permet un partage optimal de code avec les applications web React et TypeScript. Flutter offre un rendu graphique unifié très poussé. Nous vous orientons selon votre budget, votre stack existante et vos besoins matériel.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "Prenez-vous en charge la publication sur l'App Store et Google Play ?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui, nous gérons l’intégralité du processus de validation technique, la signature des certificats, les fiches de confidentialité et le déploiement sur Apple App Store Connect et Google Play Console.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Combien coûte le développement d’une application mobile à Marrakech et au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un MVP mobile iOS et Android démarre à partir de 20 000 DH HT. Une application métier ou de réservation complète avec API et paiement CMI/Stripe se situe entre 45 000 et 90 000 DH HT selon le périmètre fonctionnel.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Serai-je propriétaire de l’application et des comptes développeurs ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Absolument. Le code source vous appartient à 100 % et les applications sont publiées directement sous les comptes développeur officiels de votre entreprise chez Apple et Google.',
+              },
             },
           ],
         },
@@ -962,40 +1156,49 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'web-dev-wordpress-fr': {
     lang: 'fr',
-    title: "Développement WordPress Sur Mesure | Thèmes & ACF Maroc",
-    description: "Expertise WordPress sur mesure au Maroc : zéro constructeur lourd, thèmes légers Gutenberg/ACF, sécurité renforcée et vitesse sub-seconde garantie.",
+    title: "Développeur WordPress Maroc : Sur-Mesure, Vitesse & Tarifs",
+    description: "Développeur WordPress indépendant au Maroc : thèmes Gutenberg & ACF sur-mesure, zéro plugin lourd, WooCommerce CMI, PageSpeed 95+ et tarifs clairs en DH.",
     canonical: "https://www.yassinechouraichi.com/web-development/wordpress/",
     ogLocale: 'fr_FR',
     alternateFr: "https://www.yassinechouraichi.com/web-development/wordpress/",
     alternateEn: "https://www.yassinechouraichi.com/en/web-development/wordpress/",
-    h1: "Expertise & développement WordPress sur mesure sans extensions superflues au Maroc",
-    heroDesc: "Expertise WordPress sur mesure au Maroc : zéro constructeur lourd, thèmes légers Gutenberg/ACF, sécurité renforcée et vitesse sub-seconde garantie.",
+    h1: "Développeur WordPress au Maroc : Sites Sur-Mesure, Ultra-Rapides & Sécurisés",
+    heroDesc: "Développeur WordPress indépendant au Maroc : thèmes Gutenberg & ACF codés sur-mesure, zéro constructeur lourd (sans Elementor), WooCommerce CMI, sécurité blindée et tarifs transparents en DH.",
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/web-development/wordpress/#service',
-          name: "développement WordPress sur mesure",
-          serviceType: 'Web Development & Architecture',
+          name: "Développeur WordPress Maroc : Thèmes Sur-Mesure & WooCommerce",
+          serviceType: 'Custom WordPress & WooCommerce Development',
           provider: {
             '@type': 'Person',
             name: 'Yassine CHOURAICHI',
             url: 'https://www.yassinechouraichi.com/',
           },
-          areaServed: {
-            '@type': 'Country',
-            name: 'Morocco',
+          areaServed: [
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'Country', name: 'Morocco' },
+          ],
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'MAD',
+            lowPrice: '3500',
+            highPrice: '22000',
+            offerCount: '4',
           },
-          description: "Expertise WordPress sur mesure au Maroc : zéro constructeur lourd, thèmes légers Gutenberg/ACF, sécurité renforcée et vitesse sub-seconde garantie.",
+          description: "Développeur WordPress indépendant au Maroc : thèmes Gutenberg & ACF sur-mesure, zéro plugin lourd, WooCommerce CMI, PageSpeed 95+ et tarifs clairs en DH.",
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/web-development/wordpress/#webpage',
           url: 'https://www.yassinechouraichi.com/web-development/wordpress/',
-          name: "Développement WordPress Sur Mesure | Thèmes & ACF Maroc",
+          name: "Développeur WordPress Maroc : Sur-Mesure, Vitesse & Tarifs",
           isPartOf: { '@id': 'https://www.yassinechouraichi.com/#website' },
-          inLanguage: 'fr',
+          inLanguage: 'fr-MA',
         },
         {
           '@type': 'BreadcrumbList',
@@ -1016,8 +1219,46 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             {
               '@type': 'ListItem',
               position: 3,
-              name: "WordPress",
+              name: "Développeur WordPress Maroc",
               item: 'https://www.yassinechouraichi.com/web-development/wordpress/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/web-development/wordpress/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Pourquoi éviter les constructeurs de pages comme Elementor ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les constructeurs visuels injectent des dizaines de scripts et feuilles de style inutiles qui dégradent le score PageSpeed et l’expérience mobile 4G. Nos blocs Gutenberg sur-mesure chargent instantanément.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Comment sécurisez-vous un site WordPress en production ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Nous appliquons un durcissement serveur strict : désactivation de XML-RPC, isolation de la base de données, authentification 2FA, limitation à moins de 5 extensions vérifiées et sauvegardes chiffrées.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Combien coûte un développeur WordPress sur-mesure au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un site vitrine WordPress sur-mesure Gutenberg/ACF démarre dès 4 500 DH HT. Une boutique WooCommerce complète avec paiement CMI/COD se situe entre 9 500 et 22 000 DH HT selon le catalogue.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Peut-on utiliser WordPress en mode Headless avec React ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui. Nous concevons des architectures découplées où WordPress sert de CMS éditorial via API REST ou GraphQL, alimentant un front-end React / Next.js ultra-rapide.',
+              },
             },
           ],
         },
@@ -1643,16 +1884,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'seo-fr': {
     lang: 'fr',
-    title: 'Consultant SEO au Maroc : Expert Référencement Naturel',
+    title: 'Expert SEO Maroc : Améliorer Votre Référencement sur Google',
     description:
-      'Expert SEO au Maroc : accompagnement stratégique sur-mesure. Audits techniques, recherche de mots-clés transactionnels et croissance Google pérenne.',
+      'Améliorez votre référencement naturel au Maroc avec un expert SEO & ingénieur web : audit, SEO technique, local, e-commerce, GEO et tarifs clairs en DH.',
     canonical: 'https://www.yassinechouraichi.com/seo/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/',
-    h1: 'Expert SEO au Maroc : Accompagnement Stratégique & Croissance Organique sur Mesure',
+    h1: 'Expert SEO au Maroc : Améliorez Durablement Votre Référencement sur Google',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. J’accompagne les entreprises ambitieuses et les PME pour bâtir une visibilité pérenne sur Google, dominer les requêtes à fort potentiel commercial et générer des opportunités d’affaires qualifiées.',
+      'Améliorez votre référencement naturel au Maroc avec Yassine CHOURAICHI, expert SEO et ingénieur web. Audit forensique, SEO technique, local, e-commerce, GEO/IA et accompagnement orienté ROI.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -1660,7 +1901,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'Person',
           '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
-          jobTitle: 'Consultant Senior en Référencement Naturel',
+          jobTitle: 'Expert SEO & Ingénieur Web au Maroc',
           url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
@@ -1670,31 +1911,87 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/#service',
-          name: 'Conseil et Stratégie SEO au Maroc',
+          name: 'Expert SEO Maroc : Stratégie & Amélioration du Référencement Naturel',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          serviceType: 'Search Engine Optimization',
+          serviceType: 'Search Engine Optimization Consulting',
           description:
-            'Accompagnement SEO stratégique, audits techniques approfondis, architecture de mots-clés transactionnels et optimisation Core Web Vitals.',
+            'Améliorez votre référencement naturel au Maroc avec un expert SEO & ingénieur web : audit, SEO technique, local, e-commerce, GEO et tarifs clairs en DH.',
           areaServed: [
+            { '@type': 'City', name: 'Marrakech' },
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
             { '@type': 'Country', name: 'Morocco' },
-            { '@type': 'Country', name: 'France' },
-            { '@type': 'Country', name: 'United Arab Emirates' },
-            { '@type': 'Country', name: 'United States' },
           ],
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/',
-          name: 'Consultant SEO au Maroc : Expert Référencement Naturel',
+          name: 'Expert SEO Maroc : Améliorer Votre Référencement sur Google',
           description:
-            'Développez votre acquisition organique avec un accompagnement SEO stratégique sur mesure par Yassine Chouraichi. Audits techniques, cocons sémantiques et rentabilité pérenne.',
-          inLanguage: 'fr',
+            'Améliorez votre référencement naturel au Maroc avec un expert SEO & ingénieur web : audit, SEO technique, local, e-commerce, GEO et tarifs clairs en DH.',
+          inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/#breadcrumb',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Accueil',
+              item: 'https://www.yassinechouraichi.com/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Expert SEO Maroc',
+              item: 'https://www.yassinechouraichi.com/seo/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quels sont les délais pour améliorer son référencement naturel au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les correctifs techniques et d’indexation produisent leurs premiers effets entre 4 et 8 semaines sur Google.ma. Une croissance durable du trafic qualifié et des demandes commerciales s’installe généralement entre 3 et 6 mois.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'En quoi votre approche diffère-t-elle d’une agence SEO classique au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Vous collaborez directement avec un expert SEO senior également ingénieur web : pas d’intermédiaires ni de rapports automatisés, les correctifs techniques (Core Web Vitals, balises, schémas, pré-rendu) sont déployés directement dans votre code.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quels sont les tarifs d’un accompagnement SEO au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un audit SEO complet démarre à partir de 3 500 DH HT, et un accompagnement mensuel orienté ROI (technique, contenu, SEO local et reporting Google Search Console) débute dès 4 500 DH HT / mois selon la concurrence.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Pouvez-vous optimiser un site React, Next.js, WordPress ou Shopify pour Google ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Oui. Nous intervenons aussi bien sur les architectures JavaScript modernes (React, Vite, Next.js avec pré-rendu) que sur WordPress, WooCommerce, Shopify et PrestaShop pour garantir une indexation parfaite.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -2072,16 +2369,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'technical-seo-en': {
     lang: 'en',
-    title: 'Technical SEO Consultant | Crawl & Speed · Y.CHOURAICHI',
+    title: 'Technical SEO Consultant : Crawl, JS Rendering & Speed QA',
     description:
-      'Resolve complex technical bottlenecks preventing indexation. Advanced crawl budget audits, JavaScript rendering optimization, and Core Web Vitals fixes.',
+      'Independent technical SEO consultant and full-stack engineer: server log audits, React/Next.js SSR, Core Web Vitals, Schema @graph, and PR-ready fixes.',
     canonical: 'https://www.yassinechouraichi.com/en/seo/technical-seo/',
     ogLocale: 'en_US',
     alternateFr: 'https://www.yassinechouraichi.com/seo/referencement-technique/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/technical-seo/',
-    h1: 'Technical SEO Consultant : Flawless Crawling, Indexation & Core Web Vitals',
+    h1: 'Technical SEO Consultant : Crawl Architecture, JS Rendering & Core Web Vitals',
     heroDesc:
-      'I am Yassine CHOURAICHI, a senior SEO consultant and web software engineer. I eliminate server bottlenecks, resolve complex JavaScript rendering issues, and optimize Core Web Vitals.',
+      'Independent technical SEO consultant and full-stack software engineer: server log analysis, React/Next.js SSR & prerendering, Core Web Vitals optimization, Schema.org @graph, and production-ready pull requests.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2089,7 +2386,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'Person',
           '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
-          jobTitle: 'Senior Technical SEO Consultant & Software Engineer',
+          jobTitle: 'Independent Technical SEO Consultant & Software Engineer',
           url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
@@ -2099,15 +2396,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/en/seo/technical-seo/#service',
-          name: 'Technical SEO Consulting & Engineering',
+          name: 'Technical SEO Consultant : Crawl, JS Rendering & Core Web Vitals',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          serviceType: 'Technical SEO Optimization',
+          serviceType: 'Technical SEO Engineering & Optimization',
           description:
-            'Resolve complex technical bottlenecks preventing indexation. Advanced crawl budget audits, JavaScript rendering optimization, and Core Web Vitals fixes.',
+            'Independent technical SEO consultant and full-stack engineer: server log audits, React/Next.js SSR, Core Web Vitals, Schema @graph, and PR-ready fixes.',
           areaServed: [
             { '@type': 'Country', name: 'United Kingdom' },
-            { '@type': 'Country', name: 'United Arab Emirates' },
             { '@type': 'Country', name: 'United States' },
+            { '@type': 'Country', name: 'United Arab Emirates' },
+            { '@type': 'Country', name: 'France' },
             { '@type': 'Country', name: 'Morocco' },
           ],
         },
@@ -2115,15 +2413,77 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/en/seo/technical-seo/#webpage',
           url: 'https://www.yassinechouraichi.com/en/seo/technical-seo/',
-          name: 'Technical SEO Consultant | Crawl & Speed · Y.CHOURAICHI',
+          name: 'Technical SEO Consultant : Crawl, JS Rendering & Speed QA',
           description:
-            'Resolve complex technical bottlenecks preventing indexation. Advanced crawl budget audits, JavaScript rendering optimization, and Core Web Vitals fixes.',
+            'Independent technical SEO consultant and full-stack engineer: server log audits, React/Next.js SSR, Core Web Vitals, Schema @graph, and PR-ready fixes.',
           inLanguage: 'en',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/technical-seo/#breadcrumb',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://www.yassinechouraichi.com/en/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'SEO Consulting',
+              item: 'https://www.yassinechouraichi.com/en/seo/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Technical SEO Consultant',
+              item: 'https://www.yassinechouraichi.com/en/seo/technical-seo/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/technical-seo/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Do you ship production code fixes or only hand over technical SEO audit decks?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'As a full-stack software engineer and technical SEO consultant, I deliver production-ready pull requests directly in React, Next.js, Vite, TypeScript, WordPress, or Shopify — eliminating the agency-to-developer bottleneck.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How do you fix JavaScript rendering and indexation issues on React or Next.js sites?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We audit raw HTML versus rendered DOM parity, configure SSR, SSG, or build-time static prerendering, eliminate hydration shifts, and ensure all critical metadata, canonicals, links, and JSON-LD are present in the initial HTTP 200 payload.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'What Core Web Vitals targets do you guarantee during a technical sprint?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'We engineer toward Google good thresholds in field and lab data: LCP under 2.5 seconds, INP under 200ms, and CLS under 0.1 through image pipeline optimization, critical CSS, and main-thread bundle splitting.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How long does a technical SEO optimization sprint take?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'A focused Technical SEO Sprint runs across 2 weeks: Week 1 covers crawl diagnostics, server log analysis, and P0 prioritization; Week 2 ships production PRs, structured data, and Google Search Console validation.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -2682,16 +3042,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'keyword-research-fr': {
     lang: 'fr',
-    title: 'Recherche de Mots-Clés & Contenu SEO · Y.CHOURAICHI',
+    title: 'Recherche de Mots-Clés SEO & Stratégie de Contenu au Maroc',
     description:
-      'Ciblez les requêtes à fort potentiel de conversion. Cartographie sémantique complète, analyse de l intention d achat et cocons sémantiques interconnectés.',
+      'Étude sémantique et recherche de mots-clés SEO au Maroc : analyse d’intention, cocons sémantiques anti-cannibalisation, briefs éditoriaux et ROI Google.',
     canonical: 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/keyword-research-content/',
-    h1: 'Recherche de Mots-Clés & Stratégie de Contenu SEO : Dominez les Requêtes Rentables',
+    h1: 'Recherche de Mots-Clés SEO & Stratégie de Contenu : Captez les Intentions d’Achat',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je cartographie vos requêtes selon l’intention d’achat réelle, architecture vos cocons sémantiques interconnectés et déploie une autorité thématique pérenne pour transformer votre audience en clients réguliers.',
+      'Étude sémantique et recherche de mots-clés SEO au Maroc : classification par intention d’achat, matrice anti-cannibalisation (1 mot-clé = 1 URL), cocons sémantiques et briefs basés sur les SERP réelles.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2699,7 +3059,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'Person',
           '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
-          jobTitle: 'Consultant Senior SEO & Ingénieur Web',
+          jobTitle: 'Consultant Senior SEO & Stratège Sémantique au Maroc',
           url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
@@ -2709,30 +3069,94 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/#service',
-          name: 'Recherche de Mots-Clés SEO & Cocons Sémantiques',
+          name: 'Recherche de Mots-Clés SEO & Stratégie de Contenu au Maroc',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          serviceType: 'Search Intent Keyword Research & Topical Clustering',
+          serviceType: 'Search Intent Keyword Research & Semantic Clustering',
           description:
-            'Ciblez les requêtes à fort potentiel de conversion. Cartographie sémantique complète, analyse de l intention d achat et cocons sémantiques interconnectés.',
+            'Étude sémantique et recherche de mots-clés SEO au Maroc : analyse d’intention, cocons sémantiques anti-cannibalisation, briefs éditoriaux et ROI Google.',
           areaServed: [
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'France' },
-            { '@type': 'Country', name: 'United Arab Emirates' },
           ],
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/',
-          name: 'Recherche de Mots-Clés & Contenu SEO · Y.CHOURAICHI',
+          name: 'Recherche de Mots-Clés SEO & Stratégie de Contenu au Maroc',
           description:
-            'Ciblez les requêtes à fort potentiel de conversion. Cartographie sémantique complète, analyse de l intention d achat et cocons sémantiques interconnectés.',
+            'Étude sémantique et recherche de mots-clés SEO au Maroc : analyse d’intention, cocons sémantiques anti-cannibalisation, briefs éditoriaux et ROI Google.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/#breadcrumb',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Accueil',
+              item: 'https://www.yassinechouraichi.com/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Expert SEO Maroc',
+              item: 'https://www.yassinechouraichi.com/seo/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Recherche de Mots-Clés SEO',
+              item: 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/recherche-mots-cles-contenu/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Pourquoi un export brut d’outil de mots-clés ne suffit-il pas pour ranker sur Google ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Un export brut mélange des intentions incompatibles et ignore la concurrence réelle de la SERP Google.ma. Notre étude manuelle classe chaque requête par intention commerciale et attribue un mot-clé unique à chaque URL.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Comment évitez-vous la cannibalisation entre plusieurs pages de mon site ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Nous construisons une matrice d’attribution stricte (1 mot-clé principal = 1 URL propriétaire) vérifiée dans Google Search Console, puis nous consolidons les pages concurrentes par redirection 301 ou repositionnement éditorial.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quels outils utilisez-vous pour une étude de mots-clés SEO au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Nous croisons vos données réelles Google Search Console, Semrush, Ahrefs, Screaming Frog et l’analyse manuelle du Top 10 Google.ma afin de capter les formulations exactes utilisées par les acheteurs marocains.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Quels livrables reçoit-on à l’issue d’une étude sémantique ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Vous recevez une matrice complète mots-clés/URLs priorisée par ROI, le plan de maillage interne en cocons sémantiques et des briefs éditoriaux détaillés (Title, H1, H2, entités et FAQ) prêts à publier.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -2844,16 +3268,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'geo-ai-fr': {
     lang: 'fr',
-    title: 'GEO & AEO | Référencement Moteurs IA & Search · Y.CHOURAICHI',
+    title: 'Référencement IA & GEO Maroc : Visibilité ChatGPT & Google',
     description:
-      'Positionnez votre marque dans les réponses des moteurs d intelligence artificielle : ChatGPT, Perplexity et Google AI Overviews. Visibilité d avenir.',
+      'Expert référencement IA (GEO) au Maroc : positionnez votre marque dans ChatGPT, Perplexity et Google AI Overviews grâce aux entités, llms.txt et JSON-LD.',
     canonical: 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/',
     ogLocale: 'fr_FR',
     alternateFr: 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/geo-ai-search/',
-    h1: 'GEO & AEO Référencement IA : Optimisation ChatGPT, Perplexity & Google AI',
+    h1: 'Référencement IA (GEO) au Maroc : Faites Citer Votre Marque par ChatGPT & Google IA',
     heroDesc:
-      'Je suis Yassine CHOURAICHI, consultant en référencement naturel et développeur web. Je structure votre présence pour les grands modèles de langage, déploie un balisage d’entités haute précision et formate vos réponses directes pour faire de votre marque la source prioritaire citée par ChatGPT, Perplexity et Google AI Overviews.',
+      'Expert référencement IA (GEO) au Maroc : positionnez votre entreprise dans les réponses de ChatGPT, Perplexity et Google AI Overviews grâce au graphe d’entités JSON-LD, llms.txt et contenus extractibles.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -2861,7 +3285,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'Person',
           '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
-          jobTitle: 'Consultant Senior SEO & Ingénieur Moteurs IA',
+          jobTitle: 'Expert Référencement IA (GEO) & Ingénieur SEO au Maroc',
           url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
@@ -2871,30 +3295,94 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/#service',
-          name: 'GEO & Référencement Moteurs IA (AEO)',
+          name: 'Référencement IA (GEO) & Optimisation ChatGPT / Google AI Overviews au Maroc',
           provider: { '@id': 'https://www.yassinechouraichi.com/#person' },
-          serviceType: 'Generative Engine Optimization',
+          serviceType: 'Generative Engine Optimization (GEO & AEO)',
           description:
-            'Positionnez votre marque dans les réponses des moteurs d intelligence artificielle : ChatGPT, Perplexity et Google AI Overviews. Visibilité d avenir.',
+            'Expert référencement IA (GEO) au Maroc : positionnez votre marque dans ChatGPT, Perplexity et Google AI Overviews grâce aux entités, llms.txt et JSON-LD.',
           areaServed: [
+            { '@type': 'City', name: 'Casablanca' },
+            { '@type': 'City', name: 'Rabat' },
+            { '@type': 'City', name: 'Marrakech' },
             { '@type': 'Country', name: 'Morocco' },
             { '@type': 'Country', name: 'France' },
-            { '@type': 'Country', name: 'United Arab Emirates' },
           ],
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/#webpage',
           url: 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/',
-          name: 'GEO & AEO | Référencement Moteurs IA & Search · Y.CHOURAICHI',
+          name: 'Référencement IA & GEO Maroc : Visibilité ChatGPT & Google',
           description:
-            'Positionnez votre marque dans les réponses des moteurs d intelligence artificielle : ChatGPT, Perplexity et Google AI Overviews. Visibilité d avenir.',
+            'Expert référencement IA (GEO) au Maroc : positionnez votre marque dans ChatGPT, Perplexity et Google AI Overviews grâce aux entités, llms.txt et JSON-LD.',
           inLanguage: 'fr-MA',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/#breadcrumb',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Accueil',
+              item: 'https://www.yassinechouraichi.com/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Expert SEO Maroc',
+              item: 'https://www.yassinechouraichi.com/seo/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Référencement IA & GEO Maroc',
+              item: 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/seo/geo-recherche-ia/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Quelle est la différence entre le SEO classique et le référencement IA (GEO) ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Le SEO classique optimise vos pages pour apparaître dans les 10 liens bleus de Google. Le GEO (Generative Engine Optimization) structure vos entités, preuves chiffrées et balises JSON-LD pour que ChatGPT, Perplexity et Google AI Overviews citent et recommandent directement votre marque.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'À quoi sert le fichier llms.txt pour la visibilité dans les moteurs IA ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Le fichier /llms.txt fournit aux robots d’IA un index clair et hiérarchisé de vos pages stratégiques, tarifs et expertises, réduisant les hallucinations et augmentant la précision des citations générées.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Combien de temps faut-il pour être cité par ChatGPT et Google AI Overviews au Maroc ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Les moteurs connectés au web en temps réel (Perplexity, ChatGPT Search, Google AI Overviews) reflètent les optimisations techniques, schémas @graph et réponses structurées généralement entre 4 et 10 semaines.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Faut-il abandonner le SEO traditionnel au profit du GEO ?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Non. Le GEO s’appuie directement sur un socle SEO technique irréprochable (indexation, vitesse, autorité thématique). Les deux disciplines se renforcent mutuellement pour capter à la fois les clics Google et les recommandations IA.',
+              },
+            },
+          ],
         },
       ],
     },
@@ -3270,16 +3758,16 @@ const PAGES_META: Record<string, PageSeoMeta> = {
   },
   'consulting-pricing-en': {
     lang: 'en',
-    title: 'SEO Consulting Pricing & Monthly Retainers · Y.CHOURAICHI',
+    title: 'Monthly SEO Consulting & Pricing : Transparent Retainers',
     description:
-      'Discover transparent SEO consulting fees and monthly retainers in Morocco. Predictable investment with documented ROI for SMEs and international brands.',
+      'Transparent monthly SEO consulting pricing with zero lock-in: clear USD/EUR/GBP retainers, month-by-month deliverables, direct senior execution, and ROI.',
     canonical: 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/',
     ogLocale: 'en_US',
     alternateFr: 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/',
     alternateEn: 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/',
-    h1: 'SEO Consulting Pricing & Retainers : Transparent Performance-Driven Packages',
+    h1: 'Monthly SEO Consulting & Pricing : Transparent Retainers With Direct Senior Execution',
     heroDesc:
-      'I am Yassine CHOURAICHI, senior search specialist and web developer. I structure predictable consulting retainers without hidden costs, driven by rigorous code-level deliverables and audited revenue ROI projections.',
+      'Transparent monthly SEO consulting pricing with zero lock-in: clear USD, EUR, GBP, and MAD retainers, month-by-month engineering deliverables, direct senior code execution, and 30-day Google Search Console ROI tracking.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -3287,7 +3775,7 @@ const PAGES_META: Record<string, PageSeoMeta> = {
           '@type': 'Person',
           '@id': 'https://www.yassinechouraichi.com/#person',
           name: 'Yassine CHOURAICHI',
-          jobTitle: 'Senior SEO Specialist & Web Developer',
+          jobTitle: 'Senior SEO Consultant & Web Developer',
           url: 'https://www.yassinechouraichi.com/',
           sameAs: [
             'https://www.linkedin.com/in/yassine-chouraichi/',
@@ -3297,13 +3785,13 @@ const PAGES_META: Record<string, PageSeoMeta> = {
         {
           '@type': 'Service',
           '@id': 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/#service',
-          name: 'SEO Consulting Pricing & Retainers',
+          name: 'Monthly SEO Consulting & Transparent Retainers',
           provider: {
             '@id': 'https://www.yassinechouraichi.com/#person',
           },
-          serviceType: 'SEO Consulting and Strategy',
+          serviceType: 'Monthly SEO Consulting and Technical Retainers',
           description:
-            'Transparent SEO consulting pricing, monthly retainers, and technical roadmaps tailored for businesses in Morocco and internationally. High ROI search engineering.',
+            'Transparent monthly SEO consulting pricing with zero lock-in: clear USD/EUR/GBP retainers, month-by-month deliverables, direct senior execution, and ROI.',
           offers: {
             '@type': 'AggregateOffer',
             priceCurrency: 'USD',
@@ -3312,26 +3800,88 @@ const PAGES_META: Record<string, PageSeoMeta> = {
             offerCount: '4',
           },
           areaServed: [
-            { '@type': 'Country', name: 'Morocco' },
-            { '@type': 'Country', name: 'France' },
-            { '@type': 'Country', name: 'United Arab Emirates' },
             { '@type': 'Country', name: 'United Kingdom' },
             { '@type': 'Country', name: 'United States' },
+            { '@type': 'Country', name: 'France' },
+            { '@type': 'Country', name: 'United Arab Emirates' },
+            { '@type': 'Country', name: 'Morocco' },
           ],
         },
         {
           '@type': 'WebPage',
           '@id': 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/#webpage',
           url: 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/',
-          name: 'SEO Consulting Pricing & Monthly Retainers · Y.CHOURAICHI',
+          name: 'Monthly SEO Consulting & Pricing : Transparent Retainers',
           description:
-            'Discover transparent SEO consulting fees and monthly retainers in Morocco. Predictable investment with documented ROI for SMEs and international brands.',
+            'Transparent monthly SEO consulting pricing with zero lock-in: clear USD/EUR/GBP retainers, month-by-month deliverables, direct senior execution, and ROI.',
           inLanguage: 'en',
           isPartOf: {
             '@type': 'WebSite',
             '@id': 'https://www.yassinechouraichi.com/#website',
             name: 'Yassine Chouraichi',
           },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/#breadcrumb',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: 'https://www.yassinechouraichi.com/en/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'SEO Consulting',
+              item: 'https://www.yassinechouraichi.com/en/seo/',
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: 'Monthly SEO Consulting Pricing',
+              item: 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://www.yassinechouraichi.com/en/seo/consulting-pricing/#faq',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Are your SEO consulting packages subject to long term contracts?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. All monthly SEO consulting retainers operate on a flexible rolling monthly basis without forced 6- or 12-month lock-in. You renew each month based on verified ranking momentum and tangible commercial progress.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Do you deliver code changes or only PDF recommendation decks?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Unlike traditional agencies that only hand over theoretical PDFs, I implement technical recommendations directly in your codebase or CMS (React, Next.js, WordPress, Shopify, TypeScript).',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How do you handle invoice billing and currency options?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Billing is handled transparently with formal tax compliant invoicing. International clients can settle in USD, EUR, or GBP, and clients in Morocco can pay via bank transfer in MAD.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How soon can we expect a positive return on our SEO investment?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Technical clean ups and Google indexation corrections often trigger visibility jumps within 3 to 6 weeks. Sustainable commercial top rankings and lead conversions compound solidly over 3 to 6 months.',
+              },
+            },
+          ],
         },
       ],
     },

@@ -839,7 +839,11 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
                 withGlow={true}
                 icon={<ArrowRight className="w-5 h-5 text-[#171916] shrink-0" />}
                 iconPosition="right"
-                onClick={() => onNavigate(bookingBasePath)}
+                href={bookingBasePath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(bookingBasePath);
+              }}
                 className="w-full sm:w-auto max-w-full text-xs sm:text-sm md:text-[15px] px-4 sm:px-7 h-auto min-h-[48px] sm:h-14 py-3 sm:py-0 whitespace-normal sm:whitespace-nowrap text-center leading-snug shadow-[0_4px_24px_rgba(146,204,100,0.25)]"
               >
                 {isEn ? (
