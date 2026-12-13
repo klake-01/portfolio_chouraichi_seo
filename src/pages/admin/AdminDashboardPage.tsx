@@ -57,7 +57,8 @@ import {
   PlayCircle,
   SlidersHorizontal,
   BarChart3,
-  Globe
+  Globe,
+  Receipt
 } from 'lucide-react';
 import { BrandLogo } from '../../components/BrandLogo';
 import { Button } from '../../components/ui/Button';
@@ -74,6 +75,7 @@ const SeoAuditsView = React.lazy(() => import('./cms/SeoAuditsView').then((m) =>
 const InternalLinkingView = React.lazy(() => import('./cms/InternalLinkingView').then((m) => ({ default: m.InternalLinkingView })));
 const ContentTemplatesView = React.lazy(() => import('./cms/ContentTemplatesView').then((m) => ({ default: m.ContentTemplatesView })));
 const AdminSettingsPage = React.lazy(() => import('./settings/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })));
+const InvoicesSection = React.lazy(() => import('./invoices/InvoicesSection').then((m) => ({ default: m.InvoicesSection })));
 import { BehaviorSection, BEHAVIOR_VIEWS, type BehaviorView } from './behavior/BehaviorSection';
 
 interface AdminUser {
@@ -153,6 +155,7 @@ export const AdminDashboardPage: React.FC<{
     | 'overview'
     | 'leads'
     | 'audits'
+    | 'invoices'
     | 'settings'
     | CmsTabId
     | `behavior-${BehaviorView}`
@@ -166,6 +169,7 @@ export const AdminDashboardPage: React.FC<{
       'overview',
       'leads',
       'audits',
+      'invoices',
       'settings',
       ...BEHAVIOR_VIEWS.map((v) => `behavior-${v.id}`),
       'cms-overview',
@@ -869,7 +873,8 @@ export const AdminDashboardPage: React.FC<{
   const primaryNavItems = [
     { id: 'overview', label: "Vue d'ensemble", icon: LayoutDashboard },
     { id: 'leads', label: 'Prospects', icon: Users, badge: activeLeads.length },
-    { id: 'audits', label: 'Audits Express', icon: FileSearch, badge: activeAudits.length }
+    { id: 'audits', label: 'Audits Express', icon: FileSearch, badge: activeAudits.length },
+    { id: 'invoices', label: 'Facturation & Devis', icon: Receipt }
   ];
 
   const BEHAVIOR_ICONS: Record<BehaviorView, typeof LineChart> = {
@@ -2216,6 +2221,11 @@ export const AdminDashboardPage: React.FC<{
           >
           {/* Analytics & Behavior (replaces the former "Analytique & Attribution" tab) */}
           {activeTab.startsWith('behavior-') && <BehaviorSection key={activeTab} view={activeTab.replace('behavior-', '') as BehaviorView} />}
+
+          {/* ========================================================================= */}
+          {/* TAB: FACTURATION & DEVIS (CUSTOM INVOICE & QUOTE BUILDER) */}
+          {/* ========================================================================= */}
+          {activeTab === 'invoices' && <InvoicesSection leads={leads} />}
 
           {/* ========================================================================= */}
           {/* TAB 5: SETTINGS & LIVE TELEMETRY */}

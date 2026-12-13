@@ -246,11 +246,11 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
       : 'https://www.yassinechouraichi.com/seo/tarifs-consultant-seo/';
   } else if (currentRoute === 'pricing') {
     title = isEn
-      ? 'SEO & Web Development Pricing : Packages & Retainers'
-      : 'Tarifs SEO & Développement Web Maroc dès 1 500 DH · Devis';
+      ? 'Web Development & Digital Pricing : Packages & Estimator'
+      : 'Tarif Création Site Web & Forfaits Digitaux Maroc · Devis';
     description = isEn
-      ? 'Transparent pricing starting from 1,500 DH (~$150 / 140 €). Explore tailored monthly retainers, technical audits, and instant project cost estimation.'
-      : 'Forfaits transparents SEO et création de site web au Maroc dès 1 500 DH. Simulateur de budget en direct, livrables inclus et devis personnalisé sous 24h.';
+      ? 'Transparent web development & digital pricing starting from 1,500 DH (~$150 / 140 €). Explore fixed-price web packages, custom apps, and instant project cost estimation.'
+      : 'Estimez le prix de votre site web (vitrine, e-commerce, React) ou forfait digital au Maroc dès 1 500 DH. Simulateur en direct, livrables clairs et devis sous 24h.';
     canonical = isEn
       ? 'https://www.yassinechouraichi.com/en/pricing/'
       : 'https://www.yassinechouraichi.com/pricing/';
@@ -349,6 +349,11 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
     description = 'Espace de gestion interne et suivi des prospects.';
     canonical = 'https://www.yassinechouraichi.com/my-admin-portfolio-dashboard';
     noindex = true;
+  } else if (currentRoute === 'sign-invoice') {
+    title = 'Signature Électronique Sécurisée | Yassine Chouraichi';
+    description = 'Portail privé de consultation et de signature électronique certifiée.';
+    canonical = 'https://www.yassinechouraichi.com/';
+    noindex = true;
   } else if (currentRoute === '404') {
     title = isEn
       ? 'Page Not Found (404) | Yassine Chouraichi'
@@ -390,7 +395,9 @@ export function updateClientMeta(currentRoute: RouteType, lang: Language) {
   updateMetaTag('meta[name="twitter:image:alt"]', 'content', pageMedia.alt);
 
   // Robots meta: utility pages stay out of the index; indexable pages explicitly allow large SERP image previews
-  if (noindex) {
+  if (currentRoute === 'sign-invoice' || currentRoute === 'admin-dashboard') {
+    updateMetaTag('meta[name="robots"]', 'content', 'noindex, nofollow');
+  } else if (noindex) {
     updateMetaTag('meta[name="robots"]', 'content', 'noindex, follow');
   } else {
     updateMetaTag('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');

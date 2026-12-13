@@ -28,6 +28,7 @@ export function pageTypeFor(route: RouteType): PageType {
     case 'disclaimer':
       return 'legal';
     case 'admin-dashboard':
+    case 'sign-invoice':
     case '404':
       return 'other';
     default:

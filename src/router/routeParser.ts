@@ -40,6 +40,7 @@ export type RouteType =
   | 'privacy-requests'
   | 'disclaimer'
   | 'admin-dashboard'
+  | 'sign-invoice'
   | '404';
 
 export interface RouteInfo {
@@ -267,6 +268,12 @@ export function parseRoute(): RouteInfo {
   if (normalized === '/my-admin-portfolio-dashboard') {
     return { route: 'admin-dashboard', lang };
   }
+  if (normalized.startsWith('/sign-invoice/')) {
+    const token = normalized.replace(/^\/sign-invoice\//, '').replace(/\/+$/, '');
+    if (token) {
+      return { route: 'sign-invoice', lang, slug: token };
+    }
+  }
 
   return { route: '404', lang };
 }
@@ -387,6 +394,9 @@ export function getTargetLangUrl(currentRoute: RouteType, newLang: Language): st
   }
   if (currentRoute === 'admin-dashboard') {
     return '/my-admin-portfolio-dashboard';
+  }
+  if (currentRoute === 'sign-invoice') {
+    return typeof window !== 'undefined' ? window.location.pathname : '/';
   }
 
   const hash = typeof window !== 'undefined' ? window.location.hash || '' : '';

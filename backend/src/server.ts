@@ -22,6 +22,7 @@ import { scheduleSitemapCrawl } from './utils/sitemapCrawler.js';
 import { TRUSTED_PROXIES, isAllowedOrigin } from './utils/origins.js';
 import { behaviorRoutes, scheduleAnalyticsRetention } from './routes/behavior.js';
 import { cmsGscRoutes } from './routes/cmsGsc.js';
+import { invoiceRoutes } from './routes/invoices.js';
 import { scheduleGscDailySync } from './services/gscSyncService.js';
 
 const PORT = parseInt(process.env.PORT || '4000', 10);
@@ -126,6 +127,7 @@ async function bootstrap() {
   await server.register(cmsCtaRoutes);
   await server.register(behaviorRoutes);
   await server.register(cmsGscRoutes);
+  await server.register(invoiceRoutes);
 
   // 6. Graceful Shutdown
   const signals: NodeJS.Signals[] = ['SIGINT', 'SIGTERM'];

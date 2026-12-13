@@ -55,11 +55,11 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
     if (typeof window !== 'undefined') {
       const search = window.location.search.toLowerCase();
       const hash = window.location.hash.toLowerCase();
-      if (search.includes('service=web') || search.includes('service=dev') || hash.includes('web') || hash.includes('dev')) {
-        return 'web';
+      if (search.includes('service=seo') || hash.includes('seo')) {
+        return 'seo';
       }
     }
-    return 'seo';
+    return 'web';
   };
 
   const [activeCategory, setActiveCategory] = useState<'seo' | 'web'>(getInitialCategory);
@@ -236,16 +236,46 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
               </>
             ) : (
               <>
-                Tarifs SEO &amp; Développement Web au Maroc :{' '}
-                <span className="text-[#276A3C]">Forfaits Clairs et Simulateur.</span>
+                Tarifs Création Site Web &amp; Forfaits Digitaux au Maroc :{' '}
+                <span className="text-[#276A3C]">Simulateur &amp; Devis Clair.</span>
               </>
             )}
           </h1>
 
           <p className="text-base sm:text-lg text-[#525650] leading-relaxed mb-8">
-            {isEn
-              ? 'Senior SEO engineering and high-performance web development tailored for businesses in Morocco, the UK, the USA, the UAE, and the European Union. Transparent scopes with no hidden clauses.'
-              : 'Conseil SEO senior et développement web haute performance pour les entreprises au Maroc, en Europe, au Royaume-Uni, aux Émirats et aux États-Unis. Des forfaits sans frais dissimulés.'}
+            {isEn ? (
+              <>
+                High-performance web development, custom applications, and digital growth packages tailored for businesses in Morocco, Europe, the UK, the UAE, and the USA. Looking solely for monthly search retainers? See our dedicated{' '}
+                <a
+                  href="/en/seo/consulting-pricing/"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate('/en/seo/consulting-pricing/');
+                  }}
+                  className="font-semibold text-[#276A3C] underline underline-offset-4 hover:text-[#171916]"
+                >
+                  monthly SEO consulting pricing guide
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                Création de site web haute performance (vitrine, e-commerce, React) et forfaits digitaux sans frais dissimulés au Maroc. Vous cherchez uniquement{' '}
+                <a
+                  href="/seo/tarifs-consultant-seo/"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate('/seo/tarifs-consultant-seo/');
+                  }}
+                  className="font-semibold text-[#276A3C] underline underline-offset-4 hover:text-[#171916]"
+                >
+                  combien coûte le SEO au Maroc
+                </a>
+                {' '}? Consultez notre grille tarifaire SEO dédiée.
+              </>
+            )}
           </p>
 
           {/* Controls: Discipline Switcher & Currency Selector */}
@@ -722,7 +752,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ lang, onNavigate }) =>
                     title: 'Guide Complet : Combien Coûte le SEO au Maroc ?',
                     desc: 'Fourchettes détaillées en DH, comparatif consultant vs agence et facteurs qui déterminent un budget SEO mensuel.',
                     url: '/seo/tarifs-consultant-seo/',
-                    anchor: 'Voir la grille complète SEO Maroc',
+                    anchor: 'Combien coûte le SEO au Maroc : voir la grille',
                   },
                   {
                     title: 'Refonte de Site Web au Maroc sans Perte SEO',

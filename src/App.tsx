@@ -140,6 +140,9 @@ const DisclaimerPage = React.lazy(() =>
 const AdminDashboardPage = React.lazy(() =>
   import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
 );
+const SignInvoicePage = React.lazy(() =>
+  import('./pages/SignInvoicePage').then((m) => ({ default: m.SignInvoicePage }))
+);
 const BlogHubPage = React.lazy(() =>
   import('./pages/BlogHubPage').then((m) => ({ default: m.BlogHubPage }))
 );
@@ -176,6 +179,7 @@ export default function App() {
   const lang = routeInfo.lang;
   const currentRoute = routeInfo.route;
   const currentSlug = routeInfo.slug;
+  const isStandalonePortal = currentRoute === 'admin-dashboard' || currentRoute === 'sign-invoice';
 
   // Initialize visitor attribution session on initial mount
   useEffect(() => {
@@ -231,7 +235,7 @@ export default function App() {
 
   // One page_view per displayed URL (slug included: article → article navigation counts).
   useEffect(() => {
-    if (currentRoute === 'admin-dashboard') return;
+    if (isStandalonePortal) return;
     trackPageView({
       path: window.location.pathname,
       pageType: pageTypeFor(currentRoute),
@@ -327,7 +331,7 @@ export default function App() {
       <PageLoader minDuration={0} />
 
       {/* Section 01: Top Navigation Bar with Mega Menus & Language Selector */}
-      {currentRoute !== 'admin-dashboard' && (
+      {!isStandalonePortal && (
         <Navbar
           lang={lang}
           onToggleLang={handleToggleLang}
@@ -342,7 +346,7 @@ export default function App() {
       )}
 
       {/* Main Content Area based on Client Route with Compact Header Clearance */}
-      <main className={currentRoute === 'admin-dashboard' ? 'flex-1' : 'flex-1 pt-16 sm:pt-20'}>
+      <main className={isStandalonePortal ? 'flex-1' : 'flex-1 pt-16 sm:pt-20'}>
         {currentRoute === 'web-development' ? (
           <React.Suspense fallback={<div className="min-h-screen bg-[#FAFAF8]" />}>
             <WebDevelopmentPage
@@ -569,6 +573,10 @@ export default function App() {
           <React.Suspense fallback={<div className="min-h-screen bg-[#FAFAF8]" />}>
             <AdminDashboardPage onNavigate={navigateTo} />
           </React.Suspense>
+        ) : currentRoute === 'sign-invoice' ? (
+          <React.Suspense fallback={<div className="min-h-screen bg-[#FAFAF8]" />}>
+            <SignInvoicePage token={currentSlug || ''} />
+          </React.Suspense>
         ) : currentRoute === 'blog' ? (
           <React.Suspense fallback={<div className="min-h-screen bg-[#FAFAF8]" />}>
             <BlogHubPage
@@ -663,8 +671,8 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Quick Health Audit Button, Footer & Compliance Modals (Excluded on Admin Portal) */}
-      {currentRoute !== 'admin-dashboard' && (
+      {/* Floating Quick Health Audit Button, Footer & Compliance Modals (Excluded on Admin & Signing Portals) */}
+      {!isStandalonePortal && (
         <>
           {/* Floating WhatsApp Contact Widget (Available on all public pages, mounted once idle) */}
           {showDeferredWidgets && (
